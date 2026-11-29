@@ -2,7 +2,7 @@ fx_version { 'cerulean' } games { 'gta5' } lua54 { 'yes' }
 
 name { 'LGMods_MapData' }
 author { 'LGMods - https://discord.gg/lgmods' }
-version ( 'v5.0.0' )
+version ( 'v5.0.1' )
 
 replace_level_meta 'gta5'
 
