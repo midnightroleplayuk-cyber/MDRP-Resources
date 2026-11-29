@@ -1,0 +1,111 @@
+{
+    "cellar": {
+        "interact": {
+            "enter": {
+                "3d_text": "Enter cellar",
+                "target": "Enter cellar"
+            }
+        },
+        "no_access": "You don't have access to this cellar",
+        "in_use": "Someone is using the entrance right now"
+    },
+    "placement": {
+        "shelf": "Shroom shelf",
+        "shelf_name": "Shroom shelf",
+        "table": "Shroom table",
+        "table_name": "Shroom table",
+        "planter": "Shroom planter",
+        "planter_name": "Shroom planter",
+        "dryingRack": "Shroom drying rack",
+        "drying_rack_name": "Shroom drying rack",
+        "guide": "Press ~INPUT_PICKUP~ to place\nPress ~INPUT_JUMP~ to exit",
+        "disabled": "Placement is currently disabled",
+        "not_allowed": "You can't place objects here",
+        "cant_place": "You can't place the {{name}} here",
+        "cant_place_limit": "You've reached the limit of placed {{name}}s",
+        "need_shelf": "You don't have a shelf to place",
+        "need_table": "You don't have a table to place",
+        "need_planter": "You don't have a planter to place",
+        "need_drying_rack": "You don't have a drying rack to place"
+    },
+    "drying_rack": {
+        "pick_up": "Pick up drying rack",
+        "load": "Put {{name}} to dry",
+        "inspect": "Inspect drying rack",
+        "full": "This drying rack is full",
+        "no_shrooms": "You don't have any of those shrooms",
+        "loaded": "Loaded {{count}} shroom(s) to dry",
+        "inventory_full": "Your inventory is too full",
+        "in_use": "Someone is already using this rack"
+    },
+    "shelf": {
+        "open": "Open shelf",
+        "close": "Close shelf",
+        "pick_up": "Pick up shelf",
+        "place": "Place {{name}}",
+        "collect": "Collect colonized bags",
+        "full": "This shelf is full",
+        "no_bag": "You don't have that bag",
+        "inventory_full": "Your inventory is too full"
+    },
+    "planter": {
+        "pick_up": "Pick up planter",
+        "add_soil": "Add soil",
+        "no_soil": "You don't have any soil",
+        "add_substrate": "Add {{count}}x {{name}}",
+        "not_enough_bags": "You need {{count}} colonized bags",
+        "spray_water": "Spray water",
+        "inspect": "Inspect shrooms",
+        "empty_soil": "Empty used soil",
+        "in_use": "Someone is already inspecting this",
+        "inventory_full": "Your inventory is too full"
+    },
+    "minigames": {
+        "injecting": {
+            "guide": "Click ~INPUT_ATTACK~ to select, ~INPUT_AIM~ to switch type\n~c~Hold ~INPUT_JUMP~ to exit/finish",
+            "inject": "Press to inject"
+        },
+        "inspecting": {
+            "guide": "Hold ~INPUT_AIM~ to look around\nHold ~INPUT_ATTACK~ to pull shrooms out\n~c~Hold ~INPUT_JUMP~ to exit",
+            "growing": "Growing",
+            "grown": "Mature",
+            "moldy": "Molding"
+        },
+        "watering": {
+            "guide": "Click ~INPUT_ATTACK~ to spray water onto the shrooms\nAdd the right amount. Don't over-water!\n~c~Hold ~INPUT_JUMP~ when you're done"
+        },
+        "drying": {
+            "guide": "Hold ~INPUT_AIM~ to look around\nClick ~INPUT_ATTACK~ to collect dried shrooms\n~c~Hold ~INPUT_JUMP~ when you're done",
+            "drying": "Drying",
+            "dried": "Dried"
+        }
+    },
+    "table": {
+        "interact": {
+            "inject": {
+                "3d_text": "Inject spores",
+                "target": "Inject spores"
+            }
+        },
+        "no_substrate": "You don't have any substrate bags",
+        "no_spores": "You don't have any spores",
+        "invalid_combo": "These spores can't be used with that substrate",
+        "inventory_full": "Your inventory is too full to hold the bag",
+        "injected": "You injected the spores into the substrate bag",
+        "in_use": "Someone is already using this table",
+        "pick_up": "Pick up table"
+    },
+    "wild": {
+        "pick": "Pick wild shroom",
+        "no_access": "You can't forage here",
+        "inventory_full": "Your inventory is too full"
+    },
+    "vendor": {
+        "cant_afford": "You can't afford this",
+        "inventory_full": "Your inventory is too full",
+        "purchase_label": {
+            "3d_text": "~p~[~w~E~p~]~w~ Buy {{item}} {{amount}} for ${{price}}",
+            "target": "Buy {{item}} {{amount}} for ${{price}}"
+        }
+    }
+}

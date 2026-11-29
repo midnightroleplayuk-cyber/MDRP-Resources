@@ -1,0 +1,408 @@
+    ['kq_shroom_shelf'] = {
+        label = "Shroom Shelf",
+        weight = 8000,
+        stack = true,
+        consume = 0,
+        server = {
+            export = 'kq_shrooms.UseShelf',
+        },
+    },
+
+    ['kq_shroom_table'] = {
+        label = "Shroom Table",
+        weight = 8000,
+        stack = true,
+        consume = 0,
+        server = {
+            export = 'kq_shrooms.UseTable',
+        },
+    },
+
+    ['kq_shroom_planter'] = {
+        label = "Shroom Planter",
+        weight = 6000,
+        stack = true,
+        consume = 0,
+        server = {
+            export = 'kq_shrooms.UsePlanter',
+        },
+    },
+
+    ['kq_shroom_drying_rack'] = {
+        label = "Shroom Drying Rack",
+        weight = 8000,
+        stack = true,
+        consume = 0,
+        server = {
+            export = 'kq_shrooms.UseDryingRack',
+        },
+    },
+
+    ['kq_shroom_soil'] = {
+        label = "Shroom Soil",
+        weight = 2000,
+        stack = true,
+        consume = 0,
+    },
+
+    ['kq_shroom_spores_golden_teacher'] = {
+        label = "Golden Teacher Spores",
+        weight = 100,
+        stack = true,
+        consume = 0,
+    },
+
+    ['kq_shroom_spores_blue_meanies'] = {
+        label = "Blue Meanies Spores",
+        weight = 100,
+        stack = true,
+        consume = 0,
+    },
+
+    ['kq_shroom_substrate_grain'] = {
+        label = "Grain Substrate Bag",
+        weight = 1500,
+        stack = true,
+        consume = 0,
+    },
+
+    ['kq_shroom_substrate_compost'] = {
+        label = "Compost Substrate Bag",
+        weight = 1500,
+        stack = true,
+        consume = 0,
+    },
+
+    ['kq_shroom_substrate_sawdust'] = {
+        label = "Sawdust Substrate Bag",
+        weight = 1500,
+        stack = true,
+        consume = 0,
+    },
+
+    ['kq_shroom_substrate_grain_golden_teacher'] = {
+        label = "Inoculated Grain Bag (Golden Teacher)",
+        weight = 1500,
+        stack = true,
+        consume = 0,
+    },
+
+    ['kq_shroom_substrate_compost_golden_teacher'] = {
+        label = "Inoculated Compost Bag (Golden Teacher)",
+        weight = 1500,
+        stack = true,
+        consume = 0,
+    },
+
+    ['kq_shroom_substrate_sawdust_golden_teacher'] = {
+        label = "Inoculated Sawdust Bag (Golden Teacher)",
+        weight = 1500,
+        stack = true,
+        consume = 0,
+    },
+
+    ['kq_shroom_substrate_grain_blue_meanies'] = {
+        label = "Inoculated Grain Bag (Blue Meanies)",
+        weight = 1500,
+        stack = true,
+        consume = 0,
+    },
+
+    ['kq_shroom_substrate_compost_blue_meanies'] = {
+        label = "Inoculated Compost Bag (Blue Meanies)",
+        weight = 1500,
+        stack = true,
+        consume = 0,
+    },
+
+    ['kq_shroom_substrate_sawdust_blue_meanies'] = {
+        label = "Inoculated Sawdust Bag (Blue Meanies)",
+        weight = 1500,
+        stack = true,
+        consume = 0,
+    },
+
+    ['kq_shroom_substrate_grain_golden_teacher_colonized'] = {
+        label = "Colonized Grain Bag (Golden Teacher)",
+        weight = 1500,
+        stack = true,
+        consume = 0,
+    },
+
+    ['kq_shroom_substrate_compost_golden_teacher_colonized'] = {
+        label = "Colonized Compost Bag (Golden Teacher)",
+        weight = 1500,
+        stack = true,
+        consume = 0,
+    },
+
+    ['kq_shroom_substrate_sawdust_golden_teacher_colonized'] = {
+        label = "Colonized Sawdust Bag (Golden Teacher)",
+        weight = 1500,
+        stack = true,
+        consume = 0,
+    },
+
+    ['kq_shroom_substrate_grain_blue_meanies_colonized'] = {
+        label = "Colonized Grain Bag (Blue Meanies)",
+        weight = 1500,
+        stack = true,
+        consume = 0,
+    },
+
+    ['kq_shroom_substrate_compost_blue_meanies_colonized'] = {
+        label = "Colonized Compost Bag (Blue Meanies)",
+        weight = 1500,
+        stack = true,
+        consume = 0,
+    },
+
+    ['kq_shroom_substrate_sawdust_blue_meanies_colonized'] = {
+        label = "Colonized Sawdust Bag (Blue Meanies)",
+        weight = 1500,
+        stack = true,
+        consume = 0,
+    },
+
+    ['kq_shroom_golden_teacher'] = {
+        label = "Golden Teacher Mushrooms",
+        weight = 100,
+        stack = true,
+        consume = 0,
+    },
+
+    ['kq_shroom_blue_meanies'] = {
+        label = "Blue Meanies Mushrooms",
+        weight = 100,
+        stack = true,
+        consume = 0,
+    },
+
+    ['kq_shroom_golden_teacher_dried'] = {
+        label = "Dried Golden Teacher",
+        weight = 50,
+        stack = true,
+        consume = 1,
+        server = {
+            export = 'kq_shrooms.ConsumeShroom',
+        },
+    },
+
+    ['kq_shroom_blue_meanies_dried'] = {
+        label = "Dried Blue Meanies",
+        weight = 50,
+        stack = true,
+        consume = 1,
+        server = {
+            export = 'kq_shrooms.ConsumeShroom',
+        },
+    },
+
+    ['kq_shroom_spores_penis_envy'] = {
+        label = "Penis Envy Spores",
+        weight = 100,
+        stack = true,
+        consume = 0,
+    },
+
+    ['kq_shroom_substrate_grain_penis_envy'] = {
+        label = "Inoculated Grain Bag (Penis Envy)",
+        weight = 1500,
+        stack = true,
+        consume = 0,
+    },
+
+    ['kq_shroom_substrate_compost_penis_envy'] = {
+        label = "Inoculated Compost Bag (Penis Envy)",
+        weight = 1500,
+        stack = true,
+        consume = 0,
+    },
+
+    ['kq_shroom_substrate_sawdust_penis_envy'] = {
+        label = "Inoculated Sawdust Bag (Penis Envy)",
+        weight = 1500,
+        stack = true,
+        consume = 0,
+    },
+
+    ['kq_shroom_substrate_grain_penis_envy_colonized'] = {
+        label = "Colonized Grain Bag (Penis Envy)",
+        weight = 1500,
+        stack = true,
+        consume = 0,
+    },
+
+    ['kq_shroom_substrate_compost_penis_envy_colonized'] = {
+        label = "Colonized Compost Bag (Penis Envy)",
+        weight = 1500,
+        stack = true,
+        consume = 0,
+    },
+
+    ['kq_shroom_substrate_sawdust_penis_envy_colonized'] = {
+        label = "Colonized Sawdust Bag (Penis Envy)",
+        weight = 1500,
+        stack = true,
+        consume = 0,
+    },
+
+    ['kq_shroom_penis_envy'] = {
+        label = "Penis Envy Mushrooms",
+        weight = 100,
+        stack = true,
+        consume = 0,
+    },
+
+    ['kq_shroom_penis_envy_dried'] = {
+        label = "Dried Penis Envy",
+        weight = 50,
+        stack = true,
+        consume = 1,
+        server = {
+            export = 'kq_shrooms.ConsumeShroom',
+        },
+    },
+
+    ['kq_shroom_spores_pink_penis_envy'] = {
+        label = "Pink Penis Envy Spores",
+        weight = 100,
+        stack = true,
+        consume = 0,
+    },
+
+    ['kq_shroom_substrate_grain_pink_penis_envy'] = {
+        label = "Inoculated Grain Bag (Pink Penis Envy)",
+        weight = 1500,
+        stack = true,
+        consume = 0,
+    },
+
+    ['kq_shroom_substrate_compost_pink_penis_envy'] = {
+        label = "Inoculated Compost Bag (Pink Penis Envy)",
+        weight = 1500,
+        stack = true,
+        consume = 0,
+    },
+
+    ['kq_shroom_substrate_sawdust_pink_penis_envy'] = {
+        label = "Inoculated Sawdust Bag (Pink Penis Envy)",
+        weight = 1500,
+        stack = true,
+        consume = 0,
+    },
+
+    ['kq_shroom_substrate_grain_pink_penis_envy_colonized'] = {
+        label = "Colonized Grain Bag (Pink Penis Envy)",
+        weight = 1500,
+        stack = true,
+        consume = 0,
+    },
+
+    ['kq_shroom_substrate_compost_pink_penis_envy_colonized'] = {
+        label = "Colonized Compost Bag (Pink Penis Envy)",
+        weight = 1500,
+        stack = true,
+        consume = 0,
+    },
+
+    ['kq_shroom_substrate_sawdust_pink_penis_envy_colonized'] = {
+        label = "Colonized Sawdust Bag (Pink Penis Envy)",
+        weight = 1500,
+        stack = true,
+        consume = 0,
+    },
+
+    ['kq_shroom_pink_penis_envy'] = {
+        label = "Pink Penis Envy Mushrooms",
+        weight = 100,
+        stack = true,
+        consume = 0,
+    },
+
+    ['kq_shroom_pink_penis_envy_dried'] = {
+        label = "Dried Pink Penis Envy",
+        weight = 50,
+        stack = true,
+        consume = 1,
+        server = {
+            export = 'kq_shrooms.ConsumeShroom',
+        },
+    },
+
+    ['kq_shroom_spores_enigma'] = {
+        label = "Enigma Spores",
+        weight = 100,
+        stack = true,
+        consume = 0,
+    },
+
+    ['kq_shroom_substrate_grain_enigma'] = {
+        label = "Inoculated Grain Bag (Enigma)",
+        weight = 1500,
+        stack = true,
+        consume = 0,
+    },
+
+    ['kq_shroom_substrate_compost_enigma'] = {
+        label = "Inoculated Compost Bag (Enigma)",
+        weight = 1500,
+        stack = true,
+        consume = 0,
+    },
+
+    ['kq_shroom_substrate_sawdust_enigma'] = {
+        label = "Inoculated Sawdust Bag (Enigma)",
+        weight = 1500,
+        stack = true,
+        consume = 0,
+    },
+
+    ['kq_shroom_substrate_grain_enigma_colonized'] = {
+        label = "Colonized Grain Bag (Enigma)",
+        weight = 1500,
+        stack = true,
+        consume = 0,
+    },
+
+    ['kq_shroom_substrate_compost_enigma_colonized'] = {
+        label = "Colonized Compost Bag (Enigma)",
+        weight = 1500,
+        stack = true,
+        consume = 0,
+    },
+
+    ['kq_shroom_substrate_sawdust_enigma_colonized'] = {
+        label = "Colonized Sawdust Bag (Enigma)",
+        weight = 1500,
+        stack = true,
+        consume = 0,
+    },
+
+    ['kq_shroom_enigma'] = {
+        label = "Enigma Mushrooms",
+        weight = 100,
+        stack = true,
+        consume = 0,
+    },
+
+    ['kq_shroom_enigma_dried'] = {
+        label = "Dried Enigma",
+        weight = 50,
+        stack = true,
+        consume = 1,
+        server = {
+            export = 'kq_shrooms.ConsumeShroom',
+        },
+    },
+
+    ['kq_shroom_wild'] = {
+        label = "Wild Mushroom",
+        weight = 50,
+        stack = true,
+        consume = 1,
+        server = {
+            export = 'kq_shrooms.ConsumeShroom',
+        },
+    },
+
