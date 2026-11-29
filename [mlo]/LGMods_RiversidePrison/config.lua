@@ -2,15 +2,16 @@ Config = {}
 
 Config.BlockScenarios = true     -- block vanilla scenario peds inside the site
 Config.AmbientCleanup = true     -- server deletes any game-spawned vehicle / ped inside the compound (never script-spawned ones)
+Config.PropStreaming = true      -- props inside the buildings only load when you're near them (false = always loaded)
 
 -- Gate access
 Config.GateAccess = {
-    RequireJob = false,          -- true = only the jobs below can use the intercoms / auto-open
+    RequireJob = true,          -- true = only the jobs below can use the intercoms / auto-open
     Framework = 'auto',          -- 'auto', 'qbx', 'qbcore', 'esx' or 'custom'
     Jobs = {                     -- job = minimum grade (gates can override with `jobs`)
         police = 0,
     },
-    RequireOnDuty = false,
+    RequireOnDuty = true,
     CustomCheck = function(source, gateId)   -- Framework = 'custom' only (server side)
         return true
     end,

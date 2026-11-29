@@ -4,7 +4,7 @@ lua54 'yes'
 
 author 'LGMods'
 description 'Larkfield Estate'
-version '1.0.2'
+version '1.1.0'
 
 this_is_a_map 'yes'
 
