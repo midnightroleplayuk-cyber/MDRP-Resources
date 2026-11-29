@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>RSVX Karting</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div id="hud" hidden>
+  <section id="tower">
+    <header>
+      <span id="t-mode">RACE</span>
+      <span id="t-clock"></span>
+    </header>
+    <div id="t-flag" data-flag="green"></div>
+    <ol id="t-rows"></ol>
+  </section>
+
+  <section id="lapbox">
+    <div class="lb-top">
+      <span class="kart">KART <b id="l-no">0</b></span>
+      <span id="l-lap">OUT LAP</span>
+    </div>
+    <div id="l-time">0:00.000</div>
+    <div class="sectors">
+      <div class="sec" id="s1"><i>S1</i><b>-</b></div>
+      <div class="sec" id="s2"><i>S2</i><b>-</b></div>
+      <div class="sec" id="s3"><i>S3</i><b>-</b></div>
+    </div>
+    <div class="lb-foot">
+      <span>LAST <b id="l-last">-</b></span>
+      <span>BEST <b id="l-best">-</b></span>
+    </div>
+  </section>
+
+  <div id="lights" hidden><i></i><i></i><i></i><i></i><i></i></div>
+  <div id="toast" hidden><b></b><span></span></div>
+</div>
+
+<section id="board" hidden>
+  <header>
+    <img class="logo" src="assets/logo.png" alt="RSVX Developments">
+    <div class="titles">
+      <small id="b-kicker">RESULT</small>
+      <h1 id="b-title">RACE</h1>
+    </div>
+    <button id="b-close" hidden>CLOSE</button>
+  </header>
+  <table>
+    <thead id="b-head"></thead>
+    <tbody id="b-rows"></tbody>
+  </table>
+</section>
+
+<section id="panel" hidden>
+  <header>
+    <img class="logo" src="assets/logo.png" alt="RSVX Developments">
+    <div class="titles">
+      <small id="p-track">RSVX KARTING</small>
+      <h1 id="p-title">RACE CONTROL</h1>
+    </div>
+    <button id="p-close">CLOSE</button>
+  </header>
+  <div id="p-body"></div>
+  <footer id="p-foot"></footer>
+</section>
+
+<script src="app.js"></script>
+</body>
+</html>
