@@ -186,7 +186,7 @@ Config.lootPerType = {
             }
         },
     },
-    ['animals'] = {
+    --[[ ['animals'] = {
         types = {
             PED_TYPE_ANIMAL,
         },
@@ -208,7 +208,7 @@ Config.lootPerType = {
                 },
             },
         },
-    },
+    }, ]]
 }
 
 -----------------------------
