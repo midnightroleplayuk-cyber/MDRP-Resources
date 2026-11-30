@@ -265,7 +265,7 @@ local runtime = {
     },
 
     finishArea = {
-        coord = vector4(-586.3, -1772.81, 22.45, 201.63),
+        coord = vector4(-607.73, -1789.59, 22.61, 168.71),
         interactDistance = 15.0,
     },
 
