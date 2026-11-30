@@ -4,7 +4,7 @@ Config.cellars = {
 
         -- Blip at each cellar's entrance
         blip = {
-            enabled = true,
+            enabled = false,
             sprite = 557,
             color = 31,
             scale = 0.8,
