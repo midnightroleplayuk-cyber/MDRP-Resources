@@ -5776,6 +5776,20 @@ return {
     close = true,
     description = 'Rusty chain.',
 },
+['cellar_key'] = {
+    label = 'Cellar Key',
+    weight = 50,
+    stack = false,
+    close = true,
+    description = 'A key used to access a cellar.',
+},
+['access_card'] = {
+    label = 'Access Card',
+    weight = 50,
+    stack = false,
+    close = true,
+    description = 'A card used to access restricted areas.',
+},
 
 -- KQ_Shrooms
     ['kq_shroom_shelf'] = {
