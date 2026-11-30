@@ -221,11 +221,7 @@ Config.vendors = {
             dict = 'timetable@jimmy@mics3_ig_15@',
             anim = 'mics3_15_base_tracy',
         },
-        items = {
-            ['kq_shroom_soil']                  = { label = 'Shroom Soil', price = 100 },
-            ['kq_shroom_substrate_grain']       = { label = 'Grain Substrate Bag', amount = 3, price = 150 },
-            ['kq_shroom_substrate_compost']     = { label = 'Compost Substrate Bag', amount = 3, price = 200 },
-            ['kq_shroom_substrate_sawdust']     = { label = 'Sawdust Substrate Bag', amount = 3, price = 200 },
+        items = {    
             ['kq_shroom_spores_golden_teacher'] = { label = 'Golden Teacher Spores', amount = 3, price = 500 },
             ['kq_shroom_spores_blue_meanies']   = { label = 'Blue Meanies Spores', amount = 3, price = 650 },
             ['kq_shroom_spores_penis_envy']     = { label = 'Penis Envy Spores', amount = 3, price = 800 },
@@ -236,6 +232,30 @@ Config.vendors = {
             enabled = true,
 
             label = 'Shroom Supplies',
+            sprite = 566,
+            color = 31,
+            alpha = 255,
+            scale = 0.5,
+        },
+    },
+
+      ['supply_equipment2'] = {
+        coords = vec4(-1651.87, -997.8, 12.02, 232.68),
+        model = 's_m_m_migrant_01',
+        idleAnim = {
+            dict = 'amb@world_human_leaning@male@wall@back@foot_up@idle_a',
+            anim = 'idle_a',
+        },
+        items = {
+            ['kq_shroom_soil']                  = { label = 'Shroom Soil', price = 100 },
+            ['kq_shroom_substrate_grain']       = { label = 'Grain Substrate Bag', amount = 3, price = 150 },
+            ['kq_shroom_substrate_compost']     = { label = 'Compost Substrate Bag', amount = 3, price = 200 },
+            ['kq_shroom_substrate_sawdust']     = { label = 'Sawdust Substrate Bag', amount = 3, price = 200 },
+        },
+        blip = {
+            enabled = true,
+
+            label = 'Shroom Equipment',
             sprite = 566,
             color = 31,
             alpha = 255,
