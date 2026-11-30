@@ -21,7 +21,7 @@ Config.cellars = {
                 rotation = vec3(0, 0, -136),
 
                 -- jobs = { 'gang1', 'mafia' }, -- You can limit the specific cellar location to certain jobs only
-                -- requiredItem = 'cellar_key', -- You can also set a required item for the cellar
+                 requiredItem = 'cellar_key', -- You can also set a required item for the cellar
                 -- requireBoth = false, -- If both jobs and requiredItem are enabled, you can set whether just one of them is enough or both
             },
             {

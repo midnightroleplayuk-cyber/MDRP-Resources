@@ -29,7 +29,7 @@ Config.lockups = {
                 color = 9,
 
                 -- Limit players of specific jobs to be able to access the lockups
-                jobs = { 'unemployed' },
+                --jobs = { 'unemployed' },
 
                 -- Set a required item which player will need to have in their inventory to open the grow op
                 requiredItem = 'access_card',
