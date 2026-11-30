@@ -204,7 +204,7 @@ Config.vendors = {
             ['kq_shroom_drying_rack'] = { label = 'Shroom Drying Rack', price = 4000 },
         },
         blip = {
-            enabled = true,
+            enabled = false,
 
             label = 'Shroom Equipment',
             sprite = 566,
@@ -229,7 +229,7 @@ Config.vendors = {
             ['kq_shroom_spores_enigma'] = { label = 'Enigma Spores', amount = 3, price = 1600 },
         },
         blip = {
-            enabled = true,
+            enabled = false,
 
             label = 'Shroom Supplies',
             sprite = 566,
@@ -253,7 +253,7 @@ Config.vendors = {
             ['kq_shroom_substrate_sawdust']     = { label = 'Sawdust Substrate Bag', amount = 3, price = 200 },
         },
         blip = {
-            enabled = true,
+            enabled = false,
 
             label = 'Shroom Equipment',
             sprite = 566,
