@@ -241,7 +241,7 @@ Config.vendors = {
 
       ['supply_equipment2'] = {
         coords = vec4(-1651.87, -997.8, 12.02, 232.68),
-        model = 's_m_m_migrant_01',
+        model = 'a_m_m_hillbilly_01',
         idleAnim = {
             dict = 'amb@world_human_leaning@male@wall@back@foot_up@idle_a',
             anim = 'idle_a',
