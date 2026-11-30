@@ -191,7 +191,7 @@ Config.misc = {
 -- Recommended to remove these vendors and add these items into your existing shops/robberies etc.
 Config.vendors = {
     ['equipment_dealer'] = {
-        coords = vec4(-667.95, 5813.03, 16.52, 334.81),
+        coords = vec4(-1644.43, -987.93, 12.02, 233.31),
         model = 'a_m_o_salton_01',
         idleAnim = {
             dict = 'amb@world_human_leaning@male@wall@back@foot_up@idle_a',
@@ -215,7 +215,7 @@ Config.vendors = {
     },
 
     ['supply_dealer'] = {
-        coords = vec4(-679.89, 5833.83, 16.33, 136.85),
+        coords = vec4(-1648.99, -994.07, 12.02, 229.23),
         model = 'u_m_y_dancerave_01',
         idleAnim = {
             dict = 'timetable@jimmy@mics3_ig_15@',
