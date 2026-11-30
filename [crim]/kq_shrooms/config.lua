@@ -215,7 +215,7 @@ Config.vendors = {
     },
 
     ['supply_dealer'] = {
-        coords = vec4(-679.09, 5834.26, 16.33, 143.49),
+        coords = vec4(-679.89, 5833.83, 16.33, 136.85),
         model = 'u_m_y_dancerave_01',
         idleAnim = {
             dict = 'timetable@jimmy@mics3_ig_15@',
