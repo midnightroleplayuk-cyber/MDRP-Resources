@@ -147,7 +147,7 @@ Config.wildShrooms = {
 
     -- Optional map blips at each zone
     blip = {
-        enabled = true,
+        enabled = false,
         sprite = 557,
         color = 31,
         alpha = 255,
@@ -162,15 +162,15 @@ Config.wildShrooms = {
 
     -- Zones where the wild shrooms will spawn
     zones = {
-        ['forest_1'] = {
-            center = vec3(-1489.33, 4436.79, 20.02),
-            radius = 70.0,
+        ['grapeseed'] = {
+            center = vec3(1867.09, 4904.69, 44.24),
+            radius = 50.0,
             count = 50,
         },
-        ['forest_2'] = {
-            center = vec3(-1340.51, 4437.17, 27.16),
+        ['ZancudoRiver'] = {
+            center = vec3(-2654.09, 2484.27, 3.09),
             radius = 70.0,
-            count = 35,
+            count = 50,
         },
     },
 }
