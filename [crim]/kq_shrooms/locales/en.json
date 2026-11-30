@@ -104,8 +104,8 @@
         "cant_afford": "You can't afford this",
         "inventory_full": "Your inventory is too full",
         "purchase_label": {
-            "3d_text": "~p~[~w~E~p~]~w~ Buy {{item}} {{amount}} for ${{price}}",
-            "target": "Buy {{item}} {{amount}} for ${{price}}"
+            "3d_text": "~p~[~w~E~p~]~w~ Buy {{item}} {{amount}} for £{{price}}",
+            "target": "Buy {{item}} {{amount}} for £{{price}}"
         }
     }
 }
