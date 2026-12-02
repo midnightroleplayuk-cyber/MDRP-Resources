@@ -1,7 +1,7 @@
 Config = {
     -- Global settings for all scripts
     -- Dont forget to uncomment the imports in fxmanifest.lua if you are using vrp!
-    framework = "auto", -- auto, esx, qb, qbox, vrp, custom - can be customized in config/framework
+    framework = "qbox", -- auto, esx, qb, qbox, vrp, custom - can be customized in config/framework
     garage = "auto", -- auto, custom, esx, qb, qbox, msk, codem, quasar, okok, jg, cd, bp, my, vms, op, hex, ws, ak47, rx, zyke_garages, ds-servercreator - can be customized in config/integration/garage
     -- Progress adapters live in config/integration/progress.
     -- Additional progress providers: codem-supreme-hud, aty_uikitv2, 17mov_Hud, ZSX_UIV2, risk-notify, lation_ui, prism_uipack, frkn-uikit, msk_core.
@@ -46,7 +46,7 @@ Config = {
     -- The job's society account must already exist in the selected provider.
     -- billing = "okok" selects okokBilling; it does not require banking = "okok".
     -- "auto" detects running resources, not okok's private account mode. Select banking explicitly for these setups.
-    banking = "auto", -- auto, custom, sky, apex, oxlyn, retro, devmosaic, crm, codem, codem-supreme-banking, qs, okok, bablo, fd, rx, tgg, kartik, esx, qb, renewed, pc, wasabi, groot, ak47, jaksam, hex, synz - can be customized in config/integration/banking
+    banking = "apex", -- auto, custom, sky, apex, oxlyn, retro, devmosaic, crm, codem, codem-supreme-banking, qs, okok, bablo, fd, rx, tgg, kartik, esx, qb, renewed, pc, wasabi, groot, ak47, jaksam, hex, synz - can be customized in config/integration/banking
     useSkyBankingFallback = false, -- Uses sky_base's own DB-backed job accounts when the selected banking resource fails. Set banking = "sky" to force it.
     useMph = false, -- use mph or kmh for speed
     debug = false, -- legacy master switch: true enables every log level
@@ -84,7 +84,7 @@ Config = {
         green = 255,
         blue = 255,
     },
-    target = "none", -- none (marker + help notification), custom, ox, qb, tgiann, vivum, auto - can be customized in config/integration/target. "auto" picks a started target resource and replaces the normal marker interaction, only opt-in.
+    target = "ox", -- none (marker + help notification), custom, ox, qb, tgiann, vivum, auto - can be customized in config/integration/target. "auto" picks a started target resource and replaces the normal marker interaction, only opt-in.
     showMarkersWithTarget = true, -- keep drawing configured interaction markers when target is enabled
     useStreamerMode = false, -- enable streamer mode
     maxPing = 5000, -- max ping allowed for events
