@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <title>Map Icons</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <main id="menu" role="dialog" aria-modal="true" aria-labelledby="title" hidden>
+        <header>
+            <img src="logo.png" alt="RSVX Developments" onerror="this.remove()">
+            <h1 id="title">Map Icons</h1>
+            <button id="close" type="button">Close</button>
+        </header>
+
+        <section aria-labelledby="blips-title">
+            <h2 id="blips-title">Other blips on your map</h2>
+            <p>Hide switches a blip type off for every player. Icons placed here always stay. Set waypoint marks the nearest one so you can check which blip a number is.</p>
+            <div class="scroll">
+                <table>
+                    <thead>
+                        <tr>
+                            <th scope="col">Sprite</th>
+                            <th scope="col">On map</th>
+                            <th scope="col">Nearest</th>
+                            <th scope="col"><span class="sr">Actions</span></th>
+                        </tr>
+                    </thead>
+                    <tbody id="blips"></tbody>
+                </table>
+            </div>
+        </section>
+
+        <section aria-labelledby="placed-title">
+            <h2 id="placed-title">Placed icons</h2>
+            <form id="add">
+                <label for="icon">Icon</label>
+                <select id="icon"></select>
+                <label for="label">Label</label>
+                <input id="label" maxlength="60" placeholder="Leave empty to use the icon name">
+                <button type="submit">Place where I'm standing</button>
+            </form>
+            <div class="scroll">
+                <ul id="placed"></ul>
+            </div>
+        </section>
+    </main>
+    <script src="app.js"></script>
+</body>
+</html>
