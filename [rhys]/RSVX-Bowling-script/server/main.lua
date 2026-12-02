@@ -3,9 +3,9 @@ local FULL = Physics.FULL
 
 local defs = {}        -- lane definitions sent to clients, by id
 local lanes = {}       -- live game state, by id
-local saved = {}       -- lanes placed in game (data/lanes.json)
-local screenEdits = {} -- screens moved in game (data/screens.json), keyed by lane position
-local layout = { pairs = {}, panels = {}, cfg = {} } -- lane pairs, control panels, and in-game edits to config lanes (data/layout.json)
+local saved = {}       -- lanes placed in game
+local screenEdits = {} -- screens moved in game, keyed by lane position
+local layout = { pairs = {}, panels = {}, cfg = {} } -- lane pairs, control panels, and in-game edits to config lanes
 local playerLane = {}  -- src -> lane id
 
 -- ---------------------------------------------------------------- helpers
@@ -172,36 +172,14 @@ local function allStates()
     return out
 end
 
-local function loadSaved()
-    local raw = LoadResourceFile(RES, 'data/lanes.json')
-    saved = raw and json.decode(raw) or {}
-    if type(saved) ~= 'table' then saved = {} end
+-- Kept in SQL: files inside the resource are replaced by every update.
+local function store(name, value)
+    MySQL.insert('INSERT INTO rsvx_bowling_data (name, data) VALUES (?, ?) ON DUPLICATE KEY UPDATE data = VALUES(data)',
+        { name, type(value) == 'string' and value or json.encode(value) })
 end
 
-local function loadScreens()
-    local raw = LoadResourceFile(RES, 'data/screens.json')
-    screenEdits = raw and json.decode(raw) or {}
-    if type(screenEdits) ~= 'table' then screenEdits = {} end
-end
-
-local function writeScreens()
-    SaveResourceFile(RES, 'data/screens.json', json.encode(screenEdits, { indent = true }), -1)
-end
-
-local function loadLayout()
-    local raw = LoadResourceFile(RES, 'data/layout.json')
-    local data = raw and json.decode(raw)
-    if type(data) ~= 'table' then data = {} end
-    layout = {
-        pairs = type(data.pairs) == 'table' and data.pairs or {},
-        panels = type(data.panels) == 'table' and data.panels or {},
-        cfg = type(data.cfg) == 'table' and data.cfg or {},
-    }
-end
-
-local function writeLayout()
-    SaveResourceFile(RES, 'data/layout.json', json.encode(layout, { indent = true }), -1)
-end
+local function writeScreens() store('screens', screenEdits) end
+local function writeLayout() store('layout', layout) end
 
 -- Drops any pairing a lane is part of.
 local function unpair(key)
@@ -216,14 +194,44 @@ local function rebuildAndSync()
     TriggerClientEvent('rsvx_bowling:lanes', -1, defs, allStates())
 end
 
-local function writeSaved()
-    SaveResourceFile(RES, 'data/lanes.json', json.encode(saved, { indent = true }), -1)
-end
+local function writeSaved() store('lanes', saved) end
 
-loadSaved()
-loadScreens()
-loadLayout()
 buildDefs()
+
+MySQL.ready(function()
+    MySQL.query.await([[
+        CREATE TABLE IF NOT EXISTS `rsvx_bowling_data` (
+            `name` VARCHAR(32) NOT NULL,
+            `data` LONGTEXT NOT NULL,
+            PRIMARY KEY (`name`)
+        )
+    ]])
+
+    local rows = {}
+    for _, r in ipairs(MySQL.query.await('SELECT name, data FROM rsvx_bowling_data') or {}) do
+        rows[r.name] = r.data
+    end
+
+    local function load(name)
+        local raw = rows[name]
+        if not raw then
+            -- One-time import of the data/*.json files used before 1.9.0.
+            raw = LoadResourceFile(RES, ('data/%s.json'):format(name))
+            if raw then store(name, raw) end
+        end
+        local data = raw and json.decode(raw)
+        return type(data) == 'table' and data or {}
+    end
+
+    saved, screenEdits = load('lanes'), load('screens')
+    local data = load('layout')
+    layout = {
+        pairs = type(data.pairs) == 'table' and data.pairs or {},
+        panels = type(data.panels) == 'table' and data.panels or {},
+        cfg = type(data.cfg) == 'table' and data.cfg or {},
+    }
+    rebuildAndSync()
+end)
 
 lib.callback.register('rsvx_bowling:init', function()
     return defs, allStates()

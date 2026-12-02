@@ -5,7 +5,7 @@ lua54 'yes'
 name 'RSVX_Bowling'
 author 'RSVX'
 description 'Ten-pin bowling for Qbox. Synced lanes, 1-6 players, full scoring, leaderboard.'
-version '1.8.0'
+version '1.9.0'
 
 shared_scripts {
     '@ox_lib/init.lua',

@@ -10,3 +10,9 @@ CREATE TABLE IF NOT EXISTS `rsvx_bowling_stats` (
     `updated` TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
     PRIMARY KEY (`citizenid`)
 );
+
+CREATE TABLE IF NOT EXISTS `rsvx_bowling_data` (
+    `name` VARCHAR(32) NOT NULL,
+    `data` LONGTEXT NOT NULL,
+    PRIMARY KEY (`name`)
+);
