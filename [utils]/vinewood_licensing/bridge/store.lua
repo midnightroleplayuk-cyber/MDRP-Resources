@@ -76,8 +76,9 @@ local function persist(cid)
     if not cid then return end
     local entry = cache[cid]
     if not entry or not ready then return end
-    pcall(function()
-        MySQL.prepare.await([[
+    local ok, err = pcall(function()
+        -- MySQL.query, not MySQL.prepare (see server/main.lua syncRecord)
+        MySQL.query.await([[
             INSERT INTO vinewood_licensing_drivers (citizenid, licences, dvla, updated_at)
             VALUES (?, ?, ?, ?)
             ON DUPLICATE KEY UPDATE licences = VALUES(licences), dvla = VALUES(dvla), updated_at = VALUES(updated_at)

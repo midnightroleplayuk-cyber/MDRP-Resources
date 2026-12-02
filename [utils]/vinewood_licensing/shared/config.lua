@@ -97,7 +97,7 @@ Config.VehicleCategories = {
     },
     truck = {
         Label = 'Truck (C)',
-        Enabled = false,
+        Enabled = true,
         VehicleModel = 'packer',
         VehicleSpawn = vector4(219.05, -1375.71, 30.56, 209.76),
         MaxSpeed = 45,   -- in Config.SpeedUnit
@@ -120,7 +120,7 @@ Config.Provisional = {
     Photo = {
         Enabled = true,
         -- API key lives in server/config.lua (server-only, never sent to clients)
-        Encoding = 'jpg',       -- png | jpg | webp
+        Encoding = 'png',       -- png | jpg | webp
         Quality = 0.92,
         CountdownSeconds = 3,
         -- the picture is cropped and shrunk before leaving the client
@@ -162,7 +162,7 @@ Config.Penalties = {
     AutoBanDays = 180,          -- length of that automatic ban
     BanBlocksLicence = true,    -- a banned driver counts as unlicensed to other scripts
     WipePointsOnBan = true,     -- clear points once a totting ban is handed down
-    BanRemovesItem = false      -- true physically takes the licence out of their inventory
+    BanRemovesItem = true      -- true physically takes the licence out of their inventory
 }
 
 -- Practical exam rules

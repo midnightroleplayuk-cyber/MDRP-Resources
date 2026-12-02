@@ -680,7 +680,6 @@ return {
     weight = 10,
     stack = false,
     close = true,
-	consume = 0,          -- REQUIRED: a licence is not used up when shown
     description = 'UK DVLA style photocard driving licence.',
     client = {
         image = 'driving_licence.png',
@@ -693,6 +692,7 @@ return {
         weight = 10,
         stack = false,
         close = true,
+        consume = 0,          -- REQUIRED: a licence is not used up when shown
         consume = 0,          -- REQUIRED: a licence is not used up when shown
         description = 'Provisional entitlement - must be accompanied',
         client = {
