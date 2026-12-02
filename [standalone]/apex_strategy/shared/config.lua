@@ -135,7 +135,7 @@ Config.boards = {
     --      outra prop, não assumas a mesma orientação: mede-a.)
     -- ─────────────────────────────────────────────────────────────
     ['apx_whiteboard2'] = {
-        label = 'Quadro de estratégia',
+        label = 'Standing Whiteboard',
 
         panel = {
             cx = 0.0000, cy = 0.0000, cz = 1.8030,
