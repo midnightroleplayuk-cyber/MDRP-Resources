@@ -36,8 +36,14 @@
             <form id="add">
                 <label for="icon">Icon</label>
                 <select id="icon"></select>
+                <div id="bynumber" hidden>
+                    <label for="sprite">Blip number</label>
+                    <input id="sprite" type="number" min="0" max="65535" step="1" placeholder="For example 73">
+                    <label for="colour">Colour</label>
+                    <span class="colour"><select id="colour"></select><span id="swatch"></span></span>
+                </div>
                 <label for="label">Label</label>
-                <input id="label" maxlength="60" placeholder="Leave empty to use the icon name">
+                <input id="label" maxlength="60" placeholder="Leave empty for the default name">
                 <button type="submit">Place where I'm standing</button>
             </form>
             <div class="scroll">

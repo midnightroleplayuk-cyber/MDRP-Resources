@@ -4,8 +4,7 @@ lua54 'yes'
 
 name 'RSVX_MapIcons'
 author 'RSVX Developments'
-description 'Custom map icons
-version '1.1.0'
+version '1.2.0'
 
 ui_page 'html/index.html'
 files { 'html/*' }

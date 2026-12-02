@@ -1,6 +1,12 @@
 const menu = document.getElementById('menu');
 const iconSelect = document.getElementById('icon');
 const labelInput = document.getElementById('label');
+const byNumber = document.getElementById('bynumber');
+const spriteInput = document.getElementById('sprite');
+const colourSelect = document.getElementById('colour');
+
+// GTA blip colours by number, from the FiveM blip list
+const COLOURS = [["#fefefe","White"],["#e03232","Red"],["#71cb71","Green"],["#5db6e5","Blue"],["#fefefe","White"],["#eec64e","Yellow"],["#c25050","Light Red"],["#9c6eaf","Violet"],["#fe7ac3","Pink"],["#f59d79","Light Orange"],["#b18f83","Light Brown"],["#8dcea7","Light Green"],["#70a8ae","Light Blue"],["#d3d1e7","Light Purple"],["#8f7e98","Dark Purple"],["#6ac4bf","Cyan"],["#d5c398","Light Yellow"],["#ea8e50","Orange"],["#97cae9","Light Blue"],["#b26287","Dark Pink"],["#8f8d79","Dark Yellow"],["#a6755e","Dark Orange"],["#afa8a8","Light Gray"],["#e78d9a","Light Pink"],["#bbd65b","Lemon Green"],["#0c7b56","Forest Green"],["#7ac3fe","Electric Blue"],["#ab3ce6","Bright Purple"],["#cda80c","Dark Yellow"],["#4561ab","Dark Blue"],["#29a5b8","Dark Cyan"],["#b89b7b","Light Brown"],["#c8e0fe","Light Blue"],["#f0f096","Light Yellow"],["#ed8ca1","Light Pink"],["#f98a8a","Light Red"],["#fbeea5","Beige"],["#fefefe","White"],["#2c6db8","Blue"],["#9a9a9a","Light Gray"],["#4c4c4c","Dark Gray"],["#F29D9D","Pink Red"],["#6CB7D6","Blue"],["#AFEDAE","Light Green"],["#FFA75F","Light Orange"],["#F1F1F1","White"],["#ECF029","Gold"],["#FF9A18","Orange"],["#F644A5","Brilliant Rose"],["#E03A3A","Red"],["#8A6DE3","Medium Purple"],["#FF8B5C","Salmon"],["#416C41","Dark Green"],["#B3DDF3","Blizzard Blue"],["#3A6479","Oracle Blue"],["#A0A0A0","Silver"],["#847232","Brown"],["#65B9E7","Blue"],["#4B4175","East Bay"],["#E13B3B","Red"],["#F0CB58","Yellow Orange"],["#CD3F98","Mulberry Pink"],["#CFCFCF","Alto Gray"],["#276A9F","Jelly Bean Blue"],["#D87B1B","Dark Orange"],["#8E8393","Mamba"],["#F0CB57","Yellow Orange"],["#65B9E7","Blue"],["#65B9E7","Blue"],["#79CD79","Green"],["#EFCA57","Yellow Orange"],["#EFCA57","Yellow Orange"],["#3D3D3D","Transparent Black"],["#EFCA57","Yellow Orange"],["#65B9E7","Blue"],["#e03232","Red"],["#782323","Deep red"],["#65B9E7","Blue"],["#3A6479","Oracle Blue"],["#e03232","Transparent Red"],["#65B9E7","Transparent Blue"],["#F2A40C","Orange"],["#A4CCAA","Light Green"],["#A854F2","Purple"],["#65B9E7","Blue"],["#3D3D3D","Transparent Black"]];
 
 const post = (name, data = {}) =>
     fetch(`https://${GetParentResourceName()}/${name}`, { method: 'POST', body: JSON.stringify(data) });
@@ -33,12 +39,14 @@ function render({ blips, icons, placed }) {
                     { ariaPressed: String(b.hidden), className: 'toggle' })))
     ) : [el('tr', {}, el('td', { colSpan: 4 }, 'No other scripts have blips on your map.'))]));
 
-    if (!iconSelect.options.length) iconSelect.append(...icons.map(i => el('option', { value: i.name }, i.label)));
+    if (!iconSelect.options.length) {
+        iconSelect.append(...icons.map(i => el('option', { value: i.name }, i.label)), el('option', { value: '' }, 'Any blip by number'));
+    }
     const names = Object.fromEntries(icons.map(i => [i.name, i.label]));
 
     document.getElementById('placed').replaceChildren(...(placed.length ? placed.map(p =>
         el('li', {},
-            el('span', {}, el('strong', {}, p.label), ` ${names[p.icon] || p.icon}`),
+            el('span', {}, el('strong', {}, p.label), names[p.icon] || `Blip ${p.icon}, colour ${p.colour || 0}`),
             button(`remove-${p.id}`, 'Remove', () => post('remove', { id: p.id })))
     ) : [el('li', {}, 'Nothing placed in game yet.')]));
 
@@ -66,8 +74,22 @@ window.addEventListener('keydown', e => {
 
 document.getElementById('close').onclick = close;
 
+colourSelect.append(...COLOURS.map(([, name], i) => el('option', { value: i }, `${i} ${name}`)));
+const showSwatch = () => { document.getElementById('swatch').style.background = COLOURS[colourSelect.value][0]; };
+colourSelect.onchange = showSwatch;
+showSwatch();
+
+iconSelect.onchange = () => {
+    byNumber.hidden = iconSelect.value !== '';
+    spriteInput.required = !byNumber.hidden;
+};
+
 document.getElementById('add').onsubmit = e => {
     e.preventDefault();
-    post('add', { icon: iconSelect.value, label: labelInput.value.trim() });
+    post('add', {
+        icon: iconSelect.value || Number(spriteInput.value),
+        label: labelInput.value.trim(),
+        colour: Number(colourSelect.value),
+    });
     labelInput.value = '';
 };

@@ -17,11 +17,16 @@ local function load()
             label VARCHAR(60) NOT NULL,
             x DOUBLE NOT NULL, y DOUBLE NOT NULL, z DOUBLE NOT NULL,
             created_by VARCHAR(64) NULL,
-            created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP
+            created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+            colour TINYINT UNSIGNED NULL
         )
     ]])
+    -- tables made before 1.2.0 have no colour column
+    if MySQL.scalar.await("SELECT COUNT(*) FROM information_schema.COLUMNS WHERE TABLE_SCHEMA = DATABASE() AND TABLE_NAME = 'rsvx_map_icons' AND COLUMN_NAME = 'colour'") == 0 then
+        MySQL.query.await('ALTER TABLE rsvx_map_icons ADD COLUMN colour TINYINT UNSIGNED NULL')
+    end
     MySQL.query.await('CREATE TABLE IF NOT EXISTS rsvx_map_icons_hidden (sprite SMALLINT UNSIGNED NOT NULL PRIMARY KEY)')
-    saved = MySQL.query.await('SELECT id, icon, label, x, y, z FROM rsvx_map_icons ORDER BY id') or {}
+    saved = MySQL.query.await('SELECT id, icon, label, x, y, z, colour FROM rsvx_map_icons ORDER BY id') or {}
     for _, row in ipairs(MySQL.query.await('SELECT sprite FROM rsvx_map_icons_hidden') or {}) do
         hidden[row.sprite] = true
     end
@@ -40,19 +45,28 @@ local function iconList()
     return table.concat(names, ', ')
 end
 
-local function addIcon(src, icon, label)
-    icon = type(icon) == 'string' and icon:lower()
-    if not icon or not Config.Icons[icon] then
-        reply(src, 'Usage: /mapicon add <icon> [label]. Icons: ' .. iconList())
+-- icon is a Config.Icons name or any blip sprite number; colour only applies to a sprite number
+local function addIcon(src, icon, label, colour)
+    local sprite = (type(icon) == 'number' or type(icon) == 'string') and math.tointeger(tonumber(icon))
+    if sprite then
+        colour = type(colour) == 'number' and math.tointeger(colour) or 0
+        if sprite < 0 or sprite > 65535 or colour < 0 or colour > 255 then sprite = nil end
+        icon = sprite and tostring(sprite)
+    else
+        icon, colour = type(icon) == 'string' and icon:lower(), nil
+        if not Config.Icons[icon] then icon = nil end
+    end
+    if not icon then
+        reply(src, 'Usage: /mapicon add <icon or blip number> [label]. Icons: ' .. iconList())
         return
     end
-    if type(label) ~= 'string' or label == '' then label = Config.Icons[icon].label end
+    if type(label) ~= 'string' or label == '' then label = sprite and ('Blip ' .. sprite) or Config.Icons[icon].label end
     label = label:sub(1, 60)
     local pos = GetEntityCoords(GetPlayerPed(src))
-    MySQL.insert('INSERT INTO rsvx_map_icons (icon, label, x, y, z, created_by) VALUES (?, ?, ?, ?, ?, ?)',
-        { icon, label, pos.x, pos.y, pos.z, GetPlayerIdentifierByType(src, 'license') }, function(id)
+    MySQL.insert('INSERT INTO rsvx_map_icons (icon, label, x, y, z, created_by, colour) VALUES (?, ?, ?, ?, ?, ?, ?)',
+        { icon, label, pos.x, pos.y, pos.z, GetPlayerIdentifierByType(src, 'license'), colour }, function(id)
             if not id then reply(src, 'Could not save, check the server console.') return end
-            saved[#saved + 1] = { id = id, icon = icon, label = label, x = pos.x, y = pos.y, z = pos.z }
+            saved[#saved + 1] = { id = id, icon = icon, label = label, x = pos.x, y = pos.y, z = pos.z, colour = colour }
             sync(-1)
             reply(src, ('Added %s "%s" (id %d).'):format(icon, label, id))
         end)
@@ -101,7 +115,7 @@ RegisterNetEvent('rsvx_mapicons:server:request', function()
 end)
 
 -- /mapicon                         opens the menu
--- /mapicon add <icon> [label...]   places an icon where you stand
+-- /mapicon add <icon or blip number> [label...]   places an icon where you stand
 -- /mapicon list                    shows saved icons with their ids
 -- /mapicon remove <id>             deletes a saved icon
 RegisterCommand('mapicon', function(src, args)
@@ -129,7 +143,7 @@ RegisterCommand('mapicon', function(src, args)
         end
 
     else
-        reply(src, 'Usage: /mapicon add <icon> [label] | list | remove <id>')
+        reply(src, 'Usage: /mapicon add <icon or blip number> [label] | list | remove <id>')
     end
 end, false)
 

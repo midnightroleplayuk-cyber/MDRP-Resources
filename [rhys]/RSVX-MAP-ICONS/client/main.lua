@@ -16,8 +16,9 @@ local function clear()
     own = {}
 end
 
-local function add(icon, label, x, y, z)
-    local style = Config.Icons[icon]
+local function add(icon, label, x, y, z, colour)
+    -- a saved icon is either a Config.Icons name or a plain sprite number
+    local style = Config.Icons[icon] or (tonumber(icon) and { sprite = tonumber(icon), colour = colour or 0, scale = 0.85 })
     if not style then return end
     local blip = AddBlipForCoord(x + 0.0, y + 0.0, z + 0.0)
     SetBlipSprite(blip, style.sprite)
@@ -41,7 +42,7 @@ local function build()
     end
     for i = 1, #saved do
         local l = saved[i]
-        add(l.icon, l.label, l.x, l.y, l.z)
+        add(l.icon, l.label, l.x, l.y, l.z, l.colour)
     end
 end
 
