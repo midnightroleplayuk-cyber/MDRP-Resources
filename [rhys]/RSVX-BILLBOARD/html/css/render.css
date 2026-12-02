@@ -1,0 +1,74 @@
+.bb-stage {
+    position: relative;
+    overflow: hidden;
+    transform-origin: 0 0;
+    background: #000;
+}
+
+.bb-layer {
+    position: absolute;
+    box-sizing: border-box;
+    transform-origin: 50% 50%;
+}
+
+.bb-text {
+    display: flex;
+    flex-direction: column;
+    overflow: visible;
+    white-space: pre-wrap;
+    word-break: break-word;
+}
+
+.bb-media {
+    display: block;
+    width: 100%;
+    height: 100%;
+}
+
+.bb-view {
+    position: relative;
+    overflow: hidden;
+    transform-origin: 0 0;
+    background: #000;
+}
+
+.bb-strip {
+    position: relative;
+    will-change: transform;
+}
+
+.bb-text.bb-marquee {
+    overflow: hidden;
+    white-space: nowrap;
+}
+
+.bb-text.bb-marquee > div {
+    width: max-content;
+    white-space: nowrap;
+    animation: bb-left 10s linear infinite;
+}
+
+@keyframes bb-left {
+    from { transform: translateX(var(--bw)); }
+    to { transform: translateX(-100%); }
+}
+
+@keyframes bb-right {
+    from { transform: translateX(-100%); }
+    to { transform: translateX(var(--bw)); }
+}
+
+.bb-fill {
+    width: 100%;
+    height: 100%;
+    box-sizing: border-box;
+}
+
+@keyframes bb-a-pulse { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.08); } }
+@keyframes bb-a-blink { 0%, 49% { opacity: 1; } 50%, 100% { opacity: 0; } }
+@keyframes bb-a-fade { 0%, 100% { opacity: 0; } 30%, 70% { opacity: 1; } }
+@keyframes bb-a-slide-left { 0% { transform: translateX(60%); opacity: 0; } 15%, 85% { transform: none; opacity: 1; } 100% { transform: translateX(-60%); opacity: 0; } }
+@keyframes bb-a-slide-up { 0% { transform: translateY(60%); opacity: 0; } 15%, 85% { transform: none; opacity: 1; } 100% { transform: translateY(-60%); opacity: 0; } }
+@keyframes bb-a-zoom { 0% { transform: scale(.5); opacity: 0; } 15%, 85% { transform: none; opacity: 1; } 100% { transform: scale(1.3); opacity: 0; } }
+@keyframes bb-a-spin { to { transform: rotate(360deg); } }
+@keyframes bb-a-float { 0%, 100% { transform: translateY(-4%); } 50% { transform: translateY(4%); } }

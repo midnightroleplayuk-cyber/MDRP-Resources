@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>RSVX Billboards</title>
+<link rel="stylesheet" href="css/render.css">
+<link rel="stylesheet" href="css/editor.css">
+</head>
+<body>
+<div id="app" class="hidden">
+    <header class="top">
+        <img class="logo" src="assets/logo.png" alt="RSVX">
+        <span class="title">BILLBOARDS</span>
+        <span class="crumb" id="crumb"></span>
+        <div class="grow"></div>
+        <button class="btn" id="btn-texture">Texture board</button>
+        <button class="btn solid" id="btn-place">Place billboard</button>
+        <button class="btn icon" id="btn-close" title="Close">&#x2715;</button>
+    </header>
+
+    <aside class="left">
+        <div class="section-head">
+            <span>Boards</span>
+            <span class="count" id="board-count">0</span>
+        </div>
+        <input class="input search" id="board-search" placeholder="Search boards">
+        <div class="list" id="board-list"></div>
+
+        <div class="section-head">
+            <span>Templates</span>
+            <button class="link" id="btn-save-template">Save current</button>
+        </div>
+        <div class="list short" id="template-list"></div>
+    </aside>
+
+    <main class="centre">
+        <div class="toolbar">
+            <span class="tool-label">Add</span>
+            <button class="tool" data-add="text">Text</button>
+            <button class="tool" data-add="image">Image</button>
+            <button class="tool" data-add="video">Video</button>
+            <button class="tool" data-add="rect">Shape</button>
+            <div class="slides" id="slides"></div>
+            <div class="grow"></div>
+            <span class="dims" id="dims"></span>
+        </div>
+        <div class="canvas" id="canvas">
+            <div class="empty" id="empty">
+                <img src="assets/logo.png" alt="">
+                <p>Pick a board on the left, or place a new one over any billboard in the world.</p>
+            </div>
+            <div class="frame" id="frame"></div>
+        </div>
+        <footer class="bottom">
+            <span class="status" id="status"></span>
+            <div class="grow"></div>
+            <button class="btn" id="btn-look">Look in world</button>
+            <button class="btn" id="btn-revert">Revert</button>
+            <button class="btn solid" id="btn-save">Save</button>
+        </footer>
+    </main>
+
+    <aside class="right">
+        <nav class="tabs">
+            <button data-tab="layer" class="on">Layers</button>
+            <button data-tab="background">Background</button>
+            <button data-tab="board">Board</button>
+        </nav>
+        <div class="panel" id="panel"></div>
+    </aside>
+</div>
+
+<div id="modal" class="modal hidden">
+    <div class="modal-box">
+        <div class="modal-head" id="modal-title"></div>
+        <div class="modal-body" id="modal-body"></div>
+        <div class="modal-foot">
+            <button class="btn" id="modal-cancel">Cancel</button>
+            <button class="btn solid" id="modal-ok">OK</button>
+        </div>
+    </div>
+</div>
+
+<div id="toast" class="toast hidden"></div>
+
+<script src="js/render.js"></script>
+<script src="js/editor.js"></script>
+</body>
+</html>

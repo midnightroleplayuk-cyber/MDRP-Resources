@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="css/render.css">
+<style>
+    html, body { margin: 0; width: 100%; height: 100%; overflow: hidden; background: #000; }
+    #board { width: 100%; height: 100%; }
+</style>
+</head>
+<body>
+<div id="board"></div>
+<script src="js/render.js"></script>
+<script>
+    const root = document.getElementById('board');
+    let current = null;
+
+    function fit() {
+        const stage = root.firstChild;
+        if (!stage || !current) return;
+        stage.style.transform = `scale(${window.innerWidth / current.width}, ${window.innerHeight / current.height})`;
+    }
+
+    window.addEventListener('message', e => {
+        let data = e.data;
+        if (typeof data === 'string') { try { data = JSON.parse(data); } catch { return; } }
+        if (!data) return;
+        if (data.action === 'clear') { current = null; root.innerHTML = ''; return; }
+        if (data.action !== 'design' || !data.design) return;
+        const next = JSON.stringify(data.design);
+        if (current && JSON.stringify(current) === next && root.firstChild) return;
+        current = data.design;
+        RSVXRender.renderBoard(root, current);
+        fit();
+    });
+
+    window.addEventListener('resize', fit);
+</script>
+</body>
+</html>

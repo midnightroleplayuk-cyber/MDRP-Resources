@@ -1,0 +1,1144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>Helm</title>
+<style>
+  :root {
+    --font: "Bahnschrift", "DIN Alternate", "Segoe UI", Roboto, Arial, sans-serif;
+    --mono: ui-monospace, "Cascadia Code", Consolas, monospace;
+    --brand: #7d00fd;
+    --brand-text: #a866ff;
+    --bg: #08080a;
+    --panel: #0f0f12;
+    --raise: #16161a;
+    --edge: #26262c;
+    --edge-hi: #34343d;
+    --text: #e8e8ee;
+    --muted: #7b7b88;
+    --warn: #ff4d4f;
+    --amber: #f5a524;
+    --ok: #3ecf8e;
+  }
+
+  * { box-sizing: border-box; border-radius: 0 !important; }
+  html, body { margin: 0; width: 100%; height: 100%; overflow: hidden; background: transparent; font-family: var(--font); font-size: 13px; color: var(--text); user-select: none; }
+  [hidden] { display: none !important; }
+  .grow { flex: 1; }
+
+  #root { display: none; position: fixed; left: 50%; top: 50%; transform: translate(-50%, -50%); width: min(1180px, 94vw); height: min(680px, 88vh);
+          grid-template-columns: 250px 1fr 310px; grid-template-rows: 46px 1fr; background: var(--bg); border: 1px solid var(--edge);
+          border-top: 3px solid var(--brand); box-shadow: 0 30px 80px rgba(0, 0, 0, .7); z-index: 10; }
+  #root.show { display: grid; }
+
+  .top { grid-column: 1 / -1; display: flex; align-items: center; gap: 10px; padding: 0 10px 0 16px; border-bottom: 1px solid var(--edge); }
+  .logo { height: 16px; }
+  .title { font-weight: 700; letter-spacing: .28em; font-size: 12px; color: #fff; padding-left: 12px; border-left: 1px solid var(--edge-hi); }
+  .crumb { color: var(--muted); font-size: 12px; }
+  .crumb b { color: var(--brand-text); font-weight: 600; }
+
+  .btn { height: 30px; padding: 0 14px; background: transparent; border: 1px solid var(--edge-hi); color: var(--text); font: inherit; font-size: 12px; letter-spacing: .04em; cursor: pointer; }
+  .btn:hover { border-color: var(--brand); color: #fff; }
+  .btn.solid { background: var(--brand); border-color: var(--brand); color: #fff; }
+  .btn.solid:hover { background: #8f1fff; }
+  .btn.danger { color: var(--warn); }
+  .btn.danger:hover { border-color: var(--warn); }
+  .btn.icon { width: 30px; padding: 0; font-size: 13px; }
+  .btn:disabled { opacity: .35; pointer-events: none; }
+  .btn.block { width: 100%; }
+  .btn.armed { background: var(--warn); border-color: var(--warn); color: #fff; }
+  .btn.active { border-color: var(--brand); color: var(--brand-text); box-shadow: inset 3px 0 0 var(--brand); }
+
+  .link { background: none; border: 0; color: var(--brand-text); font: inherit; font-size: 11px; cursor: pointer; padding: 0; }
+  .link:hover { color: #fff; }
+
+  .left, .right { display: flex; flex-direction: column; background: var(--panel); min-height: 0; }
+  .left { border-right: 1px solid var(--edge); }
+  .right { border-left: 1px solid var(--edge); }
+
+  .section-head { display: flex; align-items: center; justify-content: space-between; padding: 12px 14px 8px; font-size: 11px; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; color: var(--muted); }
+  .count { color: var(--brand-text); letter-spacing: 0; }
+
+  .input { width: 100%; height: 28px; padding: 0 8px; background: var(--bg); border: 1px solid var(--edge); color: var(--text); font: inherit; font-size: 12px; outline: none; user-select: text; }
+  textarea.input { height: 76px; padding: 6px 8px; resize: none; line-height: 1.35; }
+  .input:focus { border-color: var(--brand); }
+  .input::placeholder { color: var(--muted); }
+  .search { margin: 0 14px 8px; width: calc(100% - 28px); }
+
+  .list { flex: 1; overflow-y: auto; min-height: 0; border-top: 1px solid var(--edge); }
+  .row { display: grid; grid-template-columns: 1fr auto; gap: 2px 8px; padding: 9px 14px; border-bottom: 1px solid var(--edge); border-left: 3px solid transparent; cursor: pointer; }
+  .row:hover { background: var(--raise); }
+  .row.on { background: var(--raise); border-left-color: var(--brand); }
+  .row .name { color: #fff; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .row .meta { color: var(--muted); font-size: 11px; text-align: right; font-variant-numeric: tabular-nums; }
+  .row .sub { grid-column: 1 / -1; display: flex; gap: 6px; align-items: center; font-size: 11px; letter-spacing: .08em; min-width: 0; }
+  .row .snip { letter-spacing: 0; font-size: 11px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .tag { color: var(--muted); border: 1px solid var(--edge-hi); padding: 1px 5px; white-space: nowrap; text-transform: uppercase; }
+  .tag.brand { color: var(--brand-text); border-color: #3a1670; }
+  .tag.off { color: var(--warn); border-color: #4a1d1e; }
+  .tag.amber { color: var(--amber); border-color: #4a3610; }
+  .tag.ok { color: var(--ok); border-color: #164a34; }
+  .none { padding: 14px; color: var(--muted); font-size: 12px; line-height: 1.5; }
+
+  .centre { display: flex; flex-direction: column; min-width: 0; min-height: 0; }
+  .toolbar, .bottom { display: flex; align-items: center; gap: 6px; height: 42px; flex: none; padding: 0 12px; background: var(--panel); }
+  .toolbar { border-bottom: 1px solid var(--edge); }
+  .bottom { border-top: 1px solid var(--edge); gap: 8px; }
+  .tool-label { color: var(--muted); font-size: 11px; letter-spacing: .14em; text-transform: uppercase; margin-right: 4px; }
+  .tool { height: 26px; padding: 0 10px; background: var(--raise); border: 1px solid var(--edge); color: var(--text); font: inherit; font-size: 12px; cursor: pointer; }
+  .tool:hover { border-color: var(--brand); }
+  .tool.on { background: var(--brand); border-color: var(--brand); color: #fff; }
+  .tool .count { margin-left: 4px; }
+  .tool.on .count { color: #fff; }
+  .dims { color: var(--muted); font-size: 11px; font-variant-numeric: tabular-nums; }
+  .status { color: var(--muted); font-size: 12px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+  .stage { flex: 1; min-height: 0; overflow: hidden; display: flex; }
+  .stage > div { flex: 1; min-width: 0; min-height: 0; }
+  .scroll { overflow-y: auto; }
+  .split { display: grid; grid-template-columns: 250px 1fr; }
+  .split > .list { border-top: 0; border-right: 1px solid var(--edge); }
+  .detail { overflow-y: auto; padding: 14px; user-select: text; }
+
+  .empty { height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; color: var(--muted); text-align: center; }
+  .empty img { width: 220px; opacity: .25; }
+  .empty p { max-width: 300px; line-height: 1.5; margin: 0; }
+
+  .tabs { display: flex; border-bottom: 1px solid var(--edge); flex: none; }
+  .tabs button { flex: 1; height: 40px; background: none; border: 0; border-bottom: 2px solid transparent; color: var(--muted); font: inherit; font-size: 12px; letter-spacing: .08em; cursor: pointer; }
+  .tabs button:hover { color: #fff; }
+  .tabs button.on { color: #fff; border-bottom-color: var(--brand); }
+
+  .panel { flex: 1; overflow-y: auto; min-height: 0; padding-bottom: 20px; }
+  .group { padding: 12px 14px; border-bottom: 1px solid var(--edge); }
+  .group-title { font-size: 11px; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; color: var(--muted); margin-bottom: 10px; }
+  .field { margin-bottom: 9px; }
+  .field:last-child { margin-bottom: 0; }
+  .field > label { display: block; font-size: 11px; color: var(--muted); margin-bottom: 4px; }
+  .pair { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+  .pair.three { grid-template-columns: 1fr 1fr 1fr; }
+  .with-btn { display: grid; grid-template-columns: 1fr auto; gap: 6px; }
+  .stack { display: grid; gap: 6px; }
+  .note { color: var(--muted); font-size: 12px; line-height: 1.5; margin: 0 0 10px; }
+  .who { font-size: 15px; color: #fff; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .who-tags { display: flex; gap: 6px; margin-top: 6px; font-size: 11px; letter-spacing: .08em; }
+
+  .r-title { font-weight: 700; color: #fff; }
+  .r-meta { color: var(--muted); font-size: 12px; margin-top: 2px; }
+  .r-msg { margin: 10px 0; padding: 10px 12px; background: var(--panel); border: 1px solid var(--edge); border-left: 3px solid var(--brand); white-space: pre-wrap; overflow-wrap: anywhere; line-height: 1.45; }
+  #r-replies { margin: 6px 0 10px; font-size: 12px; }
+  #r-replies div { padding: 5px 0; border-top: 1px solid var(--edge); overflow-wrap: anywhere; }
+  #r-replies b { color: var(--brand-text); font-weight: 600; }
+
+  ::-webkit-scrollbar { width: 6px; }
+  ::-webkit-scrollbar-thumb { background: var(--edge-hi); }
+  ::-webkit-scrollbar-track { background: transparent; }
+
+  #entity { display: none; position: fixed; right: 3vw; top: 50%; transform: translateY(-50%); width: 340px; background: var(--panel); border: 1px solid var(--edge);
+            border-top: 3px solid var(--brand); box-shadow: 0 30px 80px rgba(0, 0, 0, .7); z-index: 12; }
+  #entity.show { display: block; }
+  .card-head { display: flex; align-items: center; gap: 10px; height: 42px; padding: 0 8px 0 14px; border-bottom: 1px solid var(--edge); }
+  .card-head .title { border: 0; padding: 0; }
+  .facts { display: grid; grid-template-columns: 92px 1fr; gap: 6px 10px; margin: 0; font-size: 12px; user-select: text; }
+  .facts dt { color: var(--muted); }
+  .facts dd { margin: 0; overflow-wrap: anywhere; font-family: var(--mono); font-size: 11.5px; }
+
+  #announcements { position: fixed; top: 4vh; left: 50%; transform: translateX(-50%); width: min(620px, 90vw); display: flex; flex-direction: column; gap: 10px; z-index: 20; pointer-events: none; }
+  .ann { position: relative; overflow: hidden; padding: 14px 16px 16px; background: rgba(15, 15, 18, .96);
+         border: 1px solid var(--edge); border-left: 3px solid var(--brand); box-shadow: 0 16px 40px rgba(0, 0, 0, .55); animation: annIn .3s ease-out; }
+  .ann.out { animation: annOut .3s ease forwards; }
+  .ann-head { display: flex; align-items: center; justify-content: space-between; gap: 14px; }
+  .ann-logo { height: 11px; opacity: .9; }
+  .ann-title { font-size: 11px; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; color: var(--brand-text); }
+  .ann-msg { font-size: 16px; font-weight: 600; margin-top: 6px; white-space: pre-wrap; overflow-wrap: anywhere; color: #fff; }
+  .ann-by { font-size: 12px; color: var(--muted); margin-top: 4px; }
+  .ann-bar { position: absolute; left: 0; bottom: 0; height: 2px; width: 100%; background: var(--brand); transform-origin: left; animation: annBar linear forwards; }
+  @keyframes annIn { from { opacity: 0; transform: translateY(-16px); } to { opacity: 1; transform: none; } }
+  @keyframes annOut { to { opacity: 0; transform: translateY(-12px); } }
+  @keyframes annBar { from { transform: scaleX(1); } to { transform: scaleX(0); } }
+
+  .mark { display: flex; justify-content: center; margin-bottom: 16px; }
+  .mark img { height: 16px; }
+  .mark span { font-weight: 700; font-size: 12px; letter-spacing: .28em; color: #fff; }
+
+  .notice { position: relative; overflow: hidden; align-self: center; width: min(440px, 90vw); padding: 14px 18px 16px; text-align: center; background: rgba(15, 15, 18, .97);
+            border: 1px solid var(--edge); border-top: 3px solid var(--brand); box-shadow: 0 16px 40px rgba(0, 0, 0, .6); animation: annIn .3s ease-out; }
+  .notice.out { animation: annOut .3s ease forwards; }
+  .notice .mark { margin-bottom: 10px; }
+  .notice .mark img { height: 12px; }
+  .notice .warn-title { font-size: 15px; }
+  .notice .warn-reason { margin: 8px 0 0; font-size: 14px; border-left-color: var(--brand); }
+
+  #warn { position: fixed; inset: 0; z-index: 30; display: none; place-items: center; background: rgba(0, 0, 0, .6); }
+  #warn.show { display: grid; animation: fade .2s ease; }
+  .warn-card { width: min(480px, 90vw); padding: 24px 24px 20px; text-align: center; background: var(--panel); border: 1px solid var(--edge); border-top: 3px solid var(--warn);
+               box-shadow: 0 30px 80px rgba(0, 0, 0, .7); animation: pop .2s ease-out; }
+  .warn-title { font-size: 19px; font-weight: 700; color: #fff; }
+  .warn-reason { margin: 14px 0 8px; padding: 12px 14px; background: var(--bg); border: 1px solid var(--edge); border-left: 3px solid var(--warn); font-size: 15px;
+                 white-space: pre-wrap; overflow-wrap: anywhere; text-align: left; }
+  .warn-by, .warn-note { font-size: 12px; color: var(--muted); }
+  .warn-note { margin-top: 10px; }
+  .warn-count { font-size: 12px; color: var(--warn); margin-top: 6px; }
+  #warn-ok { margin-top: 18px; width: 100%; height: 38px; font-weight: 700; }
+
+  #removed { position: fixed; inset: 0; z-index: 40; display: none; place-items: center; background: rgba(0, 0, 0, .82); }
+  #removed.show { display: grid; animation: fade .25s ease; }
+  .rm-card { width: min(520px, 90vw); padding: 26px 26px 22px; text-align: center; background: var(--panel); border: 1px solid var(--edge); border-top: 3px solid var(--warn);
+             box-shadow: 0 30px 80px rgba(0, 0, 0, .75); animation: pop .2s ease-out; }
+  .rm-card.kick { border-top-color: var(--amber); }
+  .rm-title { font-size: 23px; font-weight: 700; color: var(--warn); }
+  .rm-card.kick .rm-title { color: var(--amber); }
+  .rm-reason { margin: 16px 0 12px; padding: 12px 14px; background: var(--bg); border: 1px solid var(--edge); border-left: 3px solid var(--warn); font-size: 15px;
+               white-space: pre-wrap; overflow-wrap: anywhere; text-align: left; }
+  .rm-card.kick .rm-reason { border-left-color: var(--amber); }
+  .rm-facts { display: grid; grid-template-columns: auto 1fr; gap: 6px 14px; text-align: left; font-size: 13px; margin: 0 auto; max-width: 360px; }
+  .rm-facts dt { color: var(--muted); }
+  .rm-facts dd { margin: 0; }
+  .rm-count { margin-top: 18px; font-size: 13px; color: var(--muted); }
+
+  @keyframes fade { from { opacity: 0; } }
+  @keyframes pop { from { opacity: 0; transform: translateY(8px); } }
+</style>
+</head>
+<body>
+<div id="announcements"></div>
+
+<div id="warn">
+  <div class="warn-card">
+    <div class="mark"><img src="helm-wordmark.png" alt="Helm" /></div>
+    <div class="warn-title">You have received a warning</div>
+    <div class="warn-reason" id="warn-reason"></div>
+    <div class="warn-by" id="warn-by"></div>
+    <div class="warn-count" id="warn-count"></div>
+    <div class="warn-note">Repeated warnings can lead to a kick or a ban.</div>
+    <button id="warn-ok" class="btn solid" disabled>I understand</button>
+  </div>
+</div>
+
+<div id="removed">
+  <div class="rm-card" id="rm-card">
+    <div class="mark"><img src="helm-wordmark.png" alt="Helm" /></div>
+    <div class="rm-title" id="rm-title"></div>
+    <div class="rm-reason" id="rm-reason"></div>
+    <dl class="rm-facts" id="rm-facts"></dl>
+    <div class="rm-count" id="rm-count"></div>
+  </div>
+</div>
+
+<div id="entity">
+  <div class="card-head">
+    <span class="title">ENTITY</span>
+    <span class="crumb" id="e-kind"></span>
+    <div class="grow"></div>
+    <button class="btn icon" id="e-close" title="Close">&#x2715;</button>
+  </div>
+  <div class="group"><dl class="facts" id="e-facts"></dl></div>
+  <div class="group">
+    <div class="pair">
+      <button class="btn" id="e-copy-hash">Copy hash</button>
+      <button class="btn" id="e-copy-coords">Copy coordinates</button>
+      <button class="btn danger" id="e-delete">Delete</button>
+      <button class="btn solid" id="e-block" title="Adds a security rule so this model can't be spawned again">Block model</button>
+    </div>
+  </div>
+</div>
+
+<div id="root">
+  <header class="top">
+    <img class="logo" src="helm-wordmark.png" alt="Helm" />
+    <span class="title">STAFF MENU</span>
+    <span class="crumb" id="crumb"></span>
+    <div class="grow"></div>
+    <button class="btn" id="alerts" title="New reports, flagged joins, ban evasion and anti-cheat. Also /helmalerts">Staff alerts: on</button>
+    <button class="btn icon" id="close" title="Close">&#x2715;</button>
+  </header>
+
+  <aside class="left">
+    <div class="section-head"><span>Players</span><span class="count" id="pcount">0</span></div>
+    <input class="input search" id="search" placeholder="Search name or ID" autocomplete="off" />
+    <div class="list" id="list"></div>
+  </aside>
+
+  <main class="centre">
+    <div class="toolbar" id="views">
+      <span class="tool-label">View</span>
+      <button class="tool" data-view="reports" id="view-reports">Reports<span class="count" id="rcount"></span></button>
+      <button class="tool" data-view="anticheat" id="view-anticheat">Anti-cheat<span class="count" id="account"></span></button>
+      <button class="tool" data-view="tools">Tools</button>
+      <div class="grow"></div>
+      <button class="link" id="refresh">Refresh</button>
+    </div>
+
+    <div class="stage">
+      <div class="split" id="v-reports" hidden>
+        <div class="list" id="rlist"></div>
+        <div class="detail">
+          <div class="empty" id="rempty"><img src="helm-logo.png" alt="" /><p>Pick a report on the left. Open and in-progress reports are listed oldest first.</p></div>
+          <div id="rbody" hidden>
+            <div class="r-title" id="r-title"></div>
+            <div class="r-meta" id="r-meta"></div>
+            <div class="r-msg" id="r-msg"></div>
+            <div class="r-meta" id="r-near"></div>
+            <div id="r-replies"></div>
+            <div class="field"><input class="input" id="rtext" placeholder="Reply, or a note when closing" maxlength="300" autocomplete="off" /></div>
+            <div class="pair">
+              <button class="btn" id="r-claim">Claim</button>
+              <button class="btn solid" id="r-reply">Reply</button>
+              <button class="btn" id="r-goto" title="Where the player was when they sent the report">Go to location</button>
+              <button class="btn danger" id="r-close">Close report</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="scroll" id="v-anticheat" hidden>
+        <div id="aclist"></div>
+      </div>
+
+      <div class="scroll" id="v-tools" hidden>
+        <div class="group">
+          <div class="group-title">Yourself</div>
+          <div class="pair three">
+            <button class="btn" data-t="noclip" data-cap="noclip" data-toggle="Noclip">Noclip: off</button>
+            <button class="btn" data-t="waypoint" data-cap="goto">Teleport to waypoint</button>
+            <button class="btn" data-t="esp" data-cap="esp" data-toggle="Player ESP">Player ESP: off</button>
+            <button class="btn" data-t="coords">Copy coordinates</button>
+          </div>
+          <p class="note" style="margin: 10px 0 0">Noclip can be bound to a key under Settings, Key Bindings, FiveM. Hold the middle mouse button on a vehicle, ped or prop to inspect it.</p>
+        </div>
+        <div class="group">
+          <div class="group-title">Vehicles</div>
+          <div class="pair three">
+            <button class="btn" data-t="fixvehicle" data-cap="vehicles">Fix vehicle</button>
+            <button class="btn danger" data-t="deletevehicle" data-cap="vehicles">Delete vehicle</button>
+            <div class="with-btn"><input class="input" id="spawn-model" placeholder="Spawn name" maxlength="40" autocomplete="off" style="height: 30px" /><button class="btn" id="spawn" data-capbtn="vehicles">Spawn</button></div>
+          </div>
+        </div>
+        <div class="group">
+          <div class="group-title">Around you</div>
+          <div class="pair three">
+            <button class="btn" data-t="revivenearby" data-cap="reviveNearby">Revive within 30 m</button>
+            <button class="btn danger" data-t="cleanupvehicles" data-cap="cleanup">Empty vehicles, 50 m</button>
+            <button class="btn danger" data-t="cleanupprops" data-cap="cleanup">Spawned props, 30 m</button>
+          </div>
+        </div>
+        <div class="group">
+          <div class="group-title">Whole server</div>
+          <p class="note">For after someone floods the map. Press twice to confirm. Occupied vehicles and players are never touched.</p>
+          <div class="pair three">
+            <button class="btn danger" data-t="worldvehicles" data-cap="cleanup" data-confirm>Delete vehicles</button>
+            <button class="btn danger" data-t="worldpeds" data-cap="cleanup" data-confirm>Delete peds</button>
+            <button class="btn danger" data-t="worldobjects" data-cap="cleanup" data-confirm>Delete objects</button>
+          </div>
+        </div>
+        <div class="group">
+          <div class="group-title">Announcement</div>
+          <div class="field"><textarea class="input" id="ann-text" maxlength="300" placeholder="Shown at the top of everyone's screen on this server"></textarea></div>
+          <button class="btn solid" id="ann-send" data-capbtn="announce">Send announcement</button>
+        </div>
+      </div>
+    </div>
+
+    <footer class="bottom">
+      <span class="status" id="status"></span>
+      <div class="grow"></div>
+      <span class="dims" id="dims"></span>
+      <button class="btn solid" id="close2">Close</button>
+    </footer>
+  </main>
+
+  <aside class="right">
+    <nav class="tabs" id="ptabs">
+      <button data-tab="actions" class="on">Actions</button>
+      <button data-tab="punish">Punish</button>
+    </nav>
+    <div class="panel">
+      <div class="group">
+        <div class="group-title">Selected player</div>
+        <div class="who" id="who">Nobody selected</div>
+        <div class="who-tags" id="who-tags"></div>
+      </div>
+
+      <div id="p-actions">
+        <div class="group">
+          <div class="group-title">Help</div>
+          <div class="pair">
+            <button class="btn" data-a="revive">Revive</button>
+            <button class="btn" data-a="heal">Heal</button>
+          </div>
+        </div>
+        <div class="group">
+          <div class="group-title">Watch and hold</div>
+          <div class="pair">
+            <button class="btn" data-a="spectate">Spectate</button>
+            <button class="btn" data-a="freeze" title="Press again to unfreeze">Freeze / unfreeze</button>
+          </div>
+        </div>
+        <div class="group">
+          <div class="group-title">Move</div>
+          <div class="pair three">
+            <button class="btn" data-a="goto">Go to</button>
+            <button class="btn" data-a="bring">Bring</button>
+            <button class="btn" data-a="sendback" title="Back to where they were before staff moved them">Send back</button>
+          </div>
+        </div>
+        <div class="group">
+          <div class="group-title">Routing bucket</div>
+          <p class="note">Bucket 0 is the main world. Any other number puts the player in a world of their own with whoever shares it.</p>
+          <div class="with-btn"><input class="input" id="bucket" placeholder="0" inputmode="numeric" autocomplete="off" style="height: 30px" /><button class="btn" data-a="bucket">Set</button></div>
+        </div>
+      </div>
+
+      <div id="p-punish" hidden>
+        <div class="group">
+          <div class="group-title">Reason or message</div>
+          <div class="field"><textarea class="input" id="reason" maxlength="300" placeholder="Shown to the player and kept on their record"></textarea></div>
+          <div class="field"><label for="hours">Ban length in hours (blank = permanent)</label><input class="input" id="hours" inputmode="numeric" autocomplete="off" /></div>
+        </div>
+        <div class="group">
+          <div class="stack">
+            <button class="btn block" data-a="message" title="Sends the text above to their screen only">Send as a message</button>
+            <button class="btn block" data-a="warn">Warn</button>
+            <button class="btn block" data-a="kick">Kick</button>
+            <button class="btn block danger" data-a="ban">Ban</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </aside>
+</div>
+
+<script>
+  const $ = (id) => document.getElementById(id);
+  const root = $('root'), list = $('list');
+  let state = { players: [], caps: {}, selected: null, view: 'tools' };
+
+  function post(name, body) {
+    return fetch(`https://${GetParentResourceName()}/${name}`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(body || {}),
+    });
+  }
+
+  const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
+  function setStatus(text) { $('status').textContent = String(text || ''); }
+
+  function selectedPlayer() { return state.players.find((p) => p.id === state.selected) || null; }
+
+  function renderList() {
+    const q = $('search').value.trim().toLowerCase();
+    list.replaceChildren();
+    const shown = state.players.filter((p) => !q || String(p.id) === q || p.name.toLowerCase().includes(q));
+    shown.forEach((p) => {
+      const row = el('div', 'row' + (state.selected === p.id ? ' on' : ''));
+      row.append(el('span', 'name', p.name), el('span', 'meta', `#${p.id}`));
+      if (p.me || p.bucket) {
+        const sub = el('div', 'sub');
+        if (p.me) sub.append(el('span', 'tag brand', 'You'));
+        if (p.bucket) sub.append(el('span', 'tag amber', `Bucket ${p.bucket}`));
+        row.append(sub);
+      }
+      row.onclick = () => select(p.id);
+      list.appendChild(row);
+    });
+    if (!shown.length) list.append(el('div', 'none', q ? 'Nobody matches that search.' : 'Nobody is online.'));
+    $('pcount').textContent = String(state.players.length);
+  }
+
+  function select(id) {
+    state.selected = id;
+    const p = selectedPlayer();
+    $('who').textContent = p ? p.name : 'Nobody selected';
+    const tags = $('who-tags'); tags.replaceChildren();
+    if (p) {
+      tags.append(el('span', 'tag brand', `ID ${p.id}`));
+      if (p.bucket) tags.append(el('span', 'tag amber', `Bucket ${p.bucket}`));
+      $('bucket').value = p.bucket ? String(p.bucket) : '';
+    }
+    renderList();
+    refreshButtons();
+  }
+
+  function refreshButtons() {
+    document.querySelectorAll('button[data-a]').forEach((b) => { b.disabled = state.selected === null || !state.caps[b.dataset.a]; });
+    document.querySelectorAll('button[data-t]').forEach((b) => { b.disabled = !!b.dataset.cap && !state.caps[b.dataset.cap]; });
+    document.querySelectorAll('button[data-capbtn]').forEach((b) => { b.disabled = !state.caps[b.dataset.capbtn]; });
+  }
+
+  document.querySelectorAll('button[data-a]').forEach((b) => {
+    b.onclick = () => {
+      if (state.selected === null) return;
+      const hours = parseInt($('hours').value, 10);
+      const action = b.dataset.a;
+      if ((action === 'warn' || action === 'kick' || action === 'ban' || action === 'message') && !$('reason').value.trim()) {
+        setStatus(action === 'message' ? 'Type the message first.' : 'Give a reason first.');
+        $('reason').focus();
+        return;
+      }
+      setStatus('Sending…');
+      post('action', {
+        action,
+        target: state.selected,
+        reason: $('reason').value,
+        hours: Number.isInteger(hours) && hours > 0 ? hours : null,
+        bucket: action === 'bucket' ? parseInt($('bucket').value || '0', 10) : undefined,
+      });
+      if (action === 'bucket') {
+        const p = selectedPlayer();
+        const n = parseInt($('bucket').value || '0', 10);
+        if (p && Number.isInteger(n) && n >= 0) { p.bucket = n || undefined; select(p.id); }
+      }
+      if (action === 'spectate') post('close');
+    };
+  });
+
+  document.querySelectorAll('#ptabs button').forEach((t) => {
+    t.onclick = () => {
+      document.querySelectorAll('#ptabs button').forEach((x) => x.classList.toggle('on', x === t));
+      $('p-actions').hidden = t.dataset.tab !== 'actions';
+      $('p-punish').hidden = t.dataset.tab !== 'punish';
+    };
+  });
+
+  $('search').oninput = renderList;
+  $('close').onclick = $('close2').onclick = () => post('close');
+  $('alerts').onclick = () => post('toggleAlerts');
+  function setAlerts(on) { $('alerts').textContent = `Staff alerts: ${on ? 'on' : 'off'}`; }
+
+  function showView(name) {
+    state.view = name;
+    document.querySelectorAll('#views .tool').forEach((t) => t.classList.toggle('on', t.dataset.view === name));
+    $('v-reports').hidden = name !== 'reports';
+    $('v-anticheat').hidden = name !== 'anticheat';
+    $('v-tools').hidden = name !== 'tools';
+    $('refresh').hidden = name === 'tools';
+    if (name === 'reports') post('reports');
+    if (name === 'anticheat') post('acRecent');
+  }
+  document.querySelectorAll('#views .tool').forEach((t) => { t.onclick = () => showView(t.dataset.view); });
+  $('refresh').onclick = () => post(state.view === 'anticheat' ? 'acRecent' : 'reports');
+
+  let armed = null;
+  function disarm() {
+    if (!armed) return;
+    armed.classList.remove('armed');
+    armed.textContent = armed.dataset.label;
+    armed = null;
+  }
+  document.querySelectorAll('button[data-t]').forEach((b) => {
+    b.onclick = () => {
+      if ('confirm' in b.dataset && armed !== b) {
+        disarm();
+        armed = b;
+        b.dataset.label = b.textContent;
+        b.textContent = 'Press again to confirm';
+        b.classList.add('armed');
+        setTimeout(() => { if (armed === b) disarm(); }, 4000);
+        return;
+      }
+      disarm();
+      post('selfTool', { tool: b.dataset.t });
+    };
+  });
+  $('spawn').onclick = () => {
+    const model = $('spawn-model').value.trim().toLowerCase();
+    if (!/^[a-z0-9_]+$/.test(model)) { setStatus('Enter a vehicle spawn name, for example sultan.'); return; }
+    post('spawnVehicle', { model });
+  };
+  $('ann-send').onclick = () => {
+    const text = $('ann-text').value.trim();
+    if (!text) { $('ann-text').focus(); return; }
+    post('announce', { text });
+    $('ann-text').value = '';
+  };
+
+  function copyText(text) {
+    const ta = document.createElement('textarea');
+    ta.value = String(text || '');
+    ta.style.position = 'fixed'; ta.style.opacity = '0';
+    document.body.append(ta);
+    ta.select();
+    try { document.execCommand('copy'); } catch (e) {  }
+    ta.remove();
+  }
+
+  function ago(iso) {
+    const s = Math.max(0, (Date.now() - new Date(iso).getTime()) / 1000);
+    if (s < 60) return 'just now';
+    if (s < 3600) return `${Math.floor(s / 60)} min ago`;
+    if (s < 86400) return `${Math.floor(s / 3600)} h ago`;
+    return `${Math.floor(s / 86400)} d ago`;
+  }
+  const withId = (name, id) => (id != null ? `${name} [${id}]` : name);
+
+  let reports = { list: [], selected: null };
+
+  function renderReports(data) {
+    const rlist = $('rlist');
+    rlist.replaceChildren();
+    if (data && data.error) { rlist.append(el('div', 'none', `Could not load reports: ${data.error}`)); return; }
+    reports.list = Array.isArray(data && data.reports) ? data.reports : [];
+    $('rcount').textContent = reports.list.length ? String(reports.list.length) : '';
+    if (!reports.list.some((r) => r.id === reports.selected)) reports.selected = null;
+    if (!reports.list.length) rlist.append(el('div', 'none', 'No open reports.'));
+    reports.list.forEach((r) => {
+      const row = el('div', 'row' + (reports.selected === r.id ? ' on' : ''));
+      row.append(el('span', 'name', r.reporterName), el('span', 'meta', ago(r.createdAt)));
+      const sub = el('div', 'sub');
+      sub.append(el('span', 'tag brand', r.ref), el('span', 'tag' + (r.status === 'claimed' ? ' ok' : ' off'), r.status === 'claimed' ? (r.mine ? 'Yours' : 'Claimed') : 'Open'), el('span', 'snip', r.message));
+      row.append(sub);
+      row.onclick = () => { reports.selected = r.id; renderReports({ reports: reports.list }); };
+      rlist.append(row);
+    });
+    renderReport();
+  }
+
+  function renderReport() {
+    const r = reports.list.find((x) => x.id === reports.selected);
+    $('rempty').hidden = !!r;
+    $('rbody').hidden = !r;
+    if (!r) return;
+    $('r-title').textContent = `Report ${r.ref} · ${r.status === 'claimed' ? `claimed by ${r.mine ? 'you' : r.claimedBy}` : 'open'}`;
+    const meta = [`From ${withId(r.reporterName, r.here ? r.reporterSrc : null)}`, ago(r.createdAt)];
+    if (!r.here && r.serverName) meta.push(`on ${r.serverName}`);
+    if (r.targetName || r.targetSrc != null) meta.push(`about ${withId(r.targetName || 'player', r.here ? r.targetSrc : null)}`);
+    $('r-meta').textContent = meta.join(' · ');
+    $('r-msg').textContent = r.message;
+    const near = Array.isArray(r.nearby) ? r.nearby.slice(0, 5) : [];
+    $('r-near').textContent = near.length ? `Nearby: ${near.map((n) => `${n.name} [${n.id}] ${n.distance}m`).join(', ')}` : '';
+    const replies = $('r-replies'); replies.replaceChildren();
+    (Array.isArray(r.replies) ? r.replies : []).forEach((x) => {
+      const d = document.createElement('div');
+      d.append(el('b', null, `${x.by}: `), document.createTextNode(x.text));
+      replies.append(d);
+    });
+    const manage = !!state.caps.reportsManage;
+    const claim = $('r-claim');
+    claim.textContent = r.status === 'claimed' && r.mine ? 'Release' : 'Claim';
+    claim.disabled = !manage || (r.status === 'claimed' && !r.mine);
+    $('r-reply').disabled = !manage;
+    $('r-close').disabled = !manage;
+    $('r-goto').disabled = !state.caps.goto || !r.here || !r.position;
+  }
+
+  function reportAct(action) {
+    const r = reports.list.find((x) => x.id === reports.selected);
+    if (!r) return;
+    const text = $('rtext').value;
+    if (action === 'reply' && !text.trim()) { $('rtext').focus(); return; }
+    post('reportAction', { id: r.id, action, text });
+    if (action === 'reply' || action === 'close') $('rtext').value = '';
+    if (action === 'goto') post('close');
+  }
+  $('r-claim').onclick = () => {
+    const r = reports.list.find((x) => x.id === reports.selected);
+    if (r) reportAct(r.status === 'claimed' && r.mine ? 'unclaim' : 'claim');
+  };
+  $('r-reply').onclick = () => reportAct('reply');
+  $('r-close').onclick = () => reportAct('close');
+  $('r-goto').onclick = () => reportAct('goto');
+
+  const ACTION_TAG = { ban: ['off', 'Banned'], kick: ['off', 'Kicked'], warn: ['amber', 'Warned'], block: ['ok', 'Blocked'], log: ['', 'Alert'] };
+  function renderDetections(data) {
+    const box = $('aclist');
+    box.replaceChildren();
+    if (data && data.error) { box.append(el('div', 'none', `Could not load detections: ${data.error}`)); return; }
+    const rows = Array.isArray(data && data.detections) ? data.detections : [];
+    $('account').textContent = rows.length ? String(rows.length) : '';
+    if (!rows.length) { box.append(el('div', 'none', 'No detections on this server yet.')); return; }
+    rows.forEach((d) => {
+      const row = el('div', 'row');
+      row.append(el('span', 'name', d.online != null ? `${d.playerName || 'Unknown'} [${d.online}]` : (d.playerName || 'Unknown')), el('span', 'meta', ago(d.createdAt)));
+      const sub = el('div', 'sub');
+      const a = ACTION_TAG[d.action] || ['', d.action];
+      sub.append(el('span', 'tag brand', d.label), el('span', 'tag ' + a[0], a[1]));
+      if (d.online == null) sub.append(el('span', 'tag', 'Offline'));
+      sub.append(el('span', 'snip', String(d.message || '').replace(/^\[\d+\]\s*/, '')));
+      row.append(sub);
+      row.title = d.message || '';
+      if (d.online != null) row.onclick = () => select(d.online);
+      else row.style.cursor = 'default';
+      box.append(row);
+    });
+  }
+
+  let entity = null;
+  function fact(dl, k, v) { if (v == null || v === '') return; dl.append(el('dt', null, k), el('dd', null, String(v))); }
+  function renderEntity() {
+    const dl = $('e-facts'); dl.replaceChildren();
+    const i = entity;
+    $('e-kind').textContent = `/ ${i.kind}`;
+    fact(dl, 'Model', i.name || i.label);
+    fact(dl, 'Hash', i.unsigned);
+    fact(dl, 'Signed', i.model);
+    fact(dl, 'Hex', i.hex);
+    fact(dl, 'Plate', i.plate);
+    fact(dl, 'Health', i.health);
+    fact(dl, 'Distance', `${i.distance} m`);
+    fact(dl, 'Position', i.coords);
+    fact(dl, 'Network ID', i.netId != null ? i.netId : 'not networked');
+    const x = i.extra || {};
+    fact(dl, 'Owner', x.owner);
+    fact(dl, 'Created by', x.firstOwner);
+    fact(dl, 'Resource', x.script);
+    if (x.bucket) fact(dl, 'Bucket', x.bucket);
+    $('e-delete').disabled = !i.canDelete;
+    $('e-block').disabled = !i.canBlock;
+  }
+  $('e-close').onclick = () => post('entityClose');
+  $('e-copy-hash').onclick = () => { if (entity) copyText(entity.unsigned); };
+  $('e-copy-coords').onclick = () => { if (entity) copyText(entity.coords); };
+  $('e-delete').onclick = () => post('entityDelete');
+  $('e-block').onclick = () => post('entityBlock');
+
+  window.addEventListener('keydown', (e) => {
+    if (e.key !== 'Escape' || $('warn').classList.contains('show')) return;
+    if ($('entity').classList.contains('show')) post('entityClose');
+    else if (root.classList.contains('show')) post('close');
+  });
+
+  function pushTop(card, seconds) {
+    const stack = $('announcements');
+    while (stack.children.length >= 3) stack.firstChild.remove();
+    stack.append(card);
+    setTimeout(() => {
+      card.classList.add('out');
+      setTimeout(() => card.remove(), 400);
+    }, seconds * 1000);
+  }
+
+  function announce(message, by, seconds) {
+    const card = el('div', 'ann');
+    const head = el('div', 'ann-head');
+    const logo = el('img', 'ann-logo'); logo.src = 'helm-wordmark.png'; logo.alt = 'Helm';
+    head.append(el('div', 'ann-title', 'Announcement'), logo);
+    card.append(head, el('div', 'ann-msg', String(message || '')));
+    if (by) card.append(el('div', 'ann-by', `From ${by}`));
+    const bar = el('div', 'ann-bar'); bar.style.animationDuration = `${seconds}s`;
+    card.append(bar);
+    pushTop(card, seconds);
+  }
+
+  function notice(title, message, seconds) {
+    const card = el('div', 'notice');
+    const brand = el('div', 'mark');
+    const logo = document.createElement('img'); logo.src = 'helm-wordmark.png'; logo.alt = 'Helm';
+    brand.append(logo);
+    const bar = el('div', 'ann-bar'); bar.style.animationDuration = `${seconds}s`;
+    card.append(brand, el('div', 'warn-title', String(title || 'Notice')), el('div', 'warn-reason', String(message || '')), bar);
+    pushTop(card, seconds);
+  }
+
+  const warnings = [];
+  let acknowledged = 0;
+  let countdown = null;
+
+  function showWarning() {
+    const w = warnings[0];
+    $('warn-reason').textContent = w.reason || 'No reason given.';
+    $('warn-by').textContent = w.by ? `Issued by ${w.by}` : '';
+    $('warn-count').textContent = warnings.length > 1 ? `${warnings.length - 1} more warning${warnings.length > 2 ? 's' : ''} after this` : '';
+    const ok = $('warn-ok');
+    let left = Math.max(0, Math.floor(w.seconds || 0));
+    clearInterval(countdown);
+    const tick = () => {
+      ok.disabled = left > 0;
+      ok.textContent = left > 0 ? `I understand (${left})` : 'I understand';
+      left--;
+      if (left < -1) clearInterval(countdown);
+    };
+    tick();
+    countdown = setInterval(tick, 1000);
+    $('warn').classList.add('show');
+  }
+
+  $('warn-ok').onclick = () => {
+    if ($('warn-ok').disabled) return;
+    warnings.shift();
+    acknowledged++;
+    if (warnings.length) return showWarning();
+    clearInterval(countdown);
+    $('warn').classList.remove('show');
+    post('warnAck', { count: acknowledged });
+    acknowledged = 0;
+  };
+
+  let removedTimer = null;
+  function removed(m) {
+    const ban = m.kind === 'ban';
+    $('rm-card').className = 'rm-card' + (ban ? '' : ' kick');
+    $('rm-title').textContent = ban ? 'You have been banned' : 'You have been kicked';
+    $('rm-reason').textContent = m.reason || 'No reason given.';
+    const facts = $('rm-facts'); facts.replaceChildren();
+    const row = (k, v) => facts.append(el('dt', null, k), el('dd', null, v));
+    if (m.by) row('Issued by', m.by);
+    if (ban) row('Expires', m.expiresAt ? new Date(m.expiresAt).toLocaleString(undefined, { dateStyle: 'medium', timeStyle: 'short' }) : 'Never (permanent)');
+    let left = Math.max(1, Math.floor(Number(m.seconds) || 8));
+    const tick = () => { $('rm-count').textContent = left > 0 ? `Disconnecting in ${left}…` : 'Disconnecting…'; left--; };
+    tick();
+    clearInterval(removedTimer);
+    removedTimer = setInterval(tick, 1000);
+    $('warn').classList.remove('show');
+    $('entity').classList.remove('show');
+    root.classList.remove('show');
+    $('removed').classList.add('show');
+  }
+
+  const shot = { gl: null, busy: false };
+
+  function makeCapture(visible) {
+    const canvas = document.createElement('canvas');
+    if (visible) canvas.style.cssText = 'position:fixed;left:-10000px;top:0;pointer-events:none';
+    else canvas.style.display = 'none';
+    document.body.append(canvas);
+    const gl = canvas.getContext('webgl', { alpha: false, antialias: false, depth: false, stencil: false });
+    if (!gl) throw new Error('WebGL is not available');
+
+    const compile = (type, src) => {
+      const s = gl.createShader(type); gl.shaderSource(s, src); gl.compileShader(s);
+      if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(s) || 'shader error');
+      return s;
+    };
+    const prog = gl.createProgram();
+    const flip = visible ? '(p.y + 1.0) * 0.5' : '1.0 - (p.y + 1.0) * 0.5';
+    gl.attachShader(prog, compile(gl.VERTEX_SHADER,
+      `attribute vec2 p; varying vec2 uv; void main() { uv = vec2((p.x + 1.0) * 0.5, ${flip}); gl_Position = vec4(p, 0.0, 1.0); }`));
+    gl.attachShader(prog, compile(gl.FRAGMENT_SHADER,
+      'precision mediump float; varying vec2 uv; uniform sampler2D t; void main() { gl_FragColor = vec4(texture2D(t, uv).rgb, 1.0); }'));
+    gl.linkProgram(prog);
+    if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) throw new Error(gl.getProgramInfoLog(prog) || 'link error');
+    gl.useProgram(prog);
+
+    gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
+    gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, -1, 1, 1, -1, 1, 1]), gl.STATIC_DRAW);
+    const loc = gl.getAttribLocation(prog, 'p');
+    gl.enableVertexAttribArray(loc);
+    gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
+
+    const tex = gl.createTexture();
+    gl.bindTexture(gl.TEXTURE_2D, tex);
+    gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, 1, 1, 0, gl.RGBA, gl.UNSIGNED_BYTE, new Uint8Array([0, 0, 0, 255]));
+    gl.texParameterf(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+    gl.texParameterf(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
+    // This exact parameter sequence is what makes FiveM bind the game's frame to the texture. Do not tidy it.
+    gl.texParameterf(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
+    gl.texParameterf(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+    gl.texParameterf(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.MIRRORED_REPEAT);
+    gl.texParameterf(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.REPEAT);
+    gl.texParameterf(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+    gl.uniform1i(gl.getUniformLocation(prog, 't'), 0);
+    const draw = () => { gl.bindTexture(gl.TEXTURE_2D, tex); gl.drawArrays(gl.TRIANGLES, 0, 6); };
+    return { gl, canvas, draw };
+  }
+
+  function shotSetup() {
+    const c = makeCapture(false);
+    shot.gl = c.gl;
+    shot.canvas = c.canvas;
+    shot.draw = c.draw;
+  }
+
+  const nextFrame = () => new Promise((res) => { requestAnimationFrame(() => res()); setTimeout(res, 100); });
+
+  async function captureCanvas(maxWidth) {
+    if (!shot.gl) shotSetup();
+    const { gl, canvas } = shot;
+    const w = window.innerWidth, h = window.innerHeight;
+    const scale = Math.min(1, (Number(maxWidth) || 1280) / w);
+    const cw = Math.max(1, Math.round(w * scale)), ch = Math.max(1, Math.round(h * scale));
+    canvas.width = cw; canvas.height = ch;
+    gl.viewport(0, 0, cw, ch);
+    for (let i = 0; i < 3; i++) await nextFrame();
+    shot.draw();
+    const px = new Uint8Array(cw * ch * 4);
+    gl.readPixels(0, 0, cw, ch, gl.RGBA, gl.UNSIGNED_BYTE, px);
+    const out = document.createElement('canvas'); out.width = cw; out.height = ch;
+    out.getContext('2d').putImageData(new ImageData(new Uint8ClampedArray(px.buffer), cw, ch), 0, 0);
+    return out;
+  }
+
+  async function screenshot(m) {
+    if (shot.busy) return post('screenshot', { id: m.id, error: 'Another screenshot was in progress' });
+    shot.busy = true;
+    try {
+      const out = await captureCanvas(m.maxWidth);
+      const q = Math.min(1, Math.max(0.1, Number(m.quality) || 0.75));
+      const image = out.toDataURL('image/jpeg', q);
+      if (m.url && m.token) {
+        fetch(`${m.url}/api/live/frame`, {
+          method: 'POST', headers: { 'content-type': 'application/json' },
+          body: JSON.stringify({ id: m.id, token: m.token, image }),
+        }).catch(() => {});
+      } else {
+        post('screenshot', { id: m.id, image });
+      }
+    } catch (e) {
+      post('screenshot', { id: m.id, error: `Capture failed: ${e && e.message ? e.message : e}`.slice(0, 200) });
+    } finally {
+      shot.busy = false;
+    }
+  }
+
+  const live = { pc: null, raf: 0, cap: null, id: null };
+
+  function liveStop() {
+    cancelAnimationFrame(live.raf);
+    live.raf = 0;
+    if (live.pc) { try { live.pc.close(); } catch (e) {} }
+    live.pc = null;
+    live.id = null;
+  }
+
+  const waitIce = (pc) => new Promise((res) => {
+    if (pc.iceGatheringState === 'complete') return res();
+    const done = () => { if (pc.iceGatheringState === 'complete') res(); };
+    pc.addEventListener('icegatheringstatechange', done);
+    setTimeout(res, 4000);
+  });
+
+  async function liveVideo(m) {
+    liveStop();
+    const id = live.id = m.id;
+    const signal = (body) => fetch(`${m.url}/api/live/signal`, {
+      method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ id: m.id, token: m.token, ...body }),
+    }).catch(() => {});
+    try {
+      if (!window.RTCPeerConnection) throw new Error('WebRTC is not available in this game client');
+      if (!live.cap) live.cap = makeCapture(true);
+      const { gl, canvas, draw: drawFrame } = live.cap;
+      const scale = Math.min(1, 1280 / window.innerWidth);
+      canvas.width = Math.max(2, Math.round(window.innerWidth * scale));
+      canvas.height = Math.max(2, Math.round(window.innerHeight * scale));
+      gl.viewport(0, 0, canvas.width, canvas.height);
+      const draw = () => { drawFrame(); live.raf = requestAnimationFrame(draw); };
+      draw();
+
+      const stream = canvas.captureStream(24);
+      const pc = live.pc = new RTCPeerConnection({ iceServers: Array.isArray(m.iceServers) ? m.iceServers : [] });
+      const sender = pc.addTrack(stream.getVideoTracks()[0], stream);
+      pc.addEventListener('connectionstatechange', () => {
+        if (live.pc === pc && (pc.connectionState === 'failed' || pc.connectionState === 'closed')) liveStop();
+      });
+      await pc.setLocalDescription(await pc.createOffer());
+      await waitIce(pc);
+      try {
+        const p = sender.getParameters();
+        p.encodings = p.encodings && p.encodings.length ? p.encodings : [{}];
+        p.encodings[0].maxBitrate = 1500000;
+        await sender.setParameters(p);
+      } catch (e) {}
+      await signal({ offer: pc.localDescription.sdp });
+
+      for (let i = 0; i < 30 && live.id === id; i++) {
+        await new Promise((r) => setTimeout(r, 1000));
+        const res = await fetch(`${m.url}/api/live/signal?id=${encodeURIComponent(m.id)}&token=${encodeURIComponent(m.token)}`).catch(() => null);
+        if (!res || res.status === 404) break;
+        const j = await res.json().catch(() => ({}));
+        if (j.answer) { await pc.setRemoteDescription({ type: 'answer', sdp: j.answer }); return; }
+      }
+      if (live.id === id) liveStop();
+    } catch (e) {
+      signal({ error: `${e && e.message ? e.message : e}`.slice(0, 200) });
+      if (live.id === id) liveStop();
+    }
+  }
+
+  const SEGMENT_MS = 10000;
+  const REC_OPTS = { mimeType: 'video/webm;codecs=vp8', videoBitsPerSecond: 900000 };
+  const replay = { enabled: false, seconds: 30, cap: null, stream: null, rec: null, segs: [], draw: 0, rotate: 0 };
+
+  function recStream() {
+    if (!replay.cap) replay.cap = makeCapture(true);
+    const { gl, canvas, draw } = replay.cap;
+    const scale = Math.min(1, 960 / window.innerWidth);
+    canvas.width = Math.max(2, Math.round(window.innerWidth * scale));
+    canvas.height = Math.max(2, Math.round(window.innerHeight * scale));
+    gl.viewport(0, 0, canvas.width, canvas.height);
+    clearInterval(replay.draw);
+    replay.draw = setInterval(draw, 66);
+    if (!replay.stream) replay.stream = canvas.captureStream(15);
+    return replay.stream;
+  }
+
+  function startSegment() {
+    const chunks = [];
+    const rec = new MediaRecorder(recStream(), REC_OPTS);
+    rec.ondataavailable = (e) => { if (e.data && e.data.size) chunks.push(e.data); };
+    rec.onstop = () => {
+      if (chunks.length) replay.segs.push(new Blob(chunks, { type: 'video/webm' }));
+      const keep = Math.ceil((replay.seconds * 1000) / SEGMENT_MS) + 1;
+      while (replay.segs.length > keep) replay.segs.shift();
+      if (rec.done) rec.done();
+    };
+    rec.start();
+    replay.rec = rec;
+  }
+
+  function rotateSegment() {
+    return new Promise((res) => {
+      const old = replay.rec;
+      if (!old || old.state !== 'recording') return res();
+      old.done = res;
+      setTimeout(res, 1500);
+      try { startSegment(); old.stop(); } catch (e) { res(); }
+    });
+  }
+
+  function replayConfig(m) {
+    replay.seconds = Math.min(60, Math.max(10, Number(m.seconds) || 30));
+    if (!!m.enabled === replay.enabled) return;
+    replay.enabled = !!m.enabled;
+    clearInterval(replay.rotate);
+    if (!replay.enabled) {
+      clearInterval(replay.draw);
+      try { if (replay.rec && replay.rec.state === 'recording') replay.rec.stop(); } catch (e) {}
+      replay.rec = null;
+      replay.segs = [];
+      return;
+    }
+    try {
+      if (!window.MediaRecorder || !MediaRecorder.isTypeSupported(REC_OPTS.mimeType)) throw new Error('recording is not supported');
+      startSegment();
+      replay.rotate = setInterval(rotateSegment, SEGMENT_MS);
+    } catch (e) {
+      replay.enabled = false;
+    }
+  }
+
+  async function pastSegments(seconds) {
+    await rotateSegment();
+    const want = Math.min(4, Math.ceil((Math.min(60, Math.max(5, seconds)) * 1000) / SEGMENT_MS) + 1);
+    return replay.segs.slice(-want);
+  }
+
+  async function clip(m) {
+    const base = `${m.url}/api/live/clip?id=${encodeURIComponent(m.id)}&token=${encodeURIComponent(m.token)}`;
+    const fail = (why) => fetch(`${base}&part=0&error=${encodeURIComponent(String(why).slice(0, 180))}`, { method: 'POST' }).catch(() => {});
+    try {
+      if (!replay.enabled) return fail('Replay is not running in this player\'s game');
+      const parts = await pastSegments(Number(m.seconds) || replay.seconds);
+      if (!parts.length) return fail('Nothing recorded yet');
+      for (let i = 0; i < parts.length; i++) {
+        const res = await fetch(`${base}&part=${i}&last=${i === parts.length - 1 ? 1 : 0}`, {
+          method: 'POST', headers: { 'content-type': 'application/octet-stream' }, body: parts[i],
+        });
+        if (!res.ok) return;
+      }
+    } catch (e) {
+      fail(e && e.message ? e.message : e);
+    }
+  }
+
+  function recordFor(ms) {
+    return new Promise((res, rej) => {
+      try {
+        const keepDrawing = replay.enabled;
+        const chunks = [];
+        const rec = new MediaRecorder(recStream(), REC_OPTS);
+        rec.ondataavailable = (e) => { if (e.data && e.data.size) chunks.push(e.data); };
+        rec.onstop = () => {
+          if (!keepDrawing) clearInterval(replay.draw);
+          res(new Blob(chunks, { type: 'video/webm' }));
+        };
+        rec.start();
+        setTimeout(() => { try { rec.stop(); } catch (e) { rej(e); } }, ms);
+      } catch (e) { rej(e); }
+    });
+  }
+
+  async function upload(m) {
+    try {
+      const form = new FormData();
+      if (m.kind === 'screenshot') {
+        const canvas = await captureCanvas(1920);
+        const blob = await new Promise((r) => canvas.toBlob(r, 'image/jpeg', 0.85));
+        form.append(m.field, blob, 'screenshot.jpg');
+      } else if (m.kind === 'past' && replay.enabled) {
+        const parts = await pastSegments(m.duration / 1000);
+        if (!parts.length) throw new Error('nothing recorded yet');
+        parts.forEach((b, i) => form.append(m.field, b, `clip-${i + 1}.webm`));
+      } else {
+        form.append(m.field, await recordFor(m.duration), 'recording.webm');
+      }
+      const res = await fetch(m.url, { method: 'POST', body: form });
+      const response = await res.json().catch(() => ({}));
+      post('uploaded', { id: m.id, ok: res.ok, response, error: res.ok ? undefined : `the upload was refused (${res.status})` });
+    } catch (e) {
+      post('uploaded', { id: m.id, ok: false, error: `${e && e.message ? e.message : e}`.slice(0, 200) });
+    }
+  }
+
+  window.addEventListener('message', (e) => {
+    const m = e.data;
+    if (!m || typeof m !== 'object') return;
+    if (m.type === 'open') {
+      state = { players: m.data.players || [], caps: m.data.caps || {}, selected: null, view: 'tools' };
+      $('crumb').replaceChildren(document.createTextNode('/ '), el('b', null, m.data.staff || ''));
+      $('reason').value = ''; $('hours').value = ''; $('search').value = ''; $('bucket').value = '';
+      $('dims').textContent = `${state.players.length} online`;
+      setAlerts(m.data.alerts !== false);
+      setStatus('');
+      const toolsOn = m.data.toolsOn || {};
+      document.querySelectorAll('button[data-toggle]').forEach((b) => {
+        const on = toolsOn[b.dataset.t] === true;
+        b.classList.toggle('active', on);
+        b.setAttribute('aria-pressed', String(on));
+        b.textContent = `${b.dataset.toggle}: ${on ? 'on' : 'off'}`;
+      });
+      $('view-reports').hidden = !state.caps.reports;
+      $('view-anticheat').hidden = !state.caps.anticheat;
+      $('rcount').textContent = ''; $('account').textContent = '';
+      reports = { list: [], selected: null };
+      select(null);
+      showView(state.caps.reports ? 'reports' : 'tools');
+      root.classList.add('show');
+    } else if (m.type === 'close') {
+      root.classList.remove('show');
+      disarm();
+    } else if (m.type === 'status') {
+      setStatus(m.text);
+    } else if (m.type === 'announce') {
+      announce(m.message, m.by, Math.max(3, Number(m.seconds) || 12));
+    } else if (m.type === 'notice') {
+      notice(m.title, m.message, Math.max(3, Number(m.seconds) || 8));
+    } else if (m.type === 'copy') {
+      copyText(m.text);
+    } else if (m.type === 'screenshot') {
+      screenshot(m);
+    } else if (m.type === 'liveVideo') {
+      liveVideo(m);
+    } else if (m.type === 'liveVideoStop') {
+      liveStop();
+    } else if (m.type === 'replay') {
+      replayConfig(m);
+    } else if (m.type === 'clip') {
+      clip(m);
+    } else if (m.type === 'upload') {
+      upload(m);
+    } else if (m.type === 'reports') {
+      renderReports(m.data);
+    } else if (m.type === 'acRecent') {
+      renderDetections(m.data);
+    } else if (m.type === 'entity') {
+      entity = m.info;
+      renderEntity();
+      $('entity').classList.add('show');
+    } else if (m.type === 'entityExtra') {
+      if (entity) { entity.extra = m.extra; renderEntity(); }
+    } else if (m.type === 'entityClose') {
+      entity = null;
+      $('entity').classList.remove('show');
+    } else if (m.type === 'alerts') {
+      setAlerts(m.on);
+    } else if (m.type === 'removed') {
+      removed(m);
+    } else if (m.type === 'warn') {
+      warnings.push({ reason: m.reason, by: m.by, seconds: Number(m.seconds) || 0 });
+      if (warnings.length === 1) showWarning();
+      else $('warn-count').textContent = `${warnings.length - 1} more warning${warnings.length > 2 ? 's' : ''} after this`;
+    }
+  });
+</script>
+</body>
+</html>
