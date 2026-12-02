@@ -6,12 +6,12 @@ Config.PropStreaming = true      -- props inside the buildings only load when yo
 
 -- Gate access
 Config.GateAccess = {
-    RequireJob = true,          -- true = only the jobs below can use the intercoms / auto-open
+    RequireJob = false,          -- true = only the jobs below can use the intercoms / auto-open
     Framework = 'auto',          -- 'auto', 'qbx', 'qbcore', 'esx' or 'custom'
     Jobs = {                     -- job = minimum grade (gates can override with `jobs`)
         police = 0,
     },
-    RequireOnDuty = true,
+    RequireOnDuty = false,
     CustomCheck = function(source, gateId)   -- Framework = 'custom' only (server side)
         return true
     end,
