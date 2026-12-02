@@ -77,6 +77,7 @@ Config.CodeLockout = 60              -- seconds locked out after too many wrong 
 -- Jobs that get access to every panel. job = { minGrade, level }
 Config.FireServiceJobs = {
     fire = { minGrade = 0, level = 2 },
+    firefighter = { minGrade = 0, level = 2 }, -- sky_firejob's job name
     lfb  = { minGrade = 0, level = 2 },
 }
 
@@ -104,7 +105,7 @@ Config.EventLogSize = 50
 ---------------------------------------------------------------------
 Config.Servicing = {
     enabled = true,
-    jobs = { fire = 0 },          -- job = minimum grade. These jobs get level 2 at every panel.
+    jobs = { fire = 0, firefighter = 0 }, -- job = minimum grade. These jobs get level 2 at every panel.
     interval = 14,                -- real days between services
     dueSoon = 2,                  -- days before due that it shows "service due"
     requiredPercent = 100,        -- % of devices that must be tested to sign off
@@ -186,7 +187,7 @@ Config.Dispatch = {
     defaultDelay = 30,               -- seconds between first alarm and the fire service being called (if not reset)
 
     -- Which dispatch to send to. 'auto' picks the first one running, in this order:
-    --   'vinewood-dispatch', 'ps-dispatch', 'cd_dispatch', 'qs-dispatch',
+    --   'vinewood_firemdt' (the MDT, used on this server), 'vinewood-dispatch', 'ps-dispatch', 'cd_dispatch', 'qs-dispatch',
     --   'rcore_dispatch', 'core_dispatch', 'lb-tablet'
     -- or set one of those names to force it, or 'none' to only log to the console.
     system = 'auto',
@@ -194,7 +195,7 @@ Config.Dispatch = {
     code = 'AFA',
     title = 'Automatic fire alarm',
     priority = 2,                    -- 1 = immediate, 2 = urgent, 3 = routine (mapped to each dispatch's own scale)
-    jobs = { 'fire' },               -- jobs that get the call
+    jobs = { 'fire', 'firefighter' }, -- jobs that get the call
     blip = { sprite = 436, colour = 1, scale = 1.1, flash = true, time = 300 },  -- time in seconds
 
     -- Per-dispatch extras

@@ -14,7 +14,7 @@ Config.Branding = {
 Config.Framework = 'auto'
 
 -- Jobs allowed to use the MDT
-Config.Jobs = { fire = true }
+Config.Jobs = { fire = true, firefighter = true } -- firefighter = sky_firejob's job name
 
 -- Only works while on duty (QB/Qbox). ESX is always treated as on duty.
 Config.RequireDuty = true
@@ -39,7 +39,7 @@ Config.Keybind   = 'F6'          -- players can rebind in Settings > Key Binding
 -- Only open while sat in an appliance (set false to allow anywhere, e.g. at station)
 Config.RequireVehicle = false
 -- Vehicle models that count as appliances when RequireVehicle = true. Class 18 (emergency) also counts if AllowEmergencyClass.
-Config.ApplianceModels = { 'firetruk' }
+Config.ApplianceModels = { 'firetruk', 'brutefire', 'mtlfire', 'fmlwater', 'speedfiune', 'spirit2fire', 'straferfire' }
 Config.AllowEmergencyClass = true
 
 -- ─────────────────────────────────────────────────────────────

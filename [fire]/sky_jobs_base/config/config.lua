@@ -423,7 +423,7 @@ Config.Tablet = {
         cctv = true,
         camera = true,
         gallery = true,
-        dispatch = { enabled = true, isNew = false },
+        dispatch = { enabled = false, isNew = false }, -- Disabled: Vinewood MDT is the dispatch.
         map = true,
         tracking = true,
         chat = true,
@@ -626,7 +626,7 @@ Config.Dispatch = {
     -- ========================================================================
     radio = {
         -- Display pages and available controls
-        enabled = true,
+        enabled = false, -- Disabled: fire radio not used (Vinewood MDT handles comms).
         incidentDisplay = true,
         assignedUnitsDisplay = true,
         crewDisplay = true,
@@ -996,7 +996,7 @@ Config.Dispatch = {
     -- ========================================================================
     -- Emergency phone app and callback handoff
     phone = {
-        enabled = true,
+        enabled = false, -- Disabled: 999 calls would land in Sky dispatch, which nobody watches.
         autoDetectCallerNumber = true,
         allowManualCallbackNumber = true,
         identifier = "sky_dispatch",

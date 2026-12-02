@@ -7,9 +7,10 @@
 --   rcore_dispatch    : server event rcore_dispatch:server:sendAlert
 --   core_dispatch     : server export sendAlert
 --   lb-tablet         : server export AddDispatch
+--   vinewood_firemdt  : exports CreateIncident / AddIncidentMessage / CloseIncident
 Dispatch = {}
 
-local ORDER = { 'vinewood-dispatch', 'ps-dispatch', 'cd_dispatch', 'qs-dispatch', 'rcore_dispatch', 'core_dispatch', 'lb-tablet' }
+local ORDER = { 'vinewood_firemdt', 'vinewood-dispatch', 'ps-dispatch', 'cd_dispatch', 'qs-dispatch', 'rcore_dispatch', 'core_dispatch', 'lb-tablet' }
 local RESOURCES = {
     ['vinewood-dispatch'] = { 'vinewood-dispatch', 'vinewood_dispatch' },
     ['ps-dispatch'] = { 'ps-dispatch' },
@@ -44,6 +45,20 @@ end
 local function prioWord(p) return p == 1 and 'high' or (p == 2 and 'medium' or 'low') end
 
 local Adapters = {}
+
+Adapters['vinewood_firemdt'] = function(res, d, cfg)
+    local id, err = exports[res]:CreateIncident({
+        type = cfg.code == 'AFA' and 'Automatic Fire Alarm' or cfg.title,
+        priority = ('Category %d'):format(cfg.priority or 2),
+        location = d.street or d.system,
+        coords = d.coords,
+        details = d.description,
+        caller = 'Alarm Receiving Centre',
+        source = 'vinewood_firealarm',
+    })
+    if not id then print(('^3[vinewood_firealarm] vinewood_firemdt rejected the alert: %s^7'):format(tostring(err))) end
+    return id
+end
 
 Adapters['vinewood-dispatch'] = function(res, d, cfg)
     local id, err = exports[res]:CreateAlert({
@@ -200,17 +215,22 @@ function Dispatch.SendCustom(over, data)
     if not ok then print(('^1[vinewood_firealarm] %s job failed: %s^7'):format(name, err)) end
 end
 
--- Notes and closing are vinewood-dispatch features
+-- Notes and closing are vinewood-dispatch / vinewood_firemdt features
+local NOTE_FN  = { ['vinewood-dispatch'] = 'AddNote',    vinewood_firemdt = 'AddIncidentMessage' }
+local CLOSE_FN = { ['vinewood-dispatch'] = 'CloseAlert', vinewood_firemdt = 'CloseIncident' }
+
 function Dispatch.Note(alertId, text)
-    if not alertId or not Config.Dispatch.notes or current ~= 'vinewood-dispatch' then return end
-    local res = running('vinewood-dispatch')
+    local fn = NOTE_FN[current]
+    if not alertId or not Config.Dispatch.notes or not fn then return end
+    local res = running(current)
     if not res then return end
-    local ok, err = pcall(function() exports[res]:AddNote(alertId, text) end)
-    if not ok and Config.Debug then print(('[vinewood_firealarm] AddNote failed: %s'):format(err)) end
+    local ok, err = pcall(function() exports[res][fn](exports[res], alertId, text) end)
+    if not ok and Config.Debug then print(('[vinewood_firealarm] %s failed: %s'):format(fn, err)) end
 end
 
 function Dispatch.Close(alertId)
-    if not alertId or current ~= 'vinewood-dispatch' then return end
-    local res = running('vinewood-dispatch')
-    if res then pcall(function() exports[res]:CloseAlert(alertId) end) end
+    local fn = CLOSE_FN[current]
+    if not alertId or not fn then return end
+    local res = running(current)
+    if res then pcall(function() exports[res][fn](exports[res], alertId) end) end
 end

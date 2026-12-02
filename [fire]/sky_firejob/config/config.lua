@@ -627,6 +627,28 @@ Config.Hose = {
     }
 }
 
+do
+    local firetruk = Config.Hose.vehicles[1]
+    local fleet = {
+        -- model,        label,              water, foam (0 = no foam tank)
+        { "brutefire",   "Brute Pump",        2000, 200 },
+        { "mtlfire",     "MTL Appliance",     2000, 200 },
+        { "fmlwater",    "Water Carrier",     9000, 0 },
+        { "speedfiune",  "Speedo Fire Unit",  600,  60 },
+        { "spirit2fire", "Spirit Officer Car", 200, 20 },
+        { "straferfire", "Strafer Officer Car", 200, 20 },
+    }
+    for _, v in ipairs(fleet) do
+        local entry = {}
+        for k, val in pairs(firetruk) do entry[k] = val end
+        entry.model, entry.label = v[1], v[2]
+        entry.waterTankSize = v[3]
+        entry.foamTankEnabled = v[4] > 0
+        entry.foamTankSize = v[4]
+        Config.Hose.vehicles[#Config.Hose.vehicles + 1] = entry
+    end
+end
+
 Config.Jobs = {
     {
         name = "firefighter",
@@ -663,7 +685,13 @@ Config.Jobs = {
                 price = 75000,
                 trunkCapacity = 80,
                 garageType = "vehicle",
-            }
+            },
+            { name = "Brute Pump", model = "brutefire", price = 75000, trunkCapacity = 80, garageType = "vehicle" },
+            { name = "MTL Appliance", model = "mtlfire", price = 75000, trunkCapacity = 80, garageType = "vehicle" },
+            { name = "Water Carrier", model = "fmlwater", price = 60000, trunkCapacity = 40, garageType = "vehicle" },
+            { name = "Speedo Fire Unit", model = "speedfiune", price = 40000, trunkCapacity = 60, garageType = "vehicle" },
+            { name = "Spirit Officer Car", model = "spirit2fire", price = 30000, trunkCapacity = 30, garageType = "vehicle" },
+            { name = "Strafer Officer Car", model = "straferfire", price = 30000, trunkCapacity = 30, garageType = "vehicle" },
         }
     }
 }
