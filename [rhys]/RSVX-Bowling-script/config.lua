@@ -8,7 +8,7 @@ Config.Payment = { 'cash', 'bank' }
 
 Config.MaxPlayers = 6
 
--- Lanes can be listed here, or placed in game with /bowlinglane (saved to data/lanes.json).
+-- Lanes can be listed here, or placed in game with /bowlinglane (saved to the database).
 -- coords  = centre of the foul line, at lane surface height
 -- heading = direction the ball travels (towards the pins)
 -- console = optional, where players book the lane. Defaults to the right of the approach.
