@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Midnight RP Darts</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800&family=IBM+Plex+Mono:wght@500;600&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <template id="brand-tpl">
+        <div class="brand">
+            <img class="brand-logo" src="logo.png" alt="" onerror="this.remove()">
+            <span class="brand-text">
+                <span class="brand-word">MIDNIGHT</span>
+                <span class="brand-tag hidden"></span>
+            </span>
+            <span class="brand-sub">Darts</span>
+        </div>
+    </template>
+
+    <section id="setup" class="panel hidden">
+        <header class="panel-head" data-brand></header>
+        <div class="panel-title">
+            <span class="eyebrow">New game</span>
+            <h1 id="setup-board">Dartboard</h1>
+        </div>
+
+        <div class="field">
+            <label>Game</label>
+            <div class="seg" id="setup-modes"></div>
+        </div>
+        <div class="field">
+            <label>First to</label>
+            <div class="seg" id="setup-legs"></div>
+        </div>
+        <div class="field" id="setup-double-row">
+            <label>Finish</label>
+            <div class="seg" id="setup-double">
+                <button data-v="1" class="on">Double out</button>
+                <button data-v="0">Straight out</button>
+            </div>
+        </div>
+        <div class="field" id="setup-wager-row">
+            <label>Wager per player <span id="setup-wager-range" class="muted"></span></label>
+            <div class="money">
+                <span id="setup-currency">£</span>
+                <input id="setup-wager" type="number" min="0" step="10" value="0">
+            </div>
+        </div>
+
+        <footer class="panel-foot">
+            <button class="btn ghost" data-close>Cancel</button>
+            <button class="btn primary" id="setup-create">Open lobby</button>
+        </footer>
+    </section>
+
+    <section id="lobby" class="panel hidden">
+        <header class="panel-head" data-brand></header>
+        <div class="panel-title">
+            <span class="eyebrow">Lobby</span>
+            <h1 id="lobby-mode">501</h1>
+            <p id="lobby-rules" class="muted"></p>
+        </div>
+        <div class="field">
+            <label>Players <span id="lobby-count" class="muted"></span></label>
+            <ol id="lobby-players" class="roster"></ol>
+        </div>
+        <p id="lobby-note" class="note"></p>
+        <footer class="panel-foot">
+            <button class="btn ghost" id="lobby-leave">Leave</button>
+            <button class="btn ghost" data-close>Hide</button>
+            <button class="btn primary" id="lobby-start">Throw off</button>
+        </footer>
+    </section>
+
+    <section id="game" class="hidden">
+        <div id="banner" class="hidden"></div>
+
+        <div id="hud">
+            <div class="who"><span class="eyebrow">On the oche</span><strong id="thrower">—</strong></div>
+            <div class="darts-row" id="turn-darts"></div>
+            <div class="hint" id="checkout"></div>
+            <div class="mine">
+                <div class="breath"><span class="eyebrow">Steady</span><div class="meter"><i id="breath"></i></div></div>
+                <div class="keys"><kbd>LMB</kbd> Throw <kbd>SHIFT</kbd>/<kbd>RMB</kbd> Steady <kbd>BACKSPACE</kbd> Leave</div>
+            </div>
+        </div>
+
+        <aside id="scoreboard">
+            <header class="panel-head" data-brand></header>
+            <div class="sb-meta">
+                <span id="sb-mode">501</span>
+                <span id="sb-leg">Leg 1</span>
+                <span id="sb-timer">45</span>
+            </div>
+            <ol id="sb-players"></ol>
+            <div class="sb-pot hidden" id="sb-pot"></div>
+            <footer class="sb-foot">
+                <span class="muted small">/dartsleave to leave</span>
+            </footer>
+        </aside>
+    </section>
+
+    <section id="result" class="overlay hidden">
+        <div class="sheet">
+            <span class="eyebrow">Game shot and the match</span>
+            <h1 id="result-winner">—</h1>
+            <p id="result-pot" class="muted"></p>
+            <table class="table" id="result-table"></table>
+            <footer class="panel-foot">
+                <button class="btn primary" id="result-close">Done</button>
+            </footer>
+        </div>
+    </section>
+
+    <section id="leaderboard" class="overlay hidden">
+        <div class="sheet wide">
+            <header class="panel-head" data-brand></header>
+            <span class="eyebrow">Top 10</span>
+            <h1>Leaderboard</h1>
+            <table class="table" id="lb-table"></table>
+            <div id="lb-me" class="me-row"></div>
+            <footer class="panel-foot">
+                <button class="btn primary" id="lb-close">Close</button>
+            </footer>
+        </div>
+    </section>
+
+    <script src="app.js"></script>
+</body>
+</html>
