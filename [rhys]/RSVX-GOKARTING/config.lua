@@ -48,12 +48,28 @@ Config.FinishGraceMs = 45000     -- time to reach the line once the chequered is
 Config.ResultsHoldMs = 15000     -- results stay up this long before karts are cleared
 Config.LobbyTimeoutMs = 300000   -- an unstarted session closes itself after this
 
--- Gives the driver keys so key scripts do not block the engine.
+-- Gives the driver keys so key scripts do not block the engine. Renewed-Vehiclekeys first, then qbx_vehiclekeys.
 ---@param src number
 ---@param vehicle number server entity handle
-Config.GiveKeys = function(src, vehicle)
-    if GetResourceState('qbx_vehiclekeys') == 'started' then
+---@param plate string
+Config.GiveKeys = function(src, vehicle, plate)
+    if GetResourceState('Renewed-Vehiclekeys') == 'started' then
+        Entity(vehicle).state:set('vehicleLock', { lock = 1, sound = false }, true)
+        exports['Renewed-Vehiclekeys']:addKey(src, plate)
+    elseif GetResourceState('qbx_vehiclekeys') == 'started' then
         exports.qbx_vehiclekeys:GiveKeys(src, vehicle, true)
+    end
+end
+
+-- Takes the keys back when the kart is cleared (retire, finish, black flag, session end, disconnect).
+---@param src number
+---@param vehicle number|nil server entity handle, nil if the kart is already gone
+---@param plate string
+Config.RemoveKeys = function(src, vehicle, plate)
+    if GetResourceState('Renewed-Vehiclekeys') == 'started' then
+        exports['Renewed-Vehiclekeys']:removeKey(src, plate)
+    elseif GetResourceState('qbx_vehiclekeys') == 'started' and vehicle then
+        exports.qbx_vehiclekeys:RemoveKeys(src, vehicle, true)
     end
 end
 

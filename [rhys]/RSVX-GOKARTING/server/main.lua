@@ -174,8 +174,10 @@ local function sendKartList(s)
 end
 
 local function removeKart(d)
-    if d.kart and DoesEntityExist(d.kart) then DeleteEntity(d.kart) end
-    d.kart, d.netId = nil, nil
+    local veh = d.kart and DoesEntityExist(d.kart) and d.kart or nil
+    if d.plate then pcall(Config.RemoveKeys, d.src, veh, d.plate) end
+    if veh then DeleteEntity(veh) end
+    d.kart, d.netId, d.plate = nil, nil, nil
 end
 
 local function closeSession(reason)
@@ -263,14 +265,17 @@ local function spawnKart(s, d, slot, go)
         return false
     end
 
-    SetVehicleNumberPlateText(veh, ('KART%02d'):format(d.no))
+    -- full 8 characters so key scripts never compare a padded plate against a trimmed one
+    local plate = ('KART%04d'):format(d.no)
+    SetVehicleNumberPlateText(veh, plate)
     if Config.Karts.fuelStateBag then
         Entity(veh).state:set(Config.Karts.fuelStateBag, 100.0, true)
     end
     Entity(veh).state:set('rsvxKart', d.no, true)
 
-    d.kart, d.netId, d.slot = veh, NetworkGetNetworkIdFromEntity(veh), slot
-    pcall(Config.GiveKeys, d.src, veh)
+    d.kart, d.netId, d.slot, d.plate = veh, NetworkGetNetworkIdFromEntity(veh), slot, plate
+    local ok, err = pcall(Config.GiveKeys, d.src, veh, plate)
+    if not ok then print(('^3[RSVX_GoKarting] keys for %s failed: %s^0'):format(plate, err)) end
 
     TriggerClientEvent('rsvx_karting:seat', d.src, d.netId, {
         no = d.no, mode = s.mode, label = Config.Modes[s.mode].label, laps = s.laps, go = go or false,

@@ -4,7 +4,8 @@ lua54 'yes'
 
 name 'RSVX_MapIcons'
 author 'RSVX Developments'
-version '1.2.0'
+description 'Custom map icons (laser quest, go karting, arcade, bowling, £ banks) on the base game map and minimap'
+version '1.3.0'
 
 ui_page 'html/index.html'
 files { 'html/*' }

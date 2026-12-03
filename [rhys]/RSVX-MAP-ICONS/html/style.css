@@ -74,26 +74,29 @@ p { margin: 0 0 12px; color: var(--muted); }
 
 .scroll { overflow-y: auto; min-height: 0; flex: 1; border: 1px solid var(--line); }
 
-table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+details { border-bottom: 1px solid var(--line); font-variant-numeric: tabular-nums; }
 
-th, td { padding: 7px 10px; text-align: left; border-bottom: 1px solid var(--line); }
+summary { display: flex; align-items: center; gap: 12px; padding: 7px 10px; cursor: pointer; }
 
-thead th {
-    position: sticky;
-    top: 0;
-    background: var(--black);
-    color: var(--muted);
-    font-size: 12px;
-    font-weight: 600;
-    letter-spacing: 0.06em;
-    text-transform: uppercase;
-}
+summary::before { content: '+'; width: 10px; color: var(--muted); }
 
-tbody th { font-weight: 600; white-space: nowrap; }
+details[open] > summary::before { content: '\2212'; }
 
-td:last-child { text-align: right; white-space: nowrap; }
+summary strong { min-width: 44px; font-weight: 600; }
 
-tr.off th, tr.off td:not(:last-child) { color: var(--muted); }
+summary span { flex: 1; color: var(--muted); }
+
+details ul { border-top: 1px solid var(--line); background: var(--black); }
+
+details li { padding-left: 32px; }
+
+details li:last-child { border-bottom: 0; }
+
+#blips li span { flex: 1; color: var(--text); }
+
+.off > summary strong, #blips li.off span { color: var(--muted); }
+
+#blips > p { margin: 0; padding: 10px; }
 
 button, select, input {
     font: inherit;
@@ -109,12 +112,10 @@ button:hover:not(:disabled) { border-color: var(--text); }
 
 button:disabled { color: #6f6f78; cursor: default; }
 
-button:focus-visible, select:focus-visible, input:focus-visible {
+button:focus-visible, select:focus-visible, input:focus-visible, summary:focus-visible {
     outline: 2px solid var(--text);
     outline-offset: 1px;
 }
-
-td button + button { margin-left: 6px; }
 
 .toggle { min-width: 74px; }
 

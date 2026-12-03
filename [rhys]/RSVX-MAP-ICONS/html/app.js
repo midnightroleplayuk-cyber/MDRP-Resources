@@ -24,20 +24,32 @@ function button(key, text, onclick, extra) {
     return node;
 }
 
-function render({ blips, icons, placed }) {
+function render({ groups, icons, placed }) {
     const focused = document.activeElement && document.activeElement.dataset.key;
 
-    document.getElementById('blips').replaceChildren(...(blips.length ? blips.map(b =>
-        el('tr', { className: b.hidden ? 'off' : '' },
-            el('th', { scope: 'row' }, `#${b.sprite}`),
-            el('td', {}, String(b.count)),
-            el('td', {}, b.count ? `${b.street || 'Unnamed road'}, ${b.distance} m` : 'None on your map right now'),
-            el('td', {},
-                button(`find-${b.sprite}`, 'Set waypoint', () => post('find', { sprite: b.sprite }), { disabled: !b.count }),
-                button(`hide-${b.sprite}`, b.hidden ? 'Hidden' : 'Hide',
-                    () => post('setHidden', { sprite: b.sprite, hidden: !b.hidden }),
-                    { ariaPressed: String(b.hidden), className: 'toggle' })))
-    ) : [el('tr', {}, el('td', { colSpan: 4 }, 'No other scripts have blips on your map.'))]));
+    const open = new Set([...document.querySelectorAll('#blips details[open]')].map(d => d.dataset.sprite));
+
+    document.getElementById('blips').replaceChildren(...(groups.length ? groups.map(g => {
+        const here = g.blips.filter(b => b.distance !== undefined).length;
+        const single = g.blips.filter(b => b.spot).length;
+        const node = el('details', { open: open.has(String(g.sprite)), className: g.hidden ? 'off' : '' },
+            el('summary', {},
+                el('strong', {}, `#${g.sprite}`),
+                el('span', {}, `${here} on map${single ? `, ${single} hidden` : ''}`),
+                button(`hide-${g.sprite}`, g.hidden ? 'All hidden' : 'Hide all',
+                    () => post('setHidden', { sprite: g.sprite, hidden: !g.hidden }),
+                    { ariaPressed: String(g.hidden), className: 'toggle' })),
+            el('ul', {}, ...(g.blips.length ? g.blips.map((b, i) =>
+                el('li', { className: b.spot ? 'off' : '' },
+                    el('span', {}, b.distance === undefined ? 'Not on your map right now' : `${b.street || 'Unnamed road'}, ${b.distance} m`),
+                    button(`find-${g.sprite}-${i}`, 'Set waypoint', () => post('find', { x: b.x, y: b.y })),
+                    button(`one-${g.sprite}-${i}`, b.spot ? 'Hidden' : 'Hide',
+                        () => (b.spot ? post('showBlip', { spot: b.spot }) : post('hideBlip', { sprite: g.sprite, x: b.x, y: b.y })),
+                        { ariaPressed: String(!!b.spot), className: 'toggle', disabled: g.hidden && !b.spot }))
+            ) : [el('li', {}, el('span', {}, 'None on your map right now'))])));
+        node.dataset.sprite = g.sprite;
+        return node;
+    }) : [el('p', {}, 'No other scripts have blips on your map.')]));
 
     if (!iconSelect.options.length) {
         iconSelect.append(...icons.map(i => el('option', { value: i.name }, i.label)), el('option', { value: '' }, 'Any blip by number'));

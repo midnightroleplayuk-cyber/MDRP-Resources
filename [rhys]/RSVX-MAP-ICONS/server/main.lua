@@ -1,12 +1,13 @@
--- Locations placed in game (rsvx_map_icons) and hidden blip types (rsvx_map_icons_hidden) are kept
--- in SQL and sent to every client.
+-- Locations placed in game (rsvx_map_icons), hidden blip types (rsvx_map_icons_hidden) and single
+-- hidden blips (rsvx_map_icons_hidden_blips) are kept in SQL and sent to every client.
 local saved = {}
 local hidden = {}
+local spots = {}
 
 local function sync(target)
     local sprites = {}
     for sprite in pairs(hidden) do sprites[#sprites + 1] = sprite end
-    TriggerClientEvent('rsvx_mapicons:client:sync', target, saved, sprites)
+    TriggerClientEvent('rsvx_mapicons:client:sync', target, saved, sprites, spots)
 end
 
 local function load()
@@ -30,6 +31,14 @@ local function load()
     for _, row in ipairs(MySQL.query.await('SELECT sprite FROM rsvx_map_icons_hidden') or {}) do
         hidden[row.sprite] = true
     end
+    MySQL.query.await([[
+        CREATE TABLE IF NOT EXISTS rsvx_map_icons_hidden_blips (
+            id INT UNSIGNED NOT NULL AUTO_INCREMENT PRIMARY KEY,
+            sprite SMALLINT UNSIGNED NOT NULL,
+            x DOUBLE NOT NULL, y DOUBLE NOT NULL
+        )
+    ]])
+    spots = MySQL.query.await('SELECT id, sprite, x, y FROM rsvx_map_icons_hidden_blips ORDER BY id') or {}
     sync(-1)
 end
 
@@ -98,6 +107,28 @@ local function setHidden(_, sprite, state)
     sync(-1)
 end
 
+local function hideBlip(_, sprite, x, y)
+    sprite = type(sprite) == 'number' and math.tointeger(sprite)
+    if not sprite or sprite < 0 or sprite > 65535 or type(x) ~= 'number' or type(y) ~= 'number' then return end
+    if not (math.abs(x) < 20000 and math.abs(y) < 20000) then return end -- also rejects NaN
+    MySQL.insert('INSERT INTO rsvx_map_icons_hidden_blips (sprite, x, y) VALUES (?, ?, ?)', { sprite, x, y }, function(id)
+        if not id then return end
+        spots[#spots + 1] = { id = id, sprite = sprite, x = x, y = y }
+        sync(-1)
+    end)
+end
+
+local function showBlip(_, id)
+    id = type(id) == 'number' and math.tointeger(id)
+    if not id then return end
+    MySQL.update('DELETE FROM rsvx_map_icons_hidden_blips WHERE id = ?', { id }, function()
+        for i = #spots, 1, -1 do
+            if spots[i].id == id then table.remove(spots, i) end
+        end
+        sync(-1)
+    end)
+end
+
 -- The menu sends these, and any client can fire a net event, so each one checks the ace again.
 local function admin(fn)
     return function(...)
@@ -109,6 +140,8 @@ end
 RegisterNetEvent('rsvx_mapicons:server:add', admin(addIcon))
 RegisterNetEvent('rsvx_mapicons:server:remove', admin(removeIcon))
 RegisterNetEvent('rsvx_mapicons:server:setHidden', admin(setHidden))
+RegisterNetEvent('rsvx_mapicons:server:hideBlip', admin(hideBlip))
+RegisterNetEvent('rsvx_mapicons:server:showBlip', admin(showBlip))
 
 RegisterNetEvent('rsvx_mapicons:server:request', function()
     sync(source)
