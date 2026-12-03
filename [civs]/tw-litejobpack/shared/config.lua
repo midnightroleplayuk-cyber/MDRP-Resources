@@ -355,8 +355,7 @@ Config.AdminPanel                = {
     identifierWhitelist = {                 -- supports citizenid (no prefix) AND FiveM identifiers (with prefix)
         "GC81T50W",                         -- citizenid
         "CXM25352",                         -- citizenid
-        "fivem:10863588"
-        "fivem:18585640"
+        "fivem:10863588",
         -- "fivem:xxxx",                    -- FiveM ID
         -- "discord:xxxx",                  -- Discord ID
         -- "license:xxxx",                  -- License
