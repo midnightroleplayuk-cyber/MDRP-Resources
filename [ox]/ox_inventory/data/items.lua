@@ -6544,4 +6544,141 @@ return {
    description = 'A sealed shipment box. Deliver it to the truck.',
 },
 
+==  Some Food ==
+
+['sausage_roll'] = {
+    label = 'Sausage Roll',
+    weight = 120,
+    stack = true,
+    close = true,
+    description = 'Flaky pastry, still warm from the cabinet.',
+    client = {
+        status = { hunger = 200000 },
+        anim = 'eating',
+        prop = 'burger',
+        usetime = 2500,
+        notification = 'You ate a sausage roll'
+    },
+},
+
+['cornish_pasty'] = {
+    label = 'Cornish Pasty',
+    weight = 280,
+    stack = true,
+    close = true,
+    description = 'Beef, potato, swede and onion. A proper meal in a crust.',
+    client = {
+        status = { hunger = 350000 },
+        anim = 'eating',
+        prop = 'burger',
+        usetime = 4000,
+        notification = 'You ate a Cornish pasty'
+    },
+},
+
+['pork_pie'] = {
+    label = 'Pork Pie',
+    weight = 150,
+    stack = true,
+    close = true,
+    description = 'Pork and a bit of jelly.',
+    client = {
+        status = { hunger = 250000 },
+        anim = 'eating',
+        prop = 'burger',
+        usetime = 3000,
+        notification = 'You ate a pork pie'
+    },
+},
+
+['scotch_egg'] = {
+    label = 'Scotch Egg',
+    weight = 115,
+    stack = true,
+    close = true,
+    description = 'Boiled egg wrapped in sausage meat and breadcrumbs.',
+    client = {
+        status = { hunger = 200000 },
+        anim = 'eating',
+        prop = 'burger',
+        usetime = 2500,
+        notification = 'You ate a scotch egg'
+    },
+},
+
+['cheese_onion_crisps'] = {
+    label = 'Cheese & Onion Crisps',
+    weight = 35,
+    stack = true,
+    close = true,
+    description = 'More air than crisps, as is tradition.',
+    client = {
+        status = { hunger = 100000 },
+        anim = 'eating',
+        prop = 'burger',
+        usetime = 2500,
+        notification = 'You ate a bag of crisps'
+    },
+},
+
+['flapjack'] = {
+    label = 'Flapjack',
+    weight = 80,
+    stack = true,
+    close = true,
+    description = 'Oats, butter and golden syrup.',
+    client = {
+        status = { hunger = 150000 },
+        anim = 'eating',
+        prop = 'burger',
+        usetime = 2500,
+        notification = 'You ate a flapjack'
+    },
+},
+
+['jam_doughnut'] = {
+    label = 'Jam Doughnut',
+    weight = 75,
+    stack = true,
+    close = true,
+    description = 'Sugar-dusted with a raspberry jam middle.',
+    client = {
+        status = { hunger = 150000 },
+        anim = 'eating',
+        prop = { model = 'prop_amb_donut', pos = vec3(0.02, 0.02, -0.02), rot = vec3(0.0, 0.0, 0.0) },
+        usetime = 2500,
+        notification = 'You ate a jam doughnut'
+    },
+},
+
+['choc_bar'] = {
+    label = 'Chocolate Bar',
+    weight = 45,
+    stack = true,
+    close = true,
+    description = 'Milk chocolate, six chunks.',
+    client = {
+        status = { hunger = 100000 },
+        anim = 'eating',
+        prop = 'burger',
+        usetime = 2000,
+        notification = 'You ate a chocolate bar'
+    },
+},
+
+['noodle_pot'] = {
+    label = 'Noodle Pot',
+    weight = 90,
+    stack = true,
+    close = true,
+    description = 'Just add boiling water. Chicken flavour, allegedly.',
+    client = {
+        status = { hunger = 300000 },
+        anim = 'eating',
+        prop = 'burger',
+        usetime = 4000,
+        notification = 'You ate a noodle pot'
+    },
+},
+
 }
