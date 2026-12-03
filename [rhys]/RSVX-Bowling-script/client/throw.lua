@@ -60,8 +60,8 @@ local function place(lane, offset, first)
         SetEntityCoords(cache.ped, pos.x, pos.y, pos.z, false, false, false, false)
         standZ = GetEntityCoords(cache.ped).z
     else
-        -- SetEntityCoords warps a ped and restarts its tasks, which turns it round and drops its pose.
-        SetEntityCoordsNoOffset(cache.ped, pos.x, pos.y, standZ, false, false, false)
+        -- keepTasks and no warp: wiping a ped's tasks every frame turns it round and drops its pose.
+        SetEntityCoordsNoOffset(cache.ped, pos.x, pos.y, standZ, true, true, false)
     end
     SetEntityHeading(cache.ped, lane.heading)
     SetPedDesiredHeading(cache.ped, lane.heading)
