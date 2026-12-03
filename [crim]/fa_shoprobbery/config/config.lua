@@ -16,7 +16,7 @@ Config.Inventory = 'ox_inventory' -- auto, ox_inventory, qb-inventory, qs-invent
 Config.Target = 'ox_target' -- auto, ox_target, qb-target, qtarget, none
 
 -- Dispatch integration used when robbery alerts are sent.
-Config.Dispatch = 'vinewood' -- auto, ps-dispatch, cd_dispatch, qs-dispatch, rcore_dispatch, tk_dispatch, p_mdt, qb, none, custom
+Config.Dispatch = 'custom' -- auto, ps-dispatch, cd_dispatch, qs-dispatch, rcore_dispatch, tk_dispatch, p_mdt, qb, none, custom
 
 -- Clerk intimidation mode: target, aim_weapon, both.
 -- Target - you need to use the interaction system to intimidate the clerk.
