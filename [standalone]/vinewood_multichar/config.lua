@@ -84,7 +84,7 @@ Config.StarterItems = {
     { name = 'pear18_white', count = 1 },
     { name = 'fishing_rod_basic', count = 1 },
     { name = 'money', count = 500 },
-    { name = 'sim_card', count = 500 },
+    { name = 'sim_card', count = 1 },
 }
 
 --[[ ─────────────────────────────────────────────────────────────
