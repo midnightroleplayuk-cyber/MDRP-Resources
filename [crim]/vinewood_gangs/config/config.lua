@@ -21,7 +21,7 @@ Config.Modules = {
 }
 
 Config.Gangs = {
-    maxMembers   = 25,
+    maxMembers   = 15,
     nameMin      = 3,
     nameMax      = 24,
 
