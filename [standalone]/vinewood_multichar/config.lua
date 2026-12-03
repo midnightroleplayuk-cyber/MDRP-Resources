@@ -82,6 +82,9 @@ Config.NewCharacterSpawn = vec4(-540.58, -212.02, 37.65, 208.88)
 -- Items given to brand new characters (requires ox_inventory, leave empty to skip)
 Config.StarterItems = {
     { name = 'phone', count = 1 },
+    { name = 'fishing_rod_basic', count = 1 },
+    { name = 'money', count = 500 },
+    
 }
 
 --[[ ─────────────────────────────────────────────────────────────
