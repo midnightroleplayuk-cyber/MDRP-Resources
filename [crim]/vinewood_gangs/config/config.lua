@@ -59,7 +59,7 @@ Config.Territory = {
 
     -- Areas drawn on the in-game map in their owner's colour
     map = {
-        enabled       = true,
+        enabled       = false,
         showTo        = 'gangs', -- 'gangs' = anyone in a gang, 'everyone' = all players
         minimap       = false,   -- also draw on the minimap (busier)
         showUnclaimed = true,    -- grey areas nobody holds yet
