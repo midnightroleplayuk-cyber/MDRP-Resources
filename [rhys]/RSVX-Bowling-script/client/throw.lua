@@ -58,6 +58,7 @@ local function place(lane, offset)
     local pos = LaneToWorld(lane, offset - 0.28, -0.7, 0.0)
     SetEntityCoords(cache.ped, pos.x, pos.y, pos.z, false, false, false, false)
     SetEntityHeading(cache.ped, lane.heading)
+    SetPedDesiredHeading(cache.ped, lane.heading)
 end
 
 local function release(id, input)
@@ -136,6 +137,7 @@ function Throw.begin(id)
             hand.pos.x, hand.pos.y, hand.pos.z, hand.rot.x, hand.rot.y, hand.rot.z,
             true, true, false, true, 1, true)
 
+        ClearPedTasksImmediately(ped)
         place(lane, offset)
         FreezeEntityPosition(ped, true)
 
