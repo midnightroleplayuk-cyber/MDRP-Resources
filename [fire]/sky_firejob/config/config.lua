@@ -918,7 +918,7 @@ Config.VehicleRescue = {
     scenarioDefaults = {
         rescueEnabled = true,
         usableGlass = { frontLeft = true, frontRight = true, rearLeft = true, rearRight = true },
-        usableDoors = { frontLeft = true, frontRight = true, rearLeft = true, rearRight = true }
+        usableDoors = { frontLeft = true, frontRight = true, rearLeft = true, rearRight = true },
     }
 }
 
