@@ -1,14 +1,11 @@
 Config                = Config or {}
 
 Config.Framework      = "qb"      -- "qb" | "oldqb" | "esx" | "oldesx"  | "vrp" | "vrp2" | "tmc" | "standalone"
-Config.Inventory      =
-"ox_inventory"                    -- "qb_inventory" | "esx_inventory" | "ox_inventory" | "qs_inventory" | "ps-inventory" | "codem-inventory" | "tgiann-inventory" | "core_inventory" | "origen_inventory"
+Config.Inventory      = "ox_inventory"  -- "qb_inventory" | "esx_inventory" | "ox_inventory" | "qs_inventory" | "ps-inventory" | "codem-inventory" | "tgiann-inventory" | "core_inventory" | "origen_inventory"
 Config.MoneyAccount   = "cash"    -- "cash" = pay to cash | "bank" = pay to bank account
-
 Config.SQL            = "oxmysql" -- SQL resource name: "oxmysql" | "mysql-async" | "ghmattimysql"
 Config.Locale         = "en"      -- default language code (must match a value in Config.AvailableLocales below)
-Config.CurrencySymbol =
-"£"                               -- currency symbol for client-side UI display (notifications, HUD, job end screen)
+Config.CurrencySymbol = "£"       -- currency symbol for client-side UI display (notifications, HUD, job end screen)
 
 
 Config.Clothes                   = {
