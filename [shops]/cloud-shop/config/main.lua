@@ -85,14 +85,14 @@ return {
 				--{ name = "bandage", label = "Bandage", category = "healing", price = 50 },
 				--{ name = "medikit", label = "Medikit", category = "healing", price = 200 },
 
-				{ name = "sausage_roll", label = "Sausage Roll", category = "Food", price = 25 },
-				{ name = "cornish_pasty", label = "Cornish Pasty", category = "Food", price = 25 },
-				{ name = "pork_pie", label = "Pork Pie", category = "Food", price = 25 },
-				{ name = "scotch_egg", label = "scotch Egg", category = "Food", price = 25 },
-				{ name = "cheese_onion_crisps", label = "Cheese Onion Crisps", category = "Food", price = 25 },
-				{ name = "flapjack", label = "Flapjack", category = "Food", price = 25 },
-				{ name = "jam_doughnut", label = "Jam Doughnut", category = "Food", price = 25 },
-				{ name = "choc_bar", label = "Chocolate Bar", category = "Food", price = 25 },
+				{ name = "sausage_roll", label = "Sausage Roll", category = "food", price = 25 },
+				{ name = "cornish_pasty", label = "Cornish Pasty", category = "food", price = 25 },
+				{ name = "pork_pie", label = "Pork Pie", category = "food", price = 25 },
+				{ name = "scotch_egg", label = "scotch Egg", category = "food", price = 25 },
+				{ name = "cheese_onion_crisps", label = "Cheese Onion Crisps", category = "food", price = 25 },
+				{ name = "flapjack", label = "Flapjack", category = "food", price = 25 },
+				{ name = "jam_doughnut", label = "Jam Doughnut", category = "food", price = 25 },
+				{ name = "choc_bar", label = "Chocolate Bar", category = "food", price = 25 },
 				
 			},
 
