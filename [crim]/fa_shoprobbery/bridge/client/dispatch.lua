@@ -139,6 +139,15 @@ function Bridge.SendDispatch(store, coords, alertType)
         return
     end
 
+        if dispatch == 'vinewood' then
+            exports['vinewood-dispatch']:StoreRobbery({
+                title = ('Shop robbery - %s'):format(store.label),
+                desription = message,
+                coords = coords,
+            })
+        return
+    end
+
     if dispatch == 'custom' then
         -- put your dispatch export over here, if you want it added to the script, please contact us at our discord -> discord.gg/ePYv5V5b8w
         print('No dispatch system detected. Please configure one in the bridge/client/dispatch.lua file.')
