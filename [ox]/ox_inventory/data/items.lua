@@ -6544,7 +6544,7 @@ return {
    description = 'A sealed shipment box. Deliver it to the truck.',
 },
 
-==  Some Food ==
+-- Some Food
 
 ['sausage_roll'] = {
     label = 'Sausage Roll',
