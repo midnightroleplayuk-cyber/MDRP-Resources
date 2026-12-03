@@ -55,7 +55,7 @@ local function iconList()
 end
 
 -- icon is a Config.Icons name or any blip sprite number; colour only applies to a sprite number
-local function addIcon(src, icon, label, colour)
+local function parseIcon(icon, label, colour)
     local sprite = (type(icon) == 'number' or type(icon) == 'string') and math.tointeger(tonumber(icon))
     if sprite then
         colour = type(colour) == 'number' and math.tointeger(colour) or 0
@@ -65,12 +65,17 @@ local function addIcon(src, icon, label, colour)
         icon, colour = type(icon) == 'string' and icon:lower(), nil
         if not Config.Icons[icon] then icon = nil end
     end
+    if not icon then return end
+    if type(label) ~= 'string' or label == '' then label = sprite and ('Blip ' .. sprite) or Config.Icons[icon].label end
+    return icon, label:sub(1, 60), colour
+end
+
+local function addIcon(src, icon, label, colour)
+    icon, label, colour = parseIcon(icon, label, colour)
     if not icon then
         reply(src, 'Usage: /mapicon add <icon or blip number> [label]. Icons: ' .. iconList())
         return
     end
-    if type(label) ~= 'string' or label == '' then label = sprite and ('Blip ' .. sprite) or Config.Icons[icon].label end
-    label = label:sub(1, 60)
     local pos = GetEntityCoords(GetPlayerPed(src))
     MySQL.insert('INSERT INTO rsvx_map_icons (icon, label, x, y, z, created_by, colour) VALUES (?, ?, ?, ?, ?, ?, ?)',
         { icon, label, pos.x, pos.y, pos.z, GetPlayerIdentifierByType(src, 'license'), colour }, function(id)
@@ -78,6 +83,25 @@ local function addIcon(src, icon, label, colour)
             saved[#saved + 1] = { id = id, icon = icon, label = label, x = pos.x, y = pos.y, z = pos.z, colour = colour }
             sync(-1)
             reply(src, ('Added %s "%s" (id %d).'):format(icon, label, id))
+        end)
+end
+
+local function editIcon(src, id, icon, label, colour, move)
+    id = type(id) == 'number' and math.tointeger(id)
+    icon, label, colour = parseIcon(icon, label, colour)
+    local row
+    for i = 1, #saved do
+        if saved[i].id == id then row = saved[i] end
+    end
+    if not icon or not row then reply(src, 'Could not save that icon.') return end
+    local pos = move == true and GetEntityCoords(GetPlayerPed(src)) or row
+    local x, y, z = pos.x, pos.y, pos.z
+    MySQL.update('UPDATE rsvx_map_icons SET icon = ?, label = ?, colour = ?, x = ?, y = ?, z = ? WHERE id = ?',
+        { icon, label, colour, x, y, z, id }, function(affected)
+            if not affected then reply(src, 'Could not save, check the server console.') return end
+            row.icon, row.label, row.colour, row.x, row.y, row.z = icon, label, colour, x, y, z
+            sync(-1)
+            reply(src, ('Updated "%s" (id %d).'):format(label, id))
         end)
 end
 
@@ -138,6 +162,7 @@ local function admin(fn)
 end
 
 RegisterNetEvent('rsvx_mapicons:server:add', admin(addIcon))
+RegisterNetEvent('rsvx_mapicons:server:edit', admin(editIcon))
 RegisterNetEvent('rsvx_mapicons:server:remove', admin(removeIcon))
 RegisterNetEvent('rsvx_mapicons:server:setHidden', admin(setHidden))
 RegisterNetEvent('rsvx_mapicons:server:hideBlip', admin(hideBlip))

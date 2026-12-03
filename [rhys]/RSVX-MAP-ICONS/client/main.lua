@@ -168,7 +168,12 @@ RegisterNUICallback('setHidden', function(data, cb)
 end)
 
 RegisterNUICallback('add', function(data, cb)
-    TriggerServerEvent('rsvx_mapicons:server:add', data.icon, data.label)
+    TriggerServerEvent('rsvx_mapicons:server:add', data.icon, data.label, data.colour)
+    cb({})
+end)
+
+RegisterNUICallback('edit', function(data, cb)
+    TriggerServerEvent('rsvx_mapicons:server:edit', data.id, data.icon, data.label, data.colour, data.move)
     cb({})
 end)
 

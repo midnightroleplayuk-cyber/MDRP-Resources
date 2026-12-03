@@ -138,6 +138,12 @@ form label { color: var(--muted); font-size: 12px; letter-spacing: 0.06em; text-
 
 form button { margin-top: 8px; font-weight: 600; }
 
+form .check { display: flex; align-items: center; gap: 8px; margin-top: 4px; color: var(--text); font-size: 14px; letter-spacing: 0; text-transform: none; }
+
+form #cancel { margin-top: 0; background: var(--black); border-color: var(--line); font-weight: 400; }
+
+#placed li span { flex: 1; }
+
 input::placeholder { color: #85858f; }
 
 ul { margin: 0; padding: 0; list-style: none; }

@@ -32,7 +32,9 @@
                 </div>
                 <label for="label">Label</label>
                 <input id="label" maxlength="60" placeholder="Leave empty for the default name">
-                <button type="submit">Place where I'm standing</button>
+                <label class="check" id="moverow" hidden><input type="checkbox" id="move"> Move it to where I'm standing</label>
+                <button type="submit" id="save">Place where I'm standing</button>
+                <button type="button" id="cancel" hidden>Cancel</button>
             </form>
             <div class="scroll">
                 <ul id="placed"></ul>
