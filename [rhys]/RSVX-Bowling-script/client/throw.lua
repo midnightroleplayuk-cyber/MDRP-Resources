@@ -9,7 +9,7 @@
 
 Throw = { active = false, replaying = false }
 
-local ball, cam, released
+local ball, cam, released, standZ
 
 local function tri(u)
     local f = u % 1.0
@@ -53,10 +53,16 @@ function Throw.follow(lane, b)
     PointCamAtCoord(cam, look.x, look.y, look.z)
 end
 
-local function place(lane, offset)
+local function place(lane, offset, first)
     -- Stand a little left of the ball's line so the right hand is over it.
     local pos = LaneToWorld(lane, offset - 0.28, -0.7, 0.0)
-    SetEntityCoords(cache.ped, pos.x, pos.y, pos.z, false, false, false, false)
+    if first then
+        SetEntityCoords(cache.ped, pos.x, pos.y, pos.z, false, false, false, false)
+        standZ = GetEntityCoords(cache.ped).z
+    else
+        -- SetEntityCoords warps a ped and restarts its tasks, which turns it round and drops its pose.
+        SetEntityCoordsNoOffset(cache.ped, pos.x, pos.y, standZ, false, false, false)
+    end
     SetEntityHeading(cache.ped, lane.heading)
     SetPedDesiredHeading(cache.ped, lane.heading)
 end
@@ -138,7 +144,7 @@ function Throw.begin(id)
             true, true, false, true, 1, true)
 
         ClearPedTasksImmediately(ped)
-        place(lane, offset)
+        place(lane, offset, true)
         FreezeEntityPosition(ped, true)
 
         if cfg.camera == 'fixed' then createCam(lane) end
