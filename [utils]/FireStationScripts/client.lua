@@ -70,30 +70,31 @@ function ShowHelpText(text)
 end
 
 local doorPoints = {
-    { key = 'FrontDoorOne',   pos = { vector3(-1189.41, -1307.23, 4.2), vector3(-1192.13, -1308.50, 4.2) } },
-    { key = 'FrontDoorTwo',   pos = { vector3(-1193.93, -1297.44, 4.2), vector3(-1196.65, -1298.71, 4.2) } },
-    { key = 'FrontDoorThree', pos = { vector3(-1206.40, -1319.76, 4.2), vector3(-1203.68, -1318.49, 4.2) } },
-    { key = 'FrontDoorFour',  pos = { vector3(-1210.94, -1309.94, 4.2), vector3(-1208.22, -1308.67, 4.2) } },
+    { key = 'FrontDoorOne',   pos = vector3(-1190.11, -1307.10, 4.21) },
+    { key = 'FrontDoorTwo',   pos = vector3(-1192.59, -1301.72, 4.21) },
+    { key = 'FrontDoorFour',  pos = vector3(-1210.31, -1309.92, 4.06) },
+    { key = 'FrontDoorThree', pos = vector3(-1207.78, -1315.49, 4.08) },
 }
+local zoneRadius = 3.5
 
 CreateThread(function()
     while true do
         local wait = 500
         local ped = GetEntityCoords(PlayerPedId())
         for _, door in ipairs(doorPoints) do
-            for _, p in ipairs(door.pos) do
-                local dist = #(ped.xy - p.xy)
-                if dist < 15.0 then wait = 0 end
-                if Config.Debug then
-                    DrawMarker(1, p.x, p.y, p.z - 1.0, 0, 0, 0, 0, 0, 0, 1.0, 1.0, 0.5, 255, 120, 0, 150, false, false, 2)
-                end
-                if dist < 1.5 then
-                    ShowHelpText("Press ~INPUT_CONTEXT~ to open the doors.")
-                    if IsControlJustReleased(0, 51) then
-                        local job = exports.qbx_core:GetPlayerData().job
-                        if job and job.name == 'fire' then
-                            TriggerServerEvent('VespucciFireStation:opendoors', door.key)
-                        end
+            local p = door.pos
+            local dist = #(ped.xy - p.xy)
+            if dist < 20.0 then wait = 0 end
+            if Config.Debug and dist < 20.0 then
+                DrawMarker(1, p.x, p.y, p.z - 1.0, 0, 0, 0, 0, 0, 0, zoneRadius * 2, zoneRadius * 2, 0.5, 255, 120, 0, 120, false, false, 2)
+            end
+            if dist < zoneRadius then
+                ShowHelpText("Press ~INPUT_CONTEXT~ to open the doors.")
+                if IsControlJustReleased(0, 51) then
+                    local job = exports.qbx_core:GetPlayerData().job
+                    print('door press', door.key, job and job.name)
+                    if job and job.name == 'fire' then
+                        TriggerServerEvent('VespucciFireStation:opendoors', door.key)
                     end
                 end
             end
