@@ -38,5 +38,8 @@ Config.MaxRoadRects = 2          -- road areas one vehicle-blocking zone may use
 Config.MaxVehicleZones = 4       -- how many zones may have vehicle blocking on (MaxVehicleZones * MaxRoadRects <= MaxActiveRoadRects)
 Config.MaxActiveRoadRects = 8    -- road areas live at once on one client, hard stop
 Config.MaxVehicleZoneSize = 300.0 -- metres across, vehicle-blocking zones only
+-- Road nodes sit at road level, which can be a little under your lowest pin, and a box that starts exactly
+-- at the pin height misses them. The road box is extended this far down (metres). Keep it under any road below.
+Config.RoadZPad = 3.0
 
 Config.MaxZones = 100

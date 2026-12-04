@@ -110,7 +110,7 @@ local function removeZone(id)
         if a.blockPeds then SetPedPathsBackToOriginal(r[1], r[2], a.z1, r[3], r[4], a.z2, 0, 0) end
     end
     for _, r in ipairs(a.roadRects) do
-        SetRoadsBackToOriginal(r[1], r[2], a.z1, r[3], r[4], a.z2, false, false)
+        SetRoadsBackToOriginal(r[1], r[2], a.rz1, r[3], r[4], a.z2, false, false)
     end
     for _, n in ipairs(a.navs) do RemoveNavmeshBlockingObject(n) end
     for _, s in ipairs(a.scens) do RemoveScenarioBlockingArea(s, false) end
@@ -142,8 +142,9 @@ local function applyZone(z, m)
     local z1 = z.z
     local h = z.height
     local z2 = z1 + h
+    local rz1 = z1 - (Config.RoadZPad or 0.0)
     local a = {
-        sig = m.sig, z1 = z1, z2 = z2, blockPeds = z.blockPeds,
+        sig = m.sig, z1 = z1, rz1 = rz1, z2 = z2, blockPeds = z.blockPeds,
         rects = m.rects, roadRects = m.roadRects, navs = {}, scens = {},
         pedCost = pedCost, roadCost = roadCost,
     }
@@ -163,7 +164,7 @@ local function applyZone(z, m)
     end
 
     for _, r in ipairs(m.roadRects) do
-        SetRoadsInArea(r[1], r[2], z1, r[3], r[4], z2, false, false)
+        SetRoadsInArea(r[1], r[2], rz1, r[3], r[4], z2, false, false)
     end
 
     usedPed = usedPed + pedCost
