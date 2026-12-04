@@ -90,7 +90,8 @@ CreateThread(function()
             end
             if dist < zoneRadius then
                 ShowHelpText("Press ~INPUT_CONTEXT~ to open the doors.")
-                if IsControlJustReleased(0, 51) then
+                DisableControlAction(0, 86, true)
+				if IsControlJustReleased(0, 51) or IsDisabledControlJustReleased(0, 86) then
                     local job = exports.qbx_core:GetPlayerData().job
                     print('door press', door.key, job and job.name)
                     if job and job.name == 'fire' then
