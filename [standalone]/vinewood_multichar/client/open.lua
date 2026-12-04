@@ -87,8 +87,13 @@ function Open.OpenCreator(info)
     local c = VMC.DetectClothing()
     local esx = info.framework == 'esx'
 
-    if c == 'op-clothing' then
-        exports['op-clothing']:OpenCharacterCreator({ allowCancel = false, allowModelChange = true })
+     if c == 'op-clothing' then
+        exports['op-clothing']:OpenCharacterCreator({
+            allowCancel = false,
+            allowModelChange = true,
+            onComplete = function() TriggerServerEvent('vmc:server:creatorDone') end,
+        })
+        return   
     elseif c == 'custom' then
         Open.OpenCustomCreator(info)
     elseif esx and c == 'rcore_clothing' then
@@ -103,6 +108,7 @@ function Open.OpenCreator(info)
         -- all open their creator from this QBCore event
         TriggerEvent('qb-clothes:client:CreateFirstCharacter')
     end
+        TriggerServerEvent('vmc:server:creatorDone')
 end
 
 -- 'custom' clothing hooks --------------------------------------------------------------
