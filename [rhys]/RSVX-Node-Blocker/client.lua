@@ -81,7 +81,8 @@ local function roadRects(z, n)
             end
             j = i
         end
-        if x1 <= x2 then out[#out + 1] = { x1, ya, x2, yb } end
+        local pad = Config.RoadPad or 0.0
+        if x1 <= x2 then out[#out + 1] = { x1 - pad, ya - pad, x2 + pad, yb + pad } end
     end
     return out
 end

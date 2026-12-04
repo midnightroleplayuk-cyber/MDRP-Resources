@@ -43,5 +43,8 @@ Config.MaxVehicleZoneSize = 300.0 -- metres across, vehicle-blocking zones only
 Config.RoadZPad = 3.0
 -- ms between re-applying road blocks on live zones (path nodes that stream in later come back on otherwise)
 Config.RoadReapplyInterval = 30000
+-- metres the road box reaches past the zone edge, so the node at a junction mouth is switched off too
+-- (cars that get onto the first node keep driving the whole road). Too big and it catches the main road.
+Config.RoadPad = 8.0
 
 Config.MaxZones = 100
