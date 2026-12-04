@@ -59,33 +59,6 @@ local function fillRects(z, maxRects)
     end
 end
 
--- Road boxes must cover the whole zone: nodes are 10-30 m apart, so the cell sampling in fillRects
--- (which trims anything whose cell centre falls outside) misses them on angled zones.
-local function roadRects(z, n)
-    local pts = z.points
-    local miny, maxy = math.huge, -math.huge
-    for _, p in ipairs(pts) do miny, maxy = math.min(miny, p.y), math.max(maxy, p.y) end
-    local out, step = {}, (maxy - miny) / n
-    for s = 0, n - 1 do
-        local ya, yb = miny + step * s, miny + step * (s + 1)
-        local x1, x2 = math.huge, -math.huge
-        local j = #pts
-        for i = 1, #pts do
-            local a, b = pts[j], pts[i]
-            if a.y >= ya and a.y <= yb then x1, x2 = math.min(x1, a.x), math.max(x2, a.x) end
-            for _, y in ipairs({ ya, yb }) do
-                if (a.y - y) * (b.y - y) < 0 then
-                    local x = a.x + (y - a.y) * (b.x - a.x) / (b.y - a.y)
-                    x1, x2 = math.min(x1, x), math.max(x2, x)
-                end
-            end
-            j = i
-        end
-        if x1 <= x2 then out[#out + 1] = { x1, ya, x2, yb } end
-    end
-    return out
-end
-
 local function drawZone(z, r, g, b)
     local pts, n = z.points, #z.points
     local top = z.z + z.height
@@ -151,7 +124,7 @@ local function applyZone(z, m)
     local wantRoad = z.blockVehicles and Config.RoadNodes
 
     m.rects = m.rects or (wantPed and fillRects(z, Config.MaxRects)) or {}
-    m.roadRects = m.roadRects or (wantRoad and roadRects(z, math.max(1, Config.MaxRoadRects))) or {}
+    m.roadRects = m.roadRects or (wantRoad and fillRects(z, Config.MaxRoadRects)) or {}
 
     local pedCost, roadCost = #m.rects, #m.roadRects
     if usedPed + pedCost > Config.MaxActivePedRects or usedRoad + roadCost > Config.MaxActiveRoadRects then
@@ -192,8 +165,6 @@ local function applyZone(z, m)
 
     for _, r in ipairs(m.roadRects) do
         SetRoadsInArea(r[1], r[2], rz1, r[3], r[4], z2, false, false)
-        -- cars already routed through keep going, so flush the ones sitting in there now
-        RemoveVehiclesFromGeneratorsInArea(r[1], r[2], rz1, r[3], r[4], z2)
     end
 
     usedPed = usedPed + pedCost
