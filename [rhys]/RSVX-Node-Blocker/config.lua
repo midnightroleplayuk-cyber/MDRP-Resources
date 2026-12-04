@@ -41,5 +41,7 @@ Config.MaxVehicleZoneSize = 300.0 -- metres across, vehicle-blocking zones only
 -- Road nodes sit at road level, which can be a little under your lowest pin, and a box that starts exactly
 -- at the pin height misses them. The road box is extended this far down (metres). Keep it under any road below.
 Config.RoadZPad = 3.0
+-- ms between re-applying road blocks on live zones (path nodes that stream in later come back on otherwise)
+Config.RoadReapplyInterval = 30000
 
 Config.MaxZones = 100
