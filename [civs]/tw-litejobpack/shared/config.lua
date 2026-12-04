@@ -147,7 +147,7 @@ Config.TargetSystem              = {
         -- ── scale / processing ───────────────────────────────────────────────
         placeOnScale     = "target",   -- put what you are carrying on the scale
         finishProcessing = "target",   -- tell the scale NPC to process what is on it
-        finishJob        = "target",   -- cleaner / powerwash / windowscleaner / fishing finish point
+        finishJob        = "drawtext",   -- cleaner / powerwash / windowscleaner / fishing finish point
 
         -- ── the work itself ──────────────────────────────────────────────────
         pickup           = "target",   -- pick an item up off the ground (ore, log, scrap, carcass, loot, trash bag)
