@@ -101,9 +101,12 @@ Integrations.KeyProviders = {
     -- Renewed ------------------------------------------------- VERIFIED
     {
     name = 'Renewed-Vehiclekeys',
-    server = function(src, _, plate)
-        if exports['Renewed-Vehiclekeys']:hasKey(src, plate) then return end
-        exports['Renewed-Vehiclekeys']:addKey(src, plate)
+    client = function(_, plate)
+        if exports['Renewed-Vehiclekeys']:hasKey(plate) then return end
+        exports['Renewed-Vehiclekeys']:addKey(plate)
+    end,
+    removeClient = function(_, plate)
+        exports['Renewed-Vehiclekeys']:removeKey(plate)
     end,
     removeServer = function(src, _, plate)
         for _ = 1, 10 do
