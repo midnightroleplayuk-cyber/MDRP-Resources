@@ -75,12 +75,28 @@ local doorPoints = {
     { key = 'FrontDoorFour',  pos = vector3(-1210.31, -1309.92, 4.06) },
     { key = 'FrontDoorThree', pos = vector3(-1207.78, -1315.49, 4.08) },
 }
+-- the locked script's own inside buttons: let those handle E so it never fires twice
+local originalPanels = {
+    vector3(-1191.38, -1305.31, 4.2), vector3(-1193.835, -1299.97, 4.2),
+    vector3(-1206.65, -1316.98, 4.2), vector3(-1209.08, -1311.63, 4.2),
+    vector3(-1195.74, -1318.57, 5.2),
+}
 local zoneRadius = 3.5
+local cooldown = 10000
+local lastOpen = {}
+
+local function nearOriginalPanel(pos)
+    for _, p in ipairs(originalPanels) do
+        if #(pos.xy - p.xy) < 2.6 then return true end
+    end
+    return false
+end
 
 CreateThread(function()
     while true do
         local wait = 500
         local ped = GetEntityCoords(PlayerPedId())
+        local blocked = nearOriginalPanel(ped)
         for _, door in ipairs(doorPoints) do
             local p = door.pos
             local dist = #(ped.xy - p.xy)
@@ -88,13 +104,14 @@ CreateThread(function()
             if Config.Debug and dist < 20.0 then
                 DrawMarker(1, p.x, p.y, p.z - 1.0, 0, 0, 0, 0, 0, 0, zoneRadius * 2, zoneRadius * 2, 0.5, 255, 120, 0, 120, false, false, 2)
             end
-            if dist < zoneRadius then
+            if dist < zoneRadius and not blocked then
                 ShowHelpText("Press ~INPUT_CONTEXT~ to open the doors.")
                 DisableControlAction(0, 86, true)
-				if IsControlJustReleased(0, 51) or IsDisabledControlJustReleased(0, 86) then
+                if IsControlJustReleased(0, 51) or IsDisabledControlJustReleased(0, 86) then
+                    local now = GetGameTimer()
                     local job = exports.qbx_core:GetPlayerData().job
-                    print('door press', door.key, job and job.name)
-                    if job and job.name == 'fire' then
+                    if job and job.name == 'fire' and now - (lastOpen[door.key] or 0) > cooldown then
+                        lastOpen[door.key] = now
                         TriggerServerEvent('VespucciFireStation:opendoors', door.key)
                     end
                 end
