@@ -423,6 +423,14 @@ Config.GiveVehicleKey            = function(plate, model, vehicle)
     -- Entity-based key systems read keys off the vehicle entity, not a plate.
     local hasVeh = vehicle and vehicle ~= 0 and DoesEntityExist(vehicle)
 
+    if GetResourceState("Renewed-Vehiclekeys") == "started" then
+        if hasVeh then plate = GetVehicleNumberPlateText(vehicle) end
+        if type(plate) == "string" then
+            exports['Renewed-Vehiclekeys']:addKey((plate:gsub('%s', ''):upper()))
+        end
+        return
+    end
+
     -- Entity-based systems first (they don't care about the plate). Handle them
     -- before the blank-plate guard so they still work when only a netId is known.
     if GetResourceState("qbx_vehiclekeys") == "started" then
@@ -490,6 +498,14 @@ Config.RemoveVehiclekey          = function(plate, model, vehicle)
     if not Config.Removekeys then return end
 
     local hasVeh = vehicle and vehicle ~= 0 and DoesEntityExist(vehicle)
+
+    if GetResourceState("Renewed-Vehiclekeys") == "started" then
+        if hasVeh then plate = GetVehicleNumberPlateText(vehicle) end
+        if type(plate) == "string" then
+            exports['Renewed-Vehiclekeys']:removeKey((plate:gsub('%s', ''):upper()))
+        end
+        return
+    end
 
     -- Entity-based systems first — they key off the vehicle, not a plate, and the
     -- blank-plate guard below must not block them.
