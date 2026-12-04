@@ -91,7 +91,7 @@ CreateThread(function()
                     ShowHelpText("Press ~INPUT_CONTEXT~ to open the doors.")
                     if IsControlJustReleased(0, 51) then
                         local job = exports.qbx_core:GetPlayerData().job
-                        if job and job.name == 'firefighter' then
+                        if job and job.name == 'fire' then
                             TriggerServerEvent('VespucciFireStation:opendoors', door.key)
                         end
                     end
