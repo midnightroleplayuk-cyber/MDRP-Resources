@@ -111,15 +111,11 @@
         "extra9": {
             "colour": "red",
             "enabled": true,
-            "allowEnvLight": true,
+            "allowEnvLight": false,
             "directions": [
-                "backRight"
+                "backLeft"
             ],
-            "offset": {
-                "offSetX": "-0.40",
-                "offSetY": "-0.80",
-                "offSetZ": "0.40"
-            }
+            "offset": {}
         },
         "extra10": {
             "colour": "blue",
@@ -144,7 +140,7 @@
         }
     },
     "lightSetup": {
-        "lightPattern": "btp",
+        "lightPattern": "leds",
         "seconaryWithPrimary": false,
         "warningWithPrimary": false
     },
@@ -152,21 +148,21 @@
         "enabled": true,
         "bullHorn": {
             "enabled": true,
-            "soundFile": "SIRENS_AIRHORN",
-            "soundPack": 0
+            "soundFile": "SIREN_DELTA",
+            "soundPack": "SIRENPACK_ONE_SOUNDSET"
         },
         "sounds": [
             {
-                "soundFile": "RESIDENT_VEHICLES_SIREN_WAIL_01",
-                "soundPack": 0
+                "soundFile": "SIREN_ALPHA",
+                "soundPack": "SIRENPACK_ONE_SOUNDSET"
             },
             {
-                "soundFile": "VEHICLES_HORNS_SIREN_2",
-                "soundPack": 0
+                "soundFile": "SIREN_BRAVO",
+                "soundPack": "SIRENPACK_ONE_SOUNDSET"
             },
             {
-                "soundFile": "VEHICLES_HORNS_SIREN_1",
-                "soundPack": 0
+                "soundFile": "SIREN_CHARLIE",
+                "soundPack": "SIRENPACK_ONE_SOUNDSET"
             }
         ]
     },
@@ -174,8 +170,8 @@
         "enabled": false,
         "sounds": [
             {
-                "soundFile": "VEHICLES_HORNS_SIREN_1",
-                "soundPack": 0
+                "soundFile": "SIREN_ALPHA",
+                "soundPack": "SIRENPACK_ONE_SOUNDSET"
             }
         ]
     },
@@ -196,9 +192,9 @@
             "extra": "1"
         },
         "alleyLight": {
-            "enabled": true,
-            "leftExtra": "1",
-            "rightExtra": "2"
+            "enabled": false,
+            "leftExtra": "",
+            "rightExtra": ""
         },
         "seatsCanControl": [
             "-1",
