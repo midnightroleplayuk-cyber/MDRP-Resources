@@ -381,6 +381,14 @@ RegisterCommand(Config.StatusCommand, function()
     for _ in pairs(applied) do n = n + 1 end
     TriggerEvent('npcblocker:notify', ('~b~%d/%d zones live, ped areas %d/%d, road areas %d/%d'):format(
         n, #zones, usedPed, Config.MaxActivePedRects, usedRoad, Config.MaxActiveRoadRects))
+    -- nodeType 1 includes switched-off nodes, so this shows whether the engine actually took the switch
+    local p = GetEntityCoords(PlayerPedId())
+    local node = GetNthClosestVehicleNodeId(p.x, p.y, p.z, 1, 1, 300.0, 300.0)
+    if node and node > 0 then
+        local np = GetVehicleNodePosition(node)
+        TriggerEvent('npcblocker:notify', ('~b~nearest road node %.0fm away: %s'):format(
+            #(np - p), GetVehicleNodeIsSwitchedOff(node) and '~r~OFF' or '~g~ON'))
+    end
 end, false)
 
 RegisterNetEvent('npcblocker:openUI', function(list)
