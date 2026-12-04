@@ -14,6 +14,7 @@ local aceCache = {}
 local state = {}
 local joinedAt = {}
 local graceUntil = {}
+local permits = {}
 local listeners = {}
 
 local REPORT_EVERY = 5 * 60 * 1000
@@ -175,6 +176,29 @@ function HelmAntiCheatGrace(src, ms)
 end
 exports('Grace', HelmAntiCheatGrace)
 
+local PERMITS = {}
+for _, kind in ipairs({
+    'teleport', 'godmode', 'invisible', 'noclip', 'speed', 'superjump', 'spectate', 'freecam', 'vision', 'weapon_damage',
+    'infinite_ammo', 'vehicle_mods', 'health',
+}) do PERMITS[kind] = true end
+
+-- A script saying "that was me" (hook.lua). Each one covers 15 seconds, or 5 once the script says it has stopped.
+function HelmAC.permit(src, kind, on)
+    src = tonumber(src)
+    if not src or not PERMITS[kind] or not GetPlayerName(src) then return false end
+    permits[src] = permits[src] or {}
+    permits[src][kind] = GetGameTimer() + (on == false and 5000 or 15000)
+    if kind == 'teleport' and HelmAC.forgiveJump then HelmAC.forgiveJump(src) end
+    return true
+end
+
+function HelmAC.permitted(src, kind)
+    local p = permits[src]
+    return p ~= nil and (p[kind] or 0) > GetGameTimer()
+end
+
+AddEventHandler('helm:ac:permitLocal', function(src, kind, on) HelmAC.permit(src, kind, on) end)
+
 function HelmAC.settled(src)
     local now = GetGameTimer()
     local grace = ((cfg and tonumber(cfg.joinGraceSeconds)) or 60) * 1000
@@ -323,7 +347,7 @@ function HelmAC.flag(src, module, message, data, severity)
     src = tonumber(src)
     if not src or src <= 0 or not GetPlayerName(src) then return false end
     local action = HelmAC.action(module)
-    if action == 'off' or HelmAC.bypass(src, module) then return false end
+    if action == 'off' or HelmAC.bypass(src, module) or HelmAC.permitted(src, module) then return false end
     local s = st(src)
     if s.removing then return true end
     local now = GetGameTimer()
@@ -467,6 +491,7 @@ AddEventHandler('playerJoining', function() joinedAt[source] = GetGameTimer() en
 AddEventHandler('playerDropped', function()
     local src = source
     state[src], tempWl[src], txAdmins[src], aceCache[src], joinedAt[src], graceUntil[src] = nil, nil, nil, nil, nil, nil
+    permits[src] = nil
 end)
 
 CreateThread(function()

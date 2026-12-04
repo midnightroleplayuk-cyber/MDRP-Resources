@@ -4,7 +4,7 @@ lua54 'yes'
 
 name 'helm'
 description 'Helm panel connector for QBox, QBCore, ESX and standalone servers'
-version '0.8.1'
+version '1.0'
 
 shared_script 'config.lua'
 
@@ -32,6 +32,7 @@ client_scripts {
 ui_page 'html/index.html'
 
 files {
+    'hook.lua',
     'html/index.html',
     'html/helm-wordmark.png',
     'html/helm-logo.png',
@@ -41,6 +42,7 @@ escrow_ignore {
     'config.lua',
     'server_config.lua',
     'bridge.lua',
+    'hook.lua',
     'html/index.html',
 }
 
