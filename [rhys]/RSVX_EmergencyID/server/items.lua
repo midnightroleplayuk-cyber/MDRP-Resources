@@ -55,8 +55,13 @@ function Items.issue(src, deptKey, issuedBy, collar)
     end
 
     local item = Config.Departments[deptKey].item
-    if not ox:CanCarryItem(src, item, 1) then return false, 'Inventory is full.' end
-    ox:AddItem(src, item, 1, cardMeta(src, deptKey, record))
+    if not ox:Items(item) then
+        return false, ("Item '%s' is not registered in ox_inventory. Add it to data/items.lua and restart ox_inventory."):format(item)
+    end
+    local added, reason = ox:AddItem(src, item, 1, cardMeta(src, deptKey, record))
+    if not added then
+        return false, reason == 'inventory_full' and 'Inventory is full.' or ('Could not add the card (%s).'):format(tostring(reason))
+    end
     return true, 'Issued ' .. record.card_number .. '.'
 end
 
