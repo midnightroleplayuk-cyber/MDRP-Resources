@@ -3,7 +3,7 @@ const notice = document.getElementById('notice');
 const hint = document.getElementById('hint');
 const hintBar = hint.querySelector('.hint-bar i');
 
-const OUT_MS = { booklet: 1350, medical: 600, fire: 500 };
+const OUT_MS = { booklet: 650, medical: 600, fire: 500 };
 let current = null;
 let noticeTimer = null;
 
@@ -64,7 +64,6 @@ function show(msg) {
 
     requestAnimationFrame(() => requestAnimationFrame(() => {
         el.classList.add('in');
-        if (card.style === 'booklet') current.openTimer = setTimeout(() => el.classList.add('open'), 450);
     }));
 
     if (msg.self) {
@@ -89,7 +88,6 @@ function hide() {
     notice.classList.remove('show');
     if (!current) return;
     const c = current;
-    clearTimeout(c.openTimer);
     c.card.classList.add('out');
     c.outTimer = setTimeout(() => {
         c.el.remove();

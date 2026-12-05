@@ -3,6 +3,7 @@ Items = {}
 local ox = exports.ox_inventory
 
 local function notify(src, msg, kind)
+    if src == 0 then return print(('[RSVX_EmergencyID] %s'):format(msg)) end
     TriggerClientEvent('ox_lib:notify', src, { title = 'Identification', description = msg, type = kind or 'error' })
 end
 Items.notify = notify

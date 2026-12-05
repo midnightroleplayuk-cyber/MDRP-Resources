@@ -17,6 +17,7 @@ function Anim.resolveProp(cfg)
     if not cfg then return nil end
     if IsModelInCdimage(cfg.model) then return cfg end
     local fb = cfg.fallback
+    Utils.debug(('prop %s is not streamed, using fallback %s'):format(cfg.model, fb and fb.model or 'none'))
     if fb and IsModelInCdimage(fb.model) then return { model = fb.model, bone = fb.bone or cfg.bone, pos = fb.pos, rot = fb.rot } end
 end
 
