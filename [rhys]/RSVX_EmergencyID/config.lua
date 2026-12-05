@@ -76,8 +76,8 @@ Config.Departments = {
             prop = {
                 model = 'rsvx_warrant_wallet',
                 bone = 28422,
-                pos = vec3(0.07, 0.03, -0.04),
-                rot = vec3(-100.0, 0.0, 170.0),
+                pos = vec3(0.046, 0.016, -0.048),
+                rot = vec3(-71.0, 373.0, 293.0),
                 fallback = { model = 'prop_fib_badge', pos = vec3(0.065, 0.029, -0.035), rot = vec3(80.0, -1.9, 75.0) },
             },
         },
@@ -112,8 +112,8 @@ Config.Departments = {
             prop = {
                 model = 'rsvx_mhs_card',
                 bone = 28422,
-                pos = vec3(0.08, 0.03, -0.035),
-                rot = vec3(-100.0, 0.0, 170.0),
+                pos = vec3(0.050, 0.012, -0.045),
+                rot = vec3(-100.0, -19.0, 295.0),
                 fallback = { model = 'p_ld_id_card_01', pos = vec3(0.07, 0.025, -0.02), rot = vec3(-90.0, 0.0, 90.0) },
             },
         },
@@ -149,8 +149,8 @@ Config.Departments = {
             prop = {
                 model = 'rsvx_mfr_card',
                 bone = 28422,
-                pos = vec3(0.08, 0.03, -0.035),
-                rot = vec3(-100.0, 0.0, 170.0),
+                pos = vec3(0.060, 0.026, -0.047),
+                rot = vec3(-129.0, -27.0, -104.0)
                 fallback = { model = 'p_ld_id_card_01', pos = vec3(0.07, 0.025, -0.02), rot = vec3(-90.0, 0.0, 90.0) },
             },
         },
