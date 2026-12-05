@@ -1,6 +1,6 @@
 Config = {}
 
-Config.Debug = true
+Config.Debug = false
 
 Config.Presentation = {
     distance = 5.0,
@@ -78,8 +78,8 @@ Config.Departments = {
             prop = {
                 model = 'rsvx_warrant_wallet',
                 bone = 28422,
-                pos = vec3(0.07, 0.03, -0.04),
-                rot = vec3(-100.0, 0.0, 170.0),
+                pos = vec3(0.166, 0.070, -0.032),
+                rot = vec3(-14.0, -82.0, 97.0),
                 fallback = { model = 'prop_fib_badge', pos = vec3(0.065, 0.029, -0.035), rot = vec3(80.0, -1.9, 75.0) },
             },
         },
@@ -116,7 +116,7 @@ Config.Departments = {
             prop = {
                 model = 'rsvx_mhs_card',
                 bone = 28422,
-                pos = vec3(0.08, 0.03, -0.035),
+                pos = vec3(0.122, 0.076, -0.037),
                 rot = vec3(-100.0, 0.0, 170.0),
                 fallback = { model = 'p_ld_id_card_01', pos = vec3(0.07, 0.025, -0.02), rot = vec3(-90.0, 0.0, 90.0) },
             },
@@ -155,8 +155,8 @@ Config.Departments = {
             prop = {
                 model = 'rsvx_mfr_card',
                 bone = 28422,
-                pos = vec3(0.08, 0.03, -0.035),
-                rot = vec3(-100.0, 0.0, 170.0),
+                pos = vec3(0.154, 0.034, -0.051),
+                rot = vec3(-103.0, 17.0, 138.0),
                 fallback = { model = 'p_ld_id_card_01', pos = vec3(0.07, 0.025, -0.02), rot = vec3(-90.0, 0.0, 90.0) },
             },
         },
