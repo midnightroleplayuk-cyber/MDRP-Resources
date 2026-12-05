@@ -72,7 +72,7 @@ Config.Departments = {
         },
         stations = {},
         animation = {
-            hold = { dict = 'cellphone@', clip = 'cellphone_text_read_base', flag = 49 },
+            hold = { dict = 'paper_1_rcm_alt1-9', clip = 'player_one_dual-9', flag = 49, freezeAt = 0.4 },
             prop = {
                 model = 'rsvx_warrant_wallet',
                 bone = 28422,
@@ -108,7 +108,7 @@ Config.Departments = {
         },
         stations = {},
         animation = {
-            hold = { dict = 'cellphone@', clip = 'cellphone_text_read_base', flag = 49 },
+            hold = { dict = 'paper_1_rcm_alt1-9', clip = 'player_one_dual-9', flag = 49, freezeAt = 0.4 },
             prop = {
                 model = 'rsvx_mhs_card',
                 bone = 28422,
@@ -145,7 +145,7 @@ Config.Departments = {
         -- grade level -> default station; overridden per player with /setidinfo id mfr station <text>
         stations = {},
         animation = {
-            hold = { dict = 'cellphone@', clip = 'cellphone_text_read_base', flag = 49 },
+            hold = { dict = 'paper_1_rcm_alt1-9', clip = 'player_one_dual-9', flag = 49, freezeAt = 0.4 },
             prop = {
                 model = 'rsvx_mfr_card',
                 bone = 28422,

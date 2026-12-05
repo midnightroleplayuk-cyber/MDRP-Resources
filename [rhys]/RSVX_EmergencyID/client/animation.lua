@@ -52,6 +52,21 @@ function Anim.start(deptKey)
     if cfg.retrieve and cfg.retrieve.duration then Wait(math.floor(cfg.retrieve.duration * 0.4)) end
     if Anim.token ~= token then return end
     play(cfg.hold, cfg.hold and cfg.hold.flag or 49)
+    Anim.freeze(cfg.hold, function() return Anim.token == token end)
+end
+
+function Anim.freeze(hold, alive)
+    if not hold or not hold.freezeAt then return end
+    CreateThread(function()
+        while alive() do
+            local ped = cache.ped
+            if IsEntityPlayingAnim(ped, hold.dict, hold.clip, 3) and GetEntityAnimCurrentTime(ped, hold.dict, hold.clip) >= hold.freezeAt then
+                SetEntityAnimCurrentTime(ped, hold.dict, hold.clip, hold.freezeAt)
+                SetEntityAnimSpeed(ped, hold.dict, hold.clip, 0.0)
+            end
+            Wait(0)
+        end
+    end)
 end
 
 function Anim.stop()
