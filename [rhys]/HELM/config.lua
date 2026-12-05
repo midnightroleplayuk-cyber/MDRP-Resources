@@ -50,6 +50,7 @@ Config.Queue = {
     -- The screen players see while waiting (styled by Config.ConnectCards). false = FiveM's plain text line.
     Card = {
         Message = 'Subscribers skip ahead of the queue.', -- status shown to players with no priority
+        Seconds = 5, -- players let straight in still see the card (with the Links buttons) this long; also applies with Enabled = false
     },
 }
 
@@ -69,22 +70,8 @@ Config.ConnectCards = {
 -- Only turn this on if txAdmin (or your host) starts the server again automatically after it stops.
 Config.ScheduledRestarts = false
 
--- Anti-cheat. What each detection does (alert staff, warn, kick, ban), the limits, the blocked lists, security rules
--- and the whitelist are all set on the panel's Anti-cheat page and reach this server within a heartbeat. With a fresh
--- install every detection only alerts staff; nobody is punished until you choose that on the panel.
--- Whitelist from server.cfg:  add_ace group.admin helm.bypass allow   (or helm.bypass.<detection> for just one)
-Config.AntiCheat = {
-    Enabled = true,        -- false switches the whole anti-cheat off on this server, whatever the panel says
-    -- Any of these set to false keeps that one detection off on this server (kept from earlier versions):
-    GodMode = true,
-    Health = true,
-    Invisible = true,
-    Weapons = true,
-    Teleport = true,
-    EntitySpam = true,
-    -- Blocked on this server on top of the panel's blocked weapon list.
-    BlacklistedWeapons = {},
-}
+-- Anti-cheat is set up on the panel's Anti-cheat page. To exempt staff from it, add to server.cfg:
+--   add_ace group.admin helm.bypass allow   (or helm.bypass.<detection> for just one)
 
 -- Currency sign used in the messages players see and in the activity log.
 Config.Currency = '£'
@@ -96,7 +83,7 @@ Config.ReportCommand = 'report'
 -- Refuse players connecting from the same device as a banned player (hardware tokens). Off by default: shared
 -- or family PCs can match, so staff are notified instead and can decide. Shared accounts (Discord, Steam, ...)
 -- are always refused.
-Config.BlockBanEvasion = true
+Config.BlockBanEvasion = false
 
 -- Banned or non-allowlisted players see a card (styled by Config.ConnectCards) with the details while connecting.
 -- Set to false for FiveM's plain text message only.

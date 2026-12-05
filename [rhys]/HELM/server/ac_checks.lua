@@ -314,8 +314,8 @@ local function check(src)
             local dist = math.sqrt((c.x - prev.x) ^ 2 + (c.y - prev.y) ^ 2)
             local speed = dist / math.max(0.5, (now - prev.at) / 1000)
             local inVehicle = GetVehiclePedIsIn(ped, false) ~= 0
-            local limit = inVehicle and AC.opt('teleport', 'maxVehicle', tonumber(Config.AntiCheat and Config.AntiCheat.MaxVehicleSpeed) or 250)
-                or AC.opt('teleport', 'maxFoot', tonumber(Config.AntiCheat and Config.AntiCheat.MaxFootSpeed) or 60)
+            local limit = inVehicle and AC.opt('teleport', 'maxVehicle', 250)
+                or AC.opt('teleport', 'maxFoot', 60)
             if speed > limit and not AC.permitted(src, 'teleport') then
                 local list = jumps[src] or {}
                 list[#list + 1] = now

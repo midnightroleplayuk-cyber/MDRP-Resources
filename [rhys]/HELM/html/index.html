@@ -63,6 +63,7 @@
   textarea.input { height: 76px; padding: 6px 8px; resize: none; line-height: 1.35; }
   .input:focus { border-color: var(--brand); }
   .input::placeholder { color: var(--muted); }
+  select.input option, select.input optgroup { background: var(--bg); color: var(--text); }
   .search { margin: 0 14px 8px; width: calc(100% - 28px); }
 
   .list { flex: 1; overflow-y: auto; min-height: 0; border-top: 1px solid var(--edge); }
@@ -304,6 +305,7 @@
             <button class="btn" data-t="esp" data-cap="esp" data-toggle="Player ESP">Player ESP: off</button>
             <button class="btn" data-t="coords">Copy coordinates</button>
           </div>
+          <div class="with-btn" style="margin-top: 8px"><select class="input" id="tp-place" aria-label="Teleport location" style="height: 30px"></select><button class="btn" id="tp-go" data-capbtn="goto">Teleport</button></div>
           <p class="note" style="margin: 10px 0 0">Noclip can be bound to a key under Settings, Key Bindings, FiveM. Hold the middle mouse button on a vehicle, ped or prop to inspect it.</p>
         </div>
         <div class="group">
@@ -541,6 +543,27 @@
       post('selfTool', { tool: b.dataset.t });
     };
   });
+  $('tp-go').onclick = () => {
+    const id = $('tp-place').value;
+    if (!id) { setStatus('Pick a location first.'); return; }
+    post('teleportTo', { id });
+  };
+  function fillPlaces(list) {
+    const sel = $('tp-place');
+    sel.textContent = '';
+    const first = document.createElement('option');
+    first.value = '';
+    first.textContent = list.length ? 'Teleport to a location' : 'No locations set on the panel';
+    sel.appendChild(first);
+    const groups = {};
+    list.forEach((t) => {
+      if (!groups[t.area]) { groups[t.area] = document.createElement('optgroup'); groups[t.area].label = t.area; sel.appendChild(groups[t.area]); }
+      const o = document.createElement('option');
+      o.value = t.id;
+      o.textContent = t.label;
+      groups[t.area].appendChild(o);
+    });
+  }
   $('spawn').onclick = () => {
     const model = $('spawn-model').value.trim().toLowerCase();
     if (!/^[a-z0-9_]+$/.test(model)) { setStatus('Enter a vehicle spawn name, for example sultan.'); return; }
@@ -1078,6 +1101,7 @@
       $('reason').value = ''; $('hours').value = ''; $('search').value = ''; $('bucket').value = '';
       $('dims').textContent = `${state.players.length} online`;
       setAlerts(m.data.alerts !== false);
+      fillPlaces(Array.isArray(m.data.teleports) ? m.data.teleports : []);
       setStatus('');
       const toolsOn = m.data.toolsOn || {};
       document.querySelectorAll('button[data-toggle]').forEach((b) => {

@@ -419,10 +419,12 @@ CreateThread(function()
             players = live,
             framework = Bridge.Detected().framework,
             enforceAllowlist = Config.EnforceAllowlist == true,
+            uptime = math.floor(GetGameTimer() / 1000),
         })
         if hb.status == 200 and hb.data then
             launchLock = launchLockFrom(hb.data.launchLock)
             if hb.data.ac ~= nil and HelmAcVersion then HelmAcVersion(hb.data.ac) end
+            if type(hb.data.teleports) == 'table' then HelmTeleports = hb.data.teleports end
         end
         Wait(Config.HeartbeatSeconds * 1000)
     end
