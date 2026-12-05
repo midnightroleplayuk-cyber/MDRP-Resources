@@ -38,6 +38,15 @@ local function applyLimit()
     SetEntityMaxSpeed(veh, limit * KMH)
 end
 
+local function fillTank(veh)
+    if GetResourceState('lc_fuel') == 'started' then
+        exports['lc_fuel']:SetFuel(veh, 100.0)
+    elseif Config.Karts.fuelStateBag then
+        Entity(veh).state:set(Config.Karts.fuelStateBag, 100.0, true)
+    end
+    SetVehicleFuelLevel(veh, 100.0)
+end
+
 local function hold(on)
     me.held = on
     if me.kart and DoesEntityExist(me.kart) then FreezeEntityPosition(me.kart, on) end
@@ -66,12 +75,19 @@ RegisterKeyMapping('kartreset', 'Karting: reset to track', 'keyboard', Config.Re
 local function driveLoop()
     local prev, prevT
     local gates = Track.gates
+    local nextFuel = 0
 
     while me.active do
         local veh = me.kart
         if not DoesEntityExist(veh) then break end
 
         DisableControlAction(0, 75, true) -- no climbing out mid-session
+
+        -- fuel is frozen: keep topping up so the fuel script never drains a kart
+        if GetGameTimer() >= nextFuel then
+            nextFuel = GetGameTimer() + 1000
+            fillTank(veh)
+        end
 
         if me.ghost then
             for i = 1, #me.others do
@@ -146,6 +162,7 @@ RegisterNetEvent('rsvx_karting:seat', function(netId, info)
     if CloseKartingPanel then CloseKartingPanel() end
 
     local ped = PlayerPedId()
+    fillTank(veh) -- before seating, or lc_fuel gives an unfuelled kart a random level
     SetPedIntoVehicle(ped, veh, -1)
     SetVehicleEngineOn(veh, true, true, false)
     SetVehicleRadioEnabled(veh, false)
