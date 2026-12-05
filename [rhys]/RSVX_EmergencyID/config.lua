@@ -150,7 +150,7 @@ Config.Departments = {
                 model = 'rsvx_mfr_card',
                 bone = 28422,
                 pos = vec3(0.060, 0.026, -0.047),
-                rot = vec3(-129.0, -27.0, -104.0)
+                rot = vec3(-129.0, -27.0, -104.0),
                 fallback = { model = 'p_ld_id_card_01', pos = vec3(0.07, 0.025, -0.02), rot = vec3(-90.0, 0.0, 90.0) },
             },
         },
