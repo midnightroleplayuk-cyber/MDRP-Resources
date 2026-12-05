@@ -72,14 +72,12 @@ Config.Departments = {
         },
         stations = {},
         animation = {
-            retrieve = { dict = 'reaction@intimidation@1h', clip = 'intro', duration = 900 },
-            hold = { dict = 'paper_1_rcm_alt1-9', clip = 'player_one_dual-9', flag = 49 },
-            putAway = { dict = 'reaction@intimidation@1h', clip = 'outro', duration = 800 },
+            hold = { dict = 'cellphone@', clip = 'cellphone_text_read_base', flag = 49 },
             prop = {
                 model = 'rsvx_warrant_wallet',
                 bone = 28422,
-                pos = vec3(0.166, 0.070, -0.032),
-                rot = vec3(-14.0, -82.0, 97.0),
+                pos = vec3(0.07, 0.03, -0.04),
+                rot = vec3(-100.0, 0.0, 170.0),
                 fallback = { model = 'prop_fib_badge', pos = vec3(0.065, 0.029, -0.035), rot = vec3(80.0, -1.9, 75.0) },
             },
         },
@@ -110,13 +108,11 @@ Config.Departments = {
         },
         stations = {},
         animation = {
-            retrieve = { dict = 'mp_common', clip = 'givetake1_a', duration = 700 },
-            hold = { dict = 'paper_1_rcm_alt1-9', clip = 'player_one_dual-9', flag = 49 },
-            putAway = { dict = 'mp_common', clip = 'givetake1_b', duration = 700 },
+            hold = { dict = 'cellphone@', clip = 'cellphone_text_read_base', flag = 49 },
             prop = {
                 model = 'rsvx_mhs_card',
                 bone = 28422,
-                pos = vec3(0.122, 0.076, -0.037),
+                pos = vec3(0.08, 0.03, -0.035),
                 rot = vec3(-100.0, 0.0, 170.0),
                 fallback = { model = 'p_ld_id_card_01', pos = vec3(0.07, 0.025, -0.02), rot = vec3(-90.0, 0.0, 90.0) },
             },
@@ -149,14 +145,12 @@ Config.Departments = {
         -- grade level -> default station; overridden per player with /setidinfo id mfr station <text>
         stations = {},
         animation = {
-            retrieve = { dict = 'mp_common', clip = 'givetake1_a', duration = 700 },
-            hold = { dict = 'paper_1_rcm_alt1-9', clip = 'player_one_dual-9', flag = 49 },
-            putAway = { dict = 'mp_common', clip = 'givetake1_b', duration = 700 },
+            hold = { dict = 'cellphone@', clip = 'cellphone_text_read_base', flag = 49 },
             prop = {
                 model = 'rsvx_mfr_card',
                 bone = 28422,
-                pos = vec3(0.154, 0.034, -0.051),
-                rot = vec3(-103.0, 17.0, 138.0),
+                pos = vec3(0.08, 0.03, -0.035),
+                rot = vec3(-100.0, 0.0, 170.0),
                 fallback = { model = 'p_ld_id_card_01', pos = vec3(0.07, 0.025, -0.02), rot = vec3(-90.0, 0.0, 90.0) },
             },
         },
