@@ -90,7 +90,7 @@ Config.TrayStation = {
 Config.TrayStashName = 'rpxcb_kitchen'
 
 Config.FoodWarmer = {
-    id = 'CBFoodWarmer', label = "Cluckin' Bell Food Warmer",
+    id = 'CBFoodWarmer', label = "Manny's Food Warmer",
     coords = vec3(305.31, -2038.16, 19.27), radius = 1.2,
     zoneLabel = 'Keep Food Warm',
 }
@@ -101,16 +101,16 @@ Config.StockRoom = {
 }
 
 Config.Stashes = {
-    kitchen = { id='rpxcb_kitchen',     label="Cluckin' Bell Kitchen",        slots=100, weight=500000   },
-    stock   = { id='rpxcb_stock',       label="Cluckin' Bell Stock Room",     slots=200, weight=10000000 },
-    warmer  = { id='CBFoodWarmer',      label="Cluckin' Bell Food Warmer",    slots=30,  weight=500000   },
+    kitchen = { id='rpxcb_kitchen',     label="Manny's Kitchen",        slots=100, weight=500000   },
+    stock   = { id='rpxcb_stock',       label="Manny's Bell Stock Room",     slots=200, weight=10000000 },
+    warmer  = { id='CBFoodWarmer',      label="Manny's Food Warmer",    slots=30,  weight=500000   },
     tray1   = { id='CBRestCollection1', label='Collection Tray 1',            slots=10,  weight=200000   },
     tray2   = { id='CBRestCollection2', label='Collection Tray 2',            slots=10,  weight=200000   },
 }
 
 Config.TrayStashes = {
     {
-        id = 'CBRestCollection1', label = "Cluckin' Bell Collection Tray 1",
+        id = 'CBRestCollection1', label = "Manny's Collection Tray 1",
         coords = vec3(307.93, -2038.42, 19.27), radius = 1.0,
         zoneLabel = 'Collect Order — Tray 1',
     },
@@ -190,12 +190,12 @@ Config.Consumables = {
 Config.Blip = {
     coords = vec3(303.16, -2043.03, 19.27),
     sprite = 106, color = 47, scale = 0.8,
-    label = "Cluckin' Bell", display = 4, short = true,
+    label = "Manny's Chicken", display = 4, short = true,
 }
 
 Config.Notify = function(src, msg, ntype, duration)
     TriggerClientEvent('rpxcluckinjob:client:notify', src, {
-        title    = "Cluckin' Bell",
+        title    = "Manny's Chicken",
         message  = msg,
         type     = ntype   or 'info',
         duration = duration or 4000,
