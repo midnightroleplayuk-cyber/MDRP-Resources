@@ -1,9 +1,9 @@
 Config = {}
 
-Config.JobName      = 'cluckin'
+Config.JobName      = 'mannys'
 Config.MinGrade     = 0
 Config.ManagerGrade = 4
-Config.BankAccount  = 'cluckin'      -- Job/society account identifier. For 'dhs' banking, set this to the DHS-BankingSim businessId (number) instead.
+Config.BankAccount  = 'mannys'      -- Job/society account identifier. For 'dhs' banking, set this to the DHS-BankingSim businessId (number) instead.
 Config.MerchantId   = nil            -- DHS-BankingSim only: merchant record ID from GetMerchantByBusiness(Config.BankAccount). Leave nil if not using DHS-BankingSim POS.
 
 -- Only used if you're on tgiann-bank (Config.Banking = 'tgiann', must be changed)
@@ -15,7 +15,7 @@ Config.TaxRate      = 0.08
 Config.OrderStart   = 100
 
 Config.Kiosks = {
-    { coords = vec4(306.68, -2032.71, 19.22, 312.58), label = 'Order at Kiosk', prop = 'touchscreen' },
+    { coords = vec4(306.03, -2031.67, 19.22, 135.49), label = 'Order at Kiosk', prop = 'touchscreen' },
 }
 
 Config.DutyLocation = {
