@@ -74,8 +74,6 @@ local ForkliftJob = {
         itemList = {
             { item = "blueprint_kitchen_knife", count = 1, chance = 5 },
             { item = "blueprint_sledgehammer", count = 1, chance = 5 },
-            { item = "blueprint_kitchen_knife",     count = 1, chance = 5 },
-            { item = "blueprint_sledgehammer", count = 1, chance = 5 },
             { item = "blueprint_spiked_knuckles", count = 1, chance = 5 },
             { item = "blueprint_spikey_bat", count = 1, chance = 30 },
             { item = "blueprint_tactical_hatchet",     count = 1, chance = 5 },
