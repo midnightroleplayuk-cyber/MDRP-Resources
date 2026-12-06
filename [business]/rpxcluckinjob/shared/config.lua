@@ -15,7 +15,7 @@ Config.TaxRate      = 0.08
 Config.OrderStart   = 100
 
 Config.Kiosks = {
-    { coords = vec4(306.03, -2031.67, 19.22, 135.49), label = 'Order at Kiosk', prop = 'touchscreen' },
+    { coords = vec4(308.96, -2038.05, 19.27, 227.27), label = 'Order at Kiosk', prop = 'touchscreen' },
 }
 
 Config.DutyLocation = {
