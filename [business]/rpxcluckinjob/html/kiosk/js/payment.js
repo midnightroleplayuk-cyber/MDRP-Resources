@@ -53,7 +53,7 @@ async function confirmPayment() {
                 btn.textContent = `Pay ${Cart.fmt(Cart.tot())} with ${selectedMethod === 'cash' ? 'Cash' : 'Bank'}`;
             }
             const msg = (res && res.reason) || 'Failed to place order';
-            window.parent.postMessage({ action:'notify', title:"Cluckin' Bell", message:msg, type:'error', duration:5000 }, '*');
+            window.parent.postMessage({ action:'notify', title:"Manny's Chicken", message:msg, type:'error', duration:5000 }, '*');
         }
         // If ok:true + pending:true → wait for 'orderPlaced' NUI message (handled in app.js)
         // If ok:false → payment was rejected immediately
@@ -64,7 +64,7 @@ async function confirmPayment() {
                 btn.textContent = `Pay ${Cart.fmt(Cart.tot())} with ${selectedMethod === 'cash' ? 'Cash' : 'Bank'}`;
             }
             const msg = (res && res.reason) || 'Payment failed';
-            window.parent.postMessage({ action:'notify', title:"Cluckin' Bell", message:msg, type:'error', duration:5000 }, '*');
+            window.parent.postMessage({ action:'notify', title:"Manny's Chicken", message:msg, type:'error', duration:5000 }, '*');
         }
         // else: pending = true, waiting for orderPlaced NUI message
 
