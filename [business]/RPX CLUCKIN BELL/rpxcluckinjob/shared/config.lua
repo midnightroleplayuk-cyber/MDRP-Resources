@@ -15,89 +15,88 @@ Config.TaxRate      = 0.08
 Config.OrderStart   = 100
 
 Config.Kiosks = {
-    { coords = vec4(266.87, -1009.54, 28.4, 243.01), label = 'Order at Kiosk', prop = 'touchscreen' },
-    { coords = vec4(263.55, -1018.7, 28.4, 254.08), label = 'Order at Kiosk', prop = 'touchscreen' },
+    { coords = vec4(306.68, -2032.71, 19.22, 312.58), label = 'Order at Kiosk', prop = 'touchscreen' },
 }
 
 Config.DutyLocation = {
-    coords = vector3(269.56, -1010.86, 29.70), heading = 218.26,
+    coords = vec3(303.31, -2036.34, 19.27), heading = 218.26,
     label = 'Clock In / Out', radius = 1.5,
 }
 
 Config.KDSLocation = {
-    coords = vector3(266.70, -1013.45, 29.58), heading = 340.0,
+    coords = vec3(305.52, -2040.37, 19.27), heading = 340.0,
     label = 'Kitchen Display System', radius = 1.5,
 }
 
 Config.Collection = {
-    coords = vector3(266.90, -1012.85, 29.49), heading = 163.0,
+    coords = vec3(304.06, -2036.92, 19.27), heading = 163.0,
     label = 'Staff Till', radius = 1.5,
 }
 
-Config.Collection2 = {
-    coords = vector3(265.57, -1016.66, 29.46), heading = 163.0,
-    label = 'Staff Till 2', radius = 1.5,
-}
+--Config.Collection2 = {
+--    coords = vector3(265.57, -1016.66, 29.46), heading = 163.0,
+--    label = 'Staff Till 2', radius = 1.5,
+--}
 
 Config.Freezer = {
-    coords = vector3(273.43, -1025.82, 29.61), heading = 218.28,
+    coords = vec3(301.27, -2042.7, 19.27), heading = 218.28,
     label = 'Freezer', radius = 1.5,
 }
 
 Config.IngredientsFridge = {
-    coords = vector3(270.62, -1024.80, 29.52), heading = 214.76,
+    coords = vec3(300.75, -2041.43, 19.27), heading = 214.76,
     label = 'Ingredients Fridge', radius = 1.5,
 }
 
 Config.DrinkMachine = {
-    coords = vector3(274.67, -1013.41, 29.64), heading = 20.62,
+    coords = vec3(301.75, -2036.99, 19.27), heading = 20.62,
     label = 'Pour Soft Drinks & Shakes', radius = 1.0,
 }
 
 Config.CoffeeMachine = {
-    coords = vector3(270.09, -1011.75, 29.55), heading = 214.51,
+    coords = vec3(301.74, -2036.99, 19.27), heading = 214.51,
     label = 'Pour Hot Drinks', radius = 1.0,
 }
 
 Config.Sink = {
-    coords = vector3(277.87, -1018.47, 29.32), heading = 340.0,
+    coords = vec3(305.62, -2040.26, 19.27), heading = 340.0,
     label = 'Wash Hands', radius = 1.0,
 }
 
 Config.PrepStation = {
-    coords = vector3(275.29, -1016.46, 29.30), heading = 217.37,
+    coords = vec3(303.52, -2041.88, 19.27), heading = 217.37,
     label = 'Prep Station', radius = 1.2,
 }
 
 Config.DessertStation = {
-    coords = vector3(278.37, -1016.63, 29.43), heading = 340.0,
+    coords = vec3(303.01, -2038.54, 19.27), heading = 340.0,
     label = 'Dessert Station', radius = 1.2,
 }
 
 Config.Fryer = {
-    coords = vector3(277.13, -1021.13, 29.30), heading = 340.0,
+    coords = vec3(304.53, -2039.97, 19.27), heading = 340.0,
     label = 'Use Fryer', radius = 1.2,
 }
 
 Config.AssemblyStation = {
-    coords = vector3(273.66, -1018.12, 29.40), heading = 340.0,
+    coords = vec3(305.56, -2040.36, 19.27), heading = 340.0,
     label = 'Assemble', radius = 1.2,
 }
 
 Config.TrayStation = {
-    coords = vector3(276.24, -1022.44, 29.30), heading = 163.0,
+    coords =vec3(303.75, -2036.62, 19.27), heading = 163.0,
     label = 'Storage', radius = 1.5,
 }
 Config.TrayStashName = 'rpxcb_kitchen'
 
 Config.FoodWarmer = {
     id = 'CBFoodWarmer', label = "Cluckin' Bell Food Warmer",
-    coords = vector3(269.82, -1019.01, 29.61), radius = 1.2,
+    coords = vec3(305.31, -2038.16, 19.27), radius = 1.2,
     zoneLabel = 'Keep Food Warm',
 }
 
 Config.StockRoom = {
-    coords = vector3(278.61, -1015.36, 29.62), heading = 270.0,
+    coords = vec3(303.16, -2043.03, 19.27), heading = 270.0,
     label = 'Stock Fridge', radius = 1.5,
 }
 
@@ -112,7 +111,7 @@ Config.Stashes = {
 Config.TrayStashes = {
     {
         id = 'CBRestCollection1', label = "Cluckin' Bell Collection Tray 1",
-        coords = vector3(266.19, -1015.11, 29.47), radius = 1.0,
+        coords = vec3(307.93, -2038.42, 19.27), radius = 1.0,
         zoneLabel = 'Collect Order — Tray 1',
     },
 }
@@ -189,7 +188,7 @@ Config.Consumables = {
 }
 
 Config.Blip = {
-    coords = vector3(259.20, -1014.46, 28.40),
+    coords = vec3(303.16, -2043.03, 19.27),
     sprite = 106, color = 47, scale = 0.8,
     label = "Cluckin' Bell", display = 4, short = true,
 }
