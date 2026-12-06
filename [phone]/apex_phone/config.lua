@@ -1513,7 +1513,7 @@ Config.Shop = {
     blip = { enabled = true, sprite = 817, spriteModern = 817, modernBuild = 3570, color = 3, scale = 0.85, label = nil },
     -- One shop by default. Add more entries here (or in /phoneadmin > Shop > Locations), each with its own id.
     shops = {
-        { id = 'hawick', label = 'Midnight Mobiles', coords = vec4(85.08, -228.85, 53.63, 343.97),
+        { id = 'hawick', label = 'Midnight Mobiles', coords = vec4(85.08, -228.85, 53.63, 343.97), vec4(297.92, -2034.35, 19.27, 315.69)
           vendor = { name = 'Steve', role = 'Seller', greeting = 'Hi! We have the PearPhone, the NOVA and the foldables. Spin them around as much as you like before you buy.' },  -- EN: Seller
           ped = { snapToPavement = false } },   -- hand-picked position: the vendor stands exactly here
     },
