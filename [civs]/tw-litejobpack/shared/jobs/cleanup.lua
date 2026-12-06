@@ -66,7 +66,7 @@ local CleanupJob = {
             { item = "panties", count = 1, chance = 20 },
             { item = "goldchain",     count = 1, chance = 20 },
             { item = "binoculars", count = 1, chance = 20 },
-            { item = "diamond_ring",     count = 1, chance = 20 },
+            { item = "clothe", count = 1, chance = 50 },
             { item = "expensive_sneakers", count = 1, chance = 20 },
             { item = "kq_weed_joint_blue_dream",     count = 1, chance = 20 },
             { item = "kq_weed_joint_og_kush", count = 1, chance = 20 },

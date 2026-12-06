@@ -52,7 +52,7 @@ local CarDetailerJob = {
         dropMode = "weightedPool", -- "weightedPool" = pick one item by chance weight | "perItem" = each item rolls independently
         itemList = {
             { item = "glass",     count = 1, chance = 5 },
-            { item = "gsr_cloth", count = 1, chance = 5 },
+            { item = "clothe", count = 1, chance = 5 },
             { item = "lockpick", count = 1, chance = 5 },
         },
     },
