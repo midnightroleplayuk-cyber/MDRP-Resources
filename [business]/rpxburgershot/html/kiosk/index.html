@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<title>BurgerShot Kiosk</title>
+<link rel="stylesheet" href="css/style.css"/>
+</head>
+<body>
+
+<!-- Dark overlay — clicking outside does nothing (player must use ESC) -->
+<div id="overlay" class="hidden">
+  <!-- Portrait kiosk panel — centered on screen -->
+  <div id="kiosk-panel" class="hidden">
+
+    <!-- HOME VIEW -->
+    <div id="v-home" class="view active">
+      <div class="home-wrap" onclick="goMenu()">
+        <img id="hero-bg" class="hero-bg" src="" alt=""/>
+        <div class="hero-overlay"></div>
+        <div class="home-top">
+          <div class="logo-row">
+            <svg width="30" height="30" viewBox="0 0 34 34" fill="none">
+              <circle cx="17" cy="17" r="17" fill="#D41E25"/>
+              <ellipse cx="17" cy="11" rx="8.5" ry="5" fill="#C8870A"/>
+              <ellipse cx="17" cy="10" rx="7.5" ry="4" fill="#E8A020"/>
+              <rect x="8.5" y="14.5" width="17" height="3.5" rx="1.75" fill="#6B3410"/>
+              <rect x="8" y="17.5" width="18" height="1.8" rx="0.9" fill="#F0B030"/>
+              <rect x="8.5" y="19" width="17" height="1.8" rx="0.9" fill="#2D8B30"/>
+              <ellipse cx="17" cy="23.5" rx="8.5" ry="4" fill="#E8A020"/>
+            </svg>
+            <span class="logo-txt">BurgerShot<b>.</b></span>
+          </div>
+          <span class="home-time" id="home-clk">12:45 PM</span>
+        </div>
+        <div class="home-bottom">
+          <div class="home-tagline">Welcome — Touch to begin</div>
+          <button class="start-btn" onclick="event.stopPropagation();goMenu()">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="#fff" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 8 16 12 12 16"/><line x1="8" y1="12" x2="16" y2="12"/></svg>
+            Start My Order
+          </button>
+          <div class="home-pulse-row">Tap anywhere to start <span class="pulse-dot"></span></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- MENU VIEW -->
+    <div id="v-menu" class="view">
+      <div class="menu-layout">
+        <div class="sidebar">
+          <div class="sb-logo">
+            <svg width="34" height="34" viewBox="0 0 34 34" fill="none">
+              <circle cx="17" cy="17" r="17" fill="#D41E25"/>
+              <ellipse cx="17" cy="11" rx="8.5" ry="5" fill="#C8870A"/>
+              <ellipse cx="17" cy="10" rx="7.5" ry="4" fill="#E8A020"/>
+              <rect x="8.5" y="14.5" width="17" height="3.5" rx="1.75" fill="#6B3410"/>
+              <rect x="8" y="17.5" width="18" height="1.8" rx="0.9" fill="#F0B030"/>
+              <rect x="8.5" y="19" width="17" height="1.8" rx="0.9" fill="#2D8B30"/>
+              <ellipse cx="17" cy="23.5" rx="8.5" ry="4" fill="#E8A020"/>
+            </svg>
+          </div>
+          <div class="sb-item active" onclick="sbCat('burgers',this)"><img class="sb-img" id="sb-burgers" src="" alt=""/><span>Burgers</span></div>
+          <div class="sb-item" onclick="sbCat('sides',this)"><img class="sb-img" id="sb-sides" src="" alt=""/><span>Sides</span></div>
+          <div class="sb-item" onclick="sbCat('wraps',this)"><img class="sb-img" id="sb-wraps" src="" alt=""/><span>Wraps</span></div>
+          <div class="sb-item" onclick="sbCat('drinks',this)"><span style="font-size:22px;width:32px;text-align:center;">🥤</span><span>Drinks</span></div>
+          <div class="sb-item" onclick="sbCat('meals',this)"><img class="sb-img" id="sb-meals" src="" alt=""/><span>Meals</span></div>
+          <div class="sb-item sb-home" onclick="goHome()">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#ccc" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+            <span style="color:#ccc;">Home</span>
+          </div>
+        </div>
+        <div class="main-area">
+          <div class="top-bar">
+            <div>
+              <div class="tb-title" id="cat-title">Burgers</div>
+              <div class="tb-sub">Browse between categories below</div>
+            </div>
+            <div class="filter-row">
+              <button class="filter-btn active">All</button>
+              <button class="filter-btn">Popular</button>
+            </div>
+          </div>
+          <div class="scroll-area" id="scroll-area">
+            <div class="promo-ban">
+              <div class="promo-txt">
+                <div class="promo-eyebrow">Limited Time</div>
+                <div class="promo-head">Double Patty.<br/>Double Flavour.</div>
+                <div class="promo-sub">Try the Torpedo today</div>
+              </div>
+              <img class="promo-img" id="promo-img" src="" alt=""/>
+              <div class="promo-wm">TORPEDO</div>
+            </div>
+            <div id="menu-sections"></div>
+          </div>
+        </div>
+      </div>
+      <div class="cart-bar hidden" id="cart-bar">
+        <div class="cart-bag-wrap">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#333" stroke-width="1.8"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+          <div class="cart-badge" id="cart-badge">0</div>
+        </div>
+        <div class="cart-info">
+          <div class="cart-count" id="cart-count">0 Items</div>
+          <div class="cart-sub-txt">View your order</div>
+        </div>
+        <div class="cart-price" id="cart-price">$0.00</div>
+        <button class="view-cart-btn" onclick="goCart()">View My Order</button>
+      </div>
+      <div class="pay-strip hidden" id="pay-strip">
+        <div class="pay-strip-lbl">Choose Payment Method</div>
+        <div class="pay-strip-btns">
+          <button class="pay-strip-btn" onclick="quickPay('cash')">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8"><rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="2.5"/></svg>
+            <div><div class="pbs-title">Cash</div><div class="pbs-sub">Pay with cash</div></div>
+          </button>
+          <button class="pay-strip-btn" onclick="quickPay('bank')">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg>
+            <div><div class="pbs-title">Bank</div><div class="pbs-sub">Pay using your bank</div></div>
+          </button>
+        </div>
+      </div>
+      <div class="kiosk-ftr">
+        <button class="ftr-btn" onclick="startOver()">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 1 0 .49-3.36"/></svg>
+          Start Over
+        </button>
+        <button class="ftr-btn" onclick="closeKiosk()">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+          Close
+        </button>
+      </div>
+    </div>
+
+    <!-- CART VIEW -->
+    <div id="v-cart" class="view">
+      <div class="screen-hdr">
+        <button class="back-btn" onclick="goMenu()"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="15 18 9 12 15 6"/></svg>Back</button>
+        <div class="screen-title">Your Order</div>
+        <div class="screen-sub-txt" id="cart-item-count">0 items</div>
+      </div>
+      <div class="cart-list" id="cart-list"></div>
+      <div class="cart-summary">
+        <div class="sum-row"><span>Subtotal</span><span id="sum-sub">$0.00</span></div>
+        <div class="sum-row"><span>Tax (8%)</span><span id="sum-tax">$0.00</span></div>
+        <div class="sum-row sum-total"><span>Total</span><span class="sum-val" id="sum-total">$0.00</span></div>
+        <button class="proceed-btn" onclick="goPayment()">Proceed to Payment</button>
+      </div>
+    </div>
+
+    <!-- PAYMENT VIEW — landscape compact -->
+    <div id="v-payment" class="view">
+      <div class="screen-hdr">
+        <button class="back-btn" onclick="goCart()"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="15 18 9 12 15 6"/></svg>Back</button>
+        <div class="screen-title">Payment</div>
+      </div>
+      <!-- Landscape 2-col layout -->
+      <div class="pay-landscape">
+        <!-- Left: summary -->
+        <div class="pay-left">
+          <div class="pay-lbl">Order Summary</div>
+          <div class="pay-items-mini" id="pay-items"></div>
+          <div class="pay-totals-mini">
+            <div class="pay-tot-mini"><span>Subtotal</span><span id="pay-sub">$0.00</span></div>
+            <div class="pay-tot-mini"><span>Tax (8%)</span><span id="pay-tax">$0.00</span></div>
+            <div class="pay-tot-mini grand"><span>Total</span><span class="red" id="pay-total">$0.00</span></div>
+          </div>
+        </div>
+        <!-- Right: method + confirm -->
+        <div class="pay-right">
+          <div class="pay-lbl">Payment Method</div>
+          <div class="pay-methods-h">
+            <div class="pay-method-h" id="m-cash" onclick="pickMethod('cash')">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#D41E25" stroke-width="1.5"><rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="2.5"/></svg>
+              <div><div class="pm-name">Cash</div><div class="pm-sub">Pay at counter</div></div>
+            </div>
+            <div class="pay-method-h" id="m-bank" onclick="pickMethod('bank')">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#D41E25" stroke-width="1.5"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg>
+              <div><div class="pm-name">Bank</div><div class="pm-sub">Instant transfer</div></div>
+            </div>
+          </div>
+          <button class="confirm-btn" id="confirm-btn" onclick="confirmPayment()" disabled>Confirm Payment</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- STATUS VIEW -->
+    <!-- STATUS / CONFIRMATION VIEW — matches original screenshot -->
+    <div id="v-status" class="view">
+      <div class="screen-hdr">
+        <div class="logo-row">
+          <svg width="26" height="26" viewBox="0 0 34 34" fill="none"><circle cx="17" cy="17" r="17" fill="#D41E25"/><ellipse cx="17" cy="11" rx="8.5" ry="5" fill="#C8870A"/><ellipse cx="17" cy="10" rx="7.5" ry="4" fill="#E8A020"/><rect x="8.5" y="14.5" width="17" height="3.5" rx="1.75" fill="#6B3410"/><rect x="8" y="17.5" width="18" height="1.8" rx="0.9" fill="#F0B030"/><rect x="8.5" y="19" width="17" height="1.8" rx="0.9" fill="#2D8B30"/><ellipse cx="17" cy="23.5" rx="8.5" ry="4" fill="#E8A020"/></svg>
+          <span class="logo-txt" style="font-size:14px;">BurgerShot<b>.</b></span>
+        </div>
+        <span class="screen-sub-txt" id="status-clk">12:45 PM</span>
+      </div>
+
+      <!-- Red hero banner -->
+      <div class="status-hero">
+        <div>
+          <h1 class="st-h1">ORDER<br/>STATUS</h1>
+          <div class="st-sub-txt">Track Your Order</div>
+        </div>
+        <div class="st-bag">🛍️</div>
+      </div>
+
+      <!-- 4-step progress bar matching screenshot -->
+      <div class="st-steps">
+        <div class="step done" id="ss-placed">
+          <div class="step-c"><svg width="10" height="10" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg></div>
+          <div class="step-l">Order<br/>Placed</div>
+        </div>
+        <div class="step cur" id="ss-preparing">
+          <div class="step-c"><svg width="10" height="10" viewBox="0 0 24 24"><path d="M3 11l19-9-9 19-2-8-8-2z"/></svg></div>
+          <div class="step-l">Preparing</div>
+        </div>
+        <div class="step" id="ss-ready">
+          <div class="step-c"><svg width="10" height="10" viewBox="0 0 24 24"><rect x="4" y="2" width="16" height="20" rx="2"/><path d="M9 9h6M9 13h6M9 17h4"/></svg></div>
+          <div class="step-l">Ready</div>
+        </div>
+        <div class="step" id="ss-collected">
+          <div class="step-c"><svg width="10" height="10" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></div>
+          <div class="step-l">Picked<br/>Up</div>
+        </div>
+      </div>
+
+      <!-- Body: order card + items -->
+      <div class="st-body">
+        <div class="oc-label-row">
+          <span class="oc-label">Your Order</span>
+          <small>Placed: <span id="st-placed-time">—</span></small>
+        </div>
+
+        <div class="st-order-wrap">
+          <!-- Left: order number + status + ETA -->
+          <div class="st-order-left">
+            <div class="on-lbl">Order Number</div>
+            <div class="on-num" id="st-order-num">#101</div>
+            <div class="on-badge" id="st-badge">PREPARING</div>
+            <div class="on-eta-lbl">Est. Ready In</div>
+            <div class="on-eta" id="st-eta">—</div>
+          </div>
+          <!-- Right: items list with images -->
+          <div class="st-order-items" id="st-order-items"></div>
+        </div>
+
+        <div class="st-order-total">
+          <span>TOTAL</span>
+          <span class="st-total-val" id="st-total">$0.00</span>
+        </div>
+
+        <!-- Notification card -->
+        <div class="notif-card">
+          <div class="notif-icon">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#D41E25" stroke-width="2">
+              <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/>
+              <path d="M13.73 21a2 2 0 0 1-3.46 0"/>
+            </svg>
+          </div>
+          <div>
+            <div class="notif-title">We'll notify you when your order is ready</div>
+            <div class="notif-sub">Please collect from the counter</div>
+          </div>
+        </div>
+
+        <!-- Ready banner — hidden until ready -->
+        <div class="ready-pulse hidden" id="ready-pulse">
+          <div class="rp-icon">🔔</div>
+          <div><div class="rp-title">Your Order is Ready!</div><div class="rp-sub">Please collect from the counter now</div></div>
+        </div>
+
+        <!-- Promo banner -->
+        <div class="promo-small">
+          <div>
+            <div class="ps-ey">Don't Miss Out!</div>
+            <div class="ps-h">Try our new<br/>Torpedo Burger!</div>
+            <div class="ps-sub">The boldest burger we've made</div>
+            <button class="ps-btn" onclick="goMenu()">Order Now</button>
+          </div>
+          <img class="ps-img" id="promo-img-status" src="" alt="" onerror="this.style.display='none'"/>
+          <div class="promo-wm">TORPEDO</div>
+        </div>
+      </div>
+
+      <!-- Footer -->
+      <div class="st-ftr">
+        <button class="back-btn" onclick="goMenu()">
+          <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="15 18 9 12 15 6"/></svg>
+          Back to Menu
+        </button>
+        <div style="text-align:center;">
+          <div style="font-size:9px;font-weight:600;color:#999;">Need help?</div>
+          <div style="font-size:8px;color:#ccc;">Press the button below</div>
+        </div>
+        <button class="call-btn">
+          <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+          Call Staff
+        </button>
+      </div>
+    </div>
+
+  </div><!-- /kiosk-panel -->
+</div><!-- /overlay -->
+
+<script src="../nui.js"></script>
+<script src="js/images.js"></script>
+<script src="js/cart.js"></script>
+<script src="js/payment.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

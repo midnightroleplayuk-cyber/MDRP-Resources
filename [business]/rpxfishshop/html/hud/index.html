@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap');
+*{box-sizing:border-box;margin:0;padding:0;font-family:'Inter',system-ui,sans-serif;}
+html,body{width:100%;height:100%;overflow:hidden;background:transparent;pointer-events:none;}
+
+#hud-wrap{
+  position:fixed;right:20px;top:50%;transform:translateY(-50%);
+  display:flex;flex-direction:column;gap:8px;width:270px;
+  pointer-events:none;
+}
+#hud-wrap.hidden{display:none;}
+
+/* Ready notification — red banner (matches citypost hud-notif) */
+.hud-notif{
+  background:#1a5276;
+  border-radius:10px;padding:13px 16px;
+  display:flex;align-items:center;gap:13px;
+  box-shadow:0 6px 18px rgba(0,0,0,0.4);
+  animation:slideIn .3s ease;
+  pointer-events:all;
+}
+.hud-notif.hidden{display:none;}
+.hud-notif-icon{
+  width:40px;height:40px;border-radius:50%;
+  border:2px solid rgba(255,255,255,0.35);
+  display:flex;align-items:center;justify-content:center;font-size:20px;
+  flex-shrink:0;
+}
+.hud-notif-title{font-size:13px;font-weight:900;color:#fff;text-transform:uppercase;letter-spacing:.04em;}
+.hud-notif-sub{font-size:11px;color:rgba(255,255,255,0.72);margin-top:2px;line-height:1.4;}
+
+/* Main order card (dark, matches citypost hcard) */
+.hud-card{
+  background:rgba(18,18,18,0.93);
+  border-radius:10px;padding:14px 16px;
+  border:1px solid rgba(255,255,255,0.07);
+  box-shadow:0 8px 28px rgba(0,0,0,0.45);
+  animation:slideIn .3s ease;
+  pointer-events:all;
+  position:relative;
+}
+.hud-card.hidden{display:none;}
+
+.hcard-head{display:flex;align-items:center;gap:12px;margin-bottom:12px;}
+.hcard-icon{
+  width:40px;height:40px;background:#1a5276;border-radius:8px;
+  display:flex;align-items:center;justify-content:center;
+  font-size:18px;flex-shrink:0;color:#fff;font-weight:900;
+}
+.hcard-lbl{font-size:9.5px;font-weight:800;color:#1a5276;text-transform:uppercase;letter-spacing:.09em;}
+.hcard-big{font-size:26px;font-weight:900;color:#fff;line-height:1.1;}
+.hcard-sub{font-size:11px;color:rgba(255,255,255,0.45);margin-top:1px;}
+
+/* Progress steps */
+.hsteps{display:flex;align-items:center;margin-bottom:10px;}
+.hstep{display:flex;flex-direction:column;align-items:center;gap:3px;flex:1;}
+.hstep-dot{
+  width:12px;height:12px;border-radius:50%;
+  background:rgba(255,255,255,0.1);border:1.5px solid rgba(255,255,255,0.15);
+  transition:all 0.3s;
+}
+.hstep.done .hstep-dot{background:#1a5276;border-color:#1a5276;}
+.hstep.cur  .hstep-dot{background:transparent;border-color:#1a5276;box-shadow:0 0 0 3px rgba(26,82,118,0.25);}
+.hstep.done.s-ready .hstep-dot{background:#27ae60;border-color:#27ae60;}
+.hstep-lbl{font-size:7px;font-weight:700;color:rgba(255,255,255,0.25);text-transform:uppercase;letter-spacing:.3px;}
+.hstep.done .hstep-lbl,.hstep.cur .hstep-lbl{color:rgba(255,255,255,0.55);}
+.hstep-line{flex:1;height:1.5px;background:rgba(255,255,255,0.1);margin:0 2px 10px;}
+
+/* Progress bar */
+.hbar-track{background:rgba(255,255,255,0.1);border-radius:3px;height:6px;overflow:hidden;margin-bottom:8px;}
+.hbar-fill{height:100%;border-radius:3px;background:#1a5276;transition:width .5s ease;}
+.hbar-fill.ready{background:#27ae60;}
+
+/* ETA */
+.heta{font-size:10px;color:rgba(255,255,255,0.35);font-weight:600;display:flex;align-items:center;justify-content:space-between;}
+.heta-val{color:rgba(255,255,255,0.65);font-weight:700;font-variant-numeric:tabular-nums;}
+
+/* Dismiss */
+.hdismiss{
+  position:absolute;top:9px;right:9px;
+  width:18px;height:18px;border-radius:50%;
+  background:rgba(255,255,255,0.08);border:none;
+  color:rgba(255,255,255,0.3);font-size:12px;cursor:pointer;
+  display:flex;align-items:center;justify-content:center;
+  transition:all 0.12s;pointer-events:all;
+}
+.hdismiss:hover{background:rgba(255,255,255,0.15);color:#fff;}
+
+@keyframes slideIn{from{opacity:0;transform:translateX(20px);}to{opacity:1;transform:translateX(0);}}
+</style>
+<script src="../nui.js"></script>
+</head>
+<body>
+<div id="hud-wrap" class="hidden">
+
+  <!-- Ready notification banner -->
+  <div class="hud-notif hidden" id="hud-notif">
+    <div class="hud-notif-icon">🔔</div>
+    <div>
+      <div class="hud-notif-title">Order Ready!</div>
+      <div class="hud-notif-sub" id="hnotif-sub">Please collect from the counter</div>
+    </div>
+  </div>
+
+  <!-- Dark order tracker card -->
+  <div class="hud-card" id="hud-card">
+    <button class="hdismiss" onclick="dismiss()">×</button>
+    <div class="hcard-head">
+      <div class="hcard-icon">🐟</div>
+      <div>
+        <div class="hcard-lbl">Your Order</div>
+        <div class="hcard-big" id="hcard-num">#101</div>
+        <div class="hcard-sub" id="hcard-sub">Waiting to be prepared</div>
+      </div>
+    </div>
+
+    <!-- 3-step progress -->
+    <div class="hsteps">
+      <div class="hstep done" id="hs-placed">
+        <div class="hstep-dot"></div>
+        <div class="hstep-lbl">Placed</div>
+      </div>
+      <div class="hstep-line"></div>
+      <div class="hstep" id="hs-preparing">
+        <div class="hstep-dot"></div>
+        <div class="hstep-lbl">Cooking</div>
+      </div>
+      <div class="hstep-line"></div>
+      <div class="hstep" id="hs-ready">
+        <div class="hstep-dot"></div>
+        <div class="hstep-lbl">Ready</div>
+      </div>
+    </div>
+
+    <div class="hbar-track"><div class="hbar-fill" id="hbar" style="width:33%"></div></div>
+    <div class="heta">
+      <span>Est. ready</span>
+      <span class="heta-val" id="heta">—</span>
+    </div>
+  </div>
+</div>
+
+<script>
+let etaTimer = null, etaSecs = 0;
+
+window.addEventListener('message', e => {
+  const d = e.data;
+  if (d.action === 'showHud')    showHud(d);
+  if (d.action === 'updateHud')  updateStatus(d.status);
+  if (d.action === 'orderReady') setReady();
+  if (d.action === 'hideHud')    hideHud();
+});
+
+function showHud(d) {
+  document.getElementById('hud-wrap').classList.remove('hidden');
+  document.getElementById('hcard-num').textContent = '#' + (d.orderNum || '?');
+  updateStatus(d.status || 'pending');
+  if (d.etaSecs) startEta(d.etaSecs);
+}
+
+function updateStatus(status) {
+  const subs = { pending:'Waiting to be prepared', preparing:'Being cooked now', ready:'Ready to collect!' };
+  document.getElementById('hcard-sub').textContent = subs[status] || status;
+  const s = { placed: document.getElementById('hs-placed'), preparing: document.getElementById('hs-preparing'), ready: document.getElementById('hs-ready') };
+  const bar = document.getElementById('hbar');
+  s.placed.className    = 'hstep done';
+  s.preparing.className = (status === 'pending') ? 'hstep cur' : (status === 'preparing' || status === 'ready') ? 'hstep done' : 'hstep';
+  s.ready.className     = (status === 'ready') ? 'hstep done s-ready' : 'hstep';
+  if (status === 'pending')    bar.style.width = '33%';
+  if (status === 'preparing')  bar.style.width = '66%';
+  if (status === 'ready')      { bar.style.width = '100%'; bar.classList.add('ready'); }
+}
+
+function setReady() {
+  updateStatus('ready');
+  clearInterval(etaTimer);
+  document.getElementById('heta').textContent = 'Now!';
+  const notif = document.getElementById('hud-notif');
+  notif.classList.remove('hidden');
+  setTimeout(() => notif.classList.add('hidden'), 8000);
+}
+
+function startEta(secs) {
+  clearInterval(etaTimer);
+  etaSecs = secs;
+  const el = document.getElementById('heta');
+  const fmt = s => String(Math.floor(s/60)).padStart(2,'0') + ':' + String(s%60).padStart(2,'0');
+  el.textContent = fmt(etaSecs);
+  etaTimer = setInterval(() => {
+    etaSecs = Math.max(0, etaSecs - 1);
+    el.textContent = etaSecs > 0 ? fmt(etaSecs) : 'Any moment...';
+    if (etaSecs === 0) clearInterval(etaTimer);
+  }, 1000);
+}
+
+function hideHud() { document.getElementById('hud-wrap').classList.add('hidden'); clearInterval(etaTimer); }
+function dismiss() {
+  nuiPost('dismissHud');
+  hideHud();
+}
+function rpx() { return window.GetParentResourceName ? window.GetParentResourceName() : 'rpxfishshop'; }
+</script>
+</body>
+</html>

@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<title>BurgerShot POS</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="css/style.css"/>
+<script src="../nui.js"></script>
+<script src="js/images.js"></script>
+</head>
+<body>
+<div id="pos" class="hidden">
+<div class="pos-wrap">
+
+  <!-- LEFT PANEL — Menu + Categories -->
+  <div class="left-panel">
+
+    <!-- Header -->
+    <div class="pos-header">
+      <div class="pos-logo">
+        <svg width="28" height="28" viewBox="0 0 34 34" fill="none">
+          <circle cx="17" cy="17" r="17" fill="#D41E25"/>
+          <ellipse cx="17" cy="11" rx="8.5" ry="5" fill="#C8870A"/>
+          <ellipse cx="17" cy="10" rx="7.5" ry="4" fill="#E8A020"/>
+          <rect x="8.5" y="14.5" width="17" height="3.5" rx="1.75" fill="#6B3410"/>
+          <rect x="8" y="17.5" width="18" height="1.8" rx="0.9" fill="#F0B030"/>
+          <rect x="8.5" y="19" width="17" height="1.8" rx="0.9" fill="#2D8B30"/>
+          <ellipse cx="17" cy="23.5" rx="8.5" ry="4" fill="#E8A020"/>
+        </svg>
+        <div>
+          <div class="pos-logo-name">BurgerShot<span style="color:#111;">.</span></div>
+          <div class="pos-logo-sub">Staff Terminal</div>
+        </div>
+      </div>
+      <div class="pos-header-right">
+        <div class="table-badge">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+          Customer: <span id="customer-name">—</span>
+        </div>
+        <button class="close-btn" onclick="closePos()">✕</button>
+      </div>
+    </div>
+
+    <!-- Search bar -->
+    <div class="search-bar">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#bbb" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+      <input type="text" id="search-input" placeholder="Search items..." oninput="filterMenu(this.value)"/>
+    </div>
+
+    <!-- Category tabs -->
+    <div class="cat-tabs">
+      <button class="cat-tab active" onclick="setCat('all',this)">All</button>
+      <button class="cat-tab" onclick="setCat('burgers',this)">Burgers</button>
+      <button class="cat-tab" onclick="setCat('sides',this)">Sides</button>
+      <button class="cat-tab" onclick="setCat('wraps',this)">Wraps</button>
+      <button class="cat-tab" onclick="setCat('drinks',this)">Drinks</button>
+      <button class="cat-tab" onclick="setCat('meals',this)">Meals</button>
+    </div>
+
+    <!-- Menu Grid -->
+    <div class="menu-grid" id="menu-grid">
+      <!-- Populated by JS -->
+    </div>
+
+    <!-- Bottom quick info -->
+    <div class="pos-bottom-bar">
+      <div class="pbb-item">
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="1" y="3" width="15" height="13"/><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg>
+        BurgerShot · Staff POS
+      </div>
+      <div class="pbb-item" id="pbb-time">12:45 PM</div>
+    </div>
+  </div>
+
+  <!-- RIGHT PANEL — Order summary -->
+  <div class="right-panel">
+
+    <div class="order-header">
+      <div class="order-title">Current Order</div>
+      <div class="order-subtitle" id="order-count">0 items</div>
+    </div>
+
+    <!-- Customer ID input -->
+    <div class="cust-id-row">
+      <div class="cust-id-lbl">
+        <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+        Customer
+      </div>
+      <div class="cust-id-field">
+        <input type="number" id="cust-id-input" placeholder="Enter player server ID..." min="1" max="256" oninput="updateCustomerId(this.value)"/>
+        <span class="cust-id-name" id="cust-id-name">Walk-in</span>
+      </div>
+    </div>
+    <!-- Order items list -->
+    <div class="order-list" id="order-list">
+      <div class="order-empty">
+        <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#ddd" stroke-width="1.5"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+        <div class="oe-title">No items added</div>
+        <div class="oe-sub">Tap items from the menu to add</div>
+      </div>
+    </div>
+
+    <!-- Order totals -->
+    <div class="order-totals">
+      <div class="tot-row"><span>Subtotal</span><span id="tot-sub">$0.00</span></div>
+      <div class="tot-row"><span>Tax (8%)</span><span id="tot-tax">$0.00</span></div>
+      <div class="tot-row tot-grand"><span>Total</span><span class="tot-grand-val" id="tot-total">$0.00</span></div>
+    </div>
+
+    <!-- Payment method -->
+    <div class="pay-section">
+      <div class="pay-section-lbl">Payment Method</div>
+      <div class="pay-method-row">
+        <button class="pay-method-btn active" id="pay-cash" onclick="selectPayMethod('cash')">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="2.5"/></svg>
+          Cash
+        </button>
+        <button class="pay-method-btn" id="pay-bank" onclick="selectPayMethod('bank')">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg>
+          Bank Card
+        </button>
+      </div>
+    </div>
+
+    <!-- Action buttons -->
+    <div class="action-btns">
+      <button class="btn-clear" onclick="clearOrder()">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/></svg>
+        Clear
+      </button>
+      <button class="btn-charge" id="btn-charge" onclick="placeOrder()" disabled>
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+        Place Order
+      </button>
+    </div>
+
+  </div>
+
+</div>
+</div>
+<script src="js/app.js"></script>
+</body>
+</html>

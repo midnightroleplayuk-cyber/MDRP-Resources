@@ -631,4 +631,15 @@ return {
             },
         },
     },
+    ['fishshop'] = {
+        label = 'fishshop',
+        defaultDuty = true,
+        offDutyPay = false,
+        grades = {
+            [0] = {
+                name = 'manager',
+                payment = 150
+            },
+        },
+    },
 }

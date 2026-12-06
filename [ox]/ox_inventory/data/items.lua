@@ -7710,4 +7710,445 @@ return {
 		stack = false
 	},
 
+-- BURGER SHOT
+
+['bs_heartstopper'] = {
+        label = 'Heartstopper Burger', weight = 400, stack = true, close = true,
+        description = 'Double patty, double cheese, lettuce, tomato & pickles.',
+    },
+    ['bs_bleeder'] = {
+        label = 'Bleeder Burger', weight = 350, stack = true, close = true,
+        description = 'The classic. Single patty, cheese & sauce.',
+    },
+    ['bs_torpedo'] = {
+        label = 'Torpedo Burger', weight = 500, stack = true, close = true,
+        description = 'Triple cheese, double patty, sliced bacon.',
+    },
+    ['bs_fries'] = {
+        label = 'Fries', weight = 200, stack = true, close = true,
+        description = 'Crispy golden fries.',
+    },
+    ['bs_nuggets'] = {
+        label = 'Nuggets (10pc)', weight = 300, stack = true, close = true,
+        description = '10 crispy chicken nuggets.',
+    },
+    ['bs_onion_rings'] = {
+        label = 'Onion Rings', weight = 200, stack = true, close = true,
+        description = 'Beer-battered crispy onion rings.',
+    },
+    ['bs_chicken_wrap'] = {
+        label = 'Chicken Wrap', weight = 300, stack = true, close = true,
+        description = 'Grilled chicken, lettuce & sauce in a soft tortilla.',
+    },
+    ['bs_cola_small'] = {
+        label = 'Cola (Small)', weight = 200, stack = true, close = true,
+        description = 'BurgerShot Cola — small.',
+    },
+    ['bs_cola_medium'] = {
+        label = 'Cola (Medium)', weight = 300, stack = true, close = true,
+        description = 'BurgerShot Cola — medium.',
+    },
+    ['bs_cola_large'] = {
+        label = 'Cola (Large)', weight = 400, stack = true, close = true,
+        description = 'BurgerShot Cola — large.',
+    },
+    ['bs_heartstopper_meal'] = {
+        label = 'Heartstopper Meal', weight = 900, stack = true, close = true,
+        description = 'Heartstopper Burger + Fries + Cola (Large).',
+    },
+    ['bs_bleeder_meal'] = {
+        label = 'Bleeder Meal', weight = 850, stack = true, close = true,
+        description = 'Bleeder Burger + Fries + Cola (Large).',
+    },
+    ['bs_torpedo_meal'] = {
+        label = 'Torpedo Meal', weight = 1000, stack = true, close = true,
+        description = 'Torpedo Burger + Fries + Cola (Large).',
+    },
+
+
+    ['bs_burger_bun']      = { label='Burger Bun',         weight=100,  stack=true, close=false, description='Sesame seed burger bun — slice before use.' },
+    ['bs_raw_patty']       = { label='Raw Beef Patty',     weight=200,  stack=true, close=false, description='Uncooked beef patty.' },
+    ['bs_cheese']          = { label='Cheese Slice',       weight=30,   stack=true, close=false, description='American cheese slice.' },
+    ['bs_lettuce']         = { label='Lettuce',            weight=40,   stack=true, close=false, description='Iceberg lettuce — chop before use.' },
+    ['bs_tomato']          = { label='Tomato',             weight=60,   stack=true, close=false, description='Beef tomato — slice before use.' },
+    ['bs_onion']           = { label='Onion',              weight=50,   stack=true, close=false, description='White onion — slice before use.' },
+    ['bs_bacon']           = { label='Bacon Rashers',      weight=80,   stack=true, close=false, description='Smoked bacon — slice before use.' },
+    ['bs_pickles']         = { label='Pickles',            weight=30,   stack=true, close=false, description='Dill pickles — slice before use.' },
+    ['bs_sauce']           = { label='Burger Sauce',       weight=40,   stack=true, close=false, description='BurgerShot secret sauce.' },
+    ['bs_tortilla']        = { label='Tortilla Wrap',      weight=60,   stack=true, close=false, description='Soft flour tortilla.' },
+    ['bs_chicken_fillet']  = { label='Chicken Fillet',     weight=180,  stack=true, close=false, description='Raw chicken fillet.' },
+    ['bs_potato']          = { label='Potato',             weight=150,  stack=true, close=false, description='Raw potato — slice into raw fries.' },
+    ['bs_cooked_patty']    = { label='Cooked Beef Patty',  weight=180,  stack=true, close=false, description='Freshly grilled beef patty, ready for assembly.' },
+    ['bs_nuggets_frozen']  = { label='Frozen Nuggets',     weight=250,  stack=true, close=false, description='Frozen nuggets — fry before serving.' },
+
+
+    ['bs_sliced_bun']      = { label='Sliced Burger Bun',  weight=90,   stack=true, close=false, description='Sliced and ready.' },
+    ['bs_sliced_tomato']   = { label='Sliced Tomatoes',    weight=50,   stack=true, close=false, description='Freshly sliced tomatoes.' },
+    ['bs_lettuce_leaves']  = { label='Lettuce Leaves',     weight=30,   stack=true, close=false, description='Prepared lettuce leaves.' },
+    ['bs_sliced_onion']    = { label='Sliced Onion',       weight=40,   stack=true, close=false, description='Freshly sliced onion.' },
+    ['bs_sliced_pickles']  = { label='Sliced Pickles',     weight=25,   stack=true, close=false, description='Sliced dill pickles.' },
+    ['bs_sliced_bacon']    = { label='Sliced Bacon',       weight=60,   stack=true, close=false, description='Sliced smoked bacon.' },
+    ['bs_raw_fries']       = { label='Raw Fries',          weight=130,  stack=true, close=false, description='Sliced potato ready for frying.' },
+
+
+    ['bs_latte'] = {
+        label = 'Latte', weight = 250, stack = true, close = true,
+        description = 'Smooth espresso with steamed milk.',
+    },
+    ['bs_cappuccino'] = {
+        label = 'Cappuccino', weight = 250, stack = true, close = true,
+        description = 'Rich espresso topped with frothy milk.',
+    },
+    ['bs_hot_chocolate'] = {
+        label = 'Hot Chocolate', weight = 300, stack = true, close = true,
+        description = 'Creamy hot chocolate — a BurgerShot favourite.',
+    },
+    ['bs_espresso'] = {
+        label = 'Espresso', weight = 150, stack = true, close = true,
+        description = 'Strong single shot of espresso.',
+    },
+    ['bs_tea'] = {
+        label = 'Tea', weight = 250, stack = true, close = true,
+        description = 'Classic builder\'s tea. Milk, two sugars.',
+    },
+
+
+    ['bs_slushie_blue']  = { label='Blue Raspberry Slushie', weight=300, stack=true, close=true, description='Ice cold blue raspberry slushie.' },
+    ['bs_slushie_red']   = { label='Strawberry Slushie',     weight=300, stack=true, close=true, description='Ice cold strawberry slushie.' },
+    ['bs_slushie_green'] = { label='Lime Slushie',           weight=300, stack=true, close=true, description='Ice cold lime slushie.' },
+
+
+    ['bs_milkshake_choc']  = { label='Chocolate Milkshake',  weight=400, stack=true, close=true, description='Thick creamy chocolate milkshake.' },
+    ['bs_milkshake_straw'] = { label='Strawberry Milkshake', weight=400, stack=true, close=true, description='Thick creamy strawberry milkshake.' },
+    ['bs_milkshake_van']   = { label='Vanilla Milkshake',    weight=400, stack=true, close=true, description='Thick creamy vanilla milkshake.' },
+
+
+    ['bs_orange_juice'] = { label='Orange Juice', weight=250, stack=true, close=true, description='Fresh squeezed orange juice.' },
+    ['bs_apple_juice']  = { label='Apple Juice',  weight=250, stack=true, close=true, description='Fresh apple juice.' },
+    ['bs_lemonade']     = { label='Lemonade',     weight=250, stack=true, close=true, description='Freshly squeezed lemonade.' },
+    ['bs_water']        = { label='Water',        weight=200, stack=true, close=true, description='Ice cold water.' },
+
+
+    ['bs_milk']              = { label='Milk',              weight=300,  stack=true, close=false, description='Fresh milk for milkshakes.' },
+    ['bs_ice']               = { label='Ice',               weight=100,  stack=true, close=false, description='Crushed ice for drinks.' },
+    ['bs_syrup_blue']        = { label='Blue Raspberry Syrup', weight=150, stack=true, close=false, description='Blue raspberry flavour syrup.' },
+    ['bs_syrup_red']         = { label='Strawberry Syrup',  weight=150,  stack=true, close=false, description='Strawberry flavour syrup.' },
+    ['bs_syrup_green']       = { label='Lime Syrup',        weight=150,  stack=true, close=false, description='Lime flavour syrup.' },
+    ['bs_chocolate_mix']     = { label='Chocolate Mix',     weight=200,  stack=true, close=false, description='Chocolate milkshake powder mix.' },
+    ['bs_strawberry_mix']    = { label='Strawberry Mix',    weight=200,  stack=true, close=false, description='Strawberry milkshake powder mix.' },
+    ['bs_vanilla_mix']       = { label='Vanilla Mix',       weight=200,  stack=true, close=false, description='Vanilla milkshake powder mix.' },
+
+-- CHIP SHOP
+
+['fs_cod'] = {
+        label = 'Cod', weight = 350, stack = true, close = true, consume = 1,
+        description = 'Fresh cod in crispy golden batter',
+        client = { image = 'fs_cod.png' },
+    },
+    ['fs_haddock'] = {
+        label = 'Haddock', weight = 350, stack = true, close = true, consume = 1,
+        description = 'Fresh haddock in crispy golden batter',
+        client = { image = 'fs_haddock.png' },
+    },
+    ['fs_plaice'] = {
+        label = 'Plaice', weight = 300, stack = true, close = true, consume = 1,
+        description = 'Fresh plaice in crispy golden batter',
+        client = { image = 'fs_plaice.png' },
+    },
+    ['fs_scampi'] = {
+        label = 'Scampi', weight = 280, stack = true, close = true, consume = 1,
+        description = 'Breaded wholetail scampi',
+        client = { image = 'fs_scampi.png' },
+    },
+    ['fs_fishcake'] = {
+        label = 'Fishcake', weight = 180, stack = true, close = true, consume = 1,
+        description = 'Battered potato & fish cake',
+        client = { image = 'fs_fishcake.png' },
+    },
+
+
+    ['fs_chips'] = {
+        label = 'Chips', weight = 250, stack = true, close = true, consume = 1,
+        description = 'Crispy golden chips',
+        client = { image = 'fs_chips.png' },
+    },
+    ['fs_largechips'] = {
+        label = 'Large Chips', weight = 400, stack = true, close = true, consume = 1,
+        description = 'An extra big portion of crispy chips',
+        client = { image = 'fs_largechips.png' },
+    },
+    ['fs_chipbutty'] = {
+        label = 'Chip Butty', weight = 320, stack = true, close = true, consume = 1,
+        description = 'Buttered bread roll stuffed with chips',
+        client = { image = 'fs_chipbutty.png' },
+    },
+    ['fs_jumbosausage'] = {
+        label = 'Jumbo Sausage', weight = 220, stack = true, close = true, consume = 1,
+        description = 'A large grilled pork sausage',
+        client = { image = 'fs_jumbosausage.png' },
+    },
+    ['fs_batteredsausage'] = {
+        label = 'Battered Sausage', weight = 220, stack = true, close = true, consume = 1,
+        description = 'Sausage fried in crispy golden batter',
+        client = { image = 'fs_batteredsausage.png' },
+    },
+    ['fs_saveloy'] = {
+        label = 'Saveloy', weight = 220, stack = true, close = true, consume = 1,
+        description = 'A classic bright red chip shop sausage',
+        client = { image = 'fs_saveloy.png' },
+    },
+
+
+    ['fs_steakpie'] = {
+        label = 'Steak Pie', weight = 300, stack = true, close = true, consume = 1,
+        description = 'Steak in rich gravy, wrapped in pastry',
+        client = { image = 'fs_steakpie.png' },
+    },
+    ['fs_chickenmushroompie'] = {
+        label = 'Chicken & Mushroom Pie', weight = 300, stack = true, close = true, consume = 1,
+        description = 'Chicken & mushroom in a creamy pastry',
+        client = { image = 'fs_chickenmushroompie.png' },
+    },
+    ['fs_cheeseonionpie'] = {
+        label = 'Cheese & Onion Pie', weight = 280, stack = true, close = true, consume = 1,
+        description = 'Cheese & onion baked in pastry',
+        client = { image = 'fs_cheeseonionpie.png' },
+    },
+
+
+    ['fs_chickennuggets'] = {
+        label = 'Chicken Nuggets', weight = 220, stack = true, close = true, consume = 1,
+        description = 'Crispy fried chicken nuggets (6pc)',
+        client = { image = 'fs_chickennuggets.png' },
+    },
+    ['fs_chickenstrips'] = {
+        label = 'Chicken Strips', weight = 250, stack = true, close = true, consume = 1,
+        description = 'Crispy fried chicken strips',
+        client = { image = 'fs_chickenstrips.png' },
+    },
+
+
+    ['fs_cola'] = {
+        label = 'Cola', weight = 350, stack = true, close = true, consume = 1,
+        description = 'Ice cold cola',
+        client = { image = 'fs_cola.png' },
+    },
+    ['fs_orangepop'] = {
+        label = 'Orange Pop', weight = 350, stack = true, close = true, consume = 1,
+        description = 'Fizzy orange soda',
+        client = { image = 'fs_orangepop.png' },
+    },
+    ['fs_lemonade'] = {
+        label = 'Lemonade', weight = 350, stack = true, close = true, consume = 1,
+        description = 'Freshly poured lemonade',
+        client = { image = 'fs_lemonade.png' },
+    },
+    ['fs_water'] = {
+        label = 'Water', weight = 500, stack = true, close = true, consume = 1,
+        description = 'Ice cold water',
+        client = { image = 'fs_water.png' },
+    },
+    ['fs_orangejuice'] = {
+        label = 'Orange Juice', weight = 350, stack = true, close = true, consume = 1,
+        description = 'Fresh squeezed orange juice',
+        client = { image = 'fs_orangejuice.png' },
+    },
+    ['fs_applejuice'] = {
+        label = 'Apple Juice', weight = 350, stack = true, close = true, consume = 1,
+        description = 'Fresh apple juice',
+        client = { image = 'fs_applejuice.png' },
+    },
+
+
+    ['fs_tea'] = {
+        label = 'Tea', weight = 300, stack = true, close = true, consume = 1,
+        description = 'Classic tea with milk',
+        client = { image = 'fs_tea.png' },
+    },
+    ['fs_coffee'] = {
+        label = 'Coffee', weight = 300, stack = true, close = true, consume = 1,
+        description = 'Black filter coffee',
+        client = { image = 'fs_coffee.png' },
+    },
+    ['fs_whitecoffee'] = {
+        label = 'White Coffee', weight = 300, stack = true, close = true, consume = 1,
+        description = 'Filter coffee with milk',
+        client = { image = 'fs_whitecoffee.png' },
+    },
+    ['fs_hotchocolate'] = {
+        label = 'Hot Chocolate', weight = 320, stack = true, close = true, consume = 1,
+        description = 'Creamy hot chocolate',
+        client = { image = 'fs_hotchocolate.png' },
+    },
+
+
+    ['fs_codmeal'] = {
+        label = 'Cod Meal', weight = 550, stack = true, close = true, consume = 1,
+        description = 'Cod, chips & your choice of extra',
+        client = { image = 'fs_codmeal.png' },
+    },
+    ['fs_haddockmeal'] = {
+        label = 'Haddock Meal', weight = 550, stack = true, close = true, consume = 1,
+        description = 'Haddock, chips & your choice of extra',
+        client = { image = 'fs_haddockmeal.png' },
+    },
+    ['fs_plaicemeal'] = {
+        label = 'Plaice Meal', weight = 500, stack = true, close = true, consume = 1,
+        description = 'Plaice, chips & your choice of extra',
+        client = { image = 'fs_plaicemeal.png' },
+    },
+    ['fs_scampimeal'] = {
+        label = 'Scampi Meal', weight = 480, stack = true, close = true, consume = 1,
+        description = 'Scampi, chips & your choice of extra',
+        client = { image = 'fs_scampimeal.png' },
+    },
+    ['fs_steakpiemeal'] = {
+        label = 'Steak Pie Meal', weight = 500, stack = true, close = true, consume = 1,
+        description = 'Steak pie, chips & your choice of extra',
+        client = { image = 'fs_steakpiemeal.png' },
+    },
+    ['fs_chickenmushroompiemeal'] = {
+        label = 'Chicken & Mushroom Pie Meal', weight = 500, stack = true, close = true, consume = 1,
+        description = 'Chicken & mushroom pie, chips & your choice of extra',
+        client = { image = 'fs_chickenmushroompiemeal.png' },
+    },
+    ['fs_cheeseonionpiemeal'] = {
+        label = 'Cheese & Onion Pie Meal', weight = 480, stack = true, close = true, consume = 1,
+        description = 'Cheese & onion pie, chips & your choice of extra',
+        client = { image = 'fs_cheeseonionpiemeal.png' },
+    },
+    ['fs_jumbosausagemeal'] = {
+        label = 'Jumbo Sausage Meal', weight = 450, stack = true, close = true, consume = 1,
+        description = 'Jumbo sausage, chips & your choice of extra',
+        client = { image = 'fs_jumbosausagemeal.png' },
+    },
+    ['fs_batteredsausagemeal'] = {
+        label = 'Battered Sausage Meal', weight = 450, stack = true, close = true, consume = 1,
+        description = 'Battered sausage, chips & your choice of extra',
+        client = { image = 'fs_batteredsausagemeal.png' },
+    },
+
+    ['fs_mushypeas'] = {
+        label = 'Mushy Peas', weight = 150, stack = true, close = true, consume = 1,
+        description = 'A tub of mushy peas',
+        client = { image = 'fs_mushypeas.png' },
+    },
+    ['fs_currysauce'] = {
+        label = 'Curry Sauce', weight = 150, stack = true, close = true, consume = 1,
+        description = 'A tub of curry sauce',
+        client = { image = 'fs_currysauce.png' },
+    },
+    ['fs_gravy'] = {
+        label = 'Gravy', weight = 150, stack = true, close = true, consume = 1,
+        description = 'A tub of gravy',
+        client = { image = 'fs_gravy.png' },
+    },
+    ['fs_bakedbeans'] = {
+        label = 'Baked Beans', weight = 150, stack = true, close = true, consume = 1,
+        description = 'A tub of baked beans',
+        client = { image = 'fs_bakedbeans.png' },
+    },
+    ['fs_pickledonion'] = {
+        label = 'Pickled Onion', weight = 80, stack = true, close = true, consume = 1,
+        description = 'A jar of pickled onions',
+    },
+    ['fs_pickledegg'] = {
+        label = 'Pickled Egg', weight = 100, stack = true, close = true, consume = 1,
+        description = 'A pickled egg',
+        client = { image = 'fs_pickledegg.png' },
+    },
+
+    ['fs_raw_cod'] = {
+        label = 'Raw Cod', weight = 300, stack = true, close = true,
+        description = 'Fresh cod fillet, ready for the fryer',
+    },
+    ['fs_raw_haddock'] = {
+        label = 'Raw Haddock', weight = 300, stack = true, close = true,
+        description = 'Fresh haddock fillet, ready for the fryer',
+    },
+    ['fs_raw_plaice'] = {
+        label = 'Raw Plaice', weight = 260, stack = true, close = true,
+        description = 'Fresh plaice fillet, ready for the fryer',
+    },
+    ['fs_raw_scampi'] = {
+        label = 'Raw Scampi', weight = 240, stack = true, close = true,
+        description = 'Breaded wholetail scampi, ready for the fryer',
+    },
+    ['fs_raw_fishcake'] = {
+        label = 'Raw Fishcake', weight = 150, stack = true, close = true,
+        description = 'Uncooked fishcake, ready for the fryer',
+    },
+    ['fs_raw_chips'] = {
+        label = 'Raw Chips', weight = 220, stack = true, close = true,
+        description = 'Sliced raw potato, ready for the fryer',
+    },
+    ['fs_raw_jumbosausage'] = {
+        label = 'Raw Jumbo Sausage', weight = 200, stack = true, close = true,
+        description = 'Uncooked jumbo pork sausage',
+    },
+    ['fs_raw_sausage'] = {
+        label = 'Raw Sausage', weight = 150, stack = true, close = true,
+        description = 'Uncooked sausage, ready to batter & fry',
+    },
+    ['fs_raw_saveloy'] = {
+        label = 'Raw Saveloy', weight = 200, stack = true, close = true,
+        description = 'Uncooked saveloy, ready for the fryer',
+    },
+    ['fs_raw_nuggets'] = {
+        label = 'Frozen Chicken Nuggets', weight = 180, stack = true, close = true,
+        description = 'Frozen chicken nuggets, ready for the fryer',
+    },
+    ['fs_raw_strips'] = {
+        label = 'Frozen Chicken Strips', weight = 200, stack = true, close = true,
+        description = 'Frozen chicken strips, ready for the fryer',
+    },
+    ['fs_raw_steakpie'] = {
+        label = 'Frozen Steak Pie', weight = 260, stack = true, close = true,
+        description = 'Frozen steak pie, ready for the pie warmer',
+    },
+    ['fs_raw_chickenmushroompie'] = {
+        label = 'Frozen Chicken & Mushroom Pie', weight = 260, stack = true, close = true,
+        description = 'Frozen chicken & mushroom pie, ready for the pie warmer',
+    },
+    ['fs_raw_cheeseonionpie'] = {
+        label = 'Frozen Cheese & Onion Pie', weight = 240, stack = true, close = true,
+        description = 'Frozen cheese & onion pie, ready for the pie warmer',
+    },
+    ['fs_potato'] = {
+        label = 'Potatoes', weight = 200, stack = true, close = true,
+        description = 'Raw potatoes — slice at the prep station',
+    },
+    ['fs_bread_roll'] = {
+        label = 'Bread Roll', weight = 100, stack = true, close = true,
+        description = 'Soft bread roll for a chip butty',
+    },
+    ['fs_butter'] = {
+        label = 'Butter', weight = 80, stack = true, close = true,
+        description = 'A tub of butter',
+    },
+    ['fs_buttered_bread_roll'] = {
+        label = 'Buttered Bread Roll', weight = 100, stack = true, close = true,
+        description = 'Buttered at the prep station, ready for a chip butty',
+        client = { image = 'fs_bread_roll.png' },
+    },
+
+    ['fs_gravygranules'] = {
+        label = 'Gravy Granules', weight = 200, stack = true, close = true,
+        description = 'Cook at the Hob to make gravy',
+    },
+    ['fs_currygranules'] = {
+        label = 'Curry Granules', weight = 200, stack = true, close = true,
+        description = 'Cook at the Hob to make curry sauce',
+    },
+    ['fs_mushypeastin'] = {
+        label = 'Tin of Mushy Peas', weight = 300, stack = true, close = true,
+        description = 'Cook at the Hob — makes 3 portions',
+    },
+    ['fs_bakedbeanstin'] = {
+        label = 'Tin of Baked Beans', weight = 300, stack = true, close = true,
+        description = 'Cook at the Hob — makes 3 portions',
+    },
+
+
+
 }
