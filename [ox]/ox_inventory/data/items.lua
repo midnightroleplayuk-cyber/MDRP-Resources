@@ -7710,4 +7710,132 @@ return {
 		stack = false
 	},
 
+-- BURGER SHOT
+
+['bs_heartstopper'] = {
+        label = 'Heartstopper Burger', weight = 400, stack = true, close = true,
+        description = 'Double patty, double cheese, lettuce, tomato & pickles.',
+    },
+    ['bs_bleeder'] = {
+        label = 'Bleeder Burger', weight = 350, stack = true, close = true,
+        description = 'The classic. Single patty, cheese & sauce.',
+    },
+    ['bs_torpedo'] = {
+        label = 'Torpedo Burger', weight = 500, stack = true, close = true,
+        description = 'Triple cheese, double patty, sliced bacon.',
+    },
+    ['bs_fries'] = {
+        label = 'Fries', weight = 200, stack = true, close = true,
+        description = 'Crispy golden fries.',
+    },
+    ['bs_nuggets'] = {
+        label = 'Nuggets (10pc)', weight = 300, stack = true, close = true,
+        description = '10 crispy chicken nuggets.',
+    },
+    ['bs_onion_rings'] = {
+        label = 'Onion Rings', weight = 200, stack = true, close = true,
+        description = 'Beer-battered crispy onion rings.',
+    },
+    ['bs_chicken_wrap'] = {
+        label = 'Chicken Wrap', weight = 300, stack = true, close = true,
+        description = 'Grilled chicken, lettuce & sauce in a soft tortilla.',
+    },
+    ['bs_cola_small'] = {
+        label = 'Cola (Small)', weight = 200, stack = true, close = true,
+        description = 'BurgerShot Cola — small.',
+    },
+    ['bs_cola_medium'] = {
+        label = 'Cola (Medium)', weight = 300, stack = true, close = true,
+        description = 'BurgerShot Cola — medium.',
+    },
+    ['bs_cola_large'] = {
+        label = 'Cola (Large)', weight = 400, stack = true, close = true,
+        description = 'BurgerShot Cola — large.',
+    },
+    ['bs_heartstopper_meal'] = {
+        label = 'Heartstopper Meal', weight = 900, stack = true, close = true,
+        description = 'Heartstopper Burger + Fries + Cola (Large).',
+    },
+    ['bs_bleeder_meal'] = {
+        label = 'Bleeder Meal', weight = 850, stack = true, close = true,
+        description = 'Bleeder Burger + Fries + Cola (Large).',
+    },
+    ['bs_torpedo_meal'] = {
+        label = 'Torpedo Meal', weight = 1000, stack = true, close = true,
+        description = 'Torpedo Burger + Fries + Cola (Large).',
+    },
+
+
+    ['bs_burger_bun']      = { label='Burger Bun',         weight=100,  stack=true, close=false, description='Sesame seed burger bun — slice before use.' },
+    ['bs_raw_patty']       = { label='Raw Beef Patty',     weight=200,  stack=true, close=false, description='Uncooked beef patty.' },
+    ['bs_cheese']          = { label='Cheese Slice',       weight=30,   stack=true, close=false, description='American cheese slice.' },
+    ['bs_lettuce']         = { label='Lettuce',            weight=40,   stack=true, close=false, description='Iceberg lettuce — chop before use.' },
+    ['bs_tomato']          = { label='Tomato',             weight=60,   stack=true, close=false, description='Beef tomato — slice before use.' },
+    ['bs_onion']           = { label='Onion',              weight=50,   stack=true, close=false, description='White onion — slice before use.' },
+    ['bs_bacon']           = { label='Bacon Rashers',      weight=80,   stack=true, close=false, description='Smoked bacon — slice before use.' },
+    ['bs_pickles']         = { label='Pickles',            weight=30,   stack=true, close=false, description='Dill pickles — slice before use.' },
+    ['bs_sauce']           = { label='Burger Sauce',       weight=40,   stack=true, close=false, description='BurgerShot secret sauce.' },
+    ['bs_tortilla']        = { label='Tortilla Wrap',      weight=60,   stack=true, close=false, description='Soft flour tortilla.' },
+    ['bs_chicken_fillet']  = { label='Chicken Fillet',     weight=180,  stack=true, close=false, description='Raw chicken fillet.' },
+    ['bs_potato']          = { label='Potato',             weight=150,  stack=true, close=false, description='Raw potato — slice into raw fries.' },
+    ['bs_cooked_patty']    = { label='Cooked Beef Patty',  weight=180,  stack=true, close=false, description='Freshly grilled beef patty, ready for assembly.' },
+    ['bs_nuggets_frozen']  = { label='Frozen Nuggets',     weight=250,  stack=true, close=false, description='Frozen nuggets — fry before serving.' },
+
+
+    ['bs_sliced_bun']      = { label='Sliced Burger Bun',  weight=90,   stack=true, close=false, description='Sliced and ready.' },
+    ['bs_sliced_tomato']   = { label='Sliced Tomatoes',    weight=50,   stack=true, close=false, description='Freshly sliced tomatoes.' },
+    ['bs_lettuce_leaves']  = { label='Lettuce Leaves',     weight=30,   stack=true, close=false, description='Prepared lettuce leaves.' },
+    ['bs_sliced_onion']    = { label='Sliced Onion',       weight=40,   stack=true, close=false, description='Freshly sliced onion.' },
+    ['bs_sliced_pickles']  = { label='Sliced Pickles',     weight=25,   stack=true, close=false, description='Sliced dill pickles.' },
+    ['bs_sliced_bacon']    = { label='Sliced Bacon',       weight=60,   stack=true, close=false, description='Sliced smoked bacon.' },
+    ['bs_raw_fries']       = { label='Raw Fries',          weight=130,  stack=true, close=false, description='Sliced potato ready for frying.' },
+
+
+    ['bs_latte'] = {
+        label = 'Latte', weight = 250, stack = true, close = true,
+        description = 'Smooth espresso with steamed milk.',
+    },
+    ['bs_cappuccino'] = {
+        label = 'Cappuccino', weight = 250, stack = true, close = true,
+        description = 'Rich espresso topped with frothy milk.',
+    },
+    ['bs_hot_chocolate'] = {
+        label = 'Hot Chocolate', weight = 300, stack = true, close = true,
+        description = 'Creamy hot chocolate — a BurgerShot favourite.',
+    },
+    ['bs_espresso'] = {
+        label = 'Espresso', weight = 150, stack = true, close = true,
+        description = 'Strong single shot of espresso.',
+    },
+    ['bs_tea'] = {
+        label = 'Tea', weight = 250, stack = true, close = true,
+        description = 'Classic builder\'s tea. Milk, two sugars.',
+    },
+
+
+    ['bs_slushie_blue']  = { label='Blue Raspberry Slushie', weight=300, stack=true, close=true, description='Ice cold blue raspberry slushie.' },
+    ['bs_slushie_red']   = { label='Strawberry Slushie',     weight=300, stack=true, close=true, description='Ice cold strawberry slushie.' },
+    ['bs_slushie_green'] = { label='Lime Slushie',           weight=300, stack=true, close=true, description='Ice cold lime slushie.' },
+
+
+    ['bs_milkshake_choc']  = { label='Chocolate Milkshake',  weight=400, stack=true, close=true, description='Thick creamy chocolate milkshake.' },
+    ['bs_milkshake_straw'] = { label='Strawberry Milkshake', weight=400, stack=true, close=true, description='Thick creamy strawberry milkshake.' },
+    ['bs_milkshake_van']   = { label='Vanilla Milkshake',    weight=400, stack=true, close=true, description='Thick creamy vanilla milkshake.' },
+
+
+    ['bs_orange_juice'] = { label='Orange Juice', weight=250, stack=true, close=true, description='Fresh squeezed orange juice.' },
+    ['bs_apple_juice']  = { label='Apple Juice',  weight=250, stack=true, close=true, description='Fresh apple juice.' },
+    ['bs_lemonade']     = { label='Lemonade',     weight=250, stack=true, close=true, description='Freshly squeezed lemonade.' },
+    ['bs_water']        = { label='Water',        weight=200, stack=true, close=true, description='Ice cold water.' },
+
+
+    ['bs_milk']              = { label='Milk',              weight=300,  stack=true, close=false, description='Fresh milk for milkshakes.' },
+    ['bs_ice']               = { label='Ice',               weight=100,  stack=true, close=false, description='Crushed ice for drinks.' },
+    ['bs_syrup_blue']        = { label='Blue Raspberry Syrup', weight=150, stack=true, close=false, description='Blue raspberry flavour syrup.' },
+    ['bs_syrup_red']         = { label='Strawberry Syrup',  weight=150,  stack=true, close=false, description='Strawberry flavour syrup.' },
+    ['bs_syrup_green']       = { label='Lime Syrup',        weight=150,  stack=true, close=false, description='Lime flavour syrup.' },
+    ['bs_chocolate_mix']     = { label='Chocolate Mix',     weight=200,  stack=true, close=false, description='Chocolate milkshake powder mix.' },
+    ['bs_strawberry_mix']    = { label='Strawberry Mix',    weight=200,  stack=true, close=false, description='Strawberry milkshake powder mix.' },
+    ['bs_vanilla_mix']       = { label='Vanilla Mix',       weight=200,  stack=true, close=false, description='Vanilla milkshake powder mix.' },
+
 }
