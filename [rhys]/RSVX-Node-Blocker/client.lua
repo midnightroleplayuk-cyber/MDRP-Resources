@@ -4,6 +4,8 @@ local meta = {}    -- zone id -> { sig, cx, cy, r, rects, roadRects }; rects are
 local applied = {} -- zone id -> what is live on this client right now
 local usedPed, usedRoad = 0, 0
 local warned = {}
+local owned = {}   -- zone id -> true while the server has picked this client to hold its networked road switch
+local lastNear = ''
 local uiOpen = false
 local walkMode = false
 local debugDraw = false
@@ -59,6 +61,34 @@ local function fillRects(z, maxRects)
     end
 end
 
+-- Road boxes must cover the whole zone: nodes are 10-30 m apart, so the cell sampling in fillRects
+-- (which trims anything whose cell centre falls outside) misses them on angled zones.
+local function roadRects(z, n)
+    local pts = z.points
+    local miny, maxy = math.huge, -math.huge
+    for _, p in ipairs(pts) do miny, maxy = math.min(miny, p.y), math.max(maxy, p.y) end
+    local out, step = {}, (maxy - miny) / n
+    for s = 0, n - 1 do
+        local ya, yb = miny + step * s, miny + step * (s + 1)
+        local x1, x2 = math.huge, -math.huge
+        local j = #pts
+        for i = 1, #pts do
+            local a, b = pts[j], pts[i]
+            if a.y >= ya and a.y <= yb then x1, x2 = math.min(x1, a.x), math.max(x2, a.x) end
+            for _, y in ipairs({ ya, yb }) do
+                if (a.y - y) * (b.y - y) < 0 then
+                    local x = a.x + (y - a.y) * (b.x - a.x) / (b.y - a.y)
+                    x1, x2 = math.min(x1, x), math.max(x2, x)
+                end
+            end
+            j = i
+        end
+        local pad = Config.RoadPad or 0.0
+        if x1 <= x2 then out[#out + 1] = { x1 - pad, ya - pad, x2 + pad, yb + pad } end
+    end
+    return out
+end
+
 local function drawZone(z, r, g, b)
     local pts, n = z.points, #z.points
     local top = z.z + z.height
@@ -102,6 +132,32 @@ local function edgeDist(m, p)
     return math.sqrt(dx * dx + dy * dy) - m.r
 end
 
+local function roadsOff(a)
+    if not a.roadsOn then return end
+    for _, r in ipairs(a.roadRects) do
+        SetRoadsBackToOriginal(r[1], r[2], a.rz1, r[3], r[4], a.z2, Config.RoadNetwork == true)
+    end
+    usedRoad = usedRoad - #a.roadRects
+    a.roadsOn = false
+end
+
+-- networked switches reach every player, so only the server-picked owner applies them
+local function roadsOn(id, a)
+    if a.roadsOn or #a.roadRects == 0 or (Config.RoadNetwork and not owned[id]) then return end
+    if usedRoad + #a.roadRects > Config.MaxActiveRoadRects then
+        print(('^3[%s] zone %s road blocking skipped, road budget is full (%d/%d)^7'):format(
+            GetCurrentResourceName(), tostring(id), usedRoad, Config.MaxActiveRoadRects))
+        return
+    end
+    for _, r in ipairs(a.roadRects) do
+        SetRoadsInArea(r[1], r[2], a.rz1, r[3], r[4], a.z2, false, Config.RoadNetwork == true)
+        -- cars already routed through keep going, so flush the ones sitting in there now
+        RemoveVehiclesFromGeneratorsInArea(r[1], r[2], a.rz1, r[3], r[4], a.z2)
+    end
+    usedRoad = usedRoad + #a.roadRects
+    a.roadsOn = true
+end
+
 local function removeZone(id)
     local a = applied[id]
     if not a then return end
@@ -109,13 +165,10 @@ local function removeZone(id)
     for _, r in ipairs(a.rects) do
         if a.blockPeds then SetPedPathsBackToOriginal(r[1], r[2], a.z1, r[3], r[4], a.z2, 0, 0) end
     end
-    for _, r in ipairs(a.roadRects) do
-        SetRoadsBackToOriginal(r[1], r[2], a.z1, r[3], r[4], a.z2, false, false)
-    end
+    roadsOff(a)
     for _, n in ipairs(a.navs) do RemoveNavmeshBlockingObject(n) end
     for _, s in ipairs(a.scens) do RemoveScenarioBlockingArea(s, false) end
     usedPed = usedPed - a.pedCost
-    usedRoad = usedRoad - a.roadCost
     applied[id] = nil
 end
 
@@ -124,10 +177,10 @@ local function applyZone(z, m)
     local wantRoad = z.blockVehicles and Config.RoadNodes
 
     m.rects = m.rects or (wantPed and fillRects(z, Config.MaxRects)) or {}
-    m.roadRects = m.roadRects or (wantRoad and fillRects(z, Config.MaxRoadRects)) or {}
+    m.roadRects = m.roadRects or (wantRoad and roadRects(z, math.max(1, Config.MaxRoadRects))) or {}
 
-    local pedCost, roadCost = #m.rects, #m.roadRects
-    if usedPed + pedCost > Config.MaxActivePedRects or usedRoad + roadCost > Config.MaxActiveRoadRects then
+    local pedCost = #m.rects
+    if usedPed + pedCost > Config.MaxActivePedRects then
         -- over budget: skip it, a nearer zone got the slots. It is retried every gate pass.
         if not warned[z.id] then
             warned[z.id] = true
@@ -142,10 +195,11 @@ local function applyZone(z, m)
     local z1 = z.z
     local h = z.height
     local z2 = z1 + h
+    local rz1 = z1 - (Config.RoadZPad or 0.0)
     local a = {
-        sig = m.sig, z1 = z1, z2 = z2, blockPeds = z.blockPeds,
+        sig = m.sig, z1 = z1, rz1 = rz1, z2 = z2, blockPeds = z.blockPeds,
         rects = m.rects, roadRects = m.roadRects, navs = {}, scens = {},
-        pedCost = pedCost, roadCost = roadCost,
+        pedCost = pedCost,
     }
 
     for _, r in ipairs(m.rects) do
@@ -162,13 +216,9 @@ local function applyZone(z, m)
         end
     end
 
-    for _, r in ipairs(m.roadRects) do
-        SetRoadsInArea(r[1], r[2], z1, r[3], r[4], z2, false, false)
-    end
-
     usedPed = usedPed + pedCost
-    usedRoad = usedRoad + roadCost
     applied[z.id] = a
+    roadsOn(z.id, a)
     return true
 end
 
@@ -209,6 +259,14 @@ RegisterNetEvent('npcblocker:zoneList', function(list)
     end
 end)
 
+RegisterNetEvent('npcblocker:roadOwner', function(id, own)
+    owned[id] = own or nil
+    local a = applied[id]
+    if a then
+        if own then roadsOn(id, a) else roadsOff(a) end
+    end
+end)
+
 RegisterNetEvent('npcblocker:notify', function(msg)
     BeginTextCommandThefeedPost('STRING')
     AddTextComponentSubstringPlayerName(msg)
@@ -226,6 +284,21 @@ end)
 CreateThread(function()
     while not NetworkIsPlayerActive(PlayerId()) do Wait(250) end
     TriggerServerEvent('npcblocker:requestZones')
+end)
+
+-- Switching roads off only hits path nodes already streamed in, so re-assert it on live zones like v1 did.
+-- Off-then-on keeps the slot count unchanged.
+CreateThread(function()
+    while true do
+        Wait(Config.RoadReapplyInterval or 30000)
+        -- networked switches are kept by the engine, re-adding them would just churn the shared slots
+        for _, a in pairs(Config.RoadNetwork and {} or applied) do
+            for _, r in ipairs(a.roadsOn and a.roadRects or {}) do
+                SetRoadsBackToOriginal(r[1], r[2], a.rz1, r[3], r[4], a.z2, Config.RoadNetwork == true)
+                SetRoadsInArea(r[1], r[2], a.rz1, r[3], r[4], a.z2, false, Config.RoadNetwork == true)
+            end
+        end
+    end
 end)
 
 -- the distance gate
@@ -250,6 +323,19 @@ CreateThread(function()
         for _, w in ipairs(want) do
             if meta[w.z.id] == w.m then applyZone(w.z, w.m) end -- skip if the list changed mid-pass
             Wait(50)
+        end
+
+        if Config.RoadNetwork then
+            local ids = {}
+            for id, a in pairs(applied) do
+                if #a.roadRects > 0 then ids[#ids + 1] = id end
+            end
+            table.sort(ids)
+            local key = table.concat(ids, ',')
+            if key ~= lastNear then
+                lastNear = key
+                TriggerServerEvent('npcblocker:near', ids)
+            end
         end
     end
 end)
@@ -335,8 +421,18 @@ end, false)
 RegisterCommand(Config.StatusCommand, function()
     local n = 0
     for _ in pairs(applied) do n = n + 1 end
-    TriggerEvent('npcblocker:notify', ('~b~%d/%d zones live, ped areas %d/%d, road areas %d/%d'):format(
-        n, #zones, usedPed, Config.MaxActivePedRects, usedRoad, Config.MaxActiveRoadRects))
+    local o = 0
+    for _ in pairs(owned) do o = o + 1 end
+    TriggerEvent('npcblocker:notify', ('~b~%d/%d zones live, ped areas %d/%d, road areas %d/%d, road owner of %d'):format(
+        n, #zones, usedPed, Config.MaxActivePedRects, usedRoad, Config.MaxActiveRoadRects, o))
+    -- nodeType 1 includes switched-off nodes, so this shows whether the engine actually took the switch
+    local p = GetEntityCoords(PlayerPedId())
+    local node = GetNthClosestVehicleNodeId(p.x, p.y, p.z, 1, 1, 300.0, 300.0)
+    if node and node > 0 then
+        local np = GetVehicleNodePosition(node)
+        TriggerEvent('npcblocker:notify', ('~b~nearest road node %.0fm away: %s'):format(
+            #(np - p), GetVehicleNodeIsSwitchedOff(node) and '~r~OFF' or '~g~ON'))
+    end
 end, false)
 
 RegisterNetEvent('npcblocker:openUI', function(list)

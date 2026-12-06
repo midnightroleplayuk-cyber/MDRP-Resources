@@ -114,8 +114,61 @@ RegisterNetEvent('helm:ac:resources', function(names)
 end)
 
 local changed = {}
-AddEventHandler('onResourceStop', function(name) changed[name] = GetGameTimer() end)
-AddEventHandler('onResourceStart', function(name) changed[name] = GetGameTimer() end)
+local hookedCache, permitCount = {}, {}
+
+-- Only resources whose manifest includes hook.lua are believed when a player's game says "a script did that".
+local function hooked(name)
+    if GetResourceState(name) ~= 'started' then return false end
+    if hookedCache[name] == nil then
+        local want = ('@%s/hook.lua'):format(GetCurrentResourceName())
+        local found = false
+        for _, key in ipairs({ 'shared_script', 'client_script' }) do
+            for i = 0, (GetNumResourceMetadata(name, key) or 0) - 1 do
+                if GetResourceMetadata(name, key, i) == want then found = true end
+            end
+        end
+        hookedCache[name] = found
+    end
+    return hookedCache[name]
+end
+
+AddEventHandler('onResourceStop', function(name)
+    changed[name] = GetGameTimer()
+    hookedCache[name] = nil
+end)
+AddEventHandler('onResourceStart', function(name)
+    changed[name] = GetGameTimer()
+    hookedCache[name] = nil
+    if hooked(name) then print(('^2[helm]^7 anti-cheat: taking script signals from %s'):format(name)) end
+end)
+
+RegisterNetEvent('helm:ac:permit', function(kind, on, name)
+    local src = source
+    if type(kind) ~= 'string' or type(name) ~= 'string' or #name > 80 then return end
+    local now = GetGameTimer()
+    local c = permitCount[src]
+    if not c or now - c.since > 10000 then
+        c = { n = 0, since = now }
+        permitCount[src] = c
+    end
+    c.n = c.n + 1
+    if c.n <= 40 and hooked(name) then AC.permit(src, kind, on ~= false) end
+end)
+
+CreateThread(function()
+    Wait(2000)
+    local names = {}
+    for i = 0, GetNumResources() - 1 do
+        local name = GetResourceByFindIndex(i)
+        if name and hooked(name) then names[#names + 1] = name end
+    end
+    if #names > 0 then print(('^2[helm]^7 anti-cheat: taking script signals from %s'):format(table.concat(names, ', '))) end
+end)
+
+function AC.forgiveJump(src)
+    local list = jumps[src]
+    if list and list[#list] and GetGameTimer() - list[#list] < 3000 then list[#list] = nil end
+end
 
 RegisterNetEvent('helm:ac:resourceStop', function(name)
     local src = source
@@ -261,9 +314,9 @@ local function check(src)
             local dist = math.sqrt((c.x - prev.x) ^ 2 + (c.y - prev.y) ^ 2)
             local speed = dist / math.max(0.5, (now - prev.at) / 1000)
             local inVehicle = GetVehiclePedIsIn(ped, false) ~= 0
-            local limit = inVehicle and AC.opt('teleport', 'maxVehicle', tonumber(Config.AntiCheat and Config.AntiCheat.MaxVehicleSpeed) or 250)
-                or AC.opt('teleport', 'maxFoot', tonumber(Config.AntiCheat and Config.AntiCheat.MaxFootSpeed) or 60)
-            if speed > limit then
+            local limit = inVehicle and AC.opt('teleport', 'maxVehicle', 250)
+                or AC.opt('teleport', 'maxFoot', 60)
+            if speed > limit and not AC.permitted(src, 'teleport') then
                 local list = jumps[src] or {}
                 list[#list + 1] = now
                 while list[1] and now - list[1] > 10 * 60000 do table.remove(list, 1) end
@@ -290,7 +343,7 @@ end
 AddEventHandler('playerDropped', function()
     local src = source
     lastPos[src], hidden[src], godSamples[src], camSamples[src], jumps[src] = nil, nil, nil, nil, nil
-    downUntil[src], esxDead[src], beats[src], reports[src] = nil, nil, nil, nil
+    downUntil[src], esxDead[src], beats[src], reports[src], permitCount[src] = nil, nil, nil, nil, nil
 end)
 
 CreateThread(function()

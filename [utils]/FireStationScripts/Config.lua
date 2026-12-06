@@ -1,7 +1,7 @@
 Config = {}
 Config.Language = {}
 
-Config.Debug = false -- Enable this to show a marker at your pole locations in game
+Config.Debug = true -- Enable this to show a marker at your pole locations in game
 
 
 Config.DistanceToPole = 1.4 -- Distance to the pole that the use prompt will show

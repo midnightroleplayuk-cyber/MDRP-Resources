@@ -6,6 +6,20 @@ local LOADING_HOLD = 180
 
 local function enabled() return Config.Queue and Config.Queue.Enabled end
 
+-- Players with a free slot still see the card (with the ConnectCards links) for a few seconds before joining.
+local function letIn(deferrals)
+    local card = Config.Queue and Config.Queue.Card
+    if not card then return deferrals.done() end
+    local ok = pcall(function()
+        deferrals.presentCard(HelmConnectCard({
+            title = 'Connecting', headline = 'Joining the server', color = 'good',
+            sub = card.Message,
+        }), function() end)
+    end)
+    if not ok then return deferrals.done() end
+    SetTimeout((card.Seconds or 5) * 1000, function() deferrals.done() end)
+end
+
 local function hasGrace(license, now)
     local t = leftAt[license]
     return t ~= nil and now - t <= (Config.Queue.RejoinMinutes or 15) * 60
@@ -38,7 +52,7 @@ local function step()
         local e = table.remove(queue, 1)
         loading[e.license] = now
         leftAt[e.license] = nil
-        e.deferrals.done()
+        letIn(e.deferrals)
         free = free - 1
     end
 
@@ -62,7 +76,7 @@ local function step()
 end
 
 function HelmQueueJoin(src, license, priority, deferrals)
-    if not enabled() or not license then return deferrals.done() end
+    if not enabled() or not license then return letIn(deferrals) end
     for _, e in ipairs(queue) do
         if e.license == license then
             e.src, e.deferrals, e.priority = src, deferrals, priority or 0

@@ -60,7 +60,9 @@ RegisterNetEvent('helm:server:openMenu', function()
     end
     table.sort(players, function(a, b) return a.id < b.id end)
 
-    TriggerClientEvent('helm:client:openMenu', src, { staff = info.name, caps = info.caps, players = players, alerts = HelmAlertsOn(src) })
+    local places = {}
+    for _, t in ipairs(HelmTeleports or {}) do places[#places + 1] = { id = t.id, label = t.label, area = t.area } end
+    TriggerClientEvent('helm:client:openMenu', src, { staff = info.name, caps = info.caps, players = players, alerts = HelmAlertsOn(src), teleports = places })
 end)
 
 local function toggleAlerts(src)
@@ -271,6 +273,25 @@ RegisterNetEvent('helm:server:selfTool', function(tool)
     end
     exports[GetCurrentResourceName()]:Log(src, 'custom', 'staff_' .. tool, t.label)
     TriggerClientEvent('helm:client:selfTool', src, tool)
+end)
+
+RegisterNetEvent('helm:server:teleportTo', function(id)
+    local src = source
+    if type(id) ~= 'string' then return end
+    local now = GetGameTimer()
+    if lastAction[src] and (now - lastAction[src]) < 1000 then return end
+    lastAction[src] = now
+    local info, reason = staffInfo(src)
+    if not info then notify(src, reason or NOT_LINKED) return end
+    if not info.caps or not info.caps['goto'] then notify(src, 'You do not have permission to teleport.') return end
+    for _, t in ipairs(HelmTeleports or {}) do
+        if t.id == id then
+            exports[GetCurrentResourceName()]:Log(src, 'custom', 'staff_teleport', ('Teleported to %s'):format(t.label))
+            TriggerClientEvent('helm:client:teleport', src, tonumber(t.x) or 0, tonumber(t.y) or 0, tonumber(t.z) or 0)
+            return
+        end
+    end
+    notify(src, 'That location is no longer on the list.')
 end)
 
 RegisterNetEvent('helm:server:spawnVehicle', function(model)

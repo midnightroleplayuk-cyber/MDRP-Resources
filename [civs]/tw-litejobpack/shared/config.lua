@@ -147,7 +147,7 @@ Config.TargetSystem              = {
         -- ── scale / processing ───────────────────────────────────────────────
         placeOnScale     = "target",   -- put what you are carrying on the scale
         finishProcessing = "target",   -- tell the scale NPC to process what is on it
-        finishJob        = "target",   -- cleaner / powerwash / windowscleaner / fishing finish point
+        finishJob        = "drawtext",   -- cleaner / powerwash / windowscleaner / fishing finish point
 
         -- ── the work itself ──────────────────────────────────────────────────
         pickup           = "target",   -- pick an item up off the ground (ore, log, scrap, carcass, loot, trash bag)
@@ -355,8 +355,7 @@ Config.AdminPanel                = {
     identifierWhitelist = {                 -- supports citizenid (no prefix) AND FiveM identifiers (with prefix)
         "GC81T50W",                         -- citizenid
         "CXM25352",                         -- citizenid
-        "fivem:10863588"
-        "fivem:18585640"
+        "fivem:10863588",
         -- "fivem:xxxx",                    -- FiveM ID
         -- "discord:xxxx",                  -- Discord ID
         -- "license:xxxx",                  -- License
@@ -423,6 +422,14 @@ Config.GiveVehicleKey            = function(plate, model, vehicle)
 
     -- Entity-based key systems read keys off the vehicle entity, not a plate.
     local hasVeh = vehicle and vehicle ~= 0 and DoesEntityExist(vehicle)
+
+    if GetResourceState("Renewed-Vehiclekeys") == "started" then
+        if hasVeh then plate = GetVehicleNumberPlateText(vehicle) end
+        if type(plate) == "string" then
+            exports['Renewed-Vehiclekeys']:addKey((plate:gsub('%s', ''):upper()))
+        end
+        return
+    end
 
     -- Entity-based systems first (they don't care about the plate). Handle them
     -- before the blank-plate guard so they still work when only a netId is known.
@@ -491,6 +498,14 @@ Config.RemoveVehiclekey          = function(plate, model, vehicle)
     if not Config.Removekeys then return end
 
     local hasVeh = vehicle and vehicle ~= 0 and DoesEntityExist(vehicle)
+
+    if GetResourceState("Renewed-Vehiclekeys") == "started" then
+        if hasVeh then plate = GetVehicleNumberPlateText(vehicle) end
+        if type(plate) == "string" then
+            exports['Renewed-Vehiclekeys']:removeKey((plate:gsub('%s', ''):upper()))
+        end
+        return
+    end
 
     -- Entity-based systems first — they key off the vehicle, not a plate, and the
     -- blank-plate guard below must not block them.

@@ -98,12 +98,21 @@ Integrations.KeyProviders = {
         removeClient = function(vehicle) exports.MrNewbVehicleKeys:RemoveKeys(vehicle) end,
         removeServer = function(src, vehicle) exports.MrNewbVehicleKeys:RemoveKeys(src, vehicle) end,
     },
-    { -- Renewed ------------------------------------------------- VERIFIED
-        name   = 'Renewed-Vehiclekeys',
-        client = function(_, plate) exports['Renewed-Vehiclekeys']:addKey(plate) end,
-        server = function(src, _, plate) exports['Renewed-Vehiclekeys']:addKey(src, plate) end,
-        removeClient = function(_, plate) exports['Renewed-Vehiclekeys']:removeKey(plate) end,
-        removeServer = function(src, _, plate) exports['Renewed-Vehiclekeys']:removeKey(src, plate) end,
+    -- Renewed ------------------------------------------------- VERIFIED
+    {
+    name = 'Renewed-Vehiclekeys',
+    client = function(_, plate)
+        if exports['Renewed-Vehiclekeys']:hasKey(plate) then return end
+        exports['Renewed-Vehiclekeys']:addKey(plate)
+    end,
+    removeClient = function(_, plate)
+        exports['Renewed-Vehiclekeys']:removeKey(plate)
+    end,
+    removeServer = function(src, _, plate)
+        for _ = 1, 10 do
+            if not exports['Renewed-Vehiclekeys']:removeKey(src, plate) then break end
+        end
+    end,
     },
     { -- tgiann ------------------------------------------------- VERIFIED
         name   = 'tgiann-hotwire',

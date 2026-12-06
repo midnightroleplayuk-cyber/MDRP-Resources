@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<title>RSVX_EmergencyID</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800;900&family=Barlow+Condensed:wght@500;600;700;800&family=Cormorant+Garamond:wght@500;600;700&family=IBM+Plex+Mono:wght@500;600&family=Mrs+Saint+Delafield&family=Source+Sans+3:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="dock">
+    <div id="notice" class="notice">
+        <span class="notice-tag">Credentials</span>
+        <span class="notice-text"></span>
+    </div>
+    <div id="stage" class="stage"></div>
+    <div id="hint" class="hint">
+        <div class="hint-bar"><i></i></div>
+        <span><b class="hint-key">X</b> Put away</span>
+    </div>
+</div>
+
+<div id="countdown" class="countdown"></div>
+<div id="flash" class="flash"></div>
+
+<template id="tpl-booklet">
+<div class="booklet">
+    <div class="book">
+        <div class="page page-card">
+            <div class="warrant">
+                <div class="w-head">
+                    <div class="w-head-crest"><img data-logo alt=""></div>
+                    <div class="w-head-title" data-f="cardTitle"></div>
+                </div>
+                <div class="w-role" data-f="cardRole"></div>
+                <div class="w-mid">
+                    <div class="w-num">
+                        <span class="w-label">Warrant No:</span>
+                        <span class="w-value" data-f="cardNumber"></span>
+                        <span class="w-label w-label-2">Collar No:</span>
+                        <span class="w-value w-collar" data-f="badge"></span>
+                        <img class="w-watermark" data-logo alt="">
+                    </div>
+                    <div class="photo w-photo"><img data-photo alt=""></div>
+                </div>
+                <div class="w-bottom">
+                    <div class="w-ident">
+                        <div class="w-name"><span data-f="firstName"></span> <span data-f="lastName"></span></div>
+                        <div class="w-rank" data-f="rank"></div>
+                        <p class="w-statement" data-f="statement"></p>
+                    </div>
+                    <div class="holo"></div>
+                </div>
+                <div class="w-meta">
+                    <span>Issued <b data-f="issued"></b></span>
+                    <span data-if="expires">Exp <b data-f="expires"></b></span>
+                    <div class="status" data-status><i></i><span data-f="status"></span></div>
+                </div>
+            </div>
+        </div>
+        <div class="leaf">
+            <div class="face face-front">
+                <div class="leather cover">
+                    <img class="cover-crest" data-logo alt="">
+                </div>
+            </div>
+            <div class="face face-back">
+                <div class="leather flap-base">
+                    <div class="flap"><img class="flap-crest" data-logo alt=""></div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+</template>
+
+<template id="tpl-medical">
+<div class="badge-wrap medical">
+    <div class="clip"><div class="clip-strap"></div><div class="clip-jaw"></div></div>
+    <div class="plastic">
+        <div class="slot"></div>
+        <div class="m-head">
+            <img data-logo alt="">
+            <div>
+                <div class="m-org" data-f="departmentLabel"></div>
+                <div class="m-sub" data-f="departmentName"></div>
+            </div>
+        </div>
+        <div class="photo m-photo"><img data-photo alt=""></div>
+        <div class="m-name"><span data-f="firstName"></span> <span data-f="lastName"></span></div>
+        <div class="m-role" data-f="rank"></div>
+        <dl class="m-grid">
+            <dt>Employee No.</dt><dd data-f="cardNumber"></dd>
+            <dt>Staff ID</dt><dd data-f="badge"></dd>
+            <dt>Department</dt><dd data-f="departmentName"></dd>
+            <dt data-if="station">Base</dt><dd data-f="station" data-if="station"></dd>
+            <dt data-if="specialisation">Specialism</dt><dd data-f="specialisation" data-if="specialisation"></dd>
+        </dl>
+        <div class="m-foot">
+            <div><small>Issued</small><span data-f="issued"></span></div>
+            <div data-if="expires"><small>Expires</small><span data-f="expires"></span></div>
+            <div class="status" data-status><i></i><span data-f="status"></span></div>
+        </div>
+        <div class="barcode"></div>
+        <div class="sheen"></div>
+    </div>
+</div>
+</template>
+
+<template id="tpl-fire">
+<div class="badge-wrap fire">
+    <div class="plastic">
+        <div class="f-spine"><span data-f="departmentShort"></span></div>
+        <div class="f-main">
+            <div class="f-head">
+                <div>
+                    <div class="f-org" data-f="departmentLabel"></div>
+                    <div class="f-sub">Service Identity Card</div>
+                </div>
+                <img class="f-logo" data-logo alt="">
+            </div>
+            <div class="f-body">
+                <div class="photo f-photo"><img data-photo alt=""></div>
+                <div class="f-fields">
+                    <div class="f-name"><span data-f="firstName"></span> <span data-f="lastName"></span></div>
+                    <div class="f-rank" data-f="rank"></div>
+                    <dl>
+                        <dt>Employee No.</dt><dd data-f="cardNumber"></dd>
+                        <dt>Service No.</dt><dd data-f="badge"></dd>
+                        <dt>Department</dt><dd data-f="departmentName"></dd>
+                        <dt data-if="station">Station</dt><dd data-f="station" data-if="station"></dd>
+                        <dt data-if="specialisation">Role</dt><dd data-f="specialisation" data-if="specialisation"></dd>
+                    </dl>
+                </div>
+            </div>
+            <div class="f-foot">
+                <span>Issued <b data-f="issued"></b></span>
+                <span data-if="expires">Expires <b data-f="expires"></b></span>
+                <div class="status" data-status><i></i><span data-f="status"></span></div>
+            </div>
+            <div class="hazard"></div>
+        </div>
+        <div class="sweep"></div>
+    </div>
+</div>
+</template>
+
+<script src="script.js"></script>
+</body>
+</html>

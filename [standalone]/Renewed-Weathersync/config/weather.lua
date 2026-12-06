@@ -7,7 +7,7 @@ return {
     timeBetweenRain = 180, -- How many minutes between rain events
     rainAfterRestart = 60, -- How many minutes AFTER a server restart before rain will start to show?
 
-    decemberSnow = true, -- if turned on means that only snow will happen in december
+    decemberSnow = false, -- if turned on means that only snow will happen in december
 
     useStaticWeather = true,
     staticWeather = {
@@ -69,7 +69,7 @@ return {
         },
 
         { -- snowing
-            probability = 0.3, -- 30%
+            probability = 0.0, -- 30%
             month = 12, -- What month can there be snow?
             events = {
                 {

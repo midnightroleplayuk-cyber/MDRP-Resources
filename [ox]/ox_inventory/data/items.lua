@@ -6681,4 +6681,55 @@ return {
     },
 },
 
+['pot_noodle_sandwich'] = {
+    label = 'Pot Noodle Sandwich',
+    weight = 250,
+    stack = true,
+    close = true,
+    description = 'A Pot Noodle stuffed between two slices of bread. Surprisingly satisfying.',
+    client = {
+        status = { hunger = 300000 },
+        anim = 'eating',
+        prop = 'sandwich',
+        usetime = 5000,
+        notification = 'You ate a Pot Noodle Sandwich'
+    }
+}, 
+
+
+-- Emergency services ID Cards 
+
+['mpd_warrant_card'] = {
+    label = 'Warrant Card',
+    weight = 50,
+    stack = false,
+    close = true,
+    consume = 0,
+    description = 'Midnight Police Department warrant card',
+    client = { image = 'mpd_warrant_card.png' },
+    server = { export = 'RSVX_EmergencyID.mpd_warrant_card' },
+},
+
+['mhs_id_card'] = {
+    label = 'MHS Staff ID',
+    weight = 20,
+    stack = false,
+    close = true,
+    consume = 0,
+    description = 'Midnight Health Service staff identification',
+    client = { image = 'mhs_id_card.png' },
+    server = { export = 'RSVX_EmergencyID.mhs_id_card' },
+},
+
+['mfr_id_card'] = {
+    label = 'MFR Service ID',
+    weight = 20,
+    stack = false,
+    close = true,
+    consume = 0,
+    description = 'Midnight Fire & Rescue service identification',
+    client = { image = 'mfr_id_card.png' },
+    server = { export = 'RSVX_EmergencyID.mfr_id_card' },
+},
+
 }
