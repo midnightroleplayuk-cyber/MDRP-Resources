@@ -6681,6 +6681,21 @@ return {
     },
 },
 
+['pot_noodle_sandwich'] = {
+    label = 'Pot Noodle Sandwich',
+    weight = 250,
+    stack = true,
+    close = true,
+    description = 'A Pot Noodle stuffed between two slices of bread. Surprisingly satisfying.',
+    client = {
+        status = { hunger = 300000 },
+        anim = 'eating',
+        prop = 'sandwich',
+        usetime = 5000,
+        notification = 'You ate a Pot Noodle Sandwich'
+    }
+}, 
+
 
 -- Emergency services ID Cards 
 
