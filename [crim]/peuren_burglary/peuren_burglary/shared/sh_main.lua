@@ -6,7 +6,7 @@ Config.UIImageSource = "ox_inventory/web/images"--Path of your inventory item im
 
 Config.Dispatch = {
     enabled = true, --Send alert to police
-    dispatch_code = '10-90', -- Dispatch code added to the message.
+    dispatch_code = 'grade 2', -- Dispatch code added to the message.
     message = 'Burglary in progress', -- Dispatch message.
     color = 2, -- Blip Color, more info: https://docs.fivem.net/docs/game-references/blips/#blip-colors
     sprite = 500, -- Blip Sprite, more info: https://docs.fivem.net/docs/game-references/blips/#blips
@@ -17,7 +17,7 @@ Config.Dispatch = {
 
 Config.Jobs = { 
     policeRequired = 0,--How many police officer have to be on, to get a job 
-    policeJobs = { 'leo', 'police' }, --Police job names
+    policeJobs = { 'police' }, --Police job names
     policeForceLock = true, --If this is enabled when police locks the door, all the players will be kicked out of the property
     enabled = false,--If this is set to true, then it will enable a time frame in which you need to find a given house and break into it
     timeToFind = { min = 10, sec = 0 },--How much time you have to find a given house and break into it
@@ -39,7 +39,7 @@ Config.Hacking = {
 }
 
 Config.Lockpicking = {
-    requiredItem = 'house_lockpick',--Item used to lockpick the entrance door
+    requiredItem = 'lockpick',--Item used to lockpick the entrance door
     chance = 50--Chance of breaking the lockpick item when failed to lockpick the entrance door
 }
 
@@ -75,8 +75,8 @@ Config.Dealers = {
         Dealer = {
             name = 'Basic dealer',--Dealers name
             model = 'a_m_m_eastsa_02',--Dealers ped model, model names can be found @ https://docs.fivem.net/docs/game-references/ped-models/
-            pos = vec3(1515.5446, -2137.5049, 75.7),--Dealers positions
-            heading = 172.1174,--Dealers heading
+            pos = vec3(705.9, -966.47, 29.41),--Dealers positions
+            heading = 306.8,--Dealers heading
             animation = {--This controls dealer animation, if you don't want this, make it to: animation = false
                 --Supported anim data format:
                     -- anim = ''
