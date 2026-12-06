@@ -79,7 +79,7 @@ Config.Fryer = {
 }
 
 Config.AssemblyStation = {
-    coords = vec3(303.71, -2036.59, 19.27), heading = 340.0,
+    coords = vec3(305.21, -2038.11, 19.27), heading = 340.0,
     label = 'Assemble', radius = 1.2,
 }
 
