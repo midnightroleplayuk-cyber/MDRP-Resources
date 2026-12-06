@@ -1,4 +1,4 @@
-const RES = typeof GetParentResourceName === 'function' ? GetParentResourceName() : 'npc_blocker';
+const RES = typeof GetParentResourceName === 'function' ? GetParentResourceName() : 'RSVX_NPCBlocker';
 const $ = (id) => document.getElementById(id);
 
 function post(name, data = {}) {
@@ -160,20 +160,49 @@ document.querySelectorAll('.nudgeBtns button').forEach((b) => {
   });
 });
 
+function doSave(d) {
+  say('Green = zone being edited, red = saved zones.');
+  post('save', d);
+}
+
+let pendingSave = null;
+
+function closeConfirm() {
+  pendingSave = null;
+  $('confirm').classList.add('hidden');
+}
+
+$('confirmYes').onclick = () => {
+  const d = pendingSave;
+  closeConfirm();
+  if (d) doSave(d);
+};
+$('confirmNo').onclick = closeConfirm;
+
 $('save').onclick = () => {
   if (pins.length < 3) {
     say('Need at least 3 pins before saving.');
     return;
   }
-  say('Green = zone being edited, red = saved zones.');
-  post('save', readForm());
+  const d = readForm();
+  // only ask when vehicle blocking is being switched on, not on every edit of a zone that already has it
+  const was = zones.find((z) => z.id === editingId);
+  if (d.blockVehicles && !(was && was.blockVehicles)) {
+    pendingSave = d;
+    $('confirm').classList.remove('hidden');
+    $('confirmNo').focus(); // Cancel is the default so a stray Enter can't confirm
+    return;
+  }
+  doSave(d);
 };
 
 $('reset').onclick = () => fillForm(DEFAULTS);
 
 $('close').onclick = () => post('close');
 document.addEventListener('keydown', (e) => {
-  if (e.key === 'Escape') post('close');
+  if (e.key !== 'Escape') return;
+  if (!$('confirm').classList.contains('hidden')) { closeConfirm(); return; }
+  post('close');
 });
 
 window.addEventListener('message', (e) => {
@@ -202,12 +231,14 @@ window.addEventListener('message', (e) => {
       refresh();
       break;
     case 'hide':
+      closeConfirm();
       $('app').classList.add('hidden');
       break;
     case 'show':
       $('app').classList.remove('hidden');
       break;
     case 'close':
+      closeConfirm();
       $('app').classList.add('hidden');
       break;
   }

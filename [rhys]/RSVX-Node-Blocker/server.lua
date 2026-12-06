@@ -100,7 +100,72 @@ local function allowed(src)
     return IsPlayerAceAllowed(src, Config.Ace)
 end
 
+-- Networked road switches reach every player, so per vehicle zone exactly one nearby player applies them.
+local near = {}  -- zone id -> { [src] = true } players within load distance
+local owner = {} -- zone id -> src holding the road switch
+
+local function isVehicleZone(id)
+    for _, z in ipairs(zones) do
+        if z.id == id then return z.blockVehicles end
+    end
+    return false
+end
+
+local function reassign(id)
+    local cur, set = owner[id], near[id]
+    if cur and set and set[cur] then return end
+    local pick
+    for src in pairs(set or {}) do
+        if not pick or src < pick then pick = src end
+    end
+    if cur then TriggerClientEvent('npcblocker:roadOwner', cur, id, false) end
+    owner[id] = pick
+    if pick then TriggerClientEvent('npcblocker:roadOwner', pick, id, true) end
+end
+
+local function pruneOwners()
+    for id in pairs(near) do
+        if not isVehicleZone(id) then
+            near[id] = {}
+            reassign(id)
+            near[id] = nil
+        end
+    end
+end
+
+RegisterNetEvent('npcblocker:near', function(ids)
+    local src = source
+    if type(ids) ~= 'table' then return end
+    local want = {}
+    for i, id in ipairs(ids) do
+        if i > Config.MaxZones then break end
+        id = tonumber(id)
+        if id and isVehicleZone(id) then want[id] = true end
+    end
+    local touched = {}
+    for id, set in pairs(near) do
+        if set[src] and not want[id] then set[src] = nil touched[id] = true end
+    end
+    for id in pairs(want) do
+        near[id] = near[id] or {}
+        if not near[id][src] then near[id][src] = true touched[id] = true end
+    end
+    for id in pairs(touched) do reassign(id) end
+end)
+
+AddEventHandler('playerDropped', function()
+    local src = source
+    for id, set in pairs(near) do
+        if set[src] then
+            set[src] = nil
+            if owner[id] == src then owner[id] = nil end
+            reassign(id)
+        end
+    end
+end)
+
 local function broadcast()
+    pruneOwners()
     TriggerClientEvent('npcblocker:setZones', -1, zones)
 end
 

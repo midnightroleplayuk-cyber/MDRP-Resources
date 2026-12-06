@@ -9,8 +9,6 @@ if SERVER_TOKEN == '' or SERVER_TOKEN == 'hs_replace_me' then
 end
 
 local API_TIMEOUT_MS = 20000
-local CONNECT_TIMEOUT_MS = 8000
-local PANEL_RETRY_MS = 30000
 
 local lastRefused = {}
 local function refused(path, data)
@@ -20,7 +18,7 @@ local function refused(path, data)
     print(('^3[helm]^7 the panel did not accept %s: %s'):format(path, tostring(data.error or 'invalid request')))
 end
 
-local function api(method, path, body, timeoutMs)
+local function api(method, path, body)
     local p = promise.new()
     local settled = false
     local function settle(r)
@@ -28,7 +26,7 @@ local function api(method, path, body, timeoutMs)
         settled = true
         p:resolve(r)
     end
-    SetTimeout(timeoutMs or API_TIMEOUT_MS, function() settle({ status = 0 }) end)
+    SetTimeout(API_TIMEOUT_MS, function() settle({ status = 0 }) end)
     PerformHttpRequest((Config.PanelUrl:gsub('/+$', '')) .. path, function(status, text)
         local ok, data = pcall(json.decode, text or '')
         data = (ok and type(data) == 'table') and data or nil
@@ -221,7 +219,6 @@ local function cachedBan(license, identifiers)
 end
 
 local launchLock
-local panelDownUntil = 0
 
 local function launchLockFrom(data)
     if type(data) ~= 'table' then return nil end
@@ -272,15 +269,11 @@ local function checkAccess(src, deferrals)
             return false
         end
     end
-    local res = { status = 0 }
-    if GetGameTimer() >= panelDownUntil then
-        res = api('POST', '/api/game/ban-check', {
-            license = license, name = nameOf(src), identifiers = identifiers, tokens = tokensFor(src),
-        }, CONNECT_TIMEOUT_MS)
-        if res.status == 0 then panelDownUntil = GetGameTimer() + PANEL_RETRY_MS end
-    end
+    local res = api('POST', '/api/game/ban-check', {
+        license = license, name = nameOf(src), identifiers = identifiers, tokens = tokensFor(src),
+    })
     if res.status ~= 200 or not res.data then
-        debug('ban-check failed, status', res.status)
+        print(('^3[helm]^7 the panel did not answer the ban check for %s (status %s); using the local ban list'):format(GetPlayerName(src) or license, tostring(res.status)))
         local ban = cachedBan(license, identifiers)
         if ban then
             local expires = ban.expiresAtMs and os.date('!%Y-%m-%d %H:%M UTC', math.floor(ban.expiresAtMs / 1000)) or nil
@@ -426,11 +419,12 @@ CreateThread(function()
             players = live,
             framework = Bridge.Detected().framework,
             enforceAllowlist = Config.EnforceAllowlist == true,
+            uptime = math.floor(GetGameTimer() / 1000),
         })
         if hb.status == 200 and hb.data then
-            panelDownUntil = 0
             launchLock = launchLockFrom(hb.data.launchLock)
             if hb.data.ac ~= nil and HelmAcVersion then HelmAcVersion(hb.data.ac) end
+            if type(hb.data.teleports) == 'table' then HelmTeleports = hb.data.teleports end
         end
         Wait(Config.HeartbeatSeconds * 1000)
     end

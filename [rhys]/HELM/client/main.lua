@@ -87,6 +87,14 @@ RegisterNUICallback('announce', function(data, cb)
     if type(data) == 'table' and type(data.text) == 'string' then TriggerServerEvent('helm:server:announce', data.text) end
 end)
 
+RegisterNUICallback('teleportTo', function(data, cb)
+    cb({})
+    if type(data) == 'table' and type(data.id) == 'string' then
+        closeMenu()
+        TriggerServerEvent('helm:server:teleportTo', data.id)
+    end
+end)
+
 RegisterNUICallback('spawnVehicle', function(data, cb)
     cb({})
     if type(data) == 'table' and type(data.model) == 'string' then

@@ -1,4 +1,3 @@
-local localCfg = Config.AntiCheat or {}
 local RESOURCE = GetCurrentResourceName()
 
 HelmAC = { ready = false }
@@ -14,17 +13,12 @@ local aceCache = {}
 local state = {}
 local joinedAt = {}
 local graceUntil = {}
+local permits = {}
 local listeners = {}
 
 local REPORT_EVERY = 5 * 60 * 1000
 local STRIKE_WINDOW = 10 * 60 * 1000
 local REFRESH_MS = 5 * 60 * 1000
-
-local LEGACY = { GodMode = 'godmode', Health = 'health', Invisible = 'invisible', Weapons = 'weapon_blacklist', Teleport = 'teleport', EntitySpam = 'entity_spam' }
-local legacyOff = {}
-for key, module in pairs(LEGACY) do
-    if localCfg[key] == false then legacyOff[module] = true end
-end
 
 local function u32(n) return (tonumber(n) or 0) % 4294967296 end
 HelmAC.u32 = u32
@@ -48,7 +42,6 @@ local function buildLists()
     local l = cfg.lists or {}
     local weapons = {}
     for _, w in ipairs(l.weapons or {}) do weapons[#weapons + 1] = w end
-    for _, w in ipairs(localCfg.BlacklistedWeapons or {}) do weapons[#weapons + 1] = w end
     lists = {
         weapons = hashSet(weapons),
         vehicles = hashSet(l.vehicles),
@@ -109,12 +102,12 @@ function HelmAcVersion(v)
 end
 
 function HelmAC.onConfig(fn) listeners[#listeners + 1] = fn end
-function HelmAC.active() return cfg ~= nil and cfg.enabled == true and localCfg.Enabled ~= false end
+function HelmAC.active() return cfg ~= nil and cfg.enabled == true end
 function HelmAC.config() return cfg end
 function HelmAC.lists() return lists end
 
 function HelmAC.action(module)
-    if not HelmAC.active() or legacyOff[module] then return 'off' end
+    if not HelmAC.active() then return 'off' end
     local m = cfg.modules[module]
     return m and m.action or 'off'
 end
@@ -174,6 +167,29 @@ function HelmAntiCheatGrace(src, ms)
     graceUntil[src] = GetGameTimer() + (ms or 10000)
 end
 exports('Grace', HelmAntiCheatGrace)
+
+local PERMITS = {}
+for _, kind in ipairs({
+    'teleport', 'godmode', 'invisible', 'noclip', 'speed', 'superjump', 'spectate', 'freecam', 'vision', 'weapon_damage',
+    'infinite_ammo', 'vehicle_mods', 'health',
+}) do PERMITS[kind] = true end
+
+-- A script saying "that was me" (hook.lua). Each one covers 15 seconds, or 5 once the script says it has stopped.
+function HelmAC.permit(src, kind, on)
+    src = tonumber(src)
+    if not src or not PERMITS[kind] or not GetPlayerName(src) then return false end
+    permits[src] = permits[src] or {}
+    permits[src][kind] = GetGameTimer() + (on == false and 5000 or 15000)
+    if kind == 'teleport' and HelmAC.forgiveJump then HelmAC.forgiveJump(src) end
+    return true
+end
+
+function HelmAC.permitted(src, kind)
+    local p = permits[src]
+    return p ~= nil and (p[kind] or 0) > GetGameTimer()
+end
+
+AddEventHandler('helm:ac:permitLocal', function(src, kind, on) HelmAC.permit(src, kind, on) end)
 
 function HelmAC.settled(src)
     local now = GetGameTimer()
@@ -323,7 +339,7 @@ function HelmAC.flag(src, module, message, data, severity)
     src = tonumber(src)
     if not src or src <= 0 or not GetPlayerName(src) then return false end
     local action = HelmAC.action(module)
-    if action == 'off' or HelmAC.bypass(src, module) then return false end
+    if action == 'off' or HelmAC.bypass(src, module) or HelmAC.permitted(src, module) then return false end
     local s = st(src)
     if s.removing then return true end
     local now = GetGameTimer()
@@ -467,13 +483,11 @@ AddEventHandler('playerJoining', function() joinedAt[source] = GetGameTimer() en
 AddEventHandler('playerDropped', function()
     local src = source
     state[src], tempWl[src], txAdmins[src], aceCache[src], joinedAt[src], graceUntil[src] = nil, nil, nil, nil, nil, nil
+    permits[src] = nil
 end)
 
 CreateThread(function()
     for _, s in ipairs(GetPlayers()) do joinedAt[tonumber(s)] = GetGameTimer() end
-    if localCfg.Enabled == false then
-        print('^3[helm]^7 Anti-cheat is off (Config.AntiCheat.Enabled = false). The ban, kick and warn exports still work.')
-    end
     HelmStore.onLoad(function()
         if version ~= nil then return end
         local ok, saved = pcall(json.decode, HelmStore.get('ac_config') or '')

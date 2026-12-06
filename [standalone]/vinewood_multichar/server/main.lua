@@ -2,6 +2,7 @@ local selecting = {}      -- [src] = true while on the selection screen
 local pendingNew = {}     -- [src] = true when a new character still needs starter items
 local lastSwitch = {}
 local busy = {}           -- simple per-player lock
+local creating = {}       -- [src] = true while in the clothing creator
 
 local function isAdmin(src) return IsPlayerAceAllowed(src, Config.AdminAce) end
 IsVMCAdmin = isAdmin
@@ -136,7 +137,7 @@ lib.callback.register('vmc:create', function(src, slot, data)
 
     selecting[src] = nil
     pendingNew[src] = true
-    SetPlayerRoutingBucket(src, 0)
+    creating[src] = true
     DB.Log('Character created', ('%s (%s) created %s %s in slot %d [%s]'):format(GetPlayerName(src), src, first, last, slot, tostring(id)))
     return true, { id = id, gender = gender, framework = Bridge.Name }
 end)
@@ -162,6 +163,12 @@ RegisterNetEvent('vmc:server:spawned', function()
     end
 end)
 
+RegisterNetEvent('vmc:server:creatorDone', function()
+    local src = source
+    if not creating[src] then return end
+    creating[src] = nil
+    SetPlayerRoutingBucket(src, 0)
+end)
 -- Switch character ---------------------------------------------------------------
 if Config.SwitchCommand then
     lib.addCommand(Config.SwitchCommand, {
@@ -185,7 +192,7 @@ end
 
 AddEventHandler('playerDropped', function()
     local src = source
-    selecting[src], pendingNew[src], busy[src], lastSwitch[src] = nil, nil, nil, nil
+        selecting[src], pendingNew[src], busy[src], lastSwitch[src], creating[src] = nil, nil, nil, nil, nil
 end)
 
 exports('GetAllowedSlots', function(src) return Slots.GetAllowed(src) end)

@@ -17,7 +17,7 @@ Config = Config or {}
 
 -- 'auto' lets the framework bridge detect qbx_core / qb-core / es_extended.
 -- Pin it ('esx' | 'qb' | 'qbx') only if detection ever guesses wrong.
-Config.framework = 'auto'
+Config.framework = 'qbx'
 
 Config.locale   = 'en'          -- key into locales/*.lua
 Config.debug    = false         -- prints Utils.Debug lines
@@ -322,7 +322,7 @@ Config.blips = {
 -- Integrations.CustomRemoveKeys (client) or Integrations.CustomGiveKeysServer /
 -- Integrations.CustomRemoveKeysServer (server) in shared/integrations.lua —
 -- they override everything above.
-Config.vehicleKeys = 'auto'
+Config.vehicleKeys = 'Renewed-Vehiclekeys'
 
 -- ============================================================================
 -- VEHICLE PREVIEW  (showroom-style)
@@ -527,12 +527,12 @@ Config.garages = {
     },
     -- LSYMC boathouse, Puerto Del Sol marina. The access point is on the boat
     -- ramp at water level, so the radius is wider than the land garages'.
-    marina = {
-        label = 'LSYMC Boathouse', type = 'public', class = 'sea',
-        access = vector3(-785.95, -1497.84, -0.09),
-        radius = 4.0,
-        spawns = { vector4(-796.64, -1502.60, -0.09, 111.49) },
-    },
+--    marina = {
+--        label = 'LSYMC Boathouse', type = 'public', class = 'sea',
+--        access = vector3(-785.95, -1497.84, -0.09),
+--       radius = 4.0,
+--        spawns = { vector4(-796.64, -1502.60, -0.09, 111.49) },
+--   },]
 
     -- ---- Job garage (society owned vehicles) -------------------------------
 
