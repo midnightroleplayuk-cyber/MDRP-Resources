@@ -133,8 +133,8 @@ Config.Editor = {
     UI
 ───────────────────────────────────────────────────────────── ]]
 Config.UI = {
-    ServerName = 'Vinewood',
-    Tagline = 'Choose who you are tonight.',
+    ServerName = 'Midnight RP',
+    Tagline = 'British City | Real Roleplay',
     Currency = '£',
     Locale = 'en-GB',
 }
