@@ -7486,8 +7486,6 @@ return {
 
 -- HOUSE ROBBERY
 
-1. Add this to ox_inventory/data/items.lua:
-
 	['ring'] = {
 		label = 'Ring',
 		description = "A stunning diamond ring!",
