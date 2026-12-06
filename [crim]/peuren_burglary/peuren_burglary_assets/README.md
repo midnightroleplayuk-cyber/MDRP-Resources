@@ -1,1 +1,0 @@
-You can download it from here: https://github.com/Peuren/peuren_burglary_assets
