@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700;800;900&display=swap');
+*{box-sizing:border-box;margin:0;padding:0;}
+html,body{width:100%;height:100%;overflow:hidden;background:transparent;pointer-events:none;font-family:'Inter',system-ui,sans-serif;}
+
+/* ── NOTIFICATION STACK (citypost style) ── */
+#notif-stack{
+  position:fixed;top:16px;right:16px;
+  display:flex;flex-direction:column;gap:8px;
+  z-index:9999;pointer-events:none;width:300px;
+}
+
+.cp-toast{
+  background:#1a5276;
+  border-radius:10px;
+  padding:13px 16px;
+  display:flex;align-items:center;gap:13px;
+  box-shadow:0 6px 18px rgba(0,0,0,0.4),0 2px 6px rgba(0,0,0,0.25);
+  animation:toastIn 0.25s ease forwards;
+  pointer-events:all;
+  position:relative;overflow:hidden;
+}
+.cp-toast.success { background:#1a5276; }
+.cp-toast.error   { background:#922b21; }
+.cp-toast.warning { background:#b7770d; }
+.cp-toast.info    { background:#1a5276; }
+.cp-toast.exiting { animation:toastOut 0.28s ease forwards; }
+
+.cp-toast-icon{
+  width:32px;height:32px;border-radius:50%;
+  border:2px solid rgba(255,255,255,0.35);
+  display:flex;align-items:center;justify-content:center;
+  flex-shrink:0;
+}
+.cp-toast-icon svg{width:15px;height:15px;stroke:#fff;fill:none;stroke-width:2.5;}
+
+.cp-toast-body{flex:1;min-width:0;}
+.cp-toast-title{font-size:13px;font-weight:900;color:#fff;text-transform:uppercase;letter-spacing:.02em;margin-bottom:2px;}
+.cp-toast-msg{font-size:11.5px;color:rgba(255,255,255,0.78);line-height:1.4;word-break:break-word;}
+
+.cp-toast-close{
+  background:transparent;border:none;color:rgba(255,255,255,0.5);
+  cursor:pointer;font-size:16px;padding:0;line-height:1;flex-shrink:0;
+  pointer-events:all;transition:color 0.12s;
+}
+.cp-toast-close:hover{color:#fff;}
+
+.cp-progress{
+  position:absolute;bottom:0;left:0;height:3px;
+  background:rgba(255,255,255,0.35);
+}
+
+@keyframes toastIn  { from{opacity:0;transform:translateX(30px);}  to{opacity:1;transform:translateX(0);} }
+@keyframes toastOut { from{opacity:1;transform:translateX(0);}     to{opacity:0;transform:translateX(30px);} }
+@keyframes shrink   { from{width:100%;} to{width:0%;} }
+
+/* ── CONTEXT MENU ── */
+#menu-overlay{
+  position:fixed;inset:0;
+  background:rgba(0,0,0,0.5);
+  display:none;align-items:center;justify-content:center;
+  z-index:8888;pointer-events:all;
+}
+#menu-overlay.open{display:flex;}
+#menu-box{
+  background:#fff;border-radius:12px;
+  min-width:280px;max-width:360px;width:88%;
+  box-shadow:0 20px 60px rgba(0,0,0,0.35);
+  overflow:hidden;
+  animation:menuIn 0.22s cubic-bezier(0.34,1.56,0.64,1);
+}
+@keyframes menuIn{from{transform:scale(0.9);opacity:0;}to{transform:scale(1);opacity:1;}}
+.menu-hdr{background:#1a5276;padding:13px 16px;display:flex;align-items:center;justify-content:space-between;}
+.menu-hdr-title{font-size:13px;font-weight:900;color:#fff;text-transform:uppercase;letter-spacing:.04em;}
+.menu-hdr-close{background:rgba(0,0,0,0.2);border:none;color:#fff;width:24px;height:24px;border-radius:6px;cursor:pointer;font-size:13px;display:flex;align-items:center;justify-content:center;}
+.menu-hdr-close:hover{background:rgba(0,0,0,0.35);}
+.menu-items{max-height:55vh;overflow-y:auto;padding:6px;scrollbar-width:thin;}
+.menu-item{padding:11px 13px;border-radius:8px;cursor:pointer;transition:background 0.12s;margin-bottom:3px;border:1px solid transparent;}
+.menu-item:hover:not(.disabled){background:#eaf3f9;border-color:#bcdcef;}
+.menu-item.disabled{opacity:0.4;cursor:not-allowed;}
+.mi-label{font-size:11px;font-weight:700;color:#111;}
+.mi-desc{font-size:9.5px;color:#999;margin-top:2px;font-weight:500;}
+.menu-item:hover:not(.disabled) .mi-label{color:#1a5276;}
+</style>
+<script src="../nui.js"></script>
+</head>
+<body>
+<div id="notif-stack"></div>
+
+<div id="menu-overlay" onclick="bgClose(event)">
+  <div id="menu-box">
+    <div class="menu-hdr">
+      <div class="menu-hdr-title" id="menu-title">Menu</div>
+      <button class="menu-hdr-close" onclick="closeMenu()">✕</button>
+    </div>
+    <div class="menu-items" id="menu-items"></div>
+  </div>
+</div>
+
+<script>
+const SVG_ICONS = {
+  success: '<polyline points="20 6 9 17 4 12"/>',
+  error:   '<circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="16"/><line x1="12" y1="18" x2="12.01" y2="18"/>',
+  warning: '<path d="M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/>',
+  info:    '<circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/>',
+};
+let uid = 0;
+let menuItems = [];
+
+window.addEventListener('message', e => {
+  const d = e.data;
+  if (d.action === 'notify')    showNotif(d);
+  if (d.action === 'openMenu')  openMenu(d);
+  if (d.action === 'closeMenu') closeMenu();
+});
+
+function showNotif(d) {
+  const id   = 'nt' + (++uid);
+  const type = d.type || 'info';
+  const dur  = d.duration || 4000;
+  const el   = document.createElement('div');
+  el.className = 'cp-toast ' + type;
+  el.id = id;
+  el.innerHTML = `
+    <div class="cp-toast-icon"><svg viewBox="0 0 24 24">${SVG_ICONS[type]||SVG_ICONS.info}</svg></div>
+    <div class="cp-toast-body">
+      <div class="cp-toast-title">${esc(d.title||"Cluckin' Bell")}</div>
+      <div class="cp-toast-msg">${esc(d.message||'')}</div>
+    </div>
+    <button class="cp-toast-close" onclick="dismiss('${id}')">×</button>
+    <div class="cp-progress" style="animation:shrink ${dur}ms linear forwards;"></div>`;
+  document.getElementById('notif-stack').appendChild(el);
+  setTimeout(() => dismiss(id), dur);
+}
+
+function dismiss(id) {
+  const el = document.getElementById(id);
+  if (!el) return;
+  el.classList.add('exiting');
+  setTimeout(() => el && el.remove(), 300);
+}
+
+function openMenu(d) {
+  menuItems = d.items || [];
+  document.getElementById('menu-title').textContent = d.title || 'Menu';
+  document.getElementById('menu-items').innerHTML = menuItems.map((it,i) => `
+    <div class="menu-item${it.disabled?' disabled':''}" onclick="selectItem(${i})">
+      <div class="mi-label">${esc(it.label)}</div>
+      ${it.description?`<div class="mi-desc">${esc(it.description)}</div>`:''}
+    </div>`).join('');
+  document.getElementById('menu-overlay').classList.add('open');
+}
+
+function selectItem(i) {
+  const it = menuItems[i];
+  if (!it || it.disabled) return;
+  closeMenu();
+  nuiPost('menuSelect', { index: i + 1 });
+}
+function closeMenu() {
+  document.getElementById('menu-overlay').classList.remove('open');
+  nuiPost('menuClose');
+}
+function bgClose(e) { if (e.target === document.getElementById('menu-overlay')) closeMenu(); }
+function esc(s) { return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
+function rpx() { return window.GetParentResourceName ? window.GetParentResourceName() : 'rpxcluckinjob'; }
+</script>
+</body>
+</html>
