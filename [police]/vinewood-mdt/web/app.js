@@ -40,6 +40,7 @@ const ICON_PATHS = {
     question: '<circle cx="12" cy="12" r="9"/><path d="M9.6 9.3a2.5 2.5 0 0 1 4.8.9c0 1.7-2.4 2.2-2.4 3.8M12 17.3h.01"/>',
     biohazard: '<circle cx="12" cy="12" r="2.5"/><circle cx="12" cy="6" r="3"/><circle cx="6.8" cy="15" r="3"/><circle cx="17.2" cy="15" r="3"/>',
     clock: '<circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/>',
+    gear: '<circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/>',
     shield: '<path d="M12 3l8 3v6c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/>',
     camera: '<path d="M3 8h4l2-3h6l2 3h4v11H3z"/><circle cx="12" cy="13" r="3.5"/>',
     radio: '<rect x="4" y="8" width="16" height="13" rx="1.5"/><path d="M8 8l9-5"/><circle cx="9" cy="14.5" r="2.5"/><path d="M14 13h3M14 16h3"/>',
@@ -225,6 +226,7 @@ function navItems() {
         ...(c.sentencing ? [['sentencing', 'gavel', 'Sentencing guide']] : []),
         ...(c.anpr ? [['anpr', 'camera', 'ANPR']] : []), ...interviews, ...(c.cps ? [['cps', 'scale', 'CPS']] : []),
         ...(c.audit && c.audit.canView ? [['audit', 'shield', 'Audit log']] : []),
+        ...(c.admin ? [['admin', 'gear', 'Admin settings']] : []),
     ];
 }
 
@@ -232,6 +234,7 @@ async function boot() {
     const cfg = await api('init');
     if (cfg.error) return;
     state.cfg = cfg;
+    applyTheme(cfg.theme);
     $('#forceName').textContent = cfg.force.name;
     $('#crest').innerHTML = cfg.crest ? `<img src="${esc(cfg.crest)}" alt="">` : crestSvg();
     $('#officerName').textContent = cfg.officer.name;
@@ -284,7 +287,7 @@ function render() {
     ({
         home: viewHome, people: viewPeople, person: viewPerson, vehicles: viewVehicles, vehicle: viewVehicle,
         incidents: viewIncidents, incident: viewIncident, calls: viewCalls, anpr: viewAnpr, stopsearch: viewStopSearch, audit: viewAudit, fines: viewFines, sentencing: viewSentencing, custody: viewCustody, intel: viewIntel, warrants: viewWarrants,
-        interviews: viewInterviews, interview: viewInterview, cps: viewCps, cpsCase: viewCpsCase, defence: viewDefence, defenceCase: viewDefenceCase,
+        interviews: viewInterviews, interview: viewInterview, admin: viewAdmin, cps: viewCps, cpsCase: viewCpsCase, defence: viewDefence, defenceCase: viewDefenceCase,
     })[state.view]();
 }
 
@@ -332,6 +335,9 @@ async function viewHome() {
             <div class="panel">${panelHead('Recent searches')}${searches}</div>
         </div>
         <div class="panel section">${panelHead('System status')}<div class="grid-auto">${sys}</div></div>
+        ${(d.awaitingCharge || []).length ? `<div class="panel section">${panelHead('Charged: waiting for remand or bail')}<table>${d.awaitingCharge.map((a) => `<tr class="click" data-chg="${esc(a.cid)}">
+            <td class="strong">${esc(a.subject_name || '')}<br><span class="muted">${esc(a.ref || '')}</span></td>
+            <td>${a.remand_advice ? pill('Remand advised', 'red') + `<br><span class="muted">${esc(a.remand_advice)}</span>` : pill('Decide', 'amber')}</td></tr>`).join('')}</table></div>` : ''}
         <div class="panel section">${panelHead('Bail returns')}${bails}</div>
         ${cps}`;
     $('#sInc').addEventListener('click', () => go(d.dispatch ? 'calls' : 'incidents'));
@@ -343,6 +349,7 @@ async function viewHome() {
     $('#sBail').addEventListener('click', () => go('custody'));
     main.querySelectorAll('[data-inc]').forEach((r) => r.addEventListener('click', () => go('incident', { incidentId: r.dataset.inc })));
     main.querySelectorAll('[data-cid]').forEach((r) => r.addEventListener('click', () => openPerson(r.dataset.cid)));
+    main.querySelectorAll('[data-chg]').forEach((r) => r.addEventListener('click', () => openPerson(r.dataset.chg, 'custody')));
     main.querySelectorAll('[data-case]').forEach((r) => r.addEventListener('click', () => go('cpsCase', { caseId: r.dataset.case, caseReturn: 'home' })));
     main.querySelectorAll('[data-q]').forEach((r) => r.addEventListener('click', () => {
         if (r.dataset.kind === 'Vehicle search') go('vehicles', { lastVehQ: r.dataset.q });
@@ -692,6 +699,7 @@ function tabCustody(body, d) {
             <div class="meta">${esc(r.ref || '')} &nbsp; ${fmtDate(r.created_at)} &nbsp; ${esc(r.officer_name || '')}</div>
             <h3>${outcomePill(r.outcome)} ${r.cps ? cpsChip(r.cps.status) : ''} ${r.incident_id ? `<button class="btn tiny" data-increc="${r.incident_id}">Open incident</button>` : ''}</h3>
             <ul>${(r.offences || []).map((o) => `<li>${esc(o)}</li>`).join('')}</ul>
+            ${r.post_charge === 'awaiting' ? chargedBanner(r) : ''}
             ${r.clock ? clockPanel(r) : ''}
             ${(() => {
                 const linked = (d.interviews || []).filter((s) => r.ref && s.caseRef === r.ref);
@@ -723,6 +731,8 @@ function tabCustody(body, d) {
     body.querySelectorAll('[data-photo]').forEach((b) => b.addEventListener('click', () => takeMugshot(d.person.cid, b.dataset.photo)));
     body.querySelectorAll('[data-increc]').forEach((b) => b.addEventListener('click', () => go('incident', { incidentId: b.dataset.increc })));
     body.querySelectorAll('[data-outrec]').forEach((b) => b.addEventListener('click', () => outcomeModal(d.records.find((r) => String(r.id) === b.dataset.outrec))));
+    body.querySelectorAll('[data-remand]').forEach((b) => b.addEventListener('click', () => outcomeModal(d.records.find((r) => String(r.id) === b.dataset.remand), 'Remanded in custody')));
+    body.querySelectorAll('[data-courtbail]').forEach((b) => b.addEventListener('click', () => bailModal(d.records.find((r) => String(r.id) === b.dataset.courtbail), 'charged')));
     body.querySelectorAll('[data-bailrec]').forEach((b) => b.addEventListener('click', () => {
         const rec = d.records.find((r) => String(r.id) === b.dataset.bailrec);
         bailModal(rec);
@@ -831,7 +841,7 @@ function vehicleStatus(markers = [], flags = []) {
 const flagChips = (flags = []) => flags.map((f) => `<span class="chip ${f.level === 'red' ? 'warn' : 'amber'}">${esc(f.label)}</span>`).join(' ');
 
 const MID_TEXT = { insured: 'Insured', void: 'Not insured (keeper changed)', expired: 'Insurance expired', none: 'No insurance' };
-const MOT_TEXT = { valid: 'Valid', dangerous: 'Failed - dangerous defects', expired: 'Expired', failed: 'Failed', none: 'No MOT on record' };
+const MOT_TEXT = { exempt: 'Not required', valid: 'Valid', dangerous: 'Failed - dangerous defects', expired: 'Expired', failed: 'Failed', none: 'No MOT on record' };
 const VED_TEXT = { taxed: 'Taxed', sorn: 'SORN', untaxed: 'Untaxed', none: 'Untaxed' };
 function servicesRows(v) {
     const m = v.mid || {}, t = v.mot || {}, x = v.ved || {};
@@ -936,6 +946,7 @@ async function viewVehicle() {
                     <dt>Keeper licence:</dt><dd class="${v.keeperLicence === 'valid' ? 'ok' : (v.keeperLicence ? 'bad' : '')}">${esc(lic[v.keeperLicence] || 'No record')}</dd>
                     ${v.services ? servicesRows(v) : `<dt>Insurance:</dt><dd class="${names.includes('No insurance') ? 'bad' : ''}">${names.includes('No insurance') ? 'Not insured' : 'No marker'}</dd>`}
                     <dt>Keeper status:</dt><dd class="${v.keeperWanted || (v.keeperBail && v.keeperBail.overdue) ? 'bad' : ''}">${v.keeperWanted ? 'Wanted' : v.keeperBail ? (v.keeperBail.overdue ? 'Failed to answer bail' : 'On bail') : 'No trace'}</dd>
+                    ${(v.rsFlags || []).length ? `<dt>Road safety flags:</dt><dd class="bad">${v.rsFlags.map((f) => `${esc(f.label)}${f.reason ? ': ' + esc(f.reason) : ''}${f.by ? ` <small class="muted">(${esc(f.by)})</small>` : ''}`).join('<br>')}</dd>` : ''}
                 </dl>
             </div>
         </div>
@@ -1792,10 +1803,23 @@ async function loadCustodyInto(el, filter, limit) {
     el.querySelectorAll('[data-cid]').forEach((r) => r.addEventListener('click', () => openPerson(r.dataset.cid, 'custody')));
 }
 
-function outcomeModal(rec) {
+// Charged by the CPS: the custody officer still has to remand them or bail them to court.
+function chargedBanner(r) {
+    const advice = r.remand_advice ? r.remand_advice.split('; ') : [];
+    return `<div class="banner ${advice.length ? 'warn' : 'bail'}" style="margin:8px 0">
+        <strong>Charged by the CPS: ${advice.length ? 'remand advised' : 'bail to court or remand'}</strong>
+        ${advice.length ? `<ul style="margin:4px 0 6px">${advice.map((a) => `<li>${esc(a)}</li>`).join('')}</ul>` : ''}
+        <div>Bring them to the custody desk, tell them they have been charged and ${advice.length ? 'that they are being remanded in custody until court' : 'whether they are being bailed to court or kept in custody'}, then record it here.</div>
+        <div class="actions" style="margin-top:8px;justify-content:flex-start">
+            <button class="btn small ${advice.length ? 'danger' : ''}" data-remand="${r.id}">Remand in custody</button>
+            <button class="btn small" data-courtbail="${r.id}">Bail to court</button>
+        </div></div>`;
+}
+
+function outcomeModal(rec, preset) {
     const outs = state.cfg.outcomes.slice(1);
     openModal(`<h1>Record outcome</h1><p class="muted">${esc(rec.subject_name)}, ${esc(rec.ref)}</p>
-        <label for="oSel">Outcome</label><select id="oSel">${outs.map((o) => `<option>${esc(o)}</option>`).join('')}</select>
+        <label for="oSel">Outcome</label><select id="oSel">${outs.map((o) => `<option ${o === preset ? 'selected' : ''}>${esc(o)}</option>`).join('')}</select>
         ${state.cfg.prison ? `<div id="oRemand" class="hidden"><p class="muted" style="margin-top:10px">Sends them to ${esc(state.cfg.prison)} on remand until court.</p>
             <label for="oMin">Remand length (minutes)</label><input id="oMin" type="number" min="1" value="${esc(String(state.cfg.remandMinutes || 60))}"></div>` : ''}
         <div class="actions"><button class="btn" data-close>Cancel</button><button class="btn primary" id="oSave">Save outcome</button></div>`, (m) => {
@@ -3067,6 +3091,7 @@ async function viewCpsCase() {
             ${cpsChip(c.status)}
         </div>
         ${d.bail ? bailBanner(d.bail) : ''}
+        ${c.status === 'pending' && c.autoDue ? `<div class="banner info"><strong>Automatic decision due at ${fmtTime(c.autoDue)}</strong>${isCps ? 'Decide it before then, or it will be decided on the evidence in the file.' : 'No CPS lawyer has picked this up, so it will be decided on the evidence in the file.'}</div>` : ''}
         ${c.status === 'more_evidence' ? `<div class="banner bail"><strong>Action plan from ${esc(c.lawyer || 'the CPS')}</strong>${esc(c.actionPlan || '')}</div>` : ''}
         ${['charge', 'nfa'].includes(c.status) ? `<div class="banner ${c.status === 'charge' ? 'warn' : 'bail'}">
             <strong>${c.status === 'charge' ? 'Charge authorised' : 'No further action'} by ${esc(c.lawyer || '')}, ${fmtDate(c.decidedAt)}</strong>
@@ -3345,4 +3370,95 @@ function showBailNotice(b, force) {
     el.classList.remove('hidden');
     clearTimeout(noticeTimer);
     noticeTimer = setTimeout(() => el.classList.add('hidden'), 25000);
+}
+
+
+/* ---------- theme ---------- */
+const THEMES = {
+    navy:     { bg: '#071631', side: '#06122A', panel: '#0B2147', 'panel-2': '#0E2852', inset: '#081A3A', line: '#183A6E', 'line-soft': '#12305C', raised: '#13305E', edge: '#2A4C80', hover: '#0F2A55', blue: '#1E6FE3', 'blue-hi': '#3A86F0' },
+    midnight: { bg: '#0A0D14', side: '#070A10', panel: '#121722', 'panel-2': '#171D2A', inset: '#0D111A', line: '#232B3B', 'line-soft': '#1C2331', raised: '#1B2232', edge: '#2F3A50', hover: '#161C29', blue: '#3B82F6', 'blue-hi': '#60A5FA' },
+    slate:    { bg: '#15191F', side: '#101318', panel: '#1E242C', 'panel-2': '#242B35', inset: '#181D24', line: '#323B47', 'line-soft': '#2A323C', raised: '#2A323D', edge: '#45505F', hover: '#232A33', blue: '#4C8DDB', 'blue-hi': '#6BA4E8' },
+    forest:   { bg: '#071A14', side: '#051410', panel: '#0C2A20', 'panel-2': '#103327', inset: '#08201A', line: '#1B4A3A', 'line-soft': '#153D30', raised: '#143A2D', edge: '#2B5E4B', hover: '#0F3024', blue: '#1F9E6E', 'blue-hi': '#34BC86' },
+    plum:     { bg: '#140B1F', side: '#100819', panel: '#21133A', 'panel-2': '#281845', inset: '#180E2B', line: '#3A2763', 'line-soft': '#311F55', raised: '#2E1C52', edge: '#4D3680', hover: '#251641', blue: '#7C4DDB', 'blue-hi': '#9A6FEB' },
+    crimson:  { bg: '#1A0A0E', side: '#14070B', panel: '#2A1118', 'panel-2': '#33151D', inset: '#200C12', line: '#4D1E2A', 'line-soft': '#401925', raised: '#3A1620', edge: '#6A2A3A', hover: '#2F121A', blue: '#C8364A', 'blue-hi': '#E0505F' },
+};
+function lighten(hex, amt) {
+    const n = parseInt(hex.slice(1), 16);
+    const ch = (s) => Math.min(255, Math.round(((n >> s) & 255) + (255 - ((n >> s) & 255)) * amt));
+    return '#' + [16, 8, 0].map((s) => ch(s).toString(16).padStart(2, '0')).join('');
+}
+function applyTheme(theme) {
+    const t = THEMES[(theme && theme.preset) || 'navy'] || THEMES.navy;
+    const root = document.documentElement.style;
+    Object.entries(t).forEach(([k, v]) => root.setProperty(`--${k}`, v));
+    if (theme && theme.accent && /^#[0-9a-f]{6}$/i.test(theme.accent)) {
+        root.setProperty('--blue', theme.accent);
+        root.setProperty('--blue-hi', lighten(theme.accent, 0.2));
+    }
+}
+
+/* ---------- admin settings ---------- */
+async function viewAdmin() {
+    main.innerHTML = pageHead('Admin settings', 'Server-wide MDT settings. Changes apply straight away and are kept over restarts.') + '<p class="muted">Loading</p>';
+    const d = await api('adminSettings');
+    if (d.error || state.view !== 'admin') return;
+    const groups = [];
+    d.settings.forEach((s) => { let g = groups.find((x) => x.name === s.group); if (!g) groups.push(g = { name: s.group, items: [] }); g.items.push(s); });
+    const show = (s, v) => s.type === 'bool' ? (v ? 'On' : 'Off') : s.type === 'choice' ? ((s.options.find((o) => o[0] === v) || [])[1] || v) : (v === false || v === '' || v == null ? 'Empty' : String(v));
+    const field = (s) => {
+        const id = 'set_' + s.key.replace(/\W/g, '_');
+        const def = JSON.stringify(s.value) !== JSON.stringify(s.default) ? `<small class="muted">Default: ${esc(show(s, s.default))}${s.changedBy ? ` · changed by ${esc(s.changedBy)}${s.changedAt ? ', ' + fmtDate(s.changedAt) : ''}` : ''}</small>` : '';
+        let input;
+        if (s.type === 'bool') input = `<label class="check"><input type="checkbox" id="${id}" data-key="${esc(s.key)}" ${s.value ? 'checked' : ''}> ${esc(s.label)}</label>`;
+        else if (s.type === 'choice') input = `<label for="${id}">${esc(s.label)}</label><select id="${id}" data-key="${esc(s.key)}">${s.options.map((o) => `<option value="${esc(o[0])}" ${o[0] === s.value ? 'selected' : ''}>${esc(o[1])}</option>`).join('')}</select>`;
+        else if (s.type === 'int') input = `<label for="${id}">${esc(s.label)}</label><input id="${id}" type="number" min="${s.min}" max="${s.max}" data-key="${esc(s.key)}" value="${esc(String(s.value))}">`;
+        else if (s.type === 'colour') input = `<label for="${id}">${esc(s.label)}</label><div style="display:flex;gap:8px;align-items:center"><input type="color" id="${id}_pick" value="${esc(s.value || (THEMES[(state.cfg.theme || {}).preset] || THEMES.navy).blue)}" style="width:52px;height:38px;padding:3px"><input id="${id}" data-key="${esc(s.key)}" placeholder="Theme default" value="${esc(s.value || '')}" style="max-width:160px"><button class="btn small" type="button" data-clear="${id}">Use theme's</button></div>`;
+        else input = `<label for="${id}">${esc(s.label)}</label><input id="${id}" data-key="${esc(s.key)}" value="${esc(s.value || '')}">`;
+        return `<div class="admin-set">${input}${s.help ? `<small class="muted">${esc(s.help)}</small>` : ''}${def}</div>`;
+    };
+    const auto = d.settings.find((s) => s.key === 'CPS.Auto.Mode');
+    const autoNote = auto && auto.value !== 'off'
+        ? `CPS lawyers on duty now: <b>${d.cpsOnline ? 'yes' : 'none'}</b>. Cases waiting: <b>${d.pendingCases}</b>.`
+        : 'Automatic decisions are off.';
+    main.innerHTML = pageHead('Admin settings', 'Server-wide MDT settings. Changes apply straight away and are kept over restarts.',
+        `<button class="btn" id="aReset">${icon('refresh')}Reset all to config.lua</button>`) +
+        groups.map((g) => `<div class="panel section">${panelHead(esc(g.name))}
+            ${g.name === 'Automatic CPS' ? `<div class="banner info" style="margin-bottom:12px"><span>${autoNote}</span>${d.pendingCases ? ' <button class="btn small" id="aRunCps" style="margin-left:8px">Decide waiting cases now</button>' : ''}</div>` : ''}
+            <div class="admin-grid">${g.items.map(field).join('')}</div></div>`).join('') +
+        `<div class="form-actions" style="position:sticky;bottom:0;background:var(--bg);padding:12px 0"><button class="btn primary wide" id="aSave">Save settings</button></div>`;
+
+    main.querySelectorAll('input[type=color]').forEach((p) => p.addEventListener('input', () => {
+        const txt = $('#' + p.id.replace(/_pick$/, '')); txt.value = p.value.toUpperCase();
+        applyTheme({ preset: $('#set_Theme_Preset').value, accent: txt.value });
+    }));
+    main.querySelectorAll('[data-clear]').forEach((b) => b.addEventListener('click', () => { $('#' + b.dataset.clear).value = ''; applyTheme({ preset: $('#set_Theme_Preset').value }); }));
+    const preset = $('#set_Theme_Preset');
+    if (preset) preset.addEventListener('change', () => applyTheme({ preset: preset.value, accent: $('#set_Theme_Accent').value }));
+
+    $('#aSave').addEventListener('click', async () => {
+        const values = {};
+        main.querySelectorAll('[data-key]').forEach((el) => {
+            const s = d.settings.find((x) => x.key === el.dataset.key);
+            values[s.key] = s.type === 'bool' ? el.checked : s.type === 'int' ? Number(el.value) : el.value;
+        });
+        const r = await api('adminSave', { values });
+        if (r.error) { applyTheme(state.cfg.theme); return toast(r.error, true); }
+        state.cfg.theme = r.theme; applyTheme(r.theme);
+        toast(r.changed ? `Saved ${r.changed} change${r.changed === 1 ? '' : 's'}. Other officers see appearance changes next time they open the MDT.` : 'Nothing changed.');
+        viewAdmin();
+    });
+    $('#aReset').addEventListener('click', () => confirmModal('Reset every setting to what is in config.lua?', async () => {
+        const r = await api('adminReset');
+        if (r.error) return toast(r.error, true);
+        state.cfg.theme = r.theme; applyTheme(r.theme);
+        toast('Settings reset to config.lua.');
+        viewAdmin();
+    }));
+    const run = $('#aRunCps');
+    if (run) run.addEventListener('click', async () => {
+        const r = await api('adminRunAutoCps');
+        if (r.error) return toast(r.error, true);
+        toast(`Decided ${r.decided} case${r.decided === 1 ? '' : 's'}.`);
+        viewAdmin();
+    });
 }

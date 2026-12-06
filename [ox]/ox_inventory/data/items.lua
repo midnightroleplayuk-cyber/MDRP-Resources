@@ -6732,4 +6732,984 @@ return {
     server = { export = 'RSVX_EmergencyID.mfr_id_card' },
 },
 
+
+-- cHIX SHOP ITEMS 
+
+['cb_raw_chicken'] = {
+    label = 'Raw Chicken Fillets',
+    weight = 300,
+    stack = true,
+    close = true,
+    client = {
+        image = 'cb_raw_chicken.png',
+    },
+},
+['cb_raw_fries'] = {
+    label = 'Frozen Fries',
+    weight = 250,
+    stack = true,
+    close = true,
+    client = {
+        image = 'cb_raw_fries.png',
+    },
+},
+['cb_raw_curlyfries'] = {
+    label = 'Frozen Curly Fries',
+    weight = 250,
+    stack = true,
+    close = true,
+    client = {
+        image = 'cb_raw_curlyfries.png',
+    },
+},
+['cb_raw_nuggets'] = {
+    label = 'Frozen Chicken Nuggets',
+    weight = 250,
+    stack = true,
+    close = true,
+    client = {
+        image = 'cb_raw_nuggets.png',
+    },
+},
+['cb_raw_strips'] = {
+    label = 'Frozen Chicken Strips',
+    weight = 250,
+    stack = true,
+    close = true,
+    client = {
+        image = 'cb_raw_strips.png',
+    },
+},
+['cb_raw_wings'] = {
+    label = 'Frozen Chicken Wings',
+    weight = 250,
+    stack = true,
+    close = true,
+    client = {
+        image = 'cb_raw_wings.png',
+    },
+},
+['cb_raw_popcorn'] = {
+    label = 'Frozen Popcorn Chicken',
+    weight = 250,
+    stack = true,
+    close = true,
+    client = {
+        image = 'cb_raw_popcorn.png',
+    },
+},
+['cb_raw_onionrings'] = {
+    label = 'Frozen Onion Rings',
+    weight = 200,
+    stack = true,
+    close = true,
+    client = {
+        image = 'cb_raw_onionrings.png',
+    },
+},
+['cb_raw_mozzsticks'] = {
+    label = 'Frozen Mozzarella Sticks',
+    weight = 200,
+    stack = true,
+    close = true,
+    client = {
+        image = 'cb_raw_mozzsticks.png',
+    },
+},
+['cb_raw_brownie'] = {
+    label = 'Frozen Brownies',
+    weight = 150,
+    stack = true,
+    close = true,
+    client = {
+        image = 'cb_raw_brownie.png',
+    },
+},
+['cb_raw_applepie'] = {
+    label = 'Frozen Apple Pies',
+    weight = 150,
+    stack = true,
+    close = true,
+    client = {
+        image = 'cb_raw_applepie.png',
+    },
+},
+['cb_raw_cookie'] = {
+    label = 'Frozen Cookie Dough',
+    weight = 150,
+    stack = true,
+    close = true,
+    client = {
+        image = 'cb_raw_cookie.png',
+    },
+},
+['cb_raw_donut'] = {
+    label = 'Frozen Donuts',
+    weight = 100,
+    stack = true,
+    close = true,
+    client = {
+        image = 'cb_raw_donut.png',
+    },
+},
+['cb_raw_buns'] = {
+    label = 'Burger Buns',
+    weight = 100,
+    stack = true,
+    close = true,
+    client = {
+        image = 'cb_raw_buns.png',
+    },
+},
+['cb_raw_lettuce'] = {
+    label = 'Lettuce',
+    weight = 100,
+    stack = true,
+    close = true,
+    client = {
+        image = 'cb_raw_lettuce.png',
+    },
+},
+['cb_raw_tomato'] = {
+    label = 'Tomato',
+    weight = 100,
+    stack = true,
+    close = true,
+    client = {
+        image = 'cb_raw_tomato.png',
+    },
+},
+['cb_raw_cheese'] = {
+    label = 'Cheese Block',
+    weight = 150,
+    stack = true,
+    close = true,
+    client = {
+        image = 'cb_raw_cheese.png',
+    },
+},
+['cb_raw_tortilla'] = {
+    label = 'Tortilla Wraps',
+    weight = 100,
+    stack = true,
+    close = true,
+    client = {
+        image = 'cb_raw_tortilla.png',
+    },
+},
+['cb_raw_spicysauce'] = {
+    label = 'Spicy Sauce',
+    weight = 100,
+    stack = true,
+    close = true,
+    client = {
+        image = 'cb_raw_spicysauce.png',
+    },
+},
+['cb_raw_coleslawmix'] = {
+    label = 'Coleslaw Mix',
+    weight = 150,
+    stack = true,
+    close = true,
+    client = {
+        image = 'cb_raw_coleslawmix.png',
+    },
+},
+['cb_raw_corn'] = {
+    label = 'Corn on the Cob',
+    weight = 150,
+    stack = true,
+    close = true,
+    client = {
+        image = 'cb_raw_corn.png',
+    },
+},
+['cb_raw_icecream'] = {
+    label = 'Soft-Serve Mix',
+    weight = 200,
+    stack = true,
+    close = true,
+    client = {
+        image = 'cb_raw_icecream.png',
+    },
+},
+['cb_raw_chocsyrup'] = {
+    label = 'Chocolate Syrup',
+    weight = 100,
+    stack = true,
+    close = true,
+    client = {
+        image = 'cb_raw_chocsyrup.png',
+    },
+},
+['cb_raw_vanillasyrup'] = {
+    label = 'Vanilla Syrup',
+    weight = 100,
+    stack = true,
+    close = true,
+    client = {
+        image = 'cb_raw_vanillasyrup.png',
+    },
+},
+['cb_raw_strawsyrup'] = {
+    label = 'Strawberry Syrup',
+    weight = 100,
+    stack = true,
+    close = true,
+    client = {
+        image = 'cb_raw_strawsyrup.png',
+    },
+},
+
+['cb_buns'] = {
+    label = 'Burger Bun (Prepped)',
+    weight = 100,
+    stack = true,
+    close = true,
+    client = {
+        image = 'cb_buns.png',
+    },
+},
+['cb_breadedfillet'] = {
+    label = 'Breaded Chicken Fillet',
+    weight = 300,
+    stack = true,
+    close = true,
+    client = {
+        image = 'cb_breadedfillet.png',
+    },
+},
+['cb_friedfillet'] = {
+    label = 'Fried Chicken Fillet',
+    weight = 280,
+    stack = true,
+    close = true,
+    client = {
+        image = 'cb_friedfillet.png',
+    },
+},
+['cb_lettuce'] = {
+    label = 'Lettuce (Prepped)',
+    weight = 30,
+    stack = true,
+    close = true,
+    client = {
+        image = 'cb_lettuce.png',
+    },
+},
+['cb_tomato'] = {
+    label = 'Tomato (Prepped)',
+    weight = 30,
+    stack = true,
+    close = true,
+    client = {
+        image = 'cb_tomato.png',
+    },
+},
+['cb_cheese'] = {
+    label = 'Cheese (Prepped)',
+    weight = 40,
+    stack = true,
+    close = true,
+    client = {
+        image = 'cb_cheese.png',
+    },
+},
+
+['cb_chickenburger'] = {
+    label = 'Chicken Burger',
+    weight = 450,
+    stack = true,
+    close = true,
+    client = {
+        image = 'cb_chickenburger.png',
+    },
+},
+['cb_spicychickenburger'] = {
+    label = 'Spicy Chicken Burger',
+    weight = 450,
+    stack = true,
+    close = true,
+    client = {
+        image = 'cb_spicychickenburger.png',
+    },
+},
+['cb_doublechickenburger'] = {
+    label = 'Double Chicken Burger',
+    weight = 600,
+    stack = true,
+    close = true,
+    client = {
+        image = 'cb_doublechickenburger.png',
+    },
+},
+['cb_chickenwrap'] = {
+    label = 'Chicken Wrap',
+    weight = 400,
+    stack = true,
+    close = true,
+    client = {
+        image = 'cb_chickenwrap.png',
+    },
+},
+['cb_spicywrap'] = {
+    label = 'Spicy Wrap',
+    weight = 400,
+    stack = true,
+    close = true,
+    client = {
+        image = 'cb_spicywrap.png',
+    },
+},
+
+['cb_nuggets'] = {
+    label = 'Chicken Nuggets',
+    weight = 200,
+    stack = true,
+    close = true,
+    client = {
+        image = 'cb_nuggets.png',
+    },
+},
+['cb_strips'] = {
+    label = 'Chicken Strips',
+    weight = 250,
+    stack = true,
+    close = true,
+    client = {
+        image = 'cb_strips.png',
+    },
+},
+['cb_hotwings'] = {
+    label = 'Hot Wings',
+    weight = 250,
+    stack = true,
+    close = true,
+    client = {
+        image = 'cb_hotwings.png',
+    },
+},
+['cb_popcornchicken'] = {
+    label = 'Popcorn Chicken',
+    weight = 200,
+    stack = true,
+    close = true,
+    client = {
+        image = 'cb_popcornchicken.png',
+    },
+},
+['cb_bucket'] = {
+    label = 'Chicken Bucket',
+    weight = 900,
+    stack = true,
+    close = true,
+    client = {
+        image = 'cb_bucket.png',
+    },
+},
+
+['cb_fries'] = {
+    label = 'Regular Fries',
+    weight = 200,
+    stack = true,
+    close = true,
+    client = {
+        image = 'cb_fries.png',
+    },
+},
+['cb_largefries'] = {
+    label = 'Large Fries',
+    weight = 300,
+    stack = true,
+    close = true,
+    client = {
+        image = 'cb_largefries.png',
+    },
+},
+['cb_curlyfries'] = {
+    label = 'Curly Fries',
+    weight = 250,
+    stack = true,
+    close = true,
+    client = {
+        image = 'cb_curlyfries.png',
+    },
+},
+['cb_loadedfries'] = {
+    label = 'Loaded Fries',
+    weight = 350,
+    stack = true,
+    close = true,
+    client = {
+        image = 'cb_loadedfries.png',
+    },
+},
+['cb_onionrings'] = {
+    label = 'Onion Rings',
+    weight = 200,
+    stack = true,
+    close = true,
+    client = {
+        image = 'cb_onionrings.png',
+    },
+},
+['cb_mozzsticks'] = {
+    label = 'Mozzarella Sticks',
+    weight = 200,
+    stack = true,
+    close = true,
+    client = {
+        image = 'cb_mozzsticks.png',
+    },
+},
+['cb_coleslaw'] = {
+    label = 'Coleslaw',
+    weight = 150,
+    stack = true,
+    close = true,
+    client = {
+        image = 'cb_coleslaw.png',
+    },
+},
+['cb_corn'] = {
+    label = 'Corn on the Cob',
+    weight = 200,
+    stack = true,
+    close = true,
+    client = {
+        image = 'cb_corn.png',
+    },
+},
+
+['cb_chocsundae'] = {
+    label = 'Chocolate Sundae',
+    weight = 250,
+    stack = true,
+    close = true,
+    client = {
+        image = 'cb_chocsundae.png',
+    },
+},
+['cb_vanillasundae'] = {
+    label = 'Vanilla Sundae',
+    weight = 250,
+    stack = true,
+    close = true,
+    client = {
+        image = 'cb_vanillasundae.png',
+    },
+},
+['cb_strawsundae'] = {
+    label = 'Strawberry Sundae',
+    weight = 250,
+    stack = true,
+    close = true,
+    client = {
+        image = 'cb_strawsundae.png',
+    },
+},
+['cb_brownie'] = {
+    label = 'Chocolate Brownie',
+    weight = 150,
+    stack = true,
+    close = true,
+    client = {
+        image = 'cb_brownie.png',
+    },
+},
+['cb_applepie'] = {
+    label = 'Apple Pie',
+    weight = 200,
+    stack = true,
+    close = true,
+    client = {
+        image = 'cb_applepie.png',
+    },
+},
+['cb_cookie'] = {
+    label = 'Chocolate Cookie',
+    weight = 80,
+    stack = true,
+    close = true,
+    client = {
+        image = 'cb_cookie.png',
+    },
+},
+['cb_donut'] = {
+    label = 'Donut',
+    weight = 100,
+    stack = true,
+    close = true,
+    client = {
+        image = 'cb_donut.png',
+    },
+},
+
+['cb_cola'] = {
+    label = 'Cola',
+    weight = 350,
+    stack = true,
+    close = true,
+    client = {
+        image = 'cb_cola.png',
+    },
+},
+['cb_dietcola'] = {
+    label = 'Diet Cola',
+    weight = 350,
+    stack = true,
+    close = true,
+    client = {
+        image = 'cb_dietcola.png',
+    },
+},
+['cb_orangepop'] = {
+    label = 'Orange Pop',
+    weight = 350,
+    stack = true,
+    close = true,
+    client = {
+        image = 'cb_orangepop.png',
+    },
+},
+['cb_lemonlime'] = {
+    label = 'Lemon Lime',
+    weight = 350,
+    stack = true,
+    close = true,
+    client = {
+        image = 'cb_lemonlime.png',
+    },
+},
+['cb_cherrysoda'] = {
+    label = 'Cherry Soda',
+    weight = 350,
+    stack = true,
+    close = true,
+    client = {
+        image = 'cb_cherrysoda.png',
+    },
+},
+['cb_rootbeer'] = {
+    label = 'Root Beer',
+    weight = 350,
+    stack = true,
+    close = true,
+    client = {
+        image = 'cb_rootbeer.png',
+    },
+},
+['cb_lemonade'] = {
+    label = 'Lemonade',
+    weight = 350,
+    stack = true,
+    close = true,
+    client = {
+        image = 'cb_lemonade.png',
+    },
+},
+['cb_icedtea'] = {
+    label = 'Iced Tea',
+    weight = 350,
+    stack = true,
+    close = true,
+    client = {
+        image = 'cb_icedtea.png',
+    },
+},
+['cb_orangejuice'] = {
+    label = 'Orange Juice',
+    weight = 350,
+    stack = true,
+    close = true,
+    client = {
+        image = 'cb_orangejuice.png',
+    },
+},
+['cb_applejuice'] = {
+    label = 'Apple Juice',
+    weight = 350,
+    stack = true,
+    close = true,
+    client = {
+        image = 'cb_applejuice.png',
+    },
+},
+['cb_water'] = {
+    label = 'Bottled Water',
+    weight = 500,
+    stack = true,
+    close = true,
+    client = {
+        image = 'cb_water.png',
+    },
+},
+
+['cb_coffee'] = {
+    label = 'Coffee',
+    weight = 300,
+    stack = true,
+    close = true,
+    client = {
+        image = 'cb_coffee.png',
+    },
+},
+['cb_tea'] = {
+    label = 'Tea',
+    weight = 300,
+    stack = true,
+    close = true,
+    client = {
+        image = 'cb_tea.png',
+    },
+},
+['cb_hotchoc'] = {
+    label = 'Hot Chocolate',
+    weight = 300,
+    stack = true,
+    close = true,
+    client = {
+        image = 'cb_hotchoc.png',
+    },
+},
+
+['cb_chocshake'] = {
+    label = 'Chocolate Milkshake',
+    weight = 400,
+    stack = true,
+    close = true,
+    client = {
+        image = 'cb_chocshake.png',
+    },
+},
+['cb_vanillashake'] = {
+    label = 'Vanilla Milkshake',
+    weight = 400,
+    stack = true,
+    close = true,
+    client = {
+        image = 'cb_vanillashake.png',
+    },
+},
+['cb_strawshake'] = {
+    label = 'Strawberry Milkshake',
+    weight = 400,
+    stack = true,
+    close = true,
+    client = {
+        image = 'cb_strawshake.png',
+    },
+},
+
+['cb_chickenburgermeal'] = {
+    label = 'Chicken Burger Meal',
+    weight = 900,
+    stack = true,
+    close = true,
+    client = {
+        image = 'cb_chickenburgermeal.png',
+    },
+},
+['cb_spicychickenburgermeal'] = {
+    label = 'Spicy Chicken Burger Meal',
+    weight = 900,
+    stack = true,
+    close = true,
+    client = {
+        image = 'cb_spicychickenburgermeal.png',
+    },
+},
+['cb_doublechickenburgermeal'] = {
+    label = 'Double Chicken Burger Meal',
+    weight = 1050,
+    stack = true,
+    close = true,
+    client = {
+        image = 'cb_doublechickenburgermeal.png',
+    },
+},
+['cb_chickenwrapmeal'] = {
+    label = 'Chicken Wrap Meal',
+    weight = 850,
+    stack = true,
+    close = true,
+    client = {
+        image = 'cb_chickenwrapmeal.png',
+    },
+},
+['cb_spicywrapmeal'] = {
+    label = 'Spicy Wrap Meal',
+    weight = 850,
+    stack = true,
+    close = true,
+    client = {
+        image = 'cb_spicywrapmeal.png',
+    },
+},
+['cb_bucketmeal'] = {
+    label = 'Bucket Meal',
+    weight = 1350,
+    stack = true,
+    close = true,
+    client = {
+        image = 'cb_bucketmeal.png',
+    },
+},
+['cb_hotwingsmeal'] = {
+    label = 'Hot Wings Meal',
+    weight = 700,
+    stack = true,
+    close = true,
+    client = {
+        image = 'cb_hotwingsmeal.png',
+    },
+},
+['cb_stripsmeal'] = {
+    label = 'Chicken Strips Meal',
+    weight = 700,
+    stack = true,
+    close = true,
+    client = {
+        image = 'cb_stripsmeal.png',
+    },
+},
+['cb_nuggetsmeal'] = {
+    label = 'Nuggets Meal',
+    weight = 650,
+    stack = true,
+    close = true,
+    client = {
+        image = 'cb_nuggetsmeal.png',
+    },
+},
+
+
+-- HOUSE ROBBERY
+
+1. Add this to ox_inventory/data/items.lua:
+
+	['ring'] = {
+		label = 'Ring',
+		description = "A stunning diamond ring!",
+		weight = 50,
+		stack = true
+	},
+
+	['bracelet'] = {
+		label = 'Bracelet',
+		description = "A wonderful bracelet",
+		weight = 100,
+		stack = true
+	},
+
+	['watch'] = {
+		label = 'Expensive watch',
+		description = "A luxurious watch",
+		weight = 200,
+		stack = true
+	},
+
+	['house_hacking_device'] = {
+		label = 'Hacking device',
+		description = "Hacking device, this might be good for hacking alarms?",
+		weight = 200,
+		stack = false
+	},
+
+    ['house_lockpick'] = {
+		label = 'Lockpick',
+		description = "Lockpick, this might be good for lockpicking properties?",
+		weight = 200,
+		stack = false
+	},
+
+	['monitor'] = {
+		label = 'Monitor',
+		description = "An used monitor",
+		weight = 750,
+		stack = true
+	},
+
+	['keyboard'] = {
+		label = 'Keyboard',
+		description = "An used keyboard",
+		weight = 300,
+		stack = true
+	},
+
+	['stolencomputer'] = {
+		label = 'Computer',
+		description = "An used computer",
+		weight = 1000,
+		stack = false
+	},
+
+	['bong'] = {
+		label = 'Bong',
+		weight = 200,
+		stack = true
+	},
+
+	['stolenmicrowave'] = {
+		label = 'Microwave',
+		weight = 1000,
+		stack = false
+	},
+
+    ['stolentv'] = {
+		label = 'Tv',
+		weight = 1000,
+		stack = false
+	},
+
+    ['rolex'] = {
+		label = 'Rolex',
+		weight = 100,
+		stack = true
+	},
+
+    ['stolenmusic'] = {
+		label = 'Sound system',
+		weight = 1000,
+		stack = false
+	},
+
+    ['necklace'] = {
+		label = 'Necklace',
+		weight = 100,
+		stack = true
+	},
+
+    ['camera'] = {
+		label = 'Camera',
+		weight = 100,
+		stack = true
+	},
+
+    ['trophy'] = {
+		label = 'Trophy',
+		weight = 300,
+		stack = false
+	},
+
+    ['gold_chain'] = {
+		label = 'Gold chain',
+		weight = 300,
+		stack = true
+	},
+
+    ['psp'] = {
+		label = 'PSP',
+		weight = 100,
+		stack = true
+	},
+
+    ['stolencoffee'] = {
+		label = 'Coffee machine',
+		weight = 1000,
+		stack = false
+	},
+
+    ['radio'] = {
+		label = 'Radio',
+		weight = 150,
+		stack = true
+	},
+
+    ['matryoshka'] = {
+		label = 'Matryoshka',
+		weight = 100,
+		stack = true
+	},
+
+    ['phone'] = {
+		label = 'Mobile phone',
+		weight = 100,
+		stack = true
+	},
+
+    ['goldbar'] = {
+		label = 'Goldbar',
+		weight = 500,
+		stack = true
+	},
+    
+    ['ruby_necklace'] = {
+		label = 'Ruby necklace',
+		weight = 100,
+		stack = true
+	},
+
+    ['pogo'] = {
+		label = 'Pogo',
+		weight = 500,
+		stack = true
+	},
+
+    ['weed_seed'] = {
+		label = 'Weed seed',
+		weight = 100,
+		stack = true
+	},
+
+    ['weed_joint'] = {
+		label = 'Weed joint',
+		weight = 100,
+		stack = true
+	},
+
+    ['clothe'] = {
+		label = 'Clothe',
+		weight = 100,
+		stack = true
+	},
+
+    ['coke_bag'] = {
+		label = 'Coke bag',
+		weight = 100,
+		stack = true
+	},
+
+    ['meth'] = {
+		label = 'Meth',
+		weight = 100,
+		stack = true
+	},
+
+    ['meth_brick'] = {
+		label = 'Meth brick',
+		weight = 500,
+		stack = true
+	},
+
+    ['black_money'] = {
+		label = 'Dirty money',
+		weight = 100,
+		stack = true
+	},
+
+    ['water'] = {
+		label = 'Water bottle',
+		weight = 100,
+		stack = true
+	},
+
+    ['burger'] = {
+		label = 'Burger',
+		weight = 100,
+		stack = true
+	},
+
+    ['painting'] = {
+		label = 'Painting',
+		weight = 300,
+		stack = false
+	},
+
+    ['stolenlamp'] = {
+		label = 'Lamp',
+		weight = 300,
+		stack = false
+	},
+
 }

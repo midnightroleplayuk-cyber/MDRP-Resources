@@ -10,12 +10,12 @@ Config.MDTResource = 'vinewood-mdt'
 Config.ForceName = nil
 
 -- Website: officers open https://<your-server>/vinewood_mdt_mobile/ in any browser.
--- Set false to only allow the Android app.
+-- Set false to turn the mobile MDT off without stopping the resource.
 Config.Website = true
 
 -- In-game commands
 Config.Commands = {
-    link   = 'mdtlink',   -- /mdtlink 123456 approves the code shown on the app or website
+    link   = 'mdtlink',   -- /mdtlink 123456 approves the code shown on the website
     unlink = 'mdtunlink', -- signs out every phone and browser linked to this character
 }
 
@@ -23,7 +23,7 @@ Config.Commands = {
 Config.Notify = 'ox_lib'
 
 Config.Pairing = {
-    codeLifetime = 180, -- seconds a sign-in code shown on the app or website stays valid
+    codeLifetime = 180, -- seconds a sign-in code shown on the website stays valid
     maxDevices   = 3,   -- phones/browsers per character; the oldest is signed out when exceeded
     startsPerMin = 6,   -- sign-in codes each IP can request per minute
 }

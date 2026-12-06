@@ -164,6 +164,12 @@ MySQL.ready(function()
     if (tonumber(hasIncidentCol) or 0) == 0 then
         MySQL.query.await('ALTER TABLE vw_mdt_records ADD COLUMN incident_id INT NULL')
     end
+    -- After a CPS charge: waiting for the custody officer to remand or bail them to court.
+    for col, def in pairs({ post_charge = 'VARCHAR(16) NULL', remand_advice = 'VARCHAR(255) NULL' }) do
+        local has = MySQL.scalar.await([[SELECT COUNT(*) FROM information_schema.COLUMNS
+            WHERE TABLE_SCHEMA = DATABASE() AND TABLE_NAME = 'vw_mdt_records' AND COLUMN_NAME = ?]], { col })
+        if (tonumber(has) or 0) == 0 then MySQL.query.await(('ALTER TABLE vw_mdt_records ADD COLUMN %s %s'):format(col, def)) end
+    end
     MySQL.query.await([[CREATE TABLE IF NOT EXISTS vw_mdt_anpr (
         id INT AUTO_INCREMENT PRIMARY KEY,
         plate VARCHAR(12) NOT NULL,
@@ -443,6 +449,7 @@ local function access(src)
 end
 
 local function officerLabel(src, job)
+    if job and job.labelOverride then return job.labelOverride end
     local name = Bridge.GetName(src) or 'Unknown'
     local callsign = job and job.callsign
     if callsign and callsign ~= '' and callsign ~= 'NO CALLSIGN' then
@@ -541,7 +548,7 @@ H.init = function(src, job)
         highRisk = Config.HighRiskMarkers,
         callsign = job.callsign,
         dispatch = Dispatch.Connected(),
-        anpr = Config.ANPR and Config.ANPR.enabled and { actions = Config.ANPR.Actions } or false,
+        anpr = Config.ANPR and (Config.ANPR.enabled or RS.Running()) and { actions = Config.ANPR.Actions } or false,
         audit = Config.Audit.enabled and { reasons = Config.Audit.Reasons, require = Config.Audit.RequireReason, canView = job.role == 'police' and (job.grade or 0) >= (Config.Audit.ViewGrade or 3) } or false,
         custody = { reviewReasons = Config.Custody.ReviewReasons, extensions = Config.Custody.Extensions, reviewGrade = Config.Custody.ReviewGrade, hourLength = Config.Custody.HourLength },
         mugshot = Config.Mugshot.enabled,
@@ -552,6 +559,8 @@ H.init = function(src, job)
         fingerprints = Config.Forensics and Config.Forensics.enabled ~= false and Config.Forensics.Fingerprints or false,
         speed = Config.ANPR and Config.ANPR.Speed and Config.ANPR.Speed.enabled and { unit = Config.ANPR.Speed.Unit } or false,
         evidenceStorage = Config.Evidence and Config.Evidence.enabled ~= false and Inv.Pick() ~= nil,
+        theme = Settings_Theme(),
+        admin = IsMdtAdmin(src, job),
         remandMinutes = (Config.Prison or {}).RemandMinutes or 60,
         sentencing = Config.Sentencing and Config.Sentencing.enabled and Config.Sentencing or false,
         fines = Config.Fines.enabled and { currency = Config.Fines.Currency, offences = Config.Fines.Offences, dueDays = Config.Fines.DueDays, increase = Config.Fines.UnpaidIncrease } or false,
@@ -571,6 +580,7 @@ H.home = function(src)
     local due = MySQL.query.await([[SELECT * FROM vw_mdt_bail WHERE status = 'active' AND return_at IS NOT NULL
         AND return_at < ? ORDER BY return_at ASC LIMIT 25]], { t + 172800 }) or {}
     local recent = MySQL.query.await('SELECT id, ref, cid, subject_name, outcome, officer_name, created_at, offences FROM vw_mdt_records ORDER BY created_at DESC LIMIT 12') or {}
+    local awaitingCharge = MySQL.query.await("SELECT id, ref, cid, subject_name, remand_advice, created_at FROM vw_mdt_records WHERE post_charge = 'awaiting' ORDER BY created_at ASC LIMIT 20") or {}
     local bails = {}
     for _, r in ipairs(due) do bails[#bails + 1] = decodeBail(r) end
     for _, r in ipairs(recent) do r.offences = Bridge.Decode(r.offences) end
@@ -606,15 +616,16 @@ H.home = function(src)
         { label = 'CCTV / Interviews', online = Interviews.Available() },
         { label = 'Dispatch', online = dispatchName ~= nil, detail = dispatchName },
         { label = 'MID / MOT / VED', online = VS.Running() ~= nil, detail = VS.Running() },
+        { label = 'Road safety cameras', online = RS.Running() ~= nil, detail = RS.Running() },
         { label = 'Prison', online = Prison.Name() ~= nil, detail = Prison.Name() },
         { label = 'Evidence store', online = Inv.Name() ~= nil, detail = Inv.Name() },
         { label = 'Ambulance', online = EMS.Running() ~= nil, detail = EMS.Running() },
-        { label = 'ANPR', online = Config.ANPR and Config.ANPR.enabled or false, detail = Config.ANPR and Config.ANPR.enabled and ('%d cameras'):format(ANPR_CameraCount and ANPR_CameraCount() or 0) or nil },
+        { label = 'ANPR', online = (Config.ANPR and Config.ANPR.enabled) or RS.Running() ~= nil, detail = Config.ANPR and Config.ANPR.enabled and ('%d cameras'):format(ANPR_CameraCount and ANPR_CameraCount() or 0) or nil },
     }
 
     local topCalls = {}
     for i = 1, math.min(6, #calls) do topCalls[i] = calls[i] end
-    return { bails = bails, records = recent, cps = decisions, live = live, calls = dispatchName and topCalls or nil, dispatch = dispatchName, stats = stats, system = system,
+    return { awaitingCharge = awaitingCharge, bails = bails, records = recent, cps = decisions, live = live, calls = dispatchName and topCalls or nil, dispatch = dispatchName, stats = stats, system = system,
         searches = RecentSearches[Bridge.GetCid(src) or ''] or {}, serverTime = t }
 end
 
@@ -692,7 +703,7 @@ H.getPerson = function(_, job, d)
     local plates = {}
     for _, v in ipairs(vehicles) do plates[#plates + 1] = v.plate end
     local vMarkers = markersFor('vehicle', plates)
-    local vsBulk = VS.Running() and VS.Bulk(plates) or {}
+    local vsBulk = (VS.Running() or RS.Running()) and VS.Bulk(plates) or {}
     for _, v in ipairs(vehicles) do
         v.markers = vMarkers[v.plate] or {}
         v.flags = VS.Flags(vsBulk[ANPR_Key(v.plate)])
@@ -718,7 +729,7 @@ H.getPerson = function(_, job, d)
     end
     for _, r in ipairs(records) do
         local c = cases[r.id]
-        if c then r.cps = { id = c.id, status = c.status, lawyer = c.lawyer, decidedAt = c.decidedAt } end
+        if c then r.cps = { id = c.id, status = c.status, lawyer = c.lawyer, decidedAt = c.decidedAt, autoDue = c.autoDue } end
     end
     for _, a in ipairs(MySQL.query.await('SELECT * FROM vw_mdt_defence WHERE cid = ? AND active = 1', { cid }) or {}) do
         for _, r in ipairs(records) do
@@ -845,7 +856,7 @@ H.searchVehicles = function(src, _, d)
     end
     local markers, names = markersFor('vehicle', plates), namesFor(owners)
     local ownerMarkers, bails = markersFor('person', owners), activeBailMap(owners)
-    local vsSearch = VS.Running() and VS.Bulk(plates) or {}
+    local vsSearch = (VS.Running() or RS.Running()) and VS.Bulk(plates) or {}
     for _, v in ipairs(results) do
         v.markers = markers[v.plate] or {}
         v.ownerName = names[v.owner]
@@ -868,6 +879,8 @@ H.addMarker = function(src, job, d)
     MySQL.insert.await('INSERT INTO vw_mdt_markers (subject_type, subject_id, marker, note, officer_name, created_at) VALUES (?, ?, ?, ?, ?, ?)',
         { kind, id, marker, trim(d.note, 255), officerLabel(src, job), now() })
     if ANPR_ClearCache then ANPR_ClearCache() end
+    local rsFlag = kind == 'vehicle' and ((Config.RoadSafety or {}).FlagMarkers or {})[marker]
+    if rsFlag then RS.SetFlag(id, rsFlag, trim(d.note, 160) or marker, 'MDT - ' .. officerLabel(src, job)) end
     return { ok = true }
 end
 
@@ -964,7 +977,13 @@ H.releaseOnBail = function(src, job, d)
 
     if recordId then
         local outcome = bt.id == 'rui' and 'Released under investigation' or 'Released on bail'
-        MySQL.update.await('UPDATE vw_mdt_records SET outcome = ? WHERE id = ?', { outcome, recordId })
+        -- Bailed after a charge = bailed to court: the record stays Charged.
+        local awaiting = MySQL.scalar.await('SELECT post_charge FROM vw_mdt_records WHERE id = ?', { recordId }) == 'awaiting'
+        if awaiting then
+            MySQL.update.await("UPDATE vw_mdt_records SET post_charge = NULL WHERE id = ?", { recordId })
+        else
+            MySQL.update.await('UPDATE vw_mdt_records SET outcome = ? WHERE id = ?', { outcome, recordId })
+        end
         TriggerEvent('vinewood-mdt:server:custodyOutcome', recordId, custodyRef, cid, outcome, src)
     end
 
@@ -1151,8 +1170,15 @@ H.getVehicle = function(_, _, d)
     if vs then
         v.mid, v.mot, v.ved = vs.insurance, vs.mot, vs.tax
         v.services = true
+    end
+    if vs or RS.Running() then
         local bulk = VS.Bulk({ v.plate })
         v.flags = VS.Flags(bulk[ANPR_Key(v.plate)])
+    end
+    -- Stolen / wanted / seized flags set in rpxroadsafety, with who set them and why.
+    if RS.Running() then
+        local r = RS.Record(v.plate)
+        v.rsFlags = r and RS.FlagList(r) or nil
     end
     if v.owner then
         local p = Bridge.GetPerson(v.owner)
@@ -1495,7 +1521,7 @@ H.setOutcome = function(src, _, d)
         result.prison = msg or ('Sent to %s on remand.'):format(name or 'prison')
     end
 
-    MySQL.update.await('UPDATE vw_mdt_records SET outcome = ? WHERE id = ?', { outcome, rec.id })
+    MySQL.update.await('UPDATE vw_mdt_records SET outcome = ?, post_charge = NULL WHERE id = ?', { outcome, rec.id })
     -- Custody scripts (vinewood_police) release the person from the cells on outcomes like this.
     TriggerEvent('vinewood-mdt:server:custodyOutcome', rec.id, rec.ref, rec.cid, outcome, src)
     return result
@@ -1670,7 +1696,7 @@ function ANPR_Check(plates)
         local c = Config.VehicleServices or {}
         for k in pairs(registered) do
             local s = st[k]
-            if s then
+            if s and not s.flagsOnly then
                 if c.AnprNoInsurance ~= false and not s.insured then
                     add(k, s.insurance == 'void' and 'Insurance void (keeper changed)' or 'No insurance on MID', 'red', 'Stop. Check insurance - seize under s.165 if uninsured.')
                 end
@@ -1684,6 +1710,20 @@ function ANPR_Check(plates)
                 elseif c.AnprUntaxed ~= false and s.tax ~= 'taxed' and s.tax ~= 'sorn' then
                     add(k, 'Untaxed', 'amber', 'Stop if safe. Report for no VED.')
                 end
+            end
+        end
+    end
+
+    -- Stolen / wanted / seized flags from rpxroadsafety (any plate, registered or not)
+    if RS.Running() and (Config.RoadSafety or {}).ShowFlags ~= false then
+        local actions = { stolen = 'Stop. Vehicle reported stolen.', wanted = 'Stop. Vehicle wanted.', seized = 'Stop. Vehicle should be seized.' }
+        for k, e in pairs(RS.Bulk(want)) do
+            for _, f in ipairs(e.rsFlags or {}) do
+                local dup = false
+                for _, r in ipairs(results[k] and results[k].reasons or {}) do
+                    if r.label:lower():find(f.kind, 1, true) or (f.kind == 'seized' and r.label:find('Seize', 1, true)) then dup = true end
+                end
+                if not dup then add(k, f.label .. (f.reason and (': ' .. f.reason) or ''), 'red', actions[f.kind]) end
             end
         end
     end
@@ -1866,6 +1906,88 @@ RegisterNetEvent('vinewood-mdt:server:anprCamera', function(index, plate, modelL
     end
 end)
 
+-- rpxroadsafety ---------------------------------------------------------------------
+-- Its ANPR hits go to police clients; the MDT client passes each one here. We check it against
+-- rpxroadsafety's own record (so a client can't invent hits), add the MDT's own reasons,
+-- log it once on the ANPR page and show the MDT alert.
+local RSC = Config.RoadSafety or {}
+local RS_KIND = {
+    stolen = { label = 'Stolen (road safety)', level = 'red', action = 'Stop. Vehicle reported stolen.' },
+    wanted = { label = 'Wanted (road safety)', level = 'red', action = 'Stop. Vehicle wanted.' },
+    noins  = { label = 'No insurance (road safety)', level = 'red', action = 'Stop. Check insurance - seize under s.165 if uninsured.' },
+    notax  = { label = 'Untaxed (road safety)', level = 'amber', action = 'Stop if safe. Report for no VED.' },
+}
+local rsLogged, rsLast = {}, {}
+
+local function rsConfirms(v, kind)
+    if kind == 'stolen' or kind == 'wanted' then return type(v.flags) == 'table' and v.flags[kind] ~= nil end
+    if kind == 'noins' then return type(v.ins) == 'table' and v.ins[1] ~= 'valid' end
+    if kind == 'notax' then return type(v.tax) == 'table' and v.tax[1] ~= 'valid' end
+end
+
+RegisterNetEvent('vinewood-mdt:server:rsAlert', function(a)
+    local src = source
+    if RSC.Alerts == false or not RS.Running() or type(a) ~= 'table' or type(a.plate) ~= 'string' then return end
+    local kind = RS_KIND[a.kind]
+    if not kind then return end
+    local job = access(src)
+    if not job or job.role ~= 'police' then return end
+    local t = GetGameTimer()
+    if rsLast[src] and t - rsLast[src] < 500 then return end
+    rsLast[src] = t
+
+    local v = RS.Record(a.plate)
+    if not v or not rsConfirms(v, a.kind) then return end
+    local k = ANPR_Key(a.plate)
+    local base = ANPR_Check({ k })[k]
+    local hit = { plate = k, model = base and base.model, keeper = base and base.keeper or (v.keeper ~= '-' and v.keeper or nil), note = base and base.note, reasons = { kind } }
+    for _, r in ipairs(base and base.reasons or {}) do
+        if not r.label:lower():find(a.kind == 'noins' and 'insurance' or a.kind == 'notax' and 'tax' or a.kind, 1, true) then
+            hit.reasons[#hit.reasons + 1] = r
+        end
+    end
+    table.sort(hit.reasons, function(x, y) return (x.level == 'red' and 1 or 0) > (y.level == 'red' and 1 or 0) end)
+    local where = type(a.where) == 'string' and a.where:sub(1, 160) or 'Road safety camera'
+    local coords = tonumber(a.x) and tonumber(a.y) and { x = tonumber(a.x), y = tonumber(a.y), z = tonumber(a.z) or 0.0 } or nil
+    local model = (v.make and v.model) and ('%s %s'):format(v.make, v.model) or hit.model
+
+    -- Every officer gets the alert, so only log it (and raise a call) once.
+    local lk = k .. ':' .. a.kind
+    if not rsLogged[lk] or now() - rsLogged[lk] > 60 then
+        rsLogged[lk] = now()
+        hit.model = model
+        logHit(hit, 'Road safety ANPR', nil, where, coords)
+        if RSC.HitsAsCalls then
+            Dispatch.Add({ title = ('ANPR hit: %s'):format(v.plate or a.plate), code = 'ANPR', message = ('%s. %s'):format(kind.label, kind.action),
+                location = where, coords = coords, priority = kind.level == 'red' and 1 or 2 }, 'ANPR')
+        end
+    end
+    if RSC.Popup ~= false then
+        TriggerClientEvent('vinewood-mdt:client:anprHit', src, {
+            plate = v.plate or a.plate, key = k, model = model, keeper = hit.keeper, reasons = hit.reasons, note = hit.note,
+            camera = 'fixed', cameraName = where, location = where, coords = coords, source = 'Road safety ANPR',
+        })
+    end
+end)
+
+-- Every rpxroadsafety speeding fine (cameras, speed van, portable ANPR) becomes speed evidence.
+AddEventHandler('rpxroadsafety:server:offence', function(row, driverSrc)
+    if RSC.Fines == false or type(row) ~= 'table' or type(row.plate) ~= 'string' then return end
+    local speed = math.floor(tonumber(row.speed) or 0)
+    if speed <= 0 then return end
+    local cam = type(row.cam) == 'string' and RS.Camera(row.cam) or nil
+    local v = RS.Record(row.plate)
+    local driver = row.driver and row.driver ~= '-' and row.driver or nil
+    local device = ('Road safety %s%s'):format(tostring(row.cam or 'camera'), driver and (' · driver ' .. driver) or '')
+    MySQL.insert([[INSERT INTO vw_mdt_speed (plate, model, speed, speed_limit, unit, device, location, coords, officer_name, officer_cid, patrol_speed, locked, fine_ref, created_at)
+        VALUES (?, ?, ?, ?, 'mph', ?, ?, ?, NULL, NULL, NULL, 0, ?, ?)]],
+        { ANPR_Key(row.plate), v and v.make and ('%s %s'):format(v.make, v.model or ''):sub(1, 64) or nil, speed, tonumber(row.limit),
+          device:sub(1, 96), cam and cam.name and tostring(cam.name):sub(1, 160) or nil,
+          cam and json.encode({ x = cam.x, y = cam.y, z = cam.z }) or nil, row.ref and tostring(row.ref):sub(1, 32) or nil, now() })
+end)
+
+AddEventHandler('playerDropped', function() rsLast[source] = nil end)
+
 AddEventHandler('playerDropped', function()
     lastBatch[source] = nil
     activeUnits[source] = nil
@@ -1929,6 +2051,7 @@ H.anprAdd = function(src, job, d)
             { key, reason, action, trim(d.note, 1000), officerLabel(src, job), expires, now() })
     end
     ANPR_ClearCache()
+    if (Config.RoadSafety or {}).AnprToWanted ~= false then RS.SetFlag(trim(d.plate, 12) or key, 'wanted', reason, 'MDT - ' .. officerLabel(src, job)) end
     return { ok = true, updated = existing ~= nil }
 end
 
@@ -2015,6 +2138,9 @@ AUDITED = {
     disqualify = { kind = 'person', label = 'Disqualified driver' },
     closeWarrant = { kind = 'warrant', label = 'Closed warrant' },
     anprRemove = { kind = 'anpr', label = 'Removed plate from ANPR' },
+    adminSave = { kind = 'settings', label = 'Changed MDT settings' },
+    adminReset = { kind = 'settings', label = 'Reset MDT settings' },
+    adminRunAutoCps = { kind = 'cps', label = 'Ran automatic CPS decisions' },
     nfa = { kind = 'record', label = 'No further action' },
     getInterview = { kind = 'interview', label = 'Played interview' },
     defenceCase = { kind = 'defence', label = 'Solicitor opened disclosure' },
@@ -3314,6 +3440,71 @@ H.takeDNA = function(src, job, d)
 end
 
 ---------------------------------------------------------------------------
+-- After a CPS charge: remand or bail to court
+---------------------------------------------------------------------------
+local function offenceName(full)
+    for _, a in ipairs(Config.Offences or {}) do
+        local tail = ', ' .. a.act
+        if full:sub(-#tail) == tail then return full:sub(1, #full - #tail) end
+    end
+    return full
+end
+
+--- Reasons to keep them in custody for court, or nil. Settings: Config.CPS.RemandAdvice
+function RemandAdvice(cid, charges, recordId)
+    local cfg = (Config.CPS or {}).RemandAdvice or {}
+    if cfg.enabled == false then return nil end
+    local reasons = {}
+    if cfg.IndictableOnly ~= false and Config.Sentencing and Config.Sentencing.Offences then
+        local serious = {}
+        for _, ch in ipairs(charges or {}) do
+            local g = Config.Sentencing.Offences[offenceName(ch)]
+            if g and g.court == 'indictable' then serious[#serious + 1] = offenceName(ch) end
+        end
+        if #serious > 0 then reasons[#reasons + 1] = ('Crown Court only: %s'):format(table.concat(serious, ', ')) end
+    end
+    for _, ch in ipairs(charges or {}) do
+        for _, extra in ipairs(cfg.AlwaysRemand or {}) do
+            if ch:find(extra, 1, true) then reasons[#reasons + 1] = ('Charged with %s'):format(offenceName(ch)) end
+        end
+    end
+    if cfg.OnBail ~= false then
+        local other = MySQL.scalar.await("SELECT COUNT(*) FROM vw_mdt_bail WHERE cid = ? AND status = 'active' AND (record_id IS NULL OR record_id <> ?)", { cid, recordId or 0 })
+        if (tonumber(other) or 0) > 0 then reasons[#reasons + 1] = 'Charged while on bail for another matter' end
+    end
+    if cfg.Wanted ~= false and WantedCids and #WantedCids({ cid }) > 0 then
+        reasons[#reasons + 1] = 'Wanted on a warrant'
+    end
+    if cfg.FailedToAppear ~= false then
+        local fta = MySQL.scalar.await("SELECT COUNT(*) FROM vw_mdt_bail WHERE cid = ? AND status = 'breached'", { cid })
+        if (tonumber(fta) or 0) > 0 then reasons[#reasons + 1] = 'Has breached bail or failed to answer it before' end
+    end
+    return #reasons > 0 and reasons or nil
+end
+
+-- Tell the officers on the case (or everyone on duty if they're offline) to deal with the charged person.
+function TellOfficersCharged(c, advice)
+    local name, ref = c.name or 'the detainee', c.custodyRef or ''
+    local msg = advice
+        and ('CPS charged %s (%s). Remand advised: %s. Bring them to the custody desk and tell them they are being remanded, then record it on the custody record.'):format(name, ref, table.concat(advice, '; '))
+        or ('CPS charged %s (%s). Bring them to the custody desk to charge them, then bail them to court or remand them.'):format(name, ref)
+    local told = {}
+    local function tell(cid)
+        local s = cid and Bridge.GetSource(cid)
+        if s and not told[s] then told[s] = true; Bridge.Notify(s, msg, advice and 'error' or 'inform', 15000) end
+    end
+    tell(c.officerCid)
+    local rec = c.recordId and MySQL.single.await('SELECT officer_cid FROM vw_mdt_records WHERE id = ?', { c.recordId })
+    tell(rec and rec.officer_cid)
+    if next(told) == nil then
+        for _, src in ipairs(GetPlayers()) do
+            local job = access(tonumber(src))
+            if job and job.role == 'police' then tell(Bridge.GetCid(tonumber(src))) end
+        end
+    end
+end
+
+---------------------------------------------------------------------------
 -- Defence solicitors
 ---------------------------------------------------------------------------
 DEFENCE_ACTIONS = { init = true, defenceCases = true, defenceCase = true, getInterview = true, defenceNoteSave = true, defenceNoteDelete = true }
@@ -3569,7 +3760,7 @@ H.nfa = function(src, job, d)
         end
         remandedBefore = MySQL.scalar.await('SELECT outcome FROM vw_mdt_records WHERE id = ?', { recordId }) == 'Remanded in custody'
         MySQL.update.await('UPDATE vw_mdt_defence SET updated_at = ? WHERE record_id = ? AND active = 1', { now(), recordId })
-        MySQL.update.await("UPDATE vw_mdt_records SET outcome = 'No further action', narrative = CONCAT(COALESCE(narrative, ''), ?) WHERE id = ?",
+        MySQL.update.await("UPDATE vw_mdt_records SET outcome = 'No further action', post_charge = NULL, narrative = CONCAT(COALESCE(narrative, ''), ?) WHERE id = ?",
             { ('\n\nNFA (%s): %s'):format(officerLabel(src, job), reason), recordId })
         TriggerEvent('vinewood-mdt:server:custodyOutcome', recordId, MySQL.scalar.await('SELECT ref FROM vw_mdt_records WHERE id = ?', { recordId }),
             cid, 'No further action', src)
@@ -3607,6 +3798,7 @@ function DecodeCase(r)
         lawyer = r.lawyer_name, evidential = r.evidential, publicInterest = r.public_interest,
         reason = r.decision_reason, actionPlan = r.action_plan, log = Bridge.Decode(r.log),
         submittedAt = r.submitted_at, decidedAt = r.decided_at, updatedAt = r.updated_at,
+        autoDue = r.status == 'pending' and AutoCps_Active and AutoCps_Active() and (r.updated_at + AutoCps_Active() * 60) or nil,
     }
 end
 
@@ -3652,7 +3844,12 @@ H.submitCps = function(src, job, d)
         { rec.id, rec.cid, rec.subject_name, rec.ref, json.encode(offences), summary, json.encode(evidence),
           officer, Bridge.GetCid(src), json.encode(log), t, t })
     notifyRole('cps', ('New case for a charging decision: %s (%s).'):format(rec.subject_name or 'Unknown', rec.ref or id))
-    return { ok = true, id = id }
+    local auto = AutoCps_Active()
+    if auto then
+        Bridge.Notify(src, ('%s. A charging decision will be made automatically in about %d minute%s.'):format(
+            Config.CPS.Auto.Mode == 'always' and 'Sent to the CPS' or 'No CPS lawyers are on duty', auto, auto == 1 and '' or 's'), 'inform', 12000)
+    end
+    return { ok = true, id = id, autoMinutes = auto }
 end
 
 H.cpsResubmit = function(src, job, d)
@@ -3668,7 +3865,9 @@ H.cpsResubmit = function(src, job, d)
     MySQL.update.await("UPDATE vw_mdt_cps SET status = 'pending', evidence = ?, log = ?, updated_at = ? WHERE id = ?",
         { json.encode(c.evidence), json.encode(c.log), now(), c.id })
     notifyRole('cps', ('Further evidence received: %s (%s).'):format(c.name or 'Unknown', c.custodyRef or c.id))
-    return { ok = true }
+    local auto = AutoCps_Active()
+    if auto then Bridge.Notify(src, ('Resubmitted. A decision will be made automatically in about %d minutes.'):format(auto), 'inform', 12000) end
+    return { ok = true, autoMinutes = auto }
 end
 
 H.cpsQueue = function(_, _, d)
@@ -3754,11 +3953,15 @@ H.cpsDecide = function(src, job, d)
         MySQL.update.await([[UPDATE vw_mdt_cps SET status = 'charge', charges = ?, lawyer_name = ?, evidential = ?, public_interest = ?,
             decision_reason = ?, log = ?, decided_at = ?, updated_at = ? WHERE id = ?]],
             { json.encode(charges), lawyer, evidential, publicInterest, reason, json.encode(c.log), t, t, c.id })
-        MySQL.update.await("UPDATE vw_mdt_records SET outcome = 'Charged' WHERE id = ?", { c.recordId })
+        -- Should they be kept in custody for court? The custody officer decides and tells them at the desk.
+        local advice = RemandAdvice(c.cid, charges, c.recordId)
+        MySQL.update.await("UPDATE vw_mdt_records SET outcome = 'Charged', post_charge = 'awaiting', remand_advice = ? WHERE id = ?",
+            { advice and table.concat(advice, '; '):sub(1, 255) or nil, c.recordId })
         TriggerEvent('vinewood-mdt:server:custodyOutcome', c.recordId, c.custodyRef, c.cid, 'Charged', src)
         MySQL.update.await('UPDATE vw_mdt_defence SET updated_at = ? WHERE record_id = ? AND active = 1', { t, c.recordId })
         local target = Bridge.GetSource(c.cid)
-        if target then Bridge.Notify(target, ('The CPS has authorised charges against you (%s). You will be required to attend court.'):format(c.custodyRef or ''), 'error') end
+        if target then Bridge.Notify(target, 'A decision has been made on your case. An officer will speak to you at the custody desk.', 'inform') end
+        TellOfficersCharged(c, advice)
 
     elseif decision == 'nfa' then
         if not evidential or (evidential == 'met' and not publicInterest) then
@@ -3785,7 +3988,7 @@ H.cpsDecide = function(src, job, d)
         return { error = 'Choose a decision.' }
     end
 
-    local officerSrc = c.officerCid and Bridge.GetSource(c.officerCid)
+    local officerSrc = decision ~= 'charge' and c.officerCid and Bridge.GetSource(c.officerCid)
     if officerSrc then
         local words = { charge = 'charge authorised', nfa = 'no further action', more_evidence = 'further evidence requested' }
         Bridge.Notify(officerSrc, ('CPS decision on %s (%s): %s.'):format(c.name or 'Unknown', c.custodyRef or c.id, words[decision]))
@@ -3793,6 +3996,284 @@ H.cpsDecide = function(src, job, d)
     TriggerEvent('vinewood-mdt:server:cpsDecision', c.id, decision, c)
     return { ok = true }
 end
+
+---------------------------------------------------------------------------
+-- Admin settings (in the MDT: Admin settings page)
+-- Each setting points at a Config value. Changes are saved in vw_mdt_settings and applied on top
+-- of config.lua at every start, so config.lua stays the default.
+---------------------------------------------------------------------------
+local THEMES = { 'navy', 'midnight', 'slate', 'forest', 'plum', 'crimson' }
+local SETTINGS = {
+    { group = 'Automatic CPS', key = 'CPS.Auto.Mode', type = 'choice', label = 'Automatic charging decisions',
+      options = { { 'off', 'Off' }, { 'no_cps', 'Only when no CPS lawyers are on duty' }, { 'always', 'Always (no CPS job on this server)' } },
+      help = 'Cases sent to the CPS are decided automatically after the wait below.' },
+    { group = 'Automatic CPS', key = 'CPS.Auto.Minutes', type = 'int', min = 1, max = 240, label = 'Minutes until the decision', help = 'Counted from when the case is sent (or resent with more evidence).' },
+    { group = 'Automatic CPS', key = 'CPS.Auto.MinEvidence', type = 'int', min = 1, max = 15, label = 'Evidence needed to charge', help = 'Items of evidence in the file, plus signed statements and exhibits on the incident if counted below.' },
+    { group = 'Automatic CPS', key = 'CPS.Auto.MinEvidenceSerious', type = 'int', min = 1, max = 15, label = 'Evidence needed for Crown Court only offences' },
+    { group = 'Automatic CPS', key = 'CPS.Auto.CountIncident', type = 'bool', label = 'Count signed statements and exhibits on the incident' },
+    { group = 'Automatic CPS', key = 'CPS.Auto.AskForMore', type = 'bool', label = 'Ask for more evidence before deciding no further action', help = 'If the file is short the first time, the officer gets an action plan instead of an NFA.' },
+    { group = 'Automatic CPS', key = 'CPS.Auto.Name', type = 'text', max = 48, label = 'Name shown on automatic decisions' },
+
+    { group = 'CPS', key = 'CPS.enabled', type = 'bool', label = 'CPS charging decisions', help = 'Off: officers record outcomes themselves and there is no CPS page.' },
+    { group = 'CPS', key = 'CPS.PoliceCanWithdraw', type = 'bool', label = 'Police can withdraw a case from the CPS' },
+    { group = 'CPS', key = 'CPS.RemandAdvice.enabled', type = 'bool', label = 'Advise remand after a charge' },
+
+    { group = 'Appearance', key = 'Theme.Preset', type = 'choice', label = 'Colour theme',
+      options = { { 'navy', 'Navy (default)' }, { 'midnight', 'Midnight' }, { 'slate', 'Slate grey' }, { 'forest', 'Forest green' }, { 'plum', 'Plum' }, { 'crimson', 'Crimson' } } },
+    { group = 'Appearance', key = 'Theme.Accent', type = 'colour', label = 'Accent colour', help = 'Buttons and highlights. Leave empty to use the theme\'s own.' },
+    { group = 'Appearance', key = 'ForceName', type = 'text', max = 48, label = 'Force name' },
+    { group = 'Appearance', key = 'ForceShort', type = 'text', max = 8, label = 'Force short name', help = 'Used at the start of references like LSP/C/0042.' },
+    { group = 'Appearance', key = 'ForceCrest', type = 'text', max = 300, label = 'Crest image', help = 'An image URL or nui://vinewood-mdt/... path. Empty for the built-in crest.', empty = false },
+
+    { group = 'Custody and bail', key = 'Custody.HourLength', type = 'int', min = 1, max = 60, label = 'Real minutes in one custody hour', help = '60 is real time. At 2, the 24 hour limit is 48 minutes.' },
+    { group = 'Custody and bail', key = 'DefaultBailDays', type = 'int', min = 1, max = 60, label = 'Default bail length (days)' },
+
+    { group = 'Checks and audit', key = 'Audit.RequireReason', type = 'bool', label = 'Officers must give a reason for person and vehicle checks' },
+    { group = 'Checks and audit', key = 'Audit.KeepDays', type = 'int', min = 0, max = 3650, label = 'Keep audit log for (days)', help = '0 keeps it forever.' },
+
+    { group = 'ANPR and speed', key = 'ANPR.CameraHitsAsCalls', type = 'bool', label = 'Put fixed camera hits on Live calls' },
+    { group = 'ANPR and speed', key = 'ANPR.Speed.Tolerance.percent', type = 'int', min = 0, max = 50, label = 'Speed tolerance (% over the limit)' },
+    { group = 'ANPR and speed', key = 'ANPR.Speed.Tolerance.plus', type = 'int', min = 0, max = 20, label = 'Speed tolerance (plus)' },
+    { group = 'ANPR and speed', key = 'RoadSafety.Popup', type = 'bool', label = 'rpxroadsafety: show MDT alert box for its hits' },
+    { group = 'ANPR and speed', key = 'RoadSafety.HitsAsCalls', type = 'bool', label = 'rpxroadsafety: put its hits on Live calls' },
+}
+local BY_KEY = {}
+for _, s in ipairs(SETTINGS) do BY_KEY[s.key] = s end
+
+local function getPath(key)
+    local t = Config
+    for part in key:gmatch('[^%.]+') do
+        if type(t) ~= 'table' then return nil end
+        t = t[part]
+    end
+    return t
+end
+
+local function setPath(key, value)
+    local parts = {}
+    for part in key:gmatch('[^%.]+') do parts[#parts + 1] = part end
+    local t = Config
+    for i = 1, #parts - 1 do
+        if type(t[parts[i]]) ~= 'table' then t[parts[i]] = {} end
+        t = t[parts[i]]
+    end
+    t[parts[#parts]] = value
+end
+
+-- config.lua values, before any saved change, for "Reset to default".
+local DEFAULTS = {}
+for _, s in ipairs(SETTINGS) do DEFAULTS[s.key] = getPath(s.key) end
+
+local function clean(s, v)
+    if s.type == 'bool' then return v == true or v == 'true' or v == 1 end
+    if s.type == 'int' then
+        local n = math.floor(tonumber(v) or -1)
+        if n < s.min or n > s.max then return nil, ('%s must be between %d and %d.'):format(s.label, s.min, s.max) end
+        return n
+    end
+    if s.type == 'choice' then
+        for _, o in ipairs(s.options) do if o[1] == v then return v end end
+        return nil, ('Choose an option for %s.'):format(s.label)
+    end
+    if s.type == 'colour' then
+        if v == nil or v == '' or v == false then return false end
+        if type(v) ~= 'string' or not v:match('^#%x%x%x%x%x%x$') then return nil, 'Accent colour must look like #1E6FE3.' end
+        return v:upper()
+    end
+    if s.type == 'text' then
+        v = type(v) == 'string' and v:gsub('^%s+', ''):gsub('%s+$', '') or ''
+        if v == '' then
+            if s.empty == false then return false end
+            return nil, ('%s can\'t be empty.'):format(s.label)
+        end
+        return v:sub(1, s.max or 64)
+    end
+end
+
+function Settings_Load()
+    MySQL.query.await([[CREATE TABLE IF NOT EXISTS vw_mdt_settings (
+        k VARCHAR(64) PRIMARY KEY,
+        v TEXT,
+        updated_by VARCHAR(96),
+        updated_at BIGINT NOT NULL
+    )]])
+    local n = 0
+    for _, r in ipairs(MySQL.query.await('SELECT k, v FROM vw_mdt_settings') or {}) do
+        local s = BY_KEY[r.k]
+        local ok, decoded = pcall(json.decode, r.v or 'null')
+        if s and ok then
+            local v = clean(s, decoded)
+            if v ~= nil then setPath(s.key, v); n = n + 1 end
+        end
+    end
+    if n > 0 then print(('[%s] %d admin setting(s) applied'):format(resourceName, n)) end
+end
+
+function Settings_Theme()
+    local t = Config.Theme or {}
+    return { preset = t.Preset or 'navy', accent = t.Accent or nil }
+end
+
+--- Can this player change MDT settings? Police at Config.Admin.Grade or above, or the ace.
+function IsMdtAdmin(src, job)
+    local A = Config.Admin or {}
+    if A.Ace ~= false and IsPlayerAceAllowed(src, A.Ace or 'vinewood-mdt.admin') then return true end
+    return job ~= nil and job.role == 'police' and A.Grade ~= false and (job.grade or 0) >= (A.Grade or 4)
+end
+
+H.adminSettings = function(src, job)
+    if not IsMdtAdmin(src, job) then return { error = 'You do not have access to MDT settings.' } end
+    local saved = {}
+    for _, r in ipairs(MySQL.query.await('SELECT k, updated_by, updated_at FROM vw_mdt_settings') or {}) do saved[r.k] = r end
+    local out = {}
+    for _, s in ipairs(SETTINGS) do
+        local v = getPath(s.key)
+        out[#out + 1] = {
+            group = s.group, key = s.key, type = s.type, label = s.label, help = s.help, options = s.options, min = s.min, max = s.max,
+            value = v == nil and false or v, default = DEFAULTS[s.key] == nil and false or DEFAULTS[s.key],
+            changedBy = saved[s.key] and saved[s.key].updated_by or nil, changedAt = saved[s.key] and saved[s.key].updated_at or nil,
+        }
+    end
+    local pending = MySQL.scalar.await("SELECT COUNT(*) FROM vw_mdt_cps WHERE status = 'pending'") or 0
+    return { settings = out, cpsOnline = CPS_Online(), pendingCases = pending }
+end
+
+H.adminSave = function(src, job, d)
+    if not IsMdtAdmin(src, job) then return { error = 'You do not have access to MDT settings.' } end
+    local values = type(d.values) == 'table' and d.values or {}
+    local apply, changed = {}, {}
+    for key, raw in pairs(values) do
+        local s = BY_KEY[key]
+        if not s then return { error = 'Unknown setting.' } end
+        local v, err = clean(s, raw)
+        if v == nil then return { error = err } end
+        if v ~= getPath(key) then apply[#apply + 1] = { s = s, v = v } end
+    end
+    local by, t = officerLabel(src, job), now()
+    for _, a in ipairs(apply) do
+        setPath(a.s.key, a.v)
+        if a.v == DEFAULTS[a.s.key] then
+            MySQL.update.await('DELETE FROM vw_mdt_settings WHERE k = ?', { a.s.key })
+        else
+            MySQL.query.await('REPLACE INTO vw_mdt_settings (k, v, updated_by, updated_at) VALUES (?, ?, ?, ?)', { a.s.key, json.encode(a.v), by, t })
+        end
+        changed[#changed + 1] = ('%s: %s'):format(a.s.label, tostring(a.v == false and 'off/empty' or a.v))
+    end
+    if #changed > 0 then
+        ANPR_ClearCache()
+        Webhook.Send('audit', 'MDT settings changed', table.concat(changed, '\n'), { { 'By', by } }, 'blue')
+        print(('[%s] settings changed by %s: %s'):format(resourceName, by, table.concat(changed, '; ')))
+    end
+    return { ok = true, changed = #changed, theme = Settings_Theme() }
+end
+
+H.adminReset = function(src, job)
+    if not IsMdtAdmin(src, job) then return { error = 'You do not have access to MDT settings.' } end
+    MySQL.update.await('DELETE FROM vw_mdt_settings')
+    for _, s in ipairs(SETTINGS) do setPath(s.key, DEFAULTS[s.key]) end
+    Webhook.Send('audit', 'MDT settings reset to config.lua', nil, { { 'By', officerLabel(src, job) } }, 'blue')
+    return { ok = true, theme = Settings_Theme() }
+end
+
+H.adminRunAutoCps = function(src, job)
+    if not IsMdtAdmin(src, job) then return { error = 'You do not have access to MDT settings.' } end
+    local rows = MySQL.query.await("SELECT * FROM vw_mdt_cps WHERE status = 'pending' ORDER BY submitted_at ASC LIMIT 25") or {}
+    for _, r in ipairs(rows) do AutoCps_Decide(r) end
+    return { ok = true, decided = #rows }
+end
+
+---------------------------------------------------------------------------
+-- Automatic CPS: for servers without (enough) CPS lawyers.
+-- A case waiting longer than CPS.Auto.Minutes is decided on the strength of its file:
+-- enough evidence = charge every offence on it; too little = an action plan (once), then NFA.
+---------------------------------------------------------------------------
+function CPS_Online()
+    for _, id in ipairs(GetPlayers()) do
+        local j = access(tonumber(id))
+        if j and j.role == 'cps' then return true end
+    end
+    return false
+end
+
+--- Minutes until a pending case is decided automatically, or nil if it won't be.
+function AutoCps_Active()
+    local A = (Config.CPS or {}).Auto or {}
+    if not (Config.CPS and Config.CPS.enabled) or (A.Mode or 'off') == 'off' then return nil end
+    if A.Mode == 'no_cps' and CPS_Online() then return nil end
+    return A.Minutes or 10
+end
+
+local SUGGEST = { 'Body-worn video', 'Witness statement', 'Victim statement', 'Interview record', 'CCTV', 'Forensic', 'Photographs' }
+
+function AutoCps_Decide(r)
+    local A = Config.CPS.Auto or {}
+    local c = DecodeCase(r)
+    local offences = type(c.offences) == 'table' and c.offences or {}
+    local items = #(c.evidence or {})
+    local extra = 0
+    local rec = MySQL.single.await('SELECT incident_id FROM vw_mdt_records WHERE id = ?', { c.recordId })
+    if A.CountIncident ~= false and rec and rec.incident_id then
+        extra = extra + (tonumber(MySQL.scalar.await("SELECT COUNT(*) FROM vw_mdt_statements WHERE incident_id = ? AND status = 'signed'", { rec.incident_id })) or 0)
+        extra = extra + (tonumber(MySQL.scalar.await([[SELECT COUNT(*) FROM vw_mdt_evidence WHERE incident_id = ?
+            AND (suspect_cid = ? OR seized_from = ? OR (suspect_cid IS NULL AND seized_from IS NULL))]], { rec.incident_id, c.cid, c.cid })) or 0)
+    end
+    local total = items + extra
+    local serious = {}
+    for _, o in ipairs(offences) do
+        local g = Config.Sentencing and Config.Sentencing.Offences and Config.Sentencing.Offences[offenceName(o)]
+        if g and g.court == 'indictable' then serious[#serious + 1] = offenceName(o) end
+    end
+    local need = #serious > 0 and (A.MinEvidenceSerious or 3) or (A.MinEvidence or 2)
+    local askedBefore = false
+    for _, l in ipairs(c.log or {}) do if tostring(l.text or ''):find('^Further evidence requested') then askedBefore = true end end
+    local job = { role = 'cps', grade = 99, labelOverride = A.Name or 'CPS Direct (automatic)' }
+    local counted = extra > 0 and ('%d in the file and %d signed statement(s) or exhibit(s) on the incident'):format(items, extra) or ('%d in the file'):format(items)
+
+    local d
+    if #offences == 0 then
+        d = { decision = 'nfa', evidential = 'not_met', reason = 'Automatic decision: the file lists no offences to charge.' }
+    elseif total >= need then
+        d = { decision = 'charge', evidential = 'met', publicInterest = 'met', charges = offences,
+              reason = ('Automatic charging decision. The file has %d item(s) of evidence (%s), which meets the %d needed%s. A prosecution is in the public interest.')
+                :format(total, counted, need, #serious > 0 and ' for Crown Court only offences' or '') }
+    elseif A.AskForMore ~= false and not askedBefore then
+        local have, missing = {}, {}
+        for _, e in ipairs(c.evidence or {}) do have[e.type] = true end
+        for _, s in ipairs(SUGGEST) do if not have[s] and #missing < 3 then missing[#missing + 1] = s end end
+        d = { decision = 'more_evidence',
+              actionPlan = ('Automatic review: the file has %d item(s) of evidence (%s) and %d are needed to charge. Add at least %d more%s, then resubmit.')
+                :format(total, counted, need, need - total, #missing > 0 and (', for example ' .. table.concat(missing, ', ')) or '') }
+    else
+        d = { decision = 'nfa', evidential = 'not_met',
+              reason = ('Automatic decision: the file has %d item(s) of evidence (%s). %d are needed, so the evidential stage is not met.'):format(total, counted, need) }
+    end
+    d.id = c.id
+    local res = H.cpsDecide(nil, job, d)
+    if res and res.error then
+        print(('[%s] automatic CPS decision on case %s failed: %s'):format(resourceName, c.id, res.error))
+        return
+    end
+    local words = { charge = 'Charge authorised', nfa = 'No further action', more_evidence = 'Further evidence requested' }
+    Webhook.Send('cps', ('CPS (automatic): %s'):format(words[d.decision]), d.actionPlan or d.reason,
+        { { 'Suspect', c.name }, { 'Custody ref', c.custodyRef } }, d.decision == 'charge' and 'red' or 'blue')
+end
+
+MySQL.ready(function() Settings_Load() end)
+
+CreateThread(function()
+    while true do
+        Wait(30000)
+        local minutes = AutoCps_Active()
+        if minutes then
+            local rows = MySQL.query.await("SELECT * FROM vw_mdt_cps WHERE status = 'pending' AND updated_at <= ? ORDER BY submitted_at ASC LIMIT 10",
+                { now() - minutes * 60 }) or {}
+            for _, r in ipairs(rows) do
+                local ok, err = pcall(AutoCps_Decide, r)
+                if not ok then print(('[%s] automatic CPS error: %s'):format(resourceName, tostring(err))) end
+            end
+        end
+    end
+end)
 
 ---------------------------------------------------------------------------
 -- Entry point
@@ -3880,62 +4361,6 @@ exports('Request', function(src, action, data)
     if not src or not GetPlayerName(src) then return { error = 'Officer is not online.' } end
     if type(action) ~= 'string' or not EXTERNAL_ACTIONS[action] then return { error = 'That action is not available to other resources.' } end
     return handleRequest(src, action, type(data) == 'table' and data or {})
-end)
-
----------------------------------------------------------------------------
--- Vinewood MDT Mobile (vinewood_mdt_mobile): the phone app and website run this tablet's own UI,
--- so every action goes through handleRequest with the same permissions, audit and webhooks.
----------------------------------------------------------------------------
--- Actions that need the officer at the tablet in-world (camera, inventory) stay in-game only.
-local MOBILE_BLOCKED = { mugshotStart = true, evidenceOpen = true }
-
--- Ask the officer's game client for something, without hanging if they don't answer.
-local function mobileClient(src, name, timeoutMs, ...)
-    local p, done = promise.new(), false
-    lib.callback(name, src, function(r)
-        if not done then done = true; p:resolve(r) end
-    end, ...)
-    SetTimeout(timeoutMs, function()
-        if not done then done = true; p:resolve(nil) end
-    end)
-    return Citizen.Await(p)
-end
-
---- Role the player gets on the MDT ('police' | 'cps' | 'defence'), or nil.
-exports('MobileAccess', function(src)
-    src = tonumber(src)
-    if not src or not GetPlayerName(src) then return nil end
-    local job = access(src)
-    return job and job.role or nil
-end)
-
---- Run any tablet action for a player from the app or website. Returns what the tablet would get,
---- including the client-side extras (vehicle model names, street names).
-exports('MobileRequest', function(src, action, data)
-    src = tonumber(src)
-    if not src or not GetPlayerName(src) then return { error = 'You need to be in the city to use the MDT.' } end
-    if type(action) ~= 'string' or not H[action] then return { error = 'Unknown request.' } end
-    if MOBILE_BLOCKED[action] then return { error = 'That can only be done on the MDT in the city.' } end
-    local res = handleRequest(src, action, type(data) == 'table' and data or {})
-    if type(res) == 'table' and not res.error then
-        res = mobileClient(src, 'vinewood-mdt:client:mobileEnrich', 4000, action, res) or res
-    end
-    return res
-end)
-
---- Where the player is standing (used when creating incidents).
-exports('MobileLocation', function(src)
-    return mobileClient(tonumber(src), 'vinewood-mdt:client:mobileLocation', 3000) or {}
-end)
-
---- Set a waypoint in the player's game.
-exports('MobileWaypoint', function(src, x, y)
-    if tonumber(x) and tonumber(y) then TriggerClientEvent('vinewood-mdt:client:mobileWaypoint', src, tonumber(x), tonumber(y)) end
-end)
-
---- Attach the player to a vinewood-dispatch call.
-exports('MobileRespond', function(src, data)
-    if type(data) == 'table' and tonumber(data.id) then TriggerClientEvent('vinewood-mdt:client:mobileRespond', src, data) end
 end)
 
 --- The lists the MDT's own forms use, so other resources can build matching forms.
@@ -4074,5 +4499,63 @@ exports('GetCasesForPerson', function(cid)
     table.sort(out, function(a, b) return (a.createdAt or 0) > (b.createdAt or 0) end)
     return out
 end)
+
+
+---------------------------------------------------------------------------
+-- Vinewood MDT Mobile (vinewood_mdt_mobile): the website runs this tablet's own UI on phones and PCs,
+-- so every action goes through handleRequest with the same permissions, audit and webhooks.
+---------------------------------------------------------------------------
+-- Actions that need the officer at the tablet in-world (camera, inventory) stay in-game only.
+local MOBILE_BLOCKED = { mugshotStart = true, evidenceOpen = true }
+
+-- Ask the officer's game client for something, without hanging if they don't answer.
+local function mobileClient(src, name, timeoutMs, ...)
+    local p, done = promise.new(), false
+    lib.callback(name, src, function(r)
+        if not done then done = true; p:resolve(r) end
+    end, ...)
+    SetTimeout(timeoutMs, function()
+        if not done then done = true; p:resolve(nil) end
+    end)
+    return Citizen.Await(p)
+end
+
+--- Role the player gets on the MDT ('police' | 'cps' | 'defence'), or nil.
+exports('MobileAccess', function(src)
+    src = tonumber(src)
+    if not src or not GetPlayerName(src) then return nil end
+    local job = access(src)
+    return job and job.role or nil
+end)
+
+--- Run any tablet action for a player from the mobile website. Returns what the tablet would get,
+--- including the client-side extras (vehicle model names, street names).
+exports('MobileRequest', function(src, action, data)
+    src = tonumber(src)
+    if not src or not GetPlayerName(src) then return { error = 'You need to be in the city to use the MDT.' } end
+    if type(action) ~= 'string' or not H[action] then return { error = 'Unknown request.' } end
+    if MOBILE_BLOCKED[action] then return { error = 'That can only be done on the MDT in the city.' } end
+    local res = handleRequest(src, action, type(data) == 'table' and data or {})
+    if type(res) == 'table' and not res.error then
+        res = mobileClient(src, 'vinewood-mdt:client:mobileEnrich', 4000, action, res) or res
+    end
+    return res
+end)
+
+--- Where the player is standing (used when creating incidents).
+exports('MobileLocation', function(src)
+    return mobileClient(tonumber(src), 'vinewood-mdt:client:mobileLocation', 3000) or {}
+end)
+
+--- Set a waypoint in the player's game.
+exports('MobileWaypoint', function(src, x, y)
+    if tonumber(x) and tonumber(y) then TriggerClientEvent('vinewood-mdt:client:mobileWaypoint', src, tonumber(x), tonumber(y)) end
+end)
+
+--- Attach the player to a vinewood-dispatch call.
+exports('MobileRespond', function(src, data)
+    if type(data) == 'table' and tonumber(data.id) then TriggerClientEvent('vinewood-mdt:client:mobileRespond', src, data) end
+end)
+
 
 print(('[%s] started (framework: %s, interviews: %s)'):format(resourceName, Bridge.Framework(), tostring(Config.Interviews.enabled)))

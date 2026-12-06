@@ -1,6 +1,6 @@
 --[[
     Sign-in works the other way round to most apps, so it's safe on stream:
-      1. The app or website asks for a code and shows it (anyone can see it, it's useless on its own).
+      1. The website asks for a code and shows it (anyone can see it, it's useless on its own).
       2. The officer types /mdtlink <code> in the city.
       3. Only the device that asked for the code receives the sign-in, using a secret it never shows.
 ]]
@@ -58,7 +58,7 @@ function Auth.Approve(code, player)
     local id = byCode[code]
     local r = id and requests[id]
     if not r or r.expires < os.time() or r.token then
-        return nil, 'That code is wrong or has run out. Get a new one from the app or website.'
+        return nil, 'That code is wrong or has run out. Refresh the MDT page for a new one.'
     end
 
     local existing = devicesFor(player.citizenid)

@@ -477,3 +477,73 @@ ox_inventory, `data/items.lua`:
 ['stop_search_record'] = { label = 'Stop and search record', weight = 10, stack = false, close = true, server = { export = 'vinewood-mdt.useDocument' } },
 ```
 qb-inventory and ESX: add items with the same names; they're registered as usable automatically.
+
+## After a CPS charge: remand or bail to court
+When the CPS authorises a charge, the person is told an officer will speak to them at the custody desk,
+and the officers on the case (or everyone on duty, if they're offline) are told to deal with them.
+The custody record shows a **Charged by the CPS** banner with two buttons, **Remand in custody** and
+**Bail to court**, and the dashboard lists everyone still waiting.
+
+Remand is **advised** (red banner, with the reasons) when any charge is Crown Court only, they're
+already on bail for something else, they're wanted, or they've breached bail before. It's advice only:
+the officer brings them to the desk, tells them, and records it. Settings: `Config.CPS.RemandAdvice`.
+
+## Mobile MDT (vinewood_mdt_mobile)
+The optional `vinewood_mdt_mobile` resource runs this MDT in any web browser (PC, tablet or phone).
+Officers sign in by typing `/mdtlink <code>` in game. See its own README. Start it after `vinewood-mdt`.
+
+| Export | Use |
+|---|---|
+| `MobileAccess(src)` | `'police'`, `'cps'`, `'defence'` or `nil` |
+| `MobileRequest(src, action, data)` | Runs any tablet action for that player, with client extras added |
+| `MobileLocation(src)` | `{ location, coords }` from the player's game |
+| `MobileWaypoint(src, x, y)` | Sets a waypoint in the player's game |
+| `MobileRespond(src, { id, coords, unitSrc })` | Attaches the player to a vinewood-dispatch call |
+
+Custody photos and opening evidence bags stay in game only (`MOBILE_BLOCKED` in server/main.lua).
+The exports do nothing unless vinewood_mdt_mobile calls them.
+
+## Road safety cameras (rpxroadsafety)
+If `rpxroadsafety` is started, the MDT links to it by itself (`Config.RoadSafety`). It works with the
+built-in ANPR on or off. To use rpxroadsafety's cameras and ANPR only, set `Config.ANPR.enabled = false`;
+the MDT's ANPR page stays available.
+
+- **Vehicle checks:** tax, insurance and MOT from rpxroadsafety show on vehicle records, searches and
+  ANPR when vinewood-vehicleservices isn't running. Its stolen / wanted / seized flags always show,
+  with who set them and why, and cause MDT ANPR hits.
+- **Flags from the MDT:** adding a Stolen, Seize s.165 or Used in crime marker, or putting a plate on
+  ANPR, sets the matching rpxroadsafety flag (stolen, seized, wanted), so its cameras pick it up.
+  Change which markers do this in `FlagMarkers`. rpxroadsafety has no export to remove flags, so
+  remove them in its tablet or Command Centre as well as on the MDT.
+- **ANPR alerts:** its police ANPR hits (stolen, wanted, no insurance, no tax) show as MDT ANPR alerts
+  with the MDT's own checks added (wanted keeper, markers and so on), and are logged on the ANPR page
+  and vehicle history. Each one is checked against rpxroadsafety's record first. `Popup = false` logs
+  them without the MDT alert box; `HitsAsCalls = true` also puts them on Live calls.
+- **Speeding fines:** every rpxroadsafety fine (cameras, speed van, portable ANPR) is saved on the ANPR
+  page's speed list and the vehicle's history as evidence, with the fine reference, camera and driver.
+
+Start order: `ensure rpxroadsafety` before `ensure vinewood-mdt`.
+
+## Admin settings and automatic CPS (2.23.0)
+An **Admin settings** page in the MDT, for police at `Config.Admin.Grade` (4) and above or anyone with
+the ace `vinewood-mdt.admin` (`add_ace group.admin vinewood-mdt.admin allow`). Changes apply straight
+away, are saved in `vw_mdt_settings` (created automatically) and override config.lua at every start.
+Each change goes to the audit log and the `audit` webhook. **Reset all to config.lua** clears them.
+
+**Automatic CPS** (`Config.CPS.Auto`, also on the page): for servers without enough CPS lawyers.
+- `Mode`: `'off'`, `'no_cps'` (default: only while no CPS lawyers are on duty) or `'always'`.
+- A pending case is decided `Minutes` (10) after it was sent or resent.
+- Evidence = items in the CPS file, plus signed statements and exhibits on the incident (`CountIncident`).
+  At least `MinEvidence` (2), or `MinEvidenceSerious` (3) for Crown Court only offences: every offence on
+  the file is charged, and the usual remand advice and custody desk notification follow.
+- Too little: the first time, an action plan listing what to add (`AskForMore`); after that, NFA
+  (evidential stage not met).
+- Decisions are signed `Name` ('CPS Direct (automatic)'), logged and sent to the `cps` webhook. The
+  officer is told when a case will be decided automatically, and the case shows when it's due.
+
+**Themes** (`Config.Theme`, also on the page): `Preset` = navy, midnight, slate, forest, plum or crimson,
+and `Accent` = a hex colour for buttons and highlights. The mobile MDT uses the same theme.
+
+Other settings on the page: CPS on/off, police withdrawing cases, remand advice, force name, short name
+and crest, custody hour length, default bail days, check reasons, audit log retention, camera hits on
+Live calls, speed tolerance, and the rpxroadsafety alert options.

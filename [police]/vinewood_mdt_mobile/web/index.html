@@ -131,7 +131,7 @@ label{display:flex;flex-direction:column;gap:6px;font-size:13px;color:var(--mute
     catch (e) { throw e instanceof ApiError ? e : new ApiError(0, 'Couldn’t reach the server. Check your connection and the address.'); }
     let data = {};
     try { data = await res.json(); } catch {}
-    if (!res.ok) throw new ApiError(res.status, res.status === 404 ? 'That server doesn’t have the MDT app resource running.' : (data.error || `Request failed (${res.status}).`));
+    if (!res.ok) throw new ApiError(res.status, res.status === 404 ? 'That server doesn’t have the mobile MDT running.' : (data.error || `Request failed (${res.status}).`));
     return data;
   }
 
@@ -237,7 +237,7 @@ label{display:flex;flex-direction:column;gap:6px;font-size:13px;color:var(--mute
     const b = $('#serverBtn'); b.disabled = true; b.textContent = 'Connecting…'; $('#serverErr').textContent = '';
     try {
       const ping = await api(base, '/ping');
-      if (ping.app !== RES) throw new ApiError(0, 'That server doesn’t have the MDT app resource running.');
+      if (ping.app !== RES) throw new ApiError(0, 'That server doesn’t have the mobile MDT running.');
       server = base; force = ping.force || null;
       store.set('server', server); store.set('force', force);
       show('code');

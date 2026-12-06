@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8"/>
+<title>Cluckin' Bell NUI</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+html,body{width:100%;height:100%;overflow:hidden;background:transparent;}
+iframe{position:fixed;inset:0;width:100%;height:100%;border:none;background:transparent;visibility:hidden;pointer-events:none;}
+</style>
+</head>
+<body>
+
+<iframe id="f-kiosk"  src="../kiosk/index.html"  style="z-index:80;"></iframe>
+<iframe id="f-kds"    src="../kds/index.html"    style="z-index:80;"></iframe>
+<iframe id="f-pos"    src="../pos/index.html"    style="z-index:80;"></iframe>
+<iframe id="f-hud"    src="../hud/index.html"    style="z-index:70;"></iframe>
+<iframe id="f-notify" src="../notify/index.html" style="z-index:100;visibility:visible;pointer-events:none;"></iframe>
+
+<script>
+// ─── State ────────────────────────────────────────────────────────────────────
+const ROUTE = {
+  openKiosk:'kiosk',  closeKiosk:'kiosk',  orderPlaced:'kiosk',
+  paymentFailed:'kiosk', orderStatusChanged:'kiosk',
+  openKDS:'kds',      closeKDS:'kds',      newOrder:'kds',
+  openPOS:'pos',      closePOS:'pos',      orderSuccess:'pos',  orderFailed:'pos',
+  priceManageList:'pos', priceUpdateResult:'pos',
+  showHud:'hud',      hideHud:'hud',       updateHud:'hud',     orderReady:'hud',
+  notify:'notify',    openMenu:'notify',   closeMenu:'notify',
+};
+
+const SHOW_ON = { openKiosk:'kiosk', openKDS:'kds', openPOS:'pos' };
+const HIDE_ON = { closeKiosk:'kiosk', closeKDS:'kds', closePOS:'pos' };
+
+// Track which UI is currently open so ESC knows what to close
+let _activeUI  = null;
+// Track whether Lua wants the order HUD visible right now — kept separate
+// from _activeUI so a modal screen (kiosk/kds/pos) can fully own the screen
+// without the HUD fighting it for clicks or sitting on top of it.
+let _hudWanted = false;
+
+// ─── Frame helpers ────────────────────────────────────────────────────────────
+function frame(id) { return document.getElementById('f-' + id); }
+
+function showFrame(name) {
+  const f = frame(name);
+  if (!f) return;
+  f.style.visibility    = 'visible';
+  f.style.pointerEvents = 'all';
+  _activeUI = name;
+  syncHud();
+}
+
+function hideFrame(name) {
+  const f = frame(name);
+  if (!f) return;
+  f.style.visibility    = 'hidden';
+  f.style.pointerEvents = 'none';
+  if (_activeUI === name) _activeUI = null;
+  syncHud();
+}
+
+// The HUD is only ever shown when no modal screen is covering it — this
+// avoids any z-index/pointer-events ambiguity between overlapping iframes
+// entirely, rather than relying on click-passthrough working reliably.
+function syncHud() {
+  const f = frame('hud');
+  if (!f) return;
+  const shouldShow = _hudWanted && !_activeUI;
+  f.style.visibility    = shouldShow ? 'visible' : 'hidden';
+  f.style.pointerEvents = shouldShow ? 'all' : 'none';
+}
+
+// ─── ESC key — handled HERE in the main page (keyboard focus lives here) ──────
+document.addEventListener('keydown', function(e) {
+  if (e.key !== 'Escape') return;
+  if (!_activeUI) return;
+  // Tell the active iframe to close itself
+  const closeActions = {
+    kiosk: 'closeKiosk',
+    kds:   'closeKDS',
+    pos:   'closePOS',
+    stock: 'closeStock',
+  };
+  const action = closeActions[_activeUI];
+  if (!action) return;
+  // Forward ESC as a close message to the active iframe
+  const f = frame(_activeUI);
+  if (f && f.contentWindow) {
+    f.contentWindow.postMessage({ action: action, fromESC: true }, '*');
+  }
+  // Also send to Lua immediately via fetch (don't wait for iframe)
+  const resName = window.GetParentResourceName
+    ? window.GetParentResourceName()
+    : 'rpxcluckinjob';
+  fetch(`https://${resName}/${action}`, { method:'POST', body:'{}' }).catch(()=>{});
+});
+
+// ─── FiveM → iframes ──────────────────────────────────────────────────────────
+window.addEventListener('message', function(e) {
+  const d = e.data;
+  if (!d || !d.action) return;
+
+  if (d.action === 'showHud') { _hudWanted = true;  syncHud(); }
+  if (d.action === 'hideHud') { _hudWanted = false; syncHud(); }
+
+  if (SHOW_ON[d.action]) showFrame(SHOW_ON[d.action]);
+  if (HIDE_ON[d.action]) hideFrame(HIDE_ON[d.action]);
+
+  // Notify pointer-events for context menus
+  if (d.action === 'openMenu')  { const nf=frame('notify'); if(nf) nf.style.pointerEvents='all'; }
+  if (d.action === 'closeMenu') { const nf=frame('notify'); if(nf) nf.style.pointerEvents='none'; }
+
+  // Forward to target iframe
+  const target = ROUTE[d.action];
+  if (target) {
+    const f = frame(target);
+    if (f && f.contentWindow) f.contentWindow.postMessage(d, '*');
+  }
+
+  // Always forward to notify for toasts
+  if (target !== 'notify') {
+    const nf = frame('notify');
+    if (nf && nf.contentWindow) nf.contentWindow.postMessage(d, '*');
+  }
+});
+
+// ─── Iframes → FiveM NUI bridge ───────────────────────────────────────────────
+// Iframes can't use fetch() for NUI callbacks — they postMessage here instead.
+window.addEventListener('message', async function(e) {
+  const d = e.data;
+  if (!d || !d.__nuiRequest) return;
+
+  const resName = window.GetParentResourceName
+    ? window.GetParentResourceName()
+    : 'rpxcluckinjob';
+
+  try {
+    const r   = await fetch(`https://${resName}/${d.endpoint}`, {
+      method:  'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body:    typeof d.body === 'string' ? d.body : JSON.stringify(d.body || {}),
+    });
+    const res = await r.json();
+    if (e.source) {
+      e.source.postMessage({ __nuiResponse:true, reqId:d.reqId, ok:true,  data:res }, '*');
+    }
+  } catch(err) {
+    if (e.source) {
+      e.source.postMessage({ __nuiResponse:true, reqId:d.reqId, ok:false, error:String(err) }, '*');
+    }
+  }
+});
+</script>
+</body>
+</html>

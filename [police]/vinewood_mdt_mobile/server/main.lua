@@ -65,14 +65,14 @@ MySQL.ready(function()
     print(('[vinewood_mdt_mobile] Ready. Website: http://<server-ip>:%s/%s/'):format(port, GetCurrentResourceName()))
 end)
 
--- /mdtlink 123456  approves the sign-in code shown on the app or website
+-- /mdtlink 123456  approves the sign-in code shown on the website
 RegisterCommand(Config.Commands.link, function(src, args)
     if src == 0 then return end
     local player = Framework.GetPlayer(src)
     if not player then return end
     local code = tostring(args[1] or ''):gsub('%D', '')
     if #code ~= 6 then
-        return Util.Notify(src, ('Open the MDT app or website, then type /%s followed by the 6-digit code it shows.')
+        return Util.Notify(src, ('Open the mobile MDT in your browser, then type /%s followed by the 6-digit code it shows.')
             :format(Config.Commands.link), 'inform')
     end
     if GetResourceState(Config.MDTResource) ~= 'started' then
