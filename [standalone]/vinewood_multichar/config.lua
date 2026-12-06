@@ -85,6 +85,7 @@ Config.StarterItems = {
     { name = 'fishing_rod_basic', count = 1 },
     { name = 'money', count = 500 },
     { name = 'sim_card', count = 1 },
+    { name = 'lockpick', count = 1 },
 }
 
 --[[ ─────────────────────────────────────────────────────────────
