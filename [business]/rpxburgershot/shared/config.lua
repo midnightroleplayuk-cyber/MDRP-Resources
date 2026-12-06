@@ -10,104 +10,104 @@ Config.TaxRate      = 0.08
 Config.OrderStart   = 100
 
 Config.Kiosks = {
-    { coords = vector3(-1180.13, -888.69, 14.81), heading = 163.0, label = 'Order at Kiosk' },
-    { coords = vector3(-1182.94, -884.53, 14.82), heading = 163.0, label = 'Order at Kiosk' },
+    { coords = vec4(-585.98, -890.02, 25.0, 182.8), label = 'Order at Kiosk' },
+--    { coords = vector3(-1182.94, -884.53, 14.82), heading = 163.0, label = 'Order at Kiosk' },
 }
 
 Config.DutyLocation = {
-    coords = vector3(-1196.06, -900.10, 14.97), heading = 218.26,
+    coords = vec3(-579.97, -880.63, 25.0),
     label = 'Clock In / Out', radius = 1.5,
 }
 
 Config.KDSLocation = {
-    coords = vector3(-1190.66, -897.20, 14.66), heading = 340.0,
+    coords =vec3(-582.54, -881.89, 25.0),
     label = 'Kitchen Display System', radius = 1.5,
 }
 
 Config.Collection = {
-    coords = vector3(-1187.33, -895.21, 14.46), heading = 163.0,
+    coords = vec3(-582.54, -881.89, 25.0),
     label = 'Staff Till', radius = 1.5,
 }
 
-Config.Collection2 = {
-    coords = vector3(-1191.07, -897.69, 14.48), heading = 163.0,
-    label = 'Staff Till 2', radius = 1.5,
-}
+--Config.Collection2 = {
+--    coords = vector3(-1191.07, -897.69, 14.48), heading = 163.0,
+--    label = 'Staff Till 2', radius = 1.5,
+--}
 
 Config.MeatFridge = {
-    coords = vector3(-1197.75, -903.38, 14.76), heading = 218.28,
+    coords = vec3(-580.47, -895.0, 25.0),
     label = 'Meat Fridge', radius = 1.5,
 }
 
 Config.IngredientsFridge = {
-    coords = vector3(-1196.84, -904.73, 14.78), heading = 214.76,
+    coords = vec3(-582.12, -895.34, 25.0),
     label = 'Ingredients Fridge', radius = 1.5,
 }
 
 Config.FizzyDrinksMachine = {
-    coords = vector3(-1193.12, -899.02, 14.80), heading = 124.08,
+    coords = vec3(-580.71, -882.2, 25.0),
     label = 'Pour Fizzy Drinks & Get Ice', radius = 1.0,
 }
 
 Config.HotDrinksMachine = {
-    coords = vector3(-1196.74, -888.45, 14.60), heading = 214.51,
+    coords =vec3(-580.71, -882.2, 25.0),
     label = 'Pour Hot Drinks', radius = 1.0,
 }
 
 Config.SlushieMachine = {
-    coords = vector3(-1185.50, -901.15, 14.69), heading = 124.08,
+    coords = vec3(-582.68, -888.57, 25.0),
     label = 'Slushie Machine', radius = 1.0,
 }
 
 Config.MilkshakeMachine = {
-    coords = vector3(-1185.05, -893.59, 14.79), heading = 214.51,
+    coords = vec3(-582.68, -888.57, 25.0),
     label = 'Milkshake Machine', radius = 1.0,
 }
 
 Config.DrinksFridge = {
-    coords = vector3(-1183.64, -899.66, 14.51), heading = 218.28,
+    coords = vec3(-585.31, -892.33, 25.0),
     label = 'Drinks Fridge', radius = 1.5,
 }
 
 Config.Sink = {
-    coords = vector3(-1186.07, -901.61, 14.32), heading = 340.0,
+    coords = vec3(-584.17, -894.47, 25.0),
     label = 'Wash Hands', radius = 1.0,
 }
 
 Config.PrepStation = {
-    coords = vector3(-1183.37, -897.26, 14.47), heading = 217.37,
+    coords = vec3(-580.81, -886.97, 25.0),
     label = 'Prep Station', radius = 1.2,
 }
 
 Config.Grill = {
-    coords = vector3(-1187.03, -902.21, 14.28), heading = 340.0,
+    coords = vec3(-580.77, -883.71, 25.0),
     label = 'Use Grill', radius = 1.2,
 }
 
 Config.Fryer = {
-    coords = vector3(-1188.47, -902.92, 14.27), heading = 340.0,
+    coords = vec3(-580.99, -891.57, 25.0),
     label = 'Use Fryer', radius = 1.2,
 }
 
 Config.AssemblyStation = {
-    coords = vector3(-1182.57, -898.45, 14.48), heading = 340.0,
+    coords = vec3(-580.75, -889.94, 25.0),
     label = 'Assemble Burger', radius = 1.2,
 }
 
 Config.TrayStation = {
-    coords = vector3(-1189.46, -896.77, 14.53), heading = 163.0,
+    coords = vec3(-582.59, -884.94, 25.0),
     label = 'Food Collection', radius = 1.5,
 }
 Config.TrayStashName = 'rpxbs_kitchen'
 
 Config.FoodWarmer = {
     id = 'BSFoodWarmer', label = 'BurgerShot Food Warmer',
-    coords = vector3(-1184.85, -900.36, 14.54), radius = 1.2,
+    coords = vec3(-581.21, -880.74, 25.0),
     zoneLabel = 'Food Warmer',
 }
 
 Config.StockRoom = {
-    coords = vector3(-1189.84, -903.56, 14.77), heading = 270.0,
+    coords = vec3(-581.28, -895.35, 25.0),
     label = 'Stock Fridge', radius = 1.5,
 }
 
@@ -122,14 +122,14 @@ Config.Stashes = {
 Config.TrayStashes = {
     {
         id = 'BSRestCollection1', label = 'BurgerShot Collection Tray 1',
-        coords = vector3(-1186.54, -894.96, 14.48), radius = 1.0,
+        coords = vec3(-582.59, -884.94, 25.0), radius = 1.0,
         zoneLabel = 'Collect Order - Tray 1',
     },
-    {
-        id = 'BSRestCollection2', label = 'BurgerShot Collection Tray 2',
-        coords = vector3(-1191.64, -898.35, 14.57), radius = 1.0,
-        zoneLabel = 'Collect Order - Tray 2',
-    },
+--    {
+--        id = 'BSRestCollection2', label = 'BurgerShot Collection Tray 2',
+--        coords = vector3(-1191.64, -898.35, 14.57), radius = 1.0,
+--        zoneLabel = 'Collect Order - Tray 2',
+--    },
 }
 
 Config.CookTimes = {
