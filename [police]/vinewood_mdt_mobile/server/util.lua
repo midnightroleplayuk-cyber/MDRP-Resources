@@ -58,14 +58,14 @@ function Util.Notify(src, message, kind)
     local mode = Config.Notify
     if mode == 'ox_lib' then
         TriggerClientEvent('ox_lib:notify', src, {
-            title = 'MDT app', description = message, type = kind or 'inform', duration = 8000,
+            title = 'Mobile MDT', description = message, type = kind or 'inform', duration = 8000,
         })
     elseif mode == 'qb' then
         TriggerClientEvent('QBCore:Notify', src, message, kind or 'primary', 8000)
     elseif mode == 'esx' then
         TriggerClientEvent('esx:showNotification', src, message)
     else
-        TriggerClientEvent('chat:addMessage', src, { args = { 'MDT app', message } })
+        TriggerClientEvent('chat:addMessage', src, { args = { 'Mobile MDT', message } })
     end
 end
 

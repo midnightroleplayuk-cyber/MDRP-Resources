@@ -5,7 +5,7 @@ lua54 'yes'
 name 'vinewood-mdt'
 author 'Vinewood Studios'
 description 'British police MDT: PNC checks, DVLA licences, custody and bail, CPS, ANPR, stop and search, fines, statements, interview playback and court results (vinewood-moj)'
-version '2.20.0'
+version '2.23.0'
 
 shared_scripts {
     '@ox_lib/init.lua',
@@ -22,6 +22,7 @@ server_scripts {
     'server/housing.lua',
     'server/interviews.lua',
     'server/dispatch.lua',
+    'server/roadsafety.lua',
     'server/vehicleservices.lua',
     'server/ems.lua',
     'server/prison.lua',
@@ -34,7 +35,8 @@ server_scripts {
 client_scripts {
     'client/main.lua',
     'client/anpr.lua',
-    'client/forensics.lua'
+    'client/forensics.lua',
+    'client/roadsafety.lua'
 }
 
 ui_page 'web/index.html'
