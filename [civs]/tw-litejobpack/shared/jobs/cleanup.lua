@@ -50,17 +50,9 @@ local CleanupJob = {
         giveItemPlayer = true,    -- true = give items on job complete | false = no items given
         dropMode = "weightedPool", -- "weightedPool" = pick one item by chance weight | "perItem" = each item rolls independently
         itemList = {
-            { item = "blueprint_gang_baseball_bat",     count = 1, chance = 2 },
-            { item = "blueprint_gang_butterfly_knife", count = 1, chance = 2 },
-            { item = "blueprint_gang_hatchet",     count = 1, chance = 2 },
-            { item = "blueprint_gang_knife", count = 1, chance = 2 },
             { item = "blueprint_kitchen_knife",     count = 1, chance = 5 },
-            { item = "blueprint_gang_katana", count = 1, chance = 2 },
-            { item = "blueprint_gang_machete",     count = 1, chance = 2 },
             { item = "blueprint_sledgehammer", count = 1, chance = 5 },
-            { item = "blueprint_gang_sledgehammer",     count = 1, chance = 2 },
             { item = "blueprint_spiked_knuckles", count = 1, chance = 5 },
-            { item = "blueprint_gang_spikey_baseball_bat",     count = 1, chance = 2 },
             { item = "blueprint_spikey_bat", count = 1, chance = 30 },
             { item = "blueprint_tactical_hatchet",     count = 1, chance = 50 },
             { item = "sledgehammer_handle", count = 1, chance = 30 },

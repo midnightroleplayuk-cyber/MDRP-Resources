@@ -55,8 +55,8 @@ local FishingJob = {
         giveItemPlayer = true,    -- true = give items on job complete | false = no items given
         dropMode = "weightedPool", -- "weightedPool" = pick one item by chance weight | "perItem" = each item rolls independently
         itemList = {
-            { item = "rusty_chain",     count = 1, chance = 30 },
-            { item = "rusty_scrap", count = 1, chance = 30 },
+            { item = "rusty_chain",     count = 3, chance = 30},
+            { item = "rusty_scrap", count = 3, chance = 30 },
             { item = "lighter",     count = 1, chance = 30 },
             { item = "walking_stick", count = 1, chance = 30 },
             { item = "panties",     count = 1, chance = 30 },
