@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<title>BurgerShot KDS</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet"/>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;font-family:'Inter',system-ui,sans-serif;}
+html,body{width:100%;height:100%;overflow:hidden;background:transparent;display:flex;align-items:center;justify-content:center;}
+
+/* ── OVERLAY ── */
+#kds-overlay{
+  position:fixed;inset:0;
+  background:rgba(0,0,0,0.6);
+  display:none;align-items:center;justify-content:center;
+}
+#kds-overlay.open{display:flex;}
+
+/* ── KDS WINDOW — not fullscreen ── */
+#kds{
+  width:90vw;max-width:1400px;
+  height:82vh;
+  background:#1a1a1a;
+  border-radius:12px;
+  overflow:hidden;
+  display:flex;flex-direction:column;
+  box-shadow:0 24px 70px rgba(0,0,0,0.7);
+}
+
+/* ── TOP BAR (matches Chowbus style) ── */
+.kds-top{
+  background:#111;
+  border-bottom:1px solid #2a2a2a;
+  padding:8px 14px;
+  display:flex;align-items:center;justify-content:space-between;
+  flex-shrink:0;height:46px;
+}
+.top-left{display:flex;align-items:center;gap:10px;}
+.top-logo{display:flex;align-items:center;gap:7px;}
+.top-wm{font-size:14px;font-weight:900;color:#D41E25;font-style:italic;}
+.top-wm b{color:#fff;font-style:normal;}
+.top-time{font-size:18px;font-weight:700;color:#fff;}
+.top-tabs{display:flex;gap:2px;background:#222;border-radius:8px;padding:3px;}
+.ttab{padding:5px 16px;border-radius:6px;font-size:11px;font-weight:700;cursor:pointer;color:#888;transition:all 0.15s;border:none;background:transparent;font-family:'Inter',sans-serif;}
+.ttab.active{background:#fff;color:#111;}
+.top-right{display:flex;align-items:center;gap:8px;}
+.stat-bubble{display:flex;align-items:center;gap:5px;padding:5px 12px;border-radius:20px;font-size:11px;font-weight:700;}
+.sb-pend{background:#ff4444;color:#fff;}
+.sb-prep{background:#ff9500;color:#fff;}
+.sb-rdy{background:#34c759;color:#fff;}
+.close-btn{background:#333;border:none;color:#aaa;width:30px;height:30px;border-radius:8px;cursor:pointer;font-size:16px;display:flex;align-items:center;justify-content:center;transition:all 0.12s;margin-left:8px;}
+.close-btn:hover{background:#444;color:#fff;}
+
+/* ── ORDER COLUMNS (Chowbus-style horizontal scroll) ── */
+.kds-board{
+  flex:1;
+  display:flex;
+  flex-direction:row;
+  gap:0;
+  overflow-x:auto;
+  overflow-y:hidden;
+  padding:12px;
+  scrollbar-width:thin;
+  scrollbar-color:#333 transparent;
+}
+.kds-board::-webkit-scrollbar{height:6px;}
+.kds-board::-webkit-scrollbar-thumb{background:#333;border-radius:3px;}
+
+/* Each order = one column card */
+.order-col{
+  flex-shrink:0;
+  width:185px;
+  margin-right:10px;
+  border-radius:10px;
+  overflow:hidden;
+  display:flex;
+  flex-direction:column;
+  max-height:100%;
+}
+
+/* Header bar — colour = status */
+.oc-hdr{
+  padding:8px 12px;
+  display:flex;
+  align-items:flex-start;
+  justify-content:space-between;
+  flex-shrink:0;
+}
+.order-col.s-pending  .oc-hdr{background:#D41E25;}
+.order-col.s-preparing .oc-hdr{background:#ff9500;}
+.order-col.s-ready    .oc-hdr{background:#34c759;}
+
+.oc-hdr-left{display:flex;flex-direction:column;gap:2px;}
+.oc-title{font-size:14px;font-weight:900;color:#fff;line-height:1;}
+.oc-sub{font-size:10px;color:rgba(255,255,255,0.75);font-weight:600;display:flex;align-items:center;gap:4px;}
+.oc-hdr-right{display:flex;flex-direction:column;align-items:flex-end;gap:3px;}
+.oc-timer{font-size:18px;font-weight:900;color:#fff;line-height:1;font-variant-numeric:tabular-nums;}
+.oc-timer.urgent{color:#ffe;animation:flash 0.8s ease-in-out infinite;}
+@keyframes flash{0%,100%{opacity:1;}50%{opacity:0.5;}}
+.oc-badge{font-size:8px;font-weight:800;padding:2px 6px;border-radius:3px;background:rgba(0,0,0,0.25);color:#fff;text-transform:uppercase;letter-spacing:0.5px;}
+.oc-pay{font-size:9px;font-weight:700;color:rgba(255,255,255,0.8);display:flex;align-items:center;gap:3px;}
+
+/* Body — white card */
+.oc-body{
+  background:#fff;
+  flex:1;
+  overflow-y:auto;
+  scrollbar-width:none;
+}
+.oc-body::-webkit-scrollbar{display:none;}
+
+/* Order items */
+.order-item{
+  padding:8px 12px;
+  border-bottom:1px solid #f0f0f0;
+}
+.order-item:last-child{border:none;}
+.oi-row{display:flex;align-items:flex-start;justify-content:space-between;gap:6px;}
+.oi-left{display:flex;align-items:flex-start;gap:6px;flex:1;}
+.oi-check{
+  width:18px;height:18px;border-radius:50%;
+  border:2px solid #ddd;
+  cursor:pointer;display:flex;align-items:center;justify-content:center;
+  flex-shrink:0;margin-top:1px;transition:all 0.15s;
+}
+.oi-check.done{background:#34c759;border-color:#34c759;}
+.oi-check.done::after{content:'';display:block;width:5px;height:3.5px;border-left:2px solid #fff;border-bottom:2px solid #fff;transform:rotate(-45deg);margin-top:-1px;}
+.oi-check:hover:not(.done){border-color:#999;}
+.oi-info{flex:1;}
+.oi-name{font-size:11px;font-weight:700;color:#111;line-height:1.3;}
+.oi-name.done{text-decoration:line-through;color:#999;}
+.oi-name.rush{color:#D41E25;}
+.oi-qty{font-size:11px;font-weight:800;color:#333;flex-shrink:0;}
+.oi-mods{padding-left:24px;margin-top:2px;}
+.oi-mod{font-size:10px;color:#666;line-height:1.4;}
+.oi-tag{display:inline-block;font-size:8.5px;font-weight:800;padding:1px 5px;border-radius:3px;margin-right:3px;margin-top:3px;text-transform:uppercase;}
+.tag-rush{background:#D41E25;color:#fff;}
+.tag-add{background:#34c759;color:#fff;}
+.tag-void{background:#888;color:#fff;}
+.tag-togo{background:#ff9500;color:#fff;}
+.oi-void{text-decoration:line-through;color:#aaa;}
+
+/* Footer buttons */
+.oc-foot{
+  padding:8px;
+  background:#f8f8f8;
+  border-top:1px solid #ebebeb;
+  display:flex;gap:6px;
+  flex-shrink:0;
+}
+.ocb{flex:1;padding:8px;border-radius:7px;border:none;font-size:10px;font-weight:800;cursor:pointer;font-family:'Inter',sans-serif;transition:all 0.15s;text-transform:uppercase;letter-spacing:0.3px;}
+.ocb-start{background:#D41E25;color:#fff;}
+.ocb-start:hover{background:#c01820;}
+.ocb-ready{background:#ff9500;color:#fff;}
+.ocb-ready:hover{background:#e08500;}
+.ocb-collect{background:#34c759;color:#fff;}
+.ocb-collect:hover{background:#28a745;}
+.ocb-del{background:#f5f5f5;color:#999;border:1px solid #e0e0e0;flex:0;padding:8px 10px;}
+.ocb-del:hover{background:#ffe5e5;color:#D41E25;border-color:#fecaca;}
+
+/* Empty state */
+.kds-empty{
+  position:absolute;inset:52px 0 0;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  gap:10px;color:#444;
+}
+.kds-empty svg{width:48px;height:48px;stroke:#333;fill:none;stroke-width:1.5;}
+.kds-empty-t{font-size:16px;font-weight:700;color:#555;}
+.kds-empty-s{font-size:12px;color:#444;}
+</style>
+<script src="../nui.js"></script>
+</head>
+<body>
+
+<div id="kds-overlay">
+<div id="kds">
+  <!-- TOP BAR -->
+  <div class="kds-top">
+    <div class="top-left">
+      <div class="top-time" id="kds-time">10:00 AM</div>
+      <div class="top-tabs">
+        <button class="ttab active" onclick="setTab('all',this)">All</button>
+        <button class="ttab" onclick="setTab('pending',this)">New</button>
+        <button class="ttab" onclick="setTab('preparing',this)">In Progress</button>
+        <button class="ttab" onclick="setTab('ready',this)">Ready</button>
+      </div>
+    </div>
+    <div class="top-right">
+      <div class="stat-bubble sb-pend" id="sb-pend">0 New</div>
+      <div class="stat-bubble sb-prep" id="sb-prep">0 Cooking</div>
+      <div class="stat-bubble sb-rdy"  id="sb-rdy">0 Ready</div>
+      <button class="close-btn" onclick="closeKDS()" title="Close KDS">✕</button>
+    </div>
+  </div>
+
+  <!-- ORDER BOARD -->
+  <div class="kds-board" id="board"></div>
+</div>
+
+<script>
+let orders = [];
+let tab = 'all';
+let timerId = null;
+
+// ── NUI Messages ──────────────────────────────────────────────────────────────
+
+function norm(o) {
+  return {
+    id:         o.id,
+    orderNum:   o.order_num || o.orderNum || '?',
+    status:     o.status || 'pending',
+    source:     o.source || 'kiosk',
+    payment:    o.payment || 'bank',
+    items:      (o.items || []).map((it, i) => ({ ...it, n: it.name || it.n, q: it.qty || it.q || 1, checked: false, idx: i })),
+    createdAt:  o.createdAt || (o.created_at ? new Date(o.created_at).getTime() : Date.now()),
+    checkedItems: {},
+  };
+}
+
+// ── Render ────────────────────────────────────────────────────────────────────
+function render() {
+  const board = document.getElementById('board');
+  let list = orders.filter(o => tab === 'all' || o.status === tab);
+  list.sort((a, b) => a.createdAt - b.createdAt);
+
+  if (!list.length) {
+    board.innerHTML = `<div class="kds-empty">
+      <svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M9 9h6M9 12h6M9 15h4"/></svg>
+      <div class="kds-empty-t">No orders</div>
+      <div class="kds-empty-s">Orders will appear here in real time</div>
+    </div>`;
+    updateStats();
+    return;
+  }
+
+  board.innerHTML = list.map(o => orderColHTML(o)).join('');
+  updateStats();
+}
+
+function orderColHTML(o) {
+  const age = Math.floor((Date.now() - o.createdAt) / 1000);
+  const mins = Math.floor(age / 60);
+  const secs = age % 60;
+  const timeStr = mins > 0 ? `${mins}:${String(secs).padStart(2,'0')}` : `0:${String(secs).padStart(2,'0')}`;
+  const urgent  = mins >= 8;
+
+  const done    = Object.keys(o.checkedItems).length;
+  const allDone = done >= o.items.length && o.items.length > 0;
+
+  const srcIcon = o.source === 'kiosk' ? '🖥' : '👤';
+  const payIcon = o.payment === 'cash' ? '💵 CASH' : '💳 PAID';
+
+  const itemsHTML = o.items.map((it, i) => {
+    const chk     = !!o.checkedItems[i];
+    const isPending = o.status === 'pending';
+    const nameClass = chk ? 'oi-name done' : 'oi-name';
+
+    return `<div class="order-item">
+      <div class="oi-row">
+        <div class="oi-left">
+          <div class="oi-check ${chk ? 'done' : ''}" onclick="${isPending ? '' : `tick(${o.id},${i})`}" ${isPending ? 'style="opacity:0.3;cursor:default;"' : ''}></div>
+          <div class="oi-info">
+            <div class="${nameClass}">${esc(it.n || it.name || '')}</div>
+          </div>
+        </div>
+        <div class="oi-qty">${it.q || it.qty || 1}</div>
+      </div>
+    </div>`;
+  }).join('');
+
+  let btns = '';
+  if (o.status === 'pending') {
+    btns = `<button class="ocb ocb-start" onclick="adv(${o.id})">▶ Start</button>
+            <button class="ocb ocb-del"   onclick="del(${o.id})">✕</button>`;
+  } else if (o.status === 'preparing') {
+    btns = `<button class="ocb ocb-ready" onclick="adv(${o.id})" ${allDone ? '' : 'style="opacity:0.5;"'}>✓ Ready</button>`;
+  } else {
+    btns = `<button class="ocb ocb-collect" onclick="adv(${o.id})">Collected ✓</button>`;
+  }
+
+  return `<div class="order-col s-${o.status}" id="oc-${o.id}">
+    <div class="oc-hdr">
+      <div class="oc-hdr-left">
+        <div class="oc-title">#${o.orderNum} ${o.status === 'pending' ? 'New Order' : o.status === 'preparing' ? 'Preparing' : 'Ready!'}</div>
+        <div class="oc-sub">${srcIcon} ${o.source === 'kiosk' ? 'Kiosk' : 'Staff'}</div>
+      </div>
+      <div class="oc-hdr-right">
+        <div class="oc-timer ${urgent ? 'urgent' : ''}" id="t-${o.id}">${timeStr}</div>
+        <div class="oc-pay">${payIcon}</div>
+      </div>
+    </div>
+    <div class="oc-body">${itemsHTML}</div>
+    <div class="oc-foot">${btns}</div>
+  </div>`;
+}
+
+// ── Actions ───────────────────────────────────────────────────────────────────
+function tick(id, idx) {
+  const o = orders.find(x => x.id === id);
+  if (!o || o.status === 'pending') return;
+  if (o.checkedItems[idx]) delete o.checkedItems[idx];
+  else o.checkedItems[idx] = 1;
+  render();
+}
+
+function adv(id) {
+  nuiPost('advanceOrder', { orderId: id });
+  const o = orders.find(x => x.id === id);
+  if (!o) return;
+  if (o.status === 'pending')        o.status = 'preparing';
+  else if (o.status === 'preparing') o.status = 'ready';
+  else orders = orders.filter(x => x.id !== id);
+  render();
+}
+
+function del(id) {
+  nuiPost('cancelOrder', { orderId: id });
+  orders = orders.filter(x => x.id !== id);
+  render();
+}
+
+function closeKDS() {
+  document.getElementById('kds-overlay').classList.remove('open');
+  stopTimers();
+  window.parent.postMessage({ action: 'closeKDS', fromESC: false }, '*');
+  nuiPost('closeKDS');
+}
+
+function setTab(t, el) {
+  tab = t;
+  document.querySelectorAll('.ttab').forEach(b => b.classList.remove('active'));
+  el.classList.add('active');
+  render();
+}
+
+// ── Stats ─────────────────────────────────────────────────────────────────────
+function updateStats() {
+  const p  = orders.filter(o => o.status === 'pending').length;
+  const pr = orders.filter(o => o.status === 'preparing').length;
+  const r  = orders.filter(o => o.status === 'ready').length;
+  document.getElementById('sb-pend').textContent = p + ' New';
+  document.getElementById('sb-prep').textContent = pr + ' Cooking';
+  document.getElementById('sb-rdy').textContent  = r + ' Ready';
+}
+
+// ── Timers ────────────────────────────────────────────────────────────────────
+function startTimers() {
+  stopTimers();
+  timerId = setInterval(() => {
+    orders.forEach(o => {
+      const el = document.getElementById('t-' + o.id);
+      if (!el) return;
+      const age  = Math.floor((Date.now() - o.createdAt) / 1000);
+      const mins = Math.floor(age / 60);
+      const secs = age % 60;
+      el.textContent = mins > 0 ? `${mins}:${String(secs).padStart(2,'0')}` : `0:${String(secs).padStart(2,'0')}`;
+      if (mins >= 8) el.classList.add('urgent');
+    });
+  }, 1000);
+}
+function stopTimers() { if (timerId) clearInterval(timerId); }
+
+// ── Clock ─────────────────────────────────────────────────────────────────────
+function startClock() {
+  const tick = () => {
+    const t = new Date().toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit' });
+    const el = document.getElementById('kds-time');
+    if (el) el.textContent = t;
+  };
+  tick(); setInterval(tick, 30000);
+}
+
+// ── Util ──────────────────────────────────────────────────────────────────────
+function esc(s) { return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
+function res()  { return window.GetParentResourceName ? window.GetParentResourceName() : 'rpxburgershot'; }
+
+// ESC to close
+document.addEventListener('keydown', e => { if (e.key === 'Escape') closeKDS(); });
+
+window.addEventListener('message', e => {
+  const d = e.data;
+  if (d.action === 'openKDS') {
+    orders = (d.orders || []).map(norm);
+    document.getElementById('kds-overlay').classList.add('open');
+    render(); startClock(); startTimers();
+  }
+  if (d.action === 'closeKDS') {
+    document.getElementById('kds-overlay').classList.remove('open');
+    stopTimers();
+    // Never fire nuiPost here — closeKDS() already did it, or the router's ESC handler did
+  }
+  if (d.action === 'newOrder') { orders.push(norm(d.order)); render(); }
+  if (d.action === 'orderStatusChanged') {
+    const { orderId, newStatus } = d.data || {};
+    if (newStatus === 'collected' || newStatus === 'cancelled') {
+      orders = orders.filter(o => o.id !== orderId);
+    } else {
+      const o = orders.find(x => x.id === orderId);
+      if (o) o.status = newStatus;
+    }
+    render();
+  }
+});
+</script>
+</body>
+</html>
