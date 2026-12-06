@@ -24,7 +24,7 @@ Config.DutyLocation = {
 }
 
 Config.KDSLocation = {
-    coords = vec3(305.52, -2040.37, 19.27), heading = 340.0,
+    coords = vec3(306.21, -2039.21, 19.27), heading = 340.0,
     label = 'Kitchen Display System', radius = 1.5,
 }
 
@@ -79,7 +79,7 @@ Config.Fryer = {
 }
 
 Config.AssemblyStation = {
-    coords = vec3(305.56, -2040.36, 19.27), heading = 340.0,
+    coords = vec3(303.71, -2036.59, 19.27), heading = 340.0,
     label = 'Assemble', radius = 1.2,
 }
 
