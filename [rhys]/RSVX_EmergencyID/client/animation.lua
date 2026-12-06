@@ -55,7 +55,6 @@ function Anim.start(deptKey)
     Anim.freeze(cfg.hold, function() return Anim.token == token end)
 end
 
--- Hold clips that aren't loops (the badge flash lowers the arm halfway) are pinned at freezeAt.
 function Anim.freeze(hold, alive)
     if not hold or not hold.freezeAt then return end
     CreateThread(function()

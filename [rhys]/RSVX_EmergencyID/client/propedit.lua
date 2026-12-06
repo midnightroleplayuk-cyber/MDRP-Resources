@@ -12,7 +12,6 @@ RegisterCommand('idpropedit', function(_, args)
     local hold = dept.animation.hold
     lib.requestAnimDict(hold.dict)
     TaskPlayAnim(cache.ped, hold.dict, hold.clip, 4.0, 4.0, -1, 49, 0.0, false, false, false)
-    Anim.freeze(hold, function() return editing end)
     local model = lib.requestModel(cfg.model)
     local coords = GetEntityCoords(cache.ped)
     local obj = CreateObject(model, coords.x, coords.y, coords.z, false, false, false)

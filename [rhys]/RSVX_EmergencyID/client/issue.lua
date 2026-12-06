@@ -68,7 +68,7 @@ local function photoSession(ped)
     return photo
 end
 
-function StartIssue(index, ped)
+local function startIssue(index, ped)
     if busy then return end
     busy = true
 
@@ -95,6 +95,40 @@ function StartIssue(index, ped)
     local photo = photoSession(ped)
     TriggerLatentServerEvent('RSVX_EmergencyID:server:issuePhoto', 50000, photo)
     busy = false
+end
+
+for index, desk in ipairs(Config.IssueDesks) do
+    local ped
+    lib.points.new({
+        coords = desk.coords.xyz,
+        distance = 40.0,
+        onEnter = function()
+            local ok, model = pcall(lib.requestModel, desk.model, 5000)
+            if not ok then return end
+            ped = CreatePed(4, model, desk.coords.x, desk.coords.y, desk.coords.z - 1.0, desk.coords.w, false, true)
+            SetModelAsNoLongerNeeded(model)
+            FreezeEntityPosition(ped, true)
+            SetEntityInvincible(ped, true)
+            SetBlockingOfNonTemporaryEvents(ped, true)
+            TaskStartScenarioInPlace(ped, Config.IssuePhoto.scenario, 0, true)
+            exports.ox_target:addLocalEntity(ped, {
+                {
+                    name = 'rsvx_emergencyid_issue',
+                    label = desk.label,
+                    icon = 'fa-solid fa-camera',
+                    distance = 2.5,
+                    onSelect = function() startIssue(index, ped) end,
+                },
+            })
+        end,
+        onExit = function()
+            if ped and DoesEntityExist(ped) then
+                exports.ox_target:removeLocalEntity(ped, 'rsvx_emergencyid_issue')
+                DeletePed(ped)
+            end
+            ped = nil
+        end,
+    })
 end
 
 AddEventHandler('onResourceStop', function(res)

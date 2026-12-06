@@ -28,7 +28,6 @@ server_scripts {
     'server/presentation.lua',
     'server/items.lua',
     'server/commands.lua',
-    'server/desks.lua',
     'server/issue.lua',
 }
 
@@ -37,7 +36,6 @@ client_scripts {
     'client/animation.lua',
     'client/main.lua',
     'client/issue.lua',
-    'client/desks.lua',
     'client/propedit.lua',
 }
 
