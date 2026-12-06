@@ -58,7 +58,8 @@ The MDT finds most scripts by itself: if one is running, its information appears
 | Live calls | vinewood-dispatch, cd_dispatch3d, cd_dispatch, ps-dispatch, qs-dispatch, rcore_dispatch | `Config.Dispatch` |
 | Evidence bags | ox_inventory, qb-inventory, qs-inventory, ps-inventory, lj-inventory | `Config.Evidence` |
 | Remand to prison | vinewood_prison, rcore_prison, tk_jail, qb_tk_jail, qb-prison | `Config.Prison` |
-| Insurance, MOT, tax | vinewood-vehicleservices | `Config.VehicleServices` |
+| Insurance, MOT, tax | vinewood-vehicleservices, rpxroadsafety | `Config.VehicleServices`, `Config.RoadSafety` |
+| Speed and ANPR cameras | Built in, or rpxroadsafety | `Config.ANPR`, `Config.RoadSafety` |
 | Interview recordings | vinewood-interviews | `Config.Interviews` |
 | Courts and sentences | vinewood-moj | `Config.MoJ` |
 
@@ -192,6 +193,7 @@ This is the full journey for one suspect. You won't need every step every time.
 | Caution, community resolution, fixed penalty | Dealt with there and then |
 
 10. **Need a charging decision?** **Submit to CPS** sends the case with the charges, your summary and the evidence list. Statements, exhibits, lab results, injury statements and interviews are attached automatically. The CPS replies with a charge, NFA, or an action plan asking for more evidence. You'll get a notification either way.
+11. **After a CPS charge.** You're told to bring them to the custody desk. Their custody record shows a **Charged by the CPS** banner: red with the reasons when remand is advised (Crown Court only charges, already on bail, wanted, or breached bail before). Tell them at the desk, then press **Remand in custody** or **Bail to court**. The dashboard lists everyone still waiting for this.
 
 ## Everyday tools
 
@@ -263,6 +265,27 @@ The MDT shows **My clients**: only the people a custody officer has assigned to 
 ### Members of the public
 
 They never open the MDT. They see on-screen notices for bail, fines and stop and search records, and get paper items they can use to read them again. Typing **`/fines`** shows anything they owe, with a button to pay from their bank. Unpaid fines go up by 50% after 28 days.
+
+## Using the MDT on your phone or PC
+
+If your server runs **vinewood_mdt_mobile**, you can use the MDT in a web browser too:
+
+1. Open `https://<server address>/vinewood_mdt_mobile/` (your server will tell you the address).
+2. The page shows a command like `/mdtlink 482913`. In the city, on duty, type it in chat.
+3. The page signs in by itself. On a phone, use *Add to Home screen* so it opens full screen.
+
+Everything works the same, except taking custody photos and opening evidence bags, which you still
+do in game. Type `/mdtunlink` to sign out all your devices.
+
+## Admin settings
+
+Senior officers (grade 4 and above by default) and anyone with the ace `vinewood-mdt.admin` see **Admin settings** in the MDT menu. Changes apply straight away and are kept over restarts. **Reset all to config.lua** undoes them all.
+
+- **Automatic CPS.** For servers without enough CPS lawyers. Choose *Only when no CPS lawyers are on duty* (the default) or *Always*. A case sent to the CPS is decided after the wait you set (10 minutes by default). If the file has enough evidence, every offence on it is charged. If it's short the first time, the officer gets an action plan saying what to add. If it's still short after that, it's no further action. Crown Court only offences need more evidence. Signed statements and exhibits on the incident count too. **Decide waiting cases now** runs it straight away.
+- **Appearance.** Colour theme (Navy, Midnight, Slate grey, Forest green, Plum, Crimson), an accent colour of your own, the force name, short name and crest. Other officers see appearance changes the next time they open the MDT.
+- **Custody and bail, checks and audit, ANPR and speed.** Custody clock speed, default bail length, whether checks need a reason, how long the audit log is kept, speed tolerance, and live call options.
+
+When a case will be decided automatically, the officer is told how long it will take, and the case shows the time it's due.
 
 ## Quick reference
 

@@ -111,7 +111,7 @@ end)
 
 RegisterNetEvent('vinewood-mdt:client:mobileWaypoint', function(x, y)
     SetNewWaypoint(x + 0.0, y + 0.0)
-    lib.notify({ title = 'MDT', description = 'Waypoint set from the MDT app.', type = 'success' })
+    lib.notify({ title = 'MDT', description = 'Waypoint set from the mobile MDT.', type = 'success' })
 end)
 
 RegisterNetEvent('vinewood-mdt:client:mobileRespond', function(data)

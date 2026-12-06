@@ -4,25 +4,40 @@ Config = {}
 Config.Framework = 'auto'
 
 -- Force name shown on the MDT header and bail notices.
-Config.ForceName = 'Midnight Police Constabulary'
-Config.ForceShort = 'MPC'
+Config.ForceName = 'Los Santos Police'
+Config.ForceShort = 'LSP'
 -- Crest shown top left. A URL or nui:// path to a PNG/SVG, or false for the built-in star.
-Config.ForceCrest = 'https://cfx-nui-vinewood-mdt/web/pdlogo.png'
+Config.ForceCrest = false
 
 -- Jobs that can use the MDT. job = minimum grade.
 Config.Jobs = {
     police = 0,
+    sheriff = 0,
 }
 Config.RequireOnDuty = true
 
 -- Ways to open it. Set any to false to disable.
 Config.Command = 'mdt'
 Config.Keybind = 'F6'
-Config.Item = 'mdt'            -- e.g. 'mdt_tablet' (ox_inventory / framework usable item)
+Config.Item = false            -- e.g. 'mdt_tablet' (ox_inventory / framework usable item)
 Config.UseTabletProp = true
 
 -- Minimum grade for destructive actions (deleting records, removing markers).
 Config.SupervisorGrade = 3
+
+-- Admin settings page in the MDT (CPS automatic decisions, colour theme, force name and more).
+-- Police at Grade or above, or anyone with the ace below. Settings saved there override this file.
+Config.Admin = {
+    Grade = 4,                      -- false = ace only
+    Ace = 'vinewood-mdt.admin',     -- add_ace group.admin vinewood-mdt.admin allow
+}
+
+-- Colour theme: 'navy', 'midnight', 'slate', 'forest', 'plum' or 'crimson'.
+-- Accent = a colour like '#1E6FE3' for buttons and highlights, or false for the theme's own.
+Config.Theme = {
+    Preset = 'navy',
+    Accent = false,
+}
 
 ---------------------------------------------------------------------------
 -- Licence sources. Every enabled source that is running is checked and shown.
@@ -130,6 +145,28 @@ Config.CPS = {
         'Victim withdrew support',
         'Suspect not identified as offender',
         'Statutory time limit expired',
+    },
+    -- Automatic charging decisions, for servers without (enough) CPS lawyers. Can be changed in game
+    -- on the MDT's Admin settings page. A case is decided once it has waited Minutes:
+    -- enough evidence = charge every offence on the file; too little = an action plan, then NFA.
+    Auto = {
+        Mode = 'no_cps',          -- 'off' | 'no_cps' (only when no CPS lawyers are on duty) | 'always'
+        Minutes = 10,
+        MinEvidence = 2,          -- evidence items needed to charge
+        MinEvidenceSerious = 3,   -- for Crown Court only offences (from sentencing.lua)
+        CountIncident = true,     -- signed statements and exhibits on the incident count as evidence
+        AskForMore = true,        -- short the first time: send an action plan instead of NFA
+        Name = 'CPS Direct (automatic)',
+    },
+    -- After the CPS charges, the officers on the case are told to bring the person to the custody
+    -- desk and either remand them or bail them to court. Remand is advised when any of these apply.
+    RemandAdvice = {
+        enabled = true,
+        IndictableOnly = true,     -- any charge that is Crown Court only (from sentencing.lua)
+        OnBail = true,             -- already on bail for something else
+        Wanted = true,             -- wanted on a warrant
+        FailedToAppear = true,     -- has breached or failed to answer bail before
+        AlwaysRemand = {},         -- words in a charge that always advise remand, e.g. { 'Firearms Act' }
     },
 }
 
@@ -461,6 +498,36 @@ Config.VehicleServices = {
     AnprNoMOT = true,         -- amber
     AnprUntaxed = true,       -- amber
     AnprSorn = true,          -- amber: SORN vehicle seen on the road
+}
+
+---------------------------------------------------------------------------
+-- Road safety cameras (rpxroadsafety)
+-- Used automatically when rpxroadsafety is started. Works with the built-in ANPR on or off:
+-- set Config.ANPR.enabled = false to use rpxroadsafety's cameras and ANPR only.
+---------------------------------------------------------------------------
+Config.RoadSafety = {
+    enabled = true,
+    resource = 'rpxroadsafety',
+    -- Tax, insurance and MOT from rpxroadsafety on vehicle records, searches and ANPR.
+    -- Only used when vinewood-vehicleservices isn't running (that one has more detail).
+    VehicleChecks = true,
+    -- Its stolen / wanted / seized flags show on vehicle records and cause MDT ANPR hits.
+    ShowFlags = true,
+    -- MDT markers and ANPR entries set the matching rpxroadsafety flag, so its cameras pick them up.
+    -- Flags must be removed in the rpxroadsafety tablet or Command Centre (it has no export for that).
+    SyncFlags = true,
+    FlagMarkers = {
+        ['Stolen'] = 'stolen',
+        ['Seize s.165'] = 'seized',
+        ['Used in crime'] = 'wanted',
+    },
+    AnprToWanted = true,          -- putting a plate on ANPR in the MDT marks it wanted
+    -- Its ANPR hits show as MDT ANPR alerts and are logged on the ANPR page.
+    Alerts = true,
+    Popup = true,                 -- show the MDT's ANPR alert box too (false if its own alert is enough)
+    HitsAsCalls = false,          -- also put its hits on the Live calls page
+    -- Its speeding fines are saved on the ANPR page and vehicle record as speed evidence.
+    Fines = true,
 }
 
 ---------------------------------------------------------------------------

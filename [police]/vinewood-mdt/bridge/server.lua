@@ -361,6 +361,6 @@ function Bridge.GetJobOffline(cid)
     return j.name and { name = j.name, grade = grade } or nil
 end
 
-function Bridge.Notify(src, msg, kind)
-    TriggerClientEvent('ox_lib:notify', src, { title = Config.ForceName, description = msg, type = kind or 'inform', duration = 8000 })
+function Bridge.Notify(src, msg, kind, duration)
+    TriggerClientEvent('ox_lib:notify', src, { title = Config.ForceName, description = msg, type = kind or 'inform', duration = duration or 8000 })
 end

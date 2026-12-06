@@ -10,9 +10,15 @@ local function res()
     end
 end
 
+-- rpxroadsafety is used instead when vinewood-vehicleservices isn't running (server/roadsafety.lua).
+local function useRS()
+    return not res() and RS and RS.Running() and (Config.RoadSafety or {}).VehicleChecks ~= false
+end
+
 function VS.Running()
     local _, name = res()
-    return name
+    if name then return name end
+    if useRS() then return RS.Running() end
 end
 
 local function call(fn, ...)
@@ -27,21 +33,45 @@ local function call(fn, ...)
 end
 
 --- { insurance = {...}, mot = {...}, tax = {...} } or nil
-function VS.Status(plate) return call('GetVehicleStatus', plate) end
+function VS.Status(plate)
+    if useRS() then return RS.Status(plate) end
+    return call('GetVehicleStatus', plate)
+end
 
 --- { [PLATEKEY] = { insured, insurance, mot, tax } } (keys match ANPR_Key)
 function VS.Bulk(plates)
     if not plates or #plates == 0 then return {} end
-    return call('GetStatusBulk', plates) or {}
+    local out = useRS() and {} or (call('GetStatusBulk', plates) or {})
+    -- rpxroadsafety: tax / insurance / MOT when it's the source, and its stolen / wanted / seized flags either way.
+    if RS and RS.Running() then
+        for k, e in pairs(RS.Bulk(plates)) do
+            if useRS() and e.services then out[k] = e
+            elseif out[k] then out[k].rsFlags = e.rsFlags
+            elseif #e.rsFlags > 0 then out[k] = { rsFlags = e.rsFlags, flagsOnly = true } end
+        end
+    end
+    return out
 end
 
 --- true/false, or nil if vehicleservices isn't running
-function VS.InsuredToDrive(plate, cid) return call('IsInsuredToDrive', plate, cid) end
+function VS.InsuredToDrive(plate, cid)
+    if useRS() then
+        -- rpxroadsafety insures the vehicle, not named drivers.
+        local s = RS.Status(plate)
+        if s then return s.insurance.status == 'insured' end
+        return nil
+    end
+    return call('IsInsuredToDrive', plate, cid)
+end
 
 --- Short status list for tables and pills: { {label, level} }, worst first.
 function VS.Flags(s)
     local out = {}
     if not s then return out end
+    for _, f in ipairs(s.rsFlags or {}) do
+        out[#out + 1] = { label = f.label .. ' (road safety)', level = 'red' }
+    end
+    if s.flagsOnly then return out end
     local cfg = Config.VehicleServices or {}
     if cfg.ShowInsurance ~= false and not s.insured then
         out[#out + 1] = { label = s.insurance == 'void' and 'Insurance void' or 'No insurance', level = 'red' }

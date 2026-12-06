@@ -13,7 +13,7 @@ local function route(method, pattern, opts, fn)
     Api.routes[#Api.routes + 1] = { method = method, pattern = '^' .. pattern .. '$', auth = opts.auth, fn = fn }
 end
 
--- The MDT's own web files, sent to the app so devices always run the same UI version as the server
+-- The MDT's own web files, sent to browsers so devices always run the same UI version as the server
 local uiCache
 local function loadUi()
     local version = GetResourceMetadata(MDT, 'version', 0) or '0'
