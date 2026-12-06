@@ -48,7 +48,7 @@ Config.strains = {
         color = 1,
 
         -- Spores of this strain recovered when its used soil is cleared out (random min..max)
-        sporeRefund = { min = 2, max = 5 },
+        sporeRefund = { min = 0, max = 1 },
 
         shroom = {
             yield = { min = 8, max = 14 }, -- base shroom count per one grow
@@ -135,7 +135,7 @@ Config.strains = {
         color = 3,
 
         -- Spores of this strain recovered when its used soil is cleared out (random min..max)
-        sporeRefund = { min = 2, max = 5 },
+        sporeRefund = { min = 0, max = 1 },
 
         shroom = {
             yield = { min = 7, max = 13 }, -- base shroom count range, rolled per plant (then * substrate yield)
@@ -219,7 +219,7 @@ Config.strains = {
         -- Syringe texture variation used during the injection minigame
         color = 7,
 
-        sporeRefund = { min = 2, max = 4 },
+        sporeRefund = { min = 0, max = 1 },
 
         shroom = {
             yield = { min = 12, max = 15 },
@@ -302,7 +302,7 @@ Config.strains = {
         -- Syringe texture variation used during the injection minigame
         color = 8,
 
-        sporeRefund = { min = 2, max = 4 },
+        sporeRefund = { min = 0, max = 1 },
 
         shroom = {
             yield = { min = 11, max = 14 },
@@ -385,7 +385,7 @@ Config.strains = {
         -- Syringe texture variation used during the injection minigame
         color = 14,
 
-        sporeRefund = { min = 2, max = 3 },
+        sporeRefund = { min = 0, max = 1 },
 
         shroom = {
             yield = { min = 7, max = 11 },
