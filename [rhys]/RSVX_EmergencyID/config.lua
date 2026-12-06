@@ -1,6 +1,6 @@
 Config = {}
 
-Config.Debug = true
+Config.Debug = false
 
 Config.Presentation = {
     distance = 5.0,
@@ -25,10 +25,13 @@ Config.AdminGroup = 'group.admin'
 
 -- Photographer peds that take an ID photo and issue the card. Photos need screenshot-basic;
 -- without it the card is still issued and falls back to the live headshot.
+-- These only seed the database on first start; after that use /iddesks in game.
+Config.IssueDeskModels = { mpd = 's_m_y_cop_01', mhs = 's_m_m_paramedic_01', mfr = 's_m_y_fireman_01' }
+
 Config.IssueDesks = {
-    { dept = 'mpd', coords = vec4(397.26, -311.02, 45.94, 164.77), model = 's_m_y_cop_01', label = 'Warrant card office' },
-    { dept = 'mhs', coords = vec4(-333.59, -135.91, 37.74, 159.07), model = 's_m_m_paramedic_01', label = 'MHS staff ID office' },
-    { dept = 'mfr', coords = vec4(-1188.17, -1323.42, 4.2, 132.03), model = 's_m_y_fireman_01', label = 'MFR service ID office' },
+    { dept = 'mpd', coords = vec4(441.07, -978.93, 30.69, 179.0), model = 's_m_y_cop_01', label = 'Warrant card office' },
+    { dept = 'mhs', coords = vec4(311.35, -594.25, 43.28, 340.0), model = 's_m_m_paramedic_01', label = 'MHS staff ID office' },
+    { dept = 'mfr', coords = vec4(1193.54, -1464.43, 34.86, 0.0), model = 's_m_y_fireman_01', label = 'MFR service ID office' },
 }
 
 Config.IssuePhoto = {
@@ -76,8 +79,8 @@ Config.Departments = {
             prop = {
                 model = 'rsvx_warrant_wallet',
                 bone = 28422,
-                pos = vec3(0.046, 0.016, -0.048),
-                rot = vec3(-71.0, 373.0, 293.0),
+                pos = vec3(0.07, 0.03, -0.04),
+                rot = vec3(-100.0, 0.0, 170.0),
                 fallback = { model = 'prop_fib_badge', pos = vec3(0.065, 0.029, -0.035), rot = vec3(80.0, -1.9, 75.0) },
             },
         },
@@ -112,8 +115,8 @@ Config.Departments = {
             prop = {
                 model = 'rsvx_mhs_card',
                 bone = 28422,
-                pos = vec3(0.050, 0.012, -0.045),
-                rot = vec3(-100.0, -19.0, 295.0),
+                pos = vec3(0.08, 0.03, -0.035),
+                rot = vec3(-100.0, 0.0, 170.0),
                 fallback = { model = 'p_ld_id_card_01', pos = vec3(0.07, 0.025, -0.02), rot = vec3(-90.0, 0.0, 90.0) },
             },
         },
@@ -149,8 +152,8 @@ Config.Departments = {
             prop = {
                 model = 'rsvx_mfr_card',
                 bone = 28422,
-                pos = vec3(0.060, 0.026, -0.047),
-                rot = vec3(-129.0, -27.0, -104.0),
+                pos = vec3(0.08, 0.03, -0.035),
+                rot = vec3(-100.0, 0.0, 170.0),
                 fallback = { model = 'p_ld_id_card_01', pos = vec3(0.07, 0.025, -0.02), rot = vec3(-90.0, 0.0, 90.0) },
             },
         },
