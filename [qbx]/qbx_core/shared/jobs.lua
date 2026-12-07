@@ -660,7 +660,7 @@ return {
         },
     },
     ['crownpub'] = {
-    label = 'Tequi-La-LA',
+    label = 'Crowm & Anchor',
     defaultDuty = true,
     offDutyPay = false,
     grades = {
