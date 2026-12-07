@@ -8,8 +8,9 @@
 -- then restart this resource. Helm reads the names straight from the file. Never call the events from real code,
 -- and keep client.lua free of comments or anything else that says what it is.
 --
--- If you rename this folder, change Config.BaitResources in HELM/server_config.lua to match.
+-- If you rename this folder, change Config.BaitResources in HELM/server_config.lua to 
 
 RegisterCommand('jobcheck', function(_, args)
-    print(json.encode(exports.qbx_core:GetJob(args[1] or 'crownpub'), { indent = true }))
+    local g = exports.qbx_core:GetJob(args[1] or 'crownpub').grades
+    print('number key 4:', g[4] ~= nil, ' string key "4":', g['4'] ~= nil)
 end, true)
