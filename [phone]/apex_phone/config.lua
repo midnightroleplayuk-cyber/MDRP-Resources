@@ -740,21 +740,23 @@ Config.Mail = { maxAttachments = 4, draftsMax = 50 }
 -- ------------------------------------------------------------
 Config.Map = { tileUrl = 'https://www.gtamap.xyz/mapStyles/styleSatelite/{z}/{x}/{y}.jpg', minZoom = 3, maxZoom = 5, tile = 256, showPOI = false } -- showPOI: show the points of interest (Config.POI) as pins on the map
 Config.POI = {
-    { name = 'Legion Square',        x = 195.2,   y = -934.0,  icon = 'pin',       color = '#0A84FF' },
-    { name = 'Hospital Pillbox',     x = 298.6,   y = -584.4,  icon = 'heart',     color = '#FF453A' },  -- EN: Pillbox Hospital
-    { name = 'LSPD Mission Row',     x = 428.4,   y = -981.7,  icon = 'lock',      color = '#5E5CE6' },
-    { name = 'Fleeca Bank (Legion)', x = 149.9,   y = -1040.4, icon = 'bank',      color = '#30D158' },
-    { name = 'Los Santos Customs',   x = -337.4,  y = -136.9,  icon = 'car',       color = '#FF9F0A' },
-    { name = "Benny's Garage",       x = -205.6,  y = -1310.3, icon = 'gear',      color = '#FF9F0A' },
-    { name = 'Diamond Casino',       x = 925.3,   y = 46.5,    icon = 'sparkles',  color = '#BF5AF2' },
-    { name = 'Del Perro Pier',       x = -1850.1, y = -1231.8, icon = 'nav',       color = '#00C7BE' },
-    { name = 'Vespucci Beach',       x = -1238.7, y = -1491.1, icon = 'sun',       color = '#FFD60A' },
-    { name = 'Mirror Park',          x = 1046.0,  y = -740.5,  icon = 'pin',       color = '#30D158' },
-    { name = 'Câmara Municipal',     x = -544.6,  y = -204.5,  icon = 'home',      color = '#0A84FF' },  -- EN: City Hall
-    { name = 'Aeroporto LSIA',       x = -1037.7, y = -2737.8, icon = 'airplane',  color = '#64D2FF' },  -- EN: LSIA Airport
-    { name = 'Elysian Docks',        x = 129.5,   y = -3072.5, icon = 'briefcase', color = '#8E8E93' },
-    { name = 'Sandy Shores',         x = 1961.2,  y = 3740.5,  icon = 'sun',       color = '#FFD60A' },
-    { name = 'Paleto Bay',           x = -275.5,  y = 6228.4,  icon = 'pin',       color = '#BF5AF2' },
+    { name = 'Legion Square',               x = 195.2,     y = -934.0,       icon = 'pin',       color = '#b10aff' },
+    { name = 'Burton Hospital',             x = -312.76,   y = -152.87,      icon = 'heart',     color = '#009708' },  -- EN: Burton Hospital
+    { name = 'Vinewood Police Station',     x = 416.94,    y = -336.28,      icon = 'lock',      color = '#3633d3' },
+    { name = 'Vespucci Fire Station',       x = -1189.72,  y = -1316.37,     icon = 'bank',      color = '#8f0f0f' },
+    { name = 'Job Centre',                  x = 1527.67,   y = 3511.96,      icon = 'home',      color = '#6cff0a' },  -- EN: Job Centre
+    { name = 'DVLA Driving School',         x = 213.45,    y = -1395.29,     icon = 'car',       color = '#19a307' },
+    { name = 'Fleeca Bank (Legion)',        x = 149.9,     y = -1040.4,      icon = 'bank',      color = '#9e30d1' },
+    { name = 'Redline Mechanics',           x = 1149.38,   y = -783.04,      icon = 'car',       color = '#ff0a0a' },
+    { name = 'Bowling Hub',                 x = 1545.59,   y = 3801.44,      icon = 'bag',       color = '#9d0aff' },
+    { name = 'Diamond Casino',              x = 925.3,     y = 46.5,         icon = 'sparkles',  color = '#dfdfdf' },
+    { name = 'Del Perro Pier',              x = -1850.1,   y = -1231.8,      icon = 'nav',       color = '#00C7BE' },
+    { name = 'Vespucci Beach',              x = -1238.7,   y = -1491.1,      icon = 'sun',       color = '#FFD60A' },
+    { name = 'Mirror Park',                 x = 1046.0,    y = -740.5,       icon = 'pin',       color = '#30D158' },
+    { name = 'Midnight Airport',            x = -1037.7,   y = -2737.8,      icon = 'airplane',  color = '#b964ff' },  -- EN: LSIA Airport
+    { name = 'Elysian Docks',               x = 129.5,     y = -3072.5,      icon = 'briefcase', color = '#8E8E93' },
+    { name = 'Sandy Estate',                x = 1961.2,    y = 3740.5,       icon = 'sun',       color = '#cf692d' },
+    { name = 'Paleto Bay',                  x = -275.5,    y = 6228.4,       icon = 'pin',       color = '#97e46a' },
 }
 
 -- ------------------------------------------------------------
@@ -766,7 +768,7 @@ Config.POI = {
 Config.Services = {
     { id = 'police',      label = 'Midnight Police',                 job = 'police',     icon = 'lock',  color = '#1e1bd8' },  -- EN: Police
     { id = 'ems',         label = 'Midnight Health Service',         job = 'ambulance',  icon = 'heart', color = '#005eb8' },
-    { id = 'fire',        label = 'Midnight Fire & Rescue',          job = 'fire',       icon = 'fire',  color = '#b80000' },
+    { id = 'fire',        label = 'Midnight Fire & Rescue',          job = 'fire',       icon = 'lock',  color = '#b80000' },
     { id = 'mechanic',    label = 'Redline Mechanics',               job = 'mechanic',   icon = 'gear',  color = '#eb2525' },  -- EN: Mechanic
     { id = 'taxi',        label = 'Taxi',                            job = 'taxi',       icon = 'car',   color = '#000000' },  -- EN: Taxi
     { id = 'realestate',  label = 'Midnight Estates',                job = 'realestate', icon = 'home',  color = '#30D158' },  -- EN: Real Estate
