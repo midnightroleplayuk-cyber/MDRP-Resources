@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<title>Vinewood Pub POS</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="css/style.css"/>
+<script src="../nui.js"></script>
+<script src="js/images.js"></script>
+</head>
+<body>
+<div id="pos" class="hidden">
+<div class="tablet-bezel">
+<div class="tablet-notch"></div>
+<div class="pos-wrap">
+
+  <!-- TOP BAR -->
+  <div class="pos-topbar">
+    <div class="tb-brand">
+      <img src="../images/rc_logo_icon.webp" alt="Vinewood Pub" style="width:16px;height:16px;object-fit:contain;display:block;"/>
+      <span>Vinewood Pub</span>
+    </div>
+    <div class="tb-order">
+      <div class="tb-order-title">Quick Order</div>
+      <div class="tb-order-sub" id="tb-order-num">#—</div>
+    </div>
+    <div class="tb-search-ref" id="customer-name-wrap">
+      <span id="customer-name">Walk-in</span>
+    </div>
+    <div class="tb-search-item">
+      <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+      <input type="text" id="search-input" placeholder="Scan or search item..." oninput="filterMenu(this.value)"/>
+    </div>
+    <div class="tb-icons">
+      <span class="tb-icon" id="pbb-time">12:45 PM</span>
+      <button class="tb-icon-btn tb-icon-btn-manager hidden" id="btn-manage-prices" onclick="openPriceManager()" aria-label="Manage Prices">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+      </button>
+      <button class="tb-icon-btn" onclick="closePos()" aria-label="Close">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      </button>
+    </div>
+  </div>
+
+  <div class="pos-body">
+
+    <!-- LEFT PANEL — Order -->
+    <div class="order-panel">
+
+      <div class="op-staff-row">
+        <div class="op-avatar">S</div>
+        <div class="op-staff-info">
+          <div class="op-staff-lbl">Customer</div>
+          <input type="number" id="cust-id-input" placeholder="Server ID (optional)" min="1" max="256" oninput="updateCustomerId(this.value)"/>
+        </div>
+      </div>
+      <div class="op-cust-name" id="cust-id-name">Walk-in</div>
+
+      <!-- Order items list -->
+      <div class="order-list" id="order-list">
+        <div class="order-empty">
+          <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#ccc" stroke-width="1.5"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+          <div class="oe-title">No items added</div>
+          <div class="oe-sub">Tap items from the menu to add</div>
+        </div>
+      </div>
+
+      <!-- Order totals -->
+      <div class="order-totals">
+        <div class="tot-row"><span>Subtotal</span><span id="tot-sub">£0.00</span></div>
+        <div class="tot-row"><span>Tax (8%)</span><span id="tot-tax">£0.00</span></div>
+      </div>
+
+      <div class="op-balance-row">
+        <div class="op-balance-val" id="tot-total">£0.00</div>
+        <div class="op-avatar op-avatar-sm">£</div>
+      </div>
+
+      <div class="action-btns">
+        <button class="btn-clear" onclick="clearOrder()">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/></svg>
+          Clear
+        </button>
+        <button class="pay-method-btn" id="pay-cash" onclick="chargeWith('cash')" disabled>
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="2.5"/></svg>
+          Cash
+        </button>
+        <button class="pay-method-btn pay-method-btn-primary" id="pay-bank" onclick="chargeWith('bank')" disabled>
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg>
+          Card
+        </button>
+      </div>
+    </div>
+
+    <!-- RIGHT PANEL — Menu -->
+    <div class="menu-panel">
+
+      <div class="qty-row">
+        <span class="qty-lbl">Qty</span>
+        <button class="qty-pill active" data-qty="1" onclick="setQty(1,this)">1</button>
+        <button class="qty-pill" data-qty="2" onclick="setQty(2,this)">2</button>
+        <button class="qty-pill" data-qty="3" onclick="setQty(3,this)">3</button>
+        <button class="qty-pill" data-qty="4" onclick="setQty(4,this)">4</button>
+        <button class="qty-pill" data-qty="5" onclick="setQty(5,this)">5</button>
+      </div>
+
+      <div class="menu-cols">
+        <div class="cat-sidebar" id="cat-sidebar">
+          <button class="cat-pill active" data-cat="all" onclick="setCat('all',this)">All</button>
+          <button class="cat-pill" data-cat="combos" onclick="setCat('combos',this)">Meal Deals</button>
+          <button class="cat-pill" data-cat="mains" onclick="setCat('mains',this)">Pub Classics</button>
+          <button class="cat-pill" data-cat="snacks" onclick="setCat('snacks',this)">Bar Snacks</button>
+          <button class="cat-pill" data-cat="sides" onclick="setCat('sides',this)">Sides</button>
+          <button class="cat-pill" data-cat="desserts" onclick="setCat('desserts',this)">Puddings</button>
+          <button class="cat-pill" data-cat="drinks" onclick="setCat('drinks',this)">Drinks</button>
+          <button class="cat-pill" data-cat="ales" onclick="setCat('ales',this)">Ales & Ciders</button>
+        </div>
+
+        <div class="menu-grid" id="menu-grid">
+          <!-- Populated by JS -->
+        </div>
+      </div>
+
+      <div class="pos-actionbar">
+        <div class="ab-btn"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>Print</div>
+        <div class="ab-btn"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="6" y="4" width="4" height="16"/><rect x="14" y="4" width="4" height="16"/></svg>Hold</div>
+        <div class="ab-btn"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>Send</div>
+        <div class="ab-btn"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"/></svg>Return</div>
+        <div class="ab-btn" onclick="clearOrder()"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"/></svg>Clear</div>
+        <div class="ab-btn ab-btn-accent" id="ab-pay-total"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 3H8a2 2 0 0 0-2 2v2h12V5a2 2 0 0 0-2-2z"/></svg>Pay</div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Manager: price editor overlay -->
+  <div class="price-mgr-overlay hidden" id="price-mgr-overlay">
+    <div class="price-mgr-panel">
+      <div class="price-mgr-hdr">
+        <div class="price-mgr-title">Manage Prices</div>
+        <button class="tb-icon-btn price-mgr-close" onclick="closePriceManager()" aria-label="Close">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+      <div class="price-mgr-list" id="price-mgr-list">
+        <!-- Populated by JS -->
+      </div>
+    </div>
+  </div>
+
+</div>
+</div>
+</div>
+<script src="js/app.js"></script>
+</body>
+</html>

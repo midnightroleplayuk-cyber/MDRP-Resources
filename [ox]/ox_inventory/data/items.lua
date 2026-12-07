@@ -8149,6 +8149,502 @@ return {
         description = 'Cook at the Hob — makes 3 portions',
     },
 
+-- PUB JOB 
+    
+    ['rc_piemash'] = {
+        label = 'Pie & Mash', weight = 450, stack = true, close = true,
+        description = 'Steak & ale pie with creamy mash, garden peas & rich gravy',
+        client = { image = 'rc_piemash.png' },
+    },
+    ['rc_fishchips'] = {
+        label = 'Fish & Chips', weight = 480, stack = true, close = true,
+        description = 'Beer-battered fish fillet with chunky chips & mushy peas',
+        client = { image = 'rc_fishchips.png' },
+    },
+    ['rc_sundayroast'] = {
+        label = 'Sunday Roast', weight = 600, stack = true, close = true,
+        description = 'Roast beef, Yorkshire pudding, roast potatoes, veg & gravy',
+        client = { image = 'rc_sundayroast.png' },
+    },
+    ['rc_ploughmans'] = {
+        label = "Ploughman's Lunch", weight = 400, stack = true, close = true,
+        description = 'Cheddar, ham, crusty bread, pickle & pickled onion',
+        client = { image = 'rc_ploughmans.png' },
+    },
+    ['rc_bangersmash'] = {
+        label = 'Bangers & Mash', weight = 420, stack = true, close = true,
+        description = 'Pork sausages, creamy mash & onion gravy',
+        client = { image = 'rc_bangersmash.png' },
+    },
 
+    ['rc_scampi'] = {
+        label = 'Scampi (6pc)', weight = 220, stack = true, close = true,
+        description = 'Breaded scampi tails, golden fried',
+        client = { image = 'rc_scampi.png' },
+    },
+    ['rc_fishgoujons'] = {
+        label = 'Fish Goujons', weight = 220, stack = true, close = true,
+        description = 'Crispy breaded fish goujons',
+        client = { image = 'rc_fishgoujons.png' },
+    },
+    ['rc_buffalowings'] = {
+        label = 'Buffalo Wings', weight = 200, stack = true, close = true,
+        description = 'Spicy fried chicken wings tossed in buffalo sauce',
+        client = { image = 'rc_buffalowings.png' },
+    },
+    ['rc_cornishpasty'] = {
+        label = 'Cornish Pasty', weight = 180, stack = true, close = true,
+        description = 'Flaky pastry filled with seasoned steak & veg',
+        client = { image = 'rc_cornishpasty.png' },
+    },
+    ['rc_sharingplatter'] = {
+        label = "Fisherman's Sharing Platter", weight = 650, stack = true, close = true,
+        description = 'Scampi, fish goujons, buffalo wings & a Cornish pasty',
+        client = { image = 'rc_sharingplatter.png' },
+    },
+
+    ['rc_chips'] = {
+        label = 'Chips', weight = 150, stack = true, close = true,
+        description = 'Crispy golden chips',
+        client = { image = 'rc_chips.png' },
+    },
+    ['rc_largechips'] = {
+        label = 'Large Chips', weight = 220, stack = true, close = true,
+        description = 'An extra big portion of crispy chips',
+        client = { image = 'rc_largechips.png' },
+    },
+    ['rc_curlyfries'] = {
+        label = 'Curly Fries', weight = 180, stack = true, close = true,
+        description = 'Seasoned crispy curly fries',
+        client = { image = 'rc_curlyfries.png' },
+    },
+    ['rc_cheesychips'] = {
+        label = 'Cheesy Chips', weight = 200, stack = true, close = true,
+        description = 'Chips topped with melted cheese',
+        client = { image = 'rc_cheesychips.png' },
+    },
+    ['rc_onionrings'] = {
+        label = 'Onion Rings', weight = 150, stack = true, close = true,
+        description = 'Crispy battered onion rings',
+        client = { image = 'rc_onionrings.png' },
+    },
+    ['rc_scotchegg'] = {
+        label = 'Scotch Egg', weight = 120, stack = true, close = true,
+        description = 'Boiled egg wrapped in sausage meat, breaded & fried',
+        client = { image = 'rc_scotchegg.png' },
+    },
+    ['rc_mushypeas'] = {
+        label = 'Mushy Peas', weight = 120, stack = true, close = true,
+        description = 'Traditional mushy peas',
+        client = { image = 'rc_mushypeas.png' },
+    },
+    ['rc_porkscratchings'] = {
+        label = 'Pork Scratchings', weight = 60, stack = true, close = true,
+        description = 'Crunchy salted pork scratchings',
+        client = { image = 'rc_porkscratchings.png' },
+    },
+
+    ['rc_stickytoffeepudding'] = {
+        label = 'Sticky Toffee Pudding', weight = 180, stack = true, close = true,
+        description = 'Warm sponge pudding with toffee sauce',
+        client = { image = 'rc_stickytoffeepudding.png' },
+    },
+    ['rc_spotteddick'] = {
+        label = 'Spotted Dick', weight = 180, stack = true, close = true,
+        description = 'Traditional suet pudding with custard',
+        client = { image = 'rc_spotteddick.png' },
+    },
+    ['rc_jamrolypoly'] = {
+        label = 'Jam Roly-Poly', weight = 180, stack = true, close = true,
+        description = 'Steamed sponge pudding with jam, served with custard',
+        client = { image = 'rc_jamrolypoly.png' },
+    },
+    ['rc_applecrumble'] = {
+        label = 'Apple Crumble', weight = 180, stack = true, close = true,
+        description = 'Warm apple crumble with custard',
+        client = { image = 'rc_applecrumble.png' },
+    },
+    ['rc_applepie'] = {
+        label = 'Apple Pie', weight = 180, stack = true, close = true,
+        description = 'Warm apple pie in flaky pastry',
+        client = { image = 'rc_applepie.png' },
+    },
+    ['rc_cheesecake'] = {
+        label = 'Cheesecake', weight = 150, stack = true, close = true,
+        description = 'Rich baked cheesecake slice',
+        client = { image = 'rc_cheesecake.png' },
+    },
+    ['rc_jamdoughnut'] = {
+        label = 'Jam Doughnut', weight = 100, stack = true, close = true,
+        description = 'Sugared doughnut filled with jam',
+        client = { image = 'rc_jamdoughnut.png' },
+    },
+
+    ['rc_cola'] = {
+        label = 'Cola', weight = 350, stack = true, close = true,
+        description = 'Ice cold cola',
+        client = { image = 'rc_cola.png' },
+    },
+    ['rc_dietcola'] = {
+        label = 'Diet Cola', weight = 350, stack = true, close = true,
+        description = 'Ice cold diet cola',
+        client = { image = 'rc_dietcola.png' },
+    },
+    ['rc_orangefizz'] = {
+        label = 'Orange Fizz', weight = 350, stack = true, close = true,
+        description = 'Fizzy orange soda',
+        client = { image = 'rc_orangefizz.png' },
+    },
+    ['rc_bitterlemon'] = {
+        label = 'Bitter Lemon', weight = 350, stack = true, close = true,
+        description = 'Crisp fizzy bitter lemon',
+        client = { image = 'rc_bitterlemon.png' },
+    },
+    ['rc_dandelionburdock'] = {
+        label = 'Dandelion & Burdock', weight = 350, stack = true, close = true,
+        description = 'Classic sweet fizzy dandelion & burdock',
+        client = { image = 'rc_dandelionburdock.png' },
+    },
+    ['rc_gingerbeer'] = {
+        label = 'Ginger Beer', weight = 350, stack = true, close = true,
+        description = 'Classic fizzy ginger beer',
+        client = { image = 'rc_gingerbeer.png' },
+    },
+    ['rc_lemonade'] = {
+        label = 'Lemonade', weight = 350, stack = true, close = true,
+        description = 'Freshly poured lemonade',
+        client = { image = 'rc_lemonade.png' },
+    },
+    ['rc_icedtea'] = {
+        label = 'Iced Tea', weight = 350, stack = true, close = true,
+        description = 'Chilled sweet iced tea',
+        client = { image = 'rc_icedtea.png' },
+    },
+    ['rc_orangejuice'] = {
+        label = 'Orange Juice', weight = 350, stack = true, close = true,
+        description = 'Fresh squeezed orange juice',
+        client = { image = 'rc_orangejuice.png' },
+    },
+    ['rc_applejuice'] = {
+        label = 'Apple Juice', weight = 350, stack = true, close = true,
+        description = 'Fresh apple juice',
+        client = { image = 'rc_applejuice.png' },
+    },
+    ['rc_water'] = {
+        label = 'Bottled Water', weight = 350, stack = true, close = true,
+        description = 'Ice cold bottled water',
+        client = { image = 'rc_water.png' },
+    },
+    ['rc_coffee'] = {
+        label = 'Coffee', weight = 250, stack = true, close = true,
+        description = 'Freshly brewed coffee',
+        client = { image = 'rc_coffee.png' },
+    },
+    ['rc_tea'] = {
+        label = 'Tea', weight = 250, stack = true, close = true,
+        description = 'Classic tea with milk',
+        client = { image = 'rc_tea.png' },
+    },
+    ['rc_hotchoc'] = {
+        label = 'Hot Chocolate', weight = 250, stack = true, close = true,
+        description = 'Creamy hot chocolate',
+        client = { image = 'rc_hotchoc.png' },
+    },
+
+    ['rc_houseale'] = {
+        label = 'House Ale', weight = 550, stack = true, close = true,
+        description = "A pint of the pub's own house ale",
+        client = { image = 'rc_houseale.png' },
+    },
+    ['rc_lager'] = {
+        label = 'Lager', weight = 550, stack = true, close = true,
+        description = 'A pint of cold lager',
+        client = { image = 'rc_lager.png' },
+    },
+    ['rc_cider'] = {
+        label = 'Cider', weight = 550, stack = true, close = true,
+        description = 'A pint of crisp cider',
+        client = { image = 'rc_cider.png' },
+    },
+    ['rc_stout'] = {
+        label = 'Stout', weight = 550, stack = true, close = true,
+        description = 'A pint of rich, creamy stout',
+        client = { image = 'rc_stout.png' },
+    },
+    ['rc_paleale'] = {
+        label = 'Pale Ale', weight = 550, stack = true, close = true,
+        description = 'A pint of hoppy pale ale',
+        client = { image = 'rc_paleale.png' },
+    },
+    ['rc_ipa'] = {
+        label = 'IPA', weight = 550, stack = true, close = true,
+        description = 'A pint of citrusy India Pale Ale',
+        client = { image = 'rc_ipa.png' },
+    },
+    ['rc_redwine'] = {
+        label = 'Red Wine', weight = 175, stack = true, close = true,
+        description = 'A glass of house red wine',
+        client = { image = 'rc_redwine.png' },
+    },
+    ['rc_whitewine'] = {
+        label = 'White Wine', weight = 175, stack = true, close = true,
+        description = 'A glass of house white wine',
+        client = { image = 'rc_whitewine.png' },
+    },
+    ['rc_prosecco'] = {
+        label = 'Prosecco', weight = 175, stack = true, close = true,
+        description = 'A glass of chilled prosecco',
+        client = { image = 'rc_prosecco.png' },
+    },
+    ['rc_whisky'] = {
+        label = 'Whisky', weight = 35, stack = true, close = true,
+        description = 'A single measure of whisky',
+        client = { image = 'rc_whisky.png' },
+    },
+    ['rc_vodka'] = {
+        label = 'Vodka', weight = 35, stack = true, close = true,
+        description = 'A single measure of vodka',
+        client = { image = 'rc_vodka.png' },
+    },
+    ['rc_gintonic'] = {
+        label = 'Gin & Tonic', weight = 250, stack = true, close = true,
+        description = 'Gin with tonic water and a slice of lime',
+        client = { image = 'rc_gintonic.png' },
+    },
+    ['rc_rumcola'] = {
+        label = 'Rum & Cola', weight = 250, stack = true, close = true,
+        description = 'Dark rum with cola',
+        client = { image = 'rc_rumcola.png' },
+    },
+
+    ['rc_piemashmeal'] = {
+        label = 'Pie & Mash Meal', weight = 900, stack = true, close = true,
+        description = 'Pie & Mash, chips & your choice of drink',
+        client = { image = 'rc_piemashmeal.png' },
+    },
+    ['rc_fishchipsmeal'] = {
+        label = 'Fish & Chips Meal', weight = 950, stack = true, close = true,
+        description = 'Fish & Chips, extra chips & your choice of drink',
+        client = { image = 'rc_fishchipsmeal.png' },
+    },
+    ['rc_sundayroastmeal'] = {
+        label = 'Sunday Roast Meal', weight = 1100, stack = true, close = true,
+        description = 'Sunday Roast, chips & your choice of drink',
+        client = { image = 'rc_sundayroastmeal.png' },
+    },
+    ['rc_ploughmansmeal'] = {
+        label = "Ploughman's Meal", weight = 850, stack = true, close = true,
+        description = "Ploughman's Lunch, chips & your choice of drink",
+        client = { image = 'rc_ploughmansmeal.png' },
+    },
+    ['rc_bangersmashmeal'] = {
+        label = 'Bangers & Mash Meal', weight = 870, stack = true, close = true,
+        description = 'Bangers & Mash, chips & your choice of drink',
+        client = { image = 'rc_bangersmashmeal.png' },
+    },
+    ['rc_sharingplattermeal'] = {
+        label = 'Sharing Platter Meal', weight = 1150, stack = true, close = true,
+        description = "Fisherman's Sharing Platter, chips & your choice of drink",
+        client = { image = 'rc_sharingplattermeal.png' },
+    },
+    ['rc_buffalowingsmeal'] = {
+        label = 'Buffalo Wings Meal', weight = 650, stack = true, close = true,
+        description = 'Buffalo Wings, chips & your choice of drink',
+        client = { image = 'rc_buffalowingsmeal.png' },
+    },
+    ['rc_fishgoujonsmeal'] = {
+        label = 'Fish Goujons Meal', weight = 670, stack = true, close = true,
+        description = 'Fish Goujons, chips & your choice of drink',
+        client = { image = 'rc_fishgoujonsmeal.png' },
+    },
+    ['rc_scampimeal'] = {
+        label = 'Scampi Meal', weight = 670, stack = true, close = true,
+        description = 'Scampi, chips & your choice of drink',
+        client = { image = 'rc_scampimeal.png' },
+    },
+
+    ['rc_raw_pastry'] = {
+        label = 'Raw Pastry', weight = 500, stack = true, close = true,
+        description = 'A block of pastry, ready to be worked at the prep station',
+        client = { image = 'rc_raw_pastry.png' },
+    },
+    ['rc_raw_steak'] = {
+        label = 'Raw Steak', weight = 400, stack = true, close = true,
+        description = 'A raw cut of steak, needs seasoning before it hits the grill',
+        client = { image = 'rc_raw_steak.png' },
+    },
+    ['rc_raw_onions'] = {
+        label = 'Raw Onions', weight = 400, stack = true, close = true,
+        description = 'A net of onions, ready for chopping (makes 3 portions)',
+        client = { image = 'rc_raw_onions.png' },
+    },
+    ['rc_raw_mash'] = {
+        label = 'Raw Potatoes', weight = 500, stack = true, close = true,
+        description = 'A sack of potatoes, ready for peeling & mashing (makes 4 portions)',
+        client = { image = 'rc_raw_mash.png' },
+    },
+    ['rc_raw_cheese'] = {
+        label = 'Raw Cheese Block', weight = 500, stack = true, close = true,
+        description = 'A block of cheese, ready for grating (makes 3 portions)',
+        client = { image = 'rc_raw_cheese.png' },
+    },
+
+    ['rc_raw_gravy'] = {
+        label = 'Gravy', weight = 400, stack = true, close = true,
+        description = 'A jug of ready-made gravy',
+        client = { image = 'rc_raw_gravy.png' },
+    },
+    ['rc_raw_crustyloaf'] = {
+        label = 'Crusty Loaf', weight = 350, stack = true, close = true,
+        description = 'A fresh crusty loaf',
+        client = { image = 'rc_raw_crustyloaf.png' },
+    },
+
+    ['rc_raw_fish'] = {
+        label = 'Raw Fish Fillets', weight = 400, stack = true, close = true,
+        description = 'Raw fish fillets, ready for the batter and fryer',
+        client = { image = 'rc_raw_fish.png' },
+    },
+    ['rc_raw_sausage'] = {
+        label = 'Frozen Sausages', weight = 400, stack = true, close = true,
+        description = 'A pack of frozen sausages',
+        client = { image = 'rc_raw_sausage.png' },
+    },
+
+    ['rc_raw_chips'] = {
+        label = 'Frozen Chips (sack)', weight = 1000, stack = true, close = true,
+        description = 'A sack of frozen chipped potatoes',
+        client = { image = 'rc_raw_chips.png' },
+    },
+    ['rc_raw_curlyfries'] = {
+        label = 'Frozen Curly Fries (sack)', weight = 1000, stack = true, close = true,
+        description = 'A sack of frozen curly fries',
+        client = { image = 'rc_raw_curlyfries.png' },
+    },
+    ['rc_raw_scampi'] = {
+        label = 'Frozen Scampi', weight = 500, stack = true, close = true,
+        description = 'A pack of frozen breaded scampi',
+        client = { image = 'rc_raw_scampi.png' },
+    },
+    ['rc_raw_fishgoujons'] = {
+        label = 'Frozen Fish Goujons', weight = 500, stack = true, close = true,
+        description = 'A pack of frozen breaded fish goujons',
+        client = { image = 'rc_raw_fishgoujons.png' },
+    },
+    ['rc_raw_wings'] = {
+        label = 'Frozen Chicken Wings', weight = 500, stack = true, close = true,
+        description = 'A pack of frozen chicken wings',
+        client = { image = 'rc_raw_wings.png' },
+    },
+    ['rc_raw_onionrings'] = {
+        label = 'Frozen Onion Rings', weight = 400, stack = true, close = true,
+        description = 'A pack of frozen battered onion rings',
+        client = { image = 'rc_raw_onionrings.png' },
+    },
+    ['rc_raw_scotchegg'] = {
+        label = 'Frozen Scotch Eggs', weight = 400, stack = true, close = true,
+        description = 'A pack of frozen scotch eggs',
+        client = { image = 'rc_raw_scotchegg.png' },
+    },
+    ['rc_raw_cornishpasty'] = {
+        label = 'Frozen Cornish Pasties', weight = 400, stack = true, close = true,
+        description = 'A pack of frozen Cornish pasties',
+        client = { image = 'rc_raw_cornishpasty.png' },
+    },
+
+    ['rc_raw_mushypeasmix'] = {
+        label = 'Mushy Pea Mix', weight = 400, stack = true, close = true,
+        description = 'A tub of mushy pea mix (makes 2 portions)',
+        client = { image = 'rc_raw_mushypeasmix.png' },
+    },
+    ['rc_raw_porkscratchings'] = {
+        label = 'Pork Scratchings Mix', weight = 300, stack = true, close = true,
+        description = 'A bag of pork scratchings mix, ready to pack',
+        client = { image = 'rc_raw_porkscratchings.png' },
+    },
+
+    ['rc_raw_spongepudding'] = {
+        label = 'Sponge Pudding Mix', weight = 400, stack = true, close = true,
+        description = 'A tub of sponge pudding mix',
+        client = { image = 'rc_raw_spongepudding.png' },
+    },
+    ['rc_raw_toffeesauce'] = {
+        label = 'Toffee Sauce', weight = 250, stack = true, close = true,
+        description = 'A bottle of toffee sauce',
+        client = { image = 'rc_raw_toffeesauce.png' },
+    },
+    ['rc_raw_custard'] = {
+        label = 'Custard', weight = 250, stack = true, close = true,
+        description = 'A jug of custard',
+        client = { image = 'rc_raw_custard.png' },
+    },
+    ['rc_raw_jam'] = {
+        label = 'Jam', weight = 250, stack = true, close = true,
+        description = 'A jar of jam',
+        client = { image = 'rc_raw_jam.png' },
+    },
+    ['rc_raw_crumble'] = {
+        label = 'Frozen Apple Crumble', weight = 400, stack = true, close = true,
+        description = 'A frozen apple crumble, ready to bake',
+        client = { image = 'rc_raw_crumble.png' },
+    },
+    ['rc_raw_applepie'] = {
+        label = 'Frozen Apple Pies', weight = 400, stack = true, close = true,
+        description = 'A pack of frozen apple pies, ready to bake',
+        client = { image = 'rc_raw_applepie.png' },
+    },
+    ['rc_raw_cheesecake'] = {
+        label = 'Frozen Cheesecake', weight = 400, stack = true, close = true,
+        description = 'A frozen cheesecake, ready to set out',
+        client = { image = 'rc_raw_cheesecake.png' },
+    },
+    ['rc_raw_doughnut'] = {
+        label = 'Frozen Jam Doughnuts', weight = 400, stack = true, close = true,
+        description = 'A pack of frozen jam doughnuts, ready to bake',
+        client = { image = 'rc_raw_doughnut.png' },
+    },
+
+
+    ['rc_pastry'] = {
+        label = 'Pastry', weight = 400, stack = true, close = true,
+        description = 'Rolled pastry, ready for the pie',
+        client = { image = 'rc_pastry.png' },
+    },
+    ['rc_seasonedsteak'] = {
+        label = 'Seasoned Steak', weight = 380, stack = true, close = true,
+        description = 'A trimmed, seasoned steak ready for the grill',
+        client = { image = 'rc_seasonedsteak.png' },
+    },
+    ['rc_onions'] = {
+        label = 'Chopped Onions', weight = 100, stack = true, close = true,
+        description = 'A portion of freshly chopped onions',
+        client = { image = 'rc_onions.png' },
+    },
+    ['rc_mash'] = {
+        label = 'Mash Potato', weight = 120, stack = true, close = true,
+        description = 'A portion of creamy mashed potato',
+        client = { image = 'rc_mash.png' },
+    },
+    ['rc_cheese'] = {
+        label = 'Grated Cheese', weight = 100, stack = true, close = true,
+        description = 'A portion of grated cheese',
+        client = { image = 'rc_cheese.png' },
+    },
+
+    ['rc_friedsteak'] = {
+        label = 'Fried Steak', weight = 350, stack = true, close = true,
+        description = 'A cooked, grilled portion of steak',
+        client = { image = 'rc_friedsteak.png' },
+    },
+    ['rc_friedfish'] = {
+        label = 'Fried Fish', weight = 350, stack = true, close = true,
+        description = 'A cooked, beer-battered fish fillet',
+        client = { image = 'rc_friedfish.png' },
+    },
+    ['rc_friedsausage'] = {
+        label = 'Fried Sausage', weight = 200, stack = true, close = true,
+        description = 'A cooked pork sausage',
+        client = { image = 'rc_friedsausage.png' },
+    },
 
 }
