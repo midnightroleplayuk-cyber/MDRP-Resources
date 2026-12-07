@@ -18,6 +18,9 @@ Config.Icons = {
     police   = { label = 'Police',      sprite = 739, colour = 0,  scale = 1.00, shortRange = true },
     fire     = { label = 'Fire & Rescue', sprite = 743, colour = 0, scale = 1.00, shortRange = true },
     ambulance = { label = 'Ambulance',  sprite = 745, colour = 0,  scale = 1.00, shortRange = true },
+    mannys   = { label = "Manny's",     sprite = 767, colour = 0,  scale = 1.00, shortRange = true },
+    burger   = { label = 'Burger Bar',  sprite = 770, colour = 0,  scale = 1.00, shortRange = true },
+    fookyus  = { label = 'Fook Yus Chip Shop', sprite = 773, colour = 0, scale = 1.00, shortRange = true },
 }
 
 -- Fixed locations. More can be added in game with /mapicon add, those are saved to SQL.
