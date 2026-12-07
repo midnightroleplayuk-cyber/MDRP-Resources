@@ -8748,5 +8748,29 @@ return {
 ['milk'] = { label = 'Milk', weight = 400, stack = true, close = true, consume = 1,
     client = { image = 'milk.png', usetime = 2500, export = 'rpxmultibar.useConsumable', } },
 
+-- PETTY CRIME JOBS 
+
+['sealed_parcel'] = {
+    label = 'Sealed Parcel',
+    weight = 800,
+    stack = true,
+    close = true,
+    description = 'A sealed package. Place it down somewhere safe to open it.',
+
+    consume = 0, 
+
+    client = {
+        export = 'rpxrobberies.useSealedParcelClient'
+    }
+},
+
+['shovel'] = {
+    label = 'Shovel',
+    weight = 1500,
+    stack = false,
+    close = true,
+    description = 'Used for digging graves.',
+},
+
 
 }
