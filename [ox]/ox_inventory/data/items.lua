@@ -8772,5 +8772,110 @@ return {
     description = 'Used for digging graves.',
 },
 
+-- SKY FIRE JOB 
+
+['broom'] = {
+        label = 'Broom',
+        weight = 500,
+        stack = false,
+        close = true,
+        description = 'Used to sweep debris from the road',
+    },
+
+    ['fire_air_bottle'] = {
+        label = 'BA Air Cylinder',
+        weight = 2500,
+        stack = true,
+        close = true,
+        description = 'Compressed air cylinder for breathing apparatus',
+    },
+
+    ['fire_dividing_breeching'] = {
+        label = 'Dividing Breeching',
+        weight = 1500,
+        stack = false,
+        close = true,
+        description = 'Splits one hose line into two',
+    },
+
+    ['fire_extinguisher_mount_kit'] = {
+        label = 'Extinguisher Mount Kit',
+        weight = 500,
+        stack = true,
+        close = true,
+        description = 'Bracket kit for mounting a fire extinguisher',
+    },
+
+    ['fire_heli_bucket'] = {
+        label = 'Helicopter Bucket',
+        weight = 5000,
+        stack = false,
+        close = true,
+        description = 'Underslung water bucket for aerial firefighting',
+    },
+
+    ['fire_protective_mask'] = {
+        label = 'BA Face Mask',
+        weight = 300,
+        stack = false,
+        close = true,
+        description = 'Breathing apparatus face mask',
+    },
+
+    ['foam_canister'] = {
+        label = 'Foam Canister',
+        weight = 2000,
+        stack = true,
+        close = true,
+        description = 'Firefighting foam concentrate',
+    },
+
+    ['glas_hammer'] = {
+        label = 'Glass Hammer',
+        weight = 100,
+        stack = true,
+        close = true,
+        description = 'Breaks vehicle glass for rescues',
+    },
+
+    ['hydraulic_spreader'] = {
+        label = 'Hydraulic Spreader',
+        weight = 6000,
+        stack = false,
+        close = true,
+        description = 'Hydraulic rescue tool for forcing open vehicles',
+    },
+
+    ['lighter'] = {
+        label = 'Lighter',
+        weight = 20,
+        stack = true,
+        close = true,
+        description = 'A pocket lighter',
+    },
+
+    ['oil_absorbent'] = {
+        label = 'Oil Absorbent',
+        weight = 1000,
+        stack = true,
+        close = true,
+        description = 'Granules for soaking up fuel and oil spills',
+    },
+
+    ['rescue_cushion'] = {
+        label = 'Lifting Cushion',
+        weight = 2000,
+        stack = false,
+        close = true,
+        description = 'Air cushion for lifting vehicles and heavy loads',
+    },
+
+    ['water_monitor'] = {
+        label = 'Ground Monitor',
+        weight = 4000,
+        stack = false,
+        close = true,
+        description = 'Free-standing water monitor for high-volume jets',
+    },
 
 }

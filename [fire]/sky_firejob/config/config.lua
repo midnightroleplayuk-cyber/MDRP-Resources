@@ -172,7 +172,7 @@ Config.Interactions = {
 }
 
 Config.FireRadial = {
-    enabled = false
+    enabled = true
 }
 
 Config.PlayerCarry = {
@@ -384,7 +384,7 @@ Config.Hose = {
         maxRpm = 3150,
         tankFillLitersPerSecond = 40.0
     },
-    performanceMode = "performance",
+    performanceMode = "enhanced",
     propsEnabled = true,
     segmentProp = "sky_hose_segment",
     radius = 0.045,
@@ -405,7 +405,7 @@ Config.Hose = {
         headingOffset = 90.0
     },
     pumpTargetDistance = 2.0,
-    pumpTargetSize = 0.35,
+    pumpTargetSize = 5.35,
     groundActionAnimation = {
         enabled = true,
         dict = "pickup_object",
@@ -631,7 +631,7 @@ do
     local firetruk = Config.Hose.vehicles[1]
     local fleet = {
         -- model,        label,              water, foam (0 = no foam tank)
-        { "brutefire",   "Brute Pump",        2000, 200 },
+        { "brutefire",   "Brute Pump",        20000, 200 },
         { "mtlfire",     "MTL Appliance",     2000, 200 },
         { "fmlwater",    "Water Carrier",     9000, 0 },
         { "speedfiune",  "Speedo Fire Unit",  600,  60 },
