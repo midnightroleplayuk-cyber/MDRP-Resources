@@ -1,28 +1,28 @@
 Config.Bars = {}
 
-Config.Bars['tequilala'] = {
-    label = 'Tequi-La-LA',
-    job = 'tequilala',
-    society = 'tequilala',
+Config.Bars['crownpub'] = {
+    label = 'Crowm & Anchor',
+    job = 'crownpub',
+    society = 'crownpub',
     categories = { 'Cocktails', 'Beer', 'Spirits', 'Shots', 'Wine', 'Soft Drinks' },
     grades = { 'trainee', 'bartender', 'senior', 'manager', 'boss' },
 
     locations = {
         duty = {
-            { coords = vec3(-564.94, 282.87, 82.62) }
+            { coords = vec3(354.85, -2132.29, 15.96) }
         },
         crafting = {
-            { coords = vec3(-563.03, 285.64, 82.33), label = 'Bar top' }
+            { coords = vec3(357.21, -2132.35, 15.96), label = 'Bar top' }
         },
         cashiers = {
-            { coords = vec3(-562.94, 287.44, 82.38), label = 'Main cashier' }
+            { coords = vec3(354.85, -2132.29, 15.96), label = 'Main cashier' }
         },
         storage = {
-            { coords = vec3(-562.52, 289.22, 82.14), label = 'Bar Storage 1', slots = 50, maxWeight = 100000 },
-            { coords = vec3(-561.61, 285.20, 82.05), label = 'Bar Storage 2', slots = 50, maxWeight = 100000 }
+            { coords = vec3(354.6, -2136.3, 15.96), label = 'Bar Storage 1', slots = 50, maxWeight = 100000 },
+            { coords = vec3(359.25, -2136.18, 15.96), label = 'Bar Storage 2', slots = 50, maxWeight = 100000 }
         },
         boss = {
-            coords = vec3(-558.91, 280.09, 82.48)
+            coords = vec3(354.8, -2132.42, 15.96)
         }
     },
 
