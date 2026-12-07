@@ -3,10 +3,10 @@ Config = {}
 -- ==========================================================
 -- CORE INTEGRATIONS — change these
 -- ==========================================================
-Config.Framework = 'qb'          -- 'qb' | 'qbox'
-Config.Target    = 'qb-target'   -- 'ox_target' | 'qb-target'
-Config.Inventory = 'qs-inventory' -- 'ox_inventory' | 'qb-inventory' | 'qs-inventory'
-Config.Banking   = 'nn'     -- 'renewed' | 'tgiann' | 'qb' | 'okok' | 'lgmods' | 'tgg' | 'nn' | 'qs'
+Config.Framework = 'qbox'          -- 'qb' | 'qbox'
+Config.Target    = 'ox_target'   -- 'ox_target' | 'qb-target'
+Config.Inventory = 'ox_inventory' -- 'ox_inventory' | 'qb-inventory' | 'qs-inventory'
+Config.Banking   = 'qb'     -- 'renewed' | 'tgiann' | 'qb' | 'okok' | 'lgmods' | 'tgg' | 'nn' | 'qs'
 
 -- ONLY needed for Config.Banking = 'nn' (Nano Banking). Nano works on
 -- real account numbers, not arbitrary society names, and has no
