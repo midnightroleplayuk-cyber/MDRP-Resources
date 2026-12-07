@@ -44,7 +44,7 @@ Config.AceBonuses = {
 
 -- Shown on locked slots
 Config.LockedText = 'Unlock more slots by boosting our Discord or picking up VIP.'
-Config.LockedLink = 'discord.gg/yourserver'
+Config.LockedLink = 'discord.gg/midnightrpuk'
 
 --[[ ─────────────────────────────────────────────────────────────
     CHARACTER CREATION
@@ -77,7 +77,7 @@ Config.Character = {
 Config.Clothing = 'auto'
 
 -- Where brand new characters appear (before clothing / spawn selector)
-Config.NewCharacterSpawn = vec4(-540.58, -212.02, 37.65, 208.88)
+Config.NewCharacterSpawn = vec4(1615.87, 3540.15, 35.97, 33.76)
 
 -- Items given to brand new characters (requires ox_inventory, leave empty to skip)
 Config.StarterItems = {
@@ -85,6 +85,7 @@ Config.StarterItems = {
     { name = 'fishing_rod_basic', count = 1 },
     { name = 'money', count = 500 },
     { name = 'sim_card', count = 1 },
+    { name = 'lockpick', count = 1 },
 }
 
 --[[ ─────────────────────────────────────────────────────────────
@@ -132,8 +133,8 @@ Config.Editor = {
     UI
 ───────────────────────────────────────────────────────────── ]]
 Config.UI = {
-    ServerName = 'Vinewood',
-    Tagline = 'Choose who you are tonight.',
+    ServerName = 'Midnight RP',
+    Tagline = 'British City | Real Roleplay',
     Currency = '£',
     Locale = 'en-GB',
 }

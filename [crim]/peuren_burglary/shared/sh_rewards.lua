@@ -8,17 +8,14 @@ Config.Rewards = {
                 Size = { x = 4, y = 4 },--Size of the interaction box
                 Items = {--Item rewards
                     --{ name = "item spawn name", min = min amount, max = max amount, chance = from 0-100 the chance of finding this item }
-                    { name = "stolentv", min = 1, max = 1, chance = 20 },
-                    { name = "stolenmusic", min = 1, max = 1, chance = 40 },
-                    { name = "black_money", min = 100, max = 2000, chance = 100 },
-                    { name = "clothe", min = 1, max = 3, chance = 100 },
-                    { name = "matryoshka", min = 1, max = 3, chance = 100 },
+                    { name = "black_money", min = 100, max = 2000, chance = 20},
+                    { name = "gsr_cloth", min = 1, max = 3, chance = 100 },
+                    { name = "expensive_sneakers", min = 1, max = 3, chance = 100 },
                     { name = "money", min = 100, max = 1000, chance = 100 },
-                    { name = "phone", min = 1, max = 2, chance = 20 },
+                    { name = "pear18_black", min = 1, max = 2, chance = 20 },
                     { name = "radio", min = 1, max = 2, chance = 30 },
                     { name = "gold_chain", min = 1, max = 2, chance = 40 },
-                    { name = "psp", min = 1, max = 2, chance = 50 },
-                    { name = "weed_joint", min = 3, max = 25, chance = 30 },
+                    { name = "panties", min = 1, max = 2, chance = 50 },
                 }
             },
 
@@ -35,16 +32,16 @@ Config.Rewards = {
                 Size = { x = 4, y = 4 },--Size of the interaction box
                 Items = {--Item rewards
                     --{ name = "item spawn name", min = min amount, max = max amount, chance = from 0-100 the chance of finding this item }
-                    { name = "weed_seed", min = 1, max = 15, chance = 30 },
+                    { name = "kq_weed_seed_og_kush", min = 1, max = 15, chance = 50},
                     { name = "stolenmusic", min = 1, max = 1, chance = 40 },
                     { name = "black_money", min = 100, max = 2000, chance = 100 },
-                    { name = "clothe", min = 1, max = 3, chance = 100 },
+                    { name = "gsr_cloth", min = 1, max = 3, chance = 100 },
                     { name = "matryoshka", min = 1, max = 3, chance = 100 },
                     { name = "money", min = 100, max = 1000, chance = 100 },
                     { name = "phone", min = 1, max = 2, chance = 20 },
                     { name = "radio", min = 1, max = 2, chance = 30 },
                     { name = "gold_chain", min = 1, max = 2, chance = 40 },
-                    { name = "psp", min = 1, max = 2, chance = 50 },
+                    { name = "panties", min = 1, max = 2, chance = 50 },
                     { name = "weed_joint", min = 3, max = 25, chance = 30 },
                 }
             },

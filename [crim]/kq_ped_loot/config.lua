@@ -112,17 +112,8 @@ Config.globalLoot = {
             'prop_ld_purse_01',
         },
     },
-    ['phone'] = {
-        chance = 10,
-        item = {
-            name = 'phone',
-        },
-        props = {
-            'p_amb_phone_01',
-            'prop_amb_phone',
-        },
-    },
 }
+
 
 -----------------------------
 --- LOOT PER TYPE

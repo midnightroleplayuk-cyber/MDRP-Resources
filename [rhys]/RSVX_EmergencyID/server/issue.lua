@@ -2,8 +2,8 @@ local sessions = {}
 local lastPhoto = {}
 local PREFIX = 'data:image/jpeg;base64,'
 
-local function nearDesk(src, index)
-    local desk = Config.IssueDesks[index]
+local function nearDesk(src, id)
+    local desk = Desks.byId(id)
     if not desk then return nil end
     local ped = GetPlayerPed(src)
     if ped == 0 or #(GetEntityCoords(ped) - desk.coords.xyz) > 4.0 then return nil end
@@ -11,7 +11,7 @@ local function nearDesk(src, index)
 end
 
 lib.callback.register('RSVX_EmergencyID:issue:start', function(src, index, collar)
-    local desk = nearDesk(src, index)
+    local desk = nearDesk(src, tonumber(index))
     if not desk then return false, 'You need to be at the desk.' end
     local dept = Config.Departments[desk.dept]
     local player = Identity.getPlayer(src)
