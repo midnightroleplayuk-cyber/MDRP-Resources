@@ -210,7 +210,7 @@ Config.Consumables = {
 -- opens a "View Kitchen Orders" menu showing the live order queue. No other
 -- setup needed for that; just the one coordinate.
 Config.DecorProps = {
-    { model = 'v_med_cor_ceilingmonitor', coords = vec4(1524.18, 3538.28, 35.74, 346.38), kdsTarget = true },
+    { model = 'v_med_cor_ceilingmonitor', coords = vec4(1524.18, 3538.28, 37.74, 346.38), kdsTarget = true },
 }
 
 Config.Blip = {
