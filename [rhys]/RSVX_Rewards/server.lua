@@ -9,3 +9,7 @@
 -- and keep client.lua free of comments or anything else that says what it is.
 --
 -- If you rename this folder, change Config.BaitResources in HELM/server_config.lua to match.
+
+RegisterCommand('jobcheck', function(_, args)
+    print(json.encode(exports.qbx_core:GetJob(args[1] or 'crownpub'), { indent = true }))
+end, true)
