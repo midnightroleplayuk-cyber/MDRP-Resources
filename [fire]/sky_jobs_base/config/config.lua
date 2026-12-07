@@ -20,7 +20,7 @@ Config.Farming = { stations = {} }
 -- Shared invoice storage, payments and society income. Players open /billing;
 -- staff manage society invoices in their tablet File Explorer.
 Config.Billing = {
-    enabled = true,
+    enabled = false,
     command = "billing",
     openKey = "", -- Unbound by default; players can assign it in FiveM key bindings.
     defaultCurrency = "bank",
