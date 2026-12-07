@@ -210,7 +210,7 @@ Config.Consumables = {
 -- opens a "View Kitchen Orders" menu showing the live order queue. No other
 -- setup needed for that; just the one coordinate.
 Config.DecorProps = {
-    { coords = vec3(1522.65, 3539.49, 35.74) }, 
+    { coords = vec3(1522.65, 3539.49, 35.74), kdsTarget = true }, 
 }
 
 Config.Blip = {
