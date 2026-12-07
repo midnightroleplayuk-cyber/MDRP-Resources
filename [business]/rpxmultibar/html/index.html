@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>rpxmultibar</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="cashier" id="cashier">
+    <div class="frame-wrap">
+        <div class="till">
+        <div class="till-left">
+            <div class="till-header">
+                <div>
+                    <span class="till-title" id="till-bar-name">Bar</span>
+                    <div class="till-status"><span class="dot"></span>Reader ready</div>
+                </div>
+                <div class="till-actions">
+                    <div class="icon-btn" id="prices-btn" style="display:none;"><i class="ti ti-currency-pound"></i></div>
+                    <div class="icon-btn" id="cashier-close"><i class="ti ti-x"></i></div>
+                </div>
+            </div>
+
+            <div class="tile-grid" id="category-tiles"></div>
+            <div class="drink-grid" id="drink-grid"></div>
+
+            <div class="price-editor" id="price-editor">
+                <div class="price-editor-header">
+                    <span>Edit prices</span>
+                    <div class="icon-btn" id="prices-close"><i class="ti ti-x"></i></div>
+                </div>
+                <div class="price-rows" id="price-rows"></div>
+            </div>
+        </div>
+
+        <div class="till-right">
+            <div class="bill-title" id="bill-bar-name">Bar</div>
+            <div class="bill-tabs">
+                <span class="tab active" data-tab="bill">Bill</span>
+                <span class="tab" data-tab="actions">Actions</span>
+                <span class="tab" data-tab="guest">Guest</span>
+            </div>
+
+            <div class="bill-lines" id="bill-lines">
+                <div class="bill-empty" id="bill-empty">No items yet — tap a drink to add it</div>
+            </div>
+
+            <div class="bill-summary">
+                <div class="row total"><span>Total</span><span id="bill-total">£0</span></div>
+            </div>
+
+            <button class="pay-btn" id="pay-btn">Pay</button>
+        </div>
+        </div>
+    </div>
+</div>
+
+<script src="cashier.js"></script>
+</body>
+</html>
