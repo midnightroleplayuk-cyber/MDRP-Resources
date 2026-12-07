@@ -17,7 +17,7 @@ Config.Enable = {
     Vending = true,
 }
 
-Config.PoliceJobs = { 'police', 'sheriff' }
+Config.PoliceJobs = { 'police' }
 Config.MinPolice = 0
 
 Config.Alert = {
