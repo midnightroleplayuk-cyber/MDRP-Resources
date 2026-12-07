@@ -20,84 +20,84 @@ Config.Kiosks = {
 }
 
 Config.DutyLocation = {
-    coords = vector3(-72.11, 219.47, 100.80), heading = 218.26,
+    coords = vec3(1527.13, 3541.01, 35.75), heading = 218.26,
     label = 'Clock In / Out', radius = 1.5,
 }
 
 Config.Collection = {
-    coords = vector3(-75.17, 224.42, 100.60), heading = 163.0,
+    coords = vec3(1527.13, 3541.01, 35.75), heading = 163.0,
     label = 'Staff Till', radius = 1.5,
 }
 
-Config.Collection2 = {
-    coords = vector3(-80.81, 224.53, 100.60), heading = 163.0,
-    label = 'Staff Till 2', radius = 1.5,
-}
+--Config.Collection2 = {
+--    coords = vector3(-80.81, 224.53, 100.60), heading = 163.0,
+--    label = 'Staff Till 2', radius = 1.5,
+--}
 
 Config.Freezer = {
-    coords = vector3(-69.35, 219.77, 100.95), heading = 218.28,
+    coords = vec3(1527.9, 3532.75, 35.75), heading = 218.28,
     label = 'Freezer', radius = 1.5,
 }
 
 Config.IngredientsFridge = {
-    coords = vector3(-72.81, 216.57, 100.91), heading = 214.76,
+    coords = vec3(1527.9, 3532.75, 35.75), heading = 214.76,
     label = 'Ingredients Fridge', radius = 1.5,
 }
 
 Config.DrinkMachine = {
-    coords = vector3(-75.30, 222.54, 100.84), heading = 20.62,
+    coords = vec3(1526.34, 3542.25, 35.75), heading = 20.62,
     label = 'Pour Soft Drinks', radius = 1.0,
 }
 
 Config.BarStation = {
-    coords = vector3(-79.41, 224.44, 100.64), heading = 20.62,
+    coords = vec3(1526.34, 3542.25, 35.75), heading = 20.62,
     label = 'The Bar — Ales, Wines & Spirits', radius = 1.0,
 }
 
 Config.CoffeeMachine = {
-    coords = vector3(-78.93, 222.37, 100.44), heading = 214.51,
+    coords = vec3(1525.8, 3531.0, 35.75), heading = 214.51,
     label = 'Pour Hot Drinks', radius = 1.0,
 }
 
 Config.Sink = {
-    coords = vector3(-74.16, 216.35, 100.52), heading = 340.0,
+    coords = vec3(1526.14, 3531.64, 35.75), heading = 340.0,
     label = 'Wash Hands', radius = 1.0,
 }
 
 Config.PrepStation = {
-    coords = vector3(-75.23, 219.78, 100.44), heading = 217.37,
+    coords = vec3(1524.92, 3531.67, 35.75), heading = 217.37,
     label = 'Prep Station', radius = 1.2,
 }
 
 Config.DessertStation = {
-    coords = vector3(-77.66, 217.84, 100.49), heading = 340.0,
+    coords = vec3(1526.39, 3535.49, 35.74), heading = 340.0,
     label = 'Dessert Station', radius = 1.2,
 }
 
 Config.Fryer = {
-    coords = vector3(-77.79, 216.55, 100.46), heading = 340.0,
+    coords = vec3(1529.43, 3533.19, 35.75), heading = 340.0,
     label = 'Use Grill', radius = 1.2,
 }
 
 Config.AssemblyStation = {
-    coords = vector3(-74.38, 218.59, 100.42), heading = 340.0,
+    coords = vec3(1527.92, 3533.39, 35.75), heading = 340.0,
     label = 'Assemble', radius = 1.2,
 }
 
 Config.TrayStation = {
-    coords = vector3(-71.31, 216.56, 100.80), heading = 163.0,
+    coords = vec3(1528.06, 3539.41, 35.75), heading = 163.0,
     label = 'Storage', radius = 1.5,
 }
 Config.TrayStashName = 'rpxrc_kitchen'
 
 Config.FoodWarmer = {
     id = 'RCFoodWarmer', label = "Vinewood Pub Food Warmer",
-    coords = vector3(-77.97, 219.49, 100.63), radius = 1.2,
+    coords = vec3(1525.33, 3537.97, 35.74), radius = 1.2,
     zoneLabel = 'Keep Food Warm',
 }
 
 Config.StockRoom = {
-    coords = vector3(-69.77, 219.77, 100.92), heading = 270.0,
+    coords = vec3(1522.6, 3535.62, 35.74), heading = 270.0,
     label = 'Stock Fridge', radius = 1.5,
 }
 
@@ -112,7 +112,7 @@ Config.Stashes = {
 Config.TrayStashes = {
     {
         id = 'RCRestCollection1', label = "Vinewood Pub Collection Tray 1",
-        coords = vector3(-77.14, 224.83, 100.37), radius = 1.0,
+        coords = vec3(1528.06, 3539.41, 35.75), radius = 1.0,
         zoneLabel = 'Collect Order — Tray 1',
     },
 }
@@ -210,11 +210,11 @@ Config.Consumables = {
 -- opens a "View Kitchen Orders" menu showing the live order queue. No other
 -- setup needed for that; just the one coordinate.
 Config.DecorProps = {
-    { model = 'v_med_cor_ceilingmonitor', coords = vec4(-77.46, 220.57, 101.56, 92.5), kdsTarget = true },
+    { model = 'v_med_cor_ceilingmonitor', coords = vec4(1524.18, 3538.28, 35.74, 346.38), kdsTarget = true },
 }
 
 Config.Blip = {
-    coords = vector3(-82.70, 230.04, 99.57),
+    coords = vec3(1525.33, 3537.97, 35.74),
     sprite = 871, color = 47, scale = 0.8,
     label = "Vinewood Pub", display = 4, short = true,
 }
