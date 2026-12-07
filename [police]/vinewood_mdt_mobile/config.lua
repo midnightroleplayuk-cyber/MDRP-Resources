@@ -7,7 +7,7 @@ Config.Framework = 'auto'
 Config.MDTResource = 'vinewood-mdt'
 
 -- Shown on the sign-in screen. Leave nil to use sv_projectName.
-Config.ForceName = nil
+Config.ForceName = 'Midnight Police Constabulary'
 
 -- Website: officers open https://<your-server>/vinewood_mdt_mobile/ in any browser.
 -- Set false to turn the mobile MDT off without stopping the resource.
