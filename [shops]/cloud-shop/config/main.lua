@@ -77,7 +77,7 @@ return {
 
 				-- Tools
 				{ name = "kq_weed_bag_empty", label = "Empty Baggie", category = "other", price = 2 },
-				--{ name = "ziptie", label = "Zip tie", category = "tools", price = 150 },
+				{ name = "lighter", label = "Lighter", category = "other", price = 1 },
 				--{ name = "paperbag", label = "Paper bag", category = "tools", price = 200 },
 
 				-- Healing
