@@ -632,6 +632,18 @@ return {
         },
     },
     ['fishshop'] = {
+    label = 'fish shop',
+    defaultDuty = true,
+    offDutyPay = false,
+    grades = {
+        ['0'] = { name = 'Trainee', payment = 50 },
+        ['1'] = { name = 'Bartender', payment = 75 },
+        ['2'] = { name = 'Senior Bartender', payment = 100 },
+        ['3'] = { name = 'Manager', payment = 125 },
+        ['4'] = { name = 'Boss', isboss = true, payment = 150 },
+    },
+},
+    ['pub'] = {
     label = 'Tequi-La-LA',
     defaultDuty = true,
     offDutyPay = false,
@@ -640,27 +652,11 @@ return {
         ['1'] = { name = 'Bartender', payment = 75 },
         ['2'] = { name = 'Senior Bartender', payment = 100 },
         ['3'] = { name = 'Manager', payment = 125 },
-        ['4'] = { name = 'Boss', isboss = true, payment = 150 
-             },
-         
-        },
+        ['4'] = { name = 'Boss', isboss = true, payment = 150 },
     },
-    ['pub'] = {
-    label = 'Maggies',
-    defaultDuty = true,
-    offDutyPay = false,
-    grades = {
-        ['0'] = { name = 'Trainee', payment = 50 },
-        ['1'] = { name = 'Bartender', payment = 75 },
-        ['2'] = { name = 'Senior Bartender', payment = 100 },
-        ['3'] = { name = 'Manager', payment = 125 },
-        ['4'] = { name = 'Boss', isboss = true, payment = 150 
-            },
-    
-        },
-    },
+},
     ['crownpub'] = {
-    label = 'Crowm & Anchor',
+    label = 'Crown Pub',
     defaultDuty = true,
     offDutyPay = false,
     grades = {

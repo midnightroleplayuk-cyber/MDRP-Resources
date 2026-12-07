@@ -1,7 +1,7 @@
 Config.Bars = {}
 
 Config.Bars['crownpub'] = {
-    label = 'Crowm & Anchor',
+    label = 'Crown Pub',
     job = 'crownpub',
     society = 'crownpub',
     categories = { 'Cocktails', 'Beer', 'Spirits', 'Shots', 'Wine', 'Soft Drinks' },
