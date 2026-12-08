@@ -117,6 +117,9 @@ else
     ignoreweapons[`WEAPON_GARBAGEBAG`] = true
     ignoreweapons[`OBJECT`] = true
     ignoreweapons[`WEAPON_HOSE`] = true
+    ignoreweapons[`WEAPON_SKY_HOSE`] = true
+    ignoreweapons[`WEAPON_SKY_HOSE_EU`] = true
+
 
     client.ignoreweapons = ignoreweapons
 
