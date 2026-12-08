@@ -45,7 +45,7 @@ local WindowCleanerJob = {
     },
 
     missioncompletedItems = {
-        giveItemPlayer = true true = give items on job complete | false = no items given
+        giveItemPlayer = true = give items on job complete | false = no items given
         dropMode = "weightedPool", -- "weightedPool" = pick one item by chance weight | "perItem" = each item rolls independently
         itemList = {
             { item = "clothe", count = 1, chance = 30 },
