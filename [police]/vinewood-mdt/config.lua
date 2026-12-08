@@ -4,8 +4,8 @@ Config = {}
 Config.Framework = 'auto'
 
 -- Force name shown on the MDT header and bail notices.
-Config.ForceName = 'Los Santos Police'
-Config.ForceShort = 'LSP'
+Config.ForceName = 'Midnight Police Constabulary'
+Config.ForceShort = 'MPD'
 -- Crest shown top left. A URL or nui:// path to a PNG/SVG, or false for the built-in star.
 Config.ForceCrest = false
 
@@ -19,7 +19,7 @@ Config.RequireOnDuty = true
 -- Ways to open it. Set any to false to disable.
 Config.Command = 'mdt'
 Config.Keybind = 'F6'
-Config.Item = false            -- e.g. 'mdt_tablet' (ox_inventory / framework usable item)
+Config.Item = 'mdt'            -- e.g. 'mdt_tablet' (ox_inventory / framework usable item)
 Config.UseTabletProp = true
 
 -- Minimum grade for destructive actions (deleting records, removing markers).
@@ -174,10 +174,7 @@ Config.CPS = {
 -- Custody and bail
 ---------------------------------------------------------------------------
 Config.Stations = {
-    'Mission Row Police Station',
-    'Vespucci Police Station',
-    'Davis Police Station',
-    'Sandy Shores Police Station',
+    'Vinewood Police Station',
     'Paleto Bay Police Station',
 }
 
@@ -338,7 +335,7 @@ Config.ANPR = {
     -- Who can run in-car ANPR. job = minimum grade.
     Jobs = { police = 0, sheriff = 0 },
     -- Vehicles fitted with ANPR (spawn names). Empty table = every emergency-class vehicle.
-    Vehicles = { 'police', 'police2', 'police3', 'police4', 'policeb', 'fbi2' },
+    Vehicles = { 'sr6pd', 'sr3pd', 'sen5tourpd', 'strcoupepd', 'rhinea19xpd', 'tailstmk', 'taurionpd', 'clubrpd' },
     -- Turn on automatically when an officer gets into a fitted vehicle. /anpr toggles it.
     AutoStart = true,
     Command = 'anpr',
@@ -458,8 +455,8 @@ Config.Custody = {
 Config.Mugshot = {
     enabled = true,
     MaxDistance = 4.0,
-    Encoding = 'jpg',
-    Quality = 0.75,              -- lower = smaller upload
+    Encoding = 'png',
+    Quality = 0.92,              -- lower = smaller upload
     Camera = { Distance = 0.75, HeightOffset = 0.02, Fov = 28.0 },
 }
 

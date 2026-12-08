@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<title>Vinewood Pub Stock</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="css/style.css"/>
+<script src="../nui.js"></script>
+</head>
+<body>
+<div id="stock-ui" class="hidden">
+  <div class="stock-wrap">
+
+    <!-- HEADER -->
+    <div class="stock-hdr">
+      <div class="sh-left">
+        <img src="../images/rc_logo_icon.webp" alt="Vinewood Pub" style="width:28px;height:28px;object-fit:contain;display:block;"/>
+        <div>
+          <div class="sh-title">Stock Room</div>
+          <div class="sh-sub">Transfer ingredients or order new supplies</div>
+        </div>
+      </div>
+      <div class="sh-tabs">
+        <button class="sh-tab active" onclick="setTab('transfer',this)">Transfer to Kitchen</button>
+        <button class="sh-tab" onclick="setTab('order',this)">Order Supplies</button>
+      </div>
+      <button class="sh-close" onclick="closeStock()">✕ Close</button>
+    </div>
+
+    <!-- TAB: TRANSFER -->
+    <div id="tab-transfer" class="tab-body">
+      <div class="stock-body">
+        <div class="stock-col">
+          <div class="col-hdr"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg>Stock Room</div>
+          <div class="item-list" id="stock-list"><div class="list-empty">Loading…</div></div>
+        </div>
+        <div class="xfer-col">
+          <div class="col-hdr">Queue</div>
+          <div class="xfer-list" id="xfer-list">
+            <div class="xfer-empty"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#555" stroke-width="1.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg><div>Add items from Stock Room</div></div>
+          </div>
+          <button class="xfer-btn" id="xfer-btn" onclick="doTransfer()" disabled>Transfer to Kitchen</button>
+        </div>
+        <div class="stock-col">
+          <div class="col-hdr"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 7v10a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-6l-2-2H5a2 2 0 0 0-2 2z"/></svg>Kitchen</div>
+          <div class="item-list" id="kitchen-list"><div class="list-empty">Loading…</div></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- TAB: ORDER SUPPLIES -->
+    <div id="tab-order" class="tab-body hidden">
+      <div class="order-body">
+        <div class="catalog-col">
+          <div class="col-hdr">Supplier Catalog</div>
+          <div class="catalog-list" id="catalog-list"><div class="list-empty">Loading…</div></div>
+        </div>
+        <div class="basket-col">
+          <div class="col-hdr">Order Basket</div>
+          <div class="basket-list" id="basket-list">
+            <div class="xfer-empty"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#555" stroke-width="1.5"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg><div>Add items from the catalog</div></div>
+          </div>
+          <div class="basket-footer">
+            <div class="basket-total-row">
+              <span class="bt-label">Business Balance</span>
+              <span class="bt-val" id="biz-balance">—</span>
+            </div>
+            <div class="basket-total-row big">
+              <span class="bt-label">Order Total</span>
+              <span class="bt-val red" id="order-total">$0</span>
+            </div>
+            <button class="order-btn" id="order-btn" onclick="placeSupplyOrder()" disabled>Place Supply Order</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+<script src="js/app.js"></script>
+</body>
+</html>

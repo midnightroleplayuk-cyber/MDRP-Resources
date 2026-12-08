@@ -1,0 +1,25 @@
+['sealed_parcel'] = {
+    name = 'sealed_parcel',
+    label = 'Sealed Parcel',
+    weight = 500,
+    type = 'item',
+    image = 'sealed_parcel.png',
+    unique = true,
+    useable = true,
+    shouldClose = true,
+    combinable = nil,
+    description = 'A sealed parcel. You should open this somewhere safe.'
+},
+
+['shovel'] = {
+    name = 'shovel',
+    label = 'Shovel',
+    weight = 150,
+    type = 'item',
+    image = 'shovel.png',
+    unique = false,
+    useable = false,
+    shouldClose = true,
+    combinable = nil,
+    description = 'Useful for digging.'
+},

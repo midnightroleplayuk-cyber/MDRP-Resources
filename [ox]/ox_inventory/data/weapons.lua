@@ -1486,13 +1486,24 @@ return {
 			label = 'Firework Spray',
 			weight = 1000,
 			durability = 0.5,
-			ammoname = 'ammo-firework'
+			ammoname = 'ammo-firework',
 		},
 		['WEAPON_SPRAYPAINT'] = {           
 			label = '200ML Spray Paint',
 			weight = 200,
-			ammoname = 'ammo-spraypaint'
+			ammoname = 'ammo-spraypaint',
 		},
+        ['WEAPON_SKY_HOSE'] = {
+            label = 'Fire Hose',
+            weight = 1,
+			ammoname = 'ammo-fireextinguisher',
+        },
+
+        ['WEAPON_SKY_HOSE_EU'] = {
+            label = 'Fire Hose (EU Nozzle)',
+            weight = 1,
+			ammoname = 'ammo-fireextinguisher',
+        },
 	},
 
 	Components = {
