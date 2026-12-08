@@ -7682,7 +7682,7 @@ return {
 
     ['black_money'] = {
 		label = 'Dirty money',
-		weight = 100,
+		weight = 0,
 		stack = true
 	},
 
