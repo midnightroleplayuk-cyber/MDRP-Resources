@@ -37,11 +37,13 @@ Config.DJStations = {
   {
     id = 'legion',
     label = 'Legion DJ',
-    control = vector3(148.65, -1040.75, 29.58),
+    control = vec3(202.69, -974.24, 33.14),
     controlRadius = 1.2,
     speakers = {
-      vector3(147.0, -1038.04, 31.32),
-      vector3(153.5, -1040.61, 31.32),
+      vec3(205.5, -975.33, 33.14),
+      vec3(183.59, -965.76, 33.14),
+      vec3(195.88, -932.32, 33.14),
+      vec3(213.0, -938.52, 33.14)
     },
     restrictJobs = nil
   },
