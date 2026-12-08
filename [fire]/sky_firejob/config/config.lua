@@ -897,7 +897,7 @@ Config.VehicleRescue = {
         }
     },
     playerEntrapment = {
-        enabled = true,
+        enabled = false,
         allowOffDuty = true,
         hudEnabled = true,
         doorOverviewEnabled = true,
@@ -923,7 +923,7 @@ Config.VehicleRescue = {
 }
 
 Config.TrappedPatientRescue = {
-    enabled = true,
+    enabled = false,
     requireOnDuty = true,
     requireGlass = true,
     requireDoor = true,
@@ -1043,9 +1043,9 @@ Config.TreeIncident = {
                 radius = 2.25,
                 cleanupRadius = 150.0,
                 marker = { type = 1, height = 1.0, r = 120, g = 200, b = 80, a = 110 }
-            }
-        }
-    }
+            },
+        },
+    },
 }
 
 Config.FireSystem = {
@@ -1053,11 +1053,11 @@ Config.FireSystem = {
     -- With UseJobConfigurator enabled, manage these under /jobconfig > Fire > Weapon fires.
     molotovIgnition = {
         enabled = false, -- Enable after configuring the fire department and extinguishing equipment.
-        weapons = { "WEAPON_MOLOTOV" } -- Weapon names allowed to create Sky fires; {} allows none.
+        weapons = { "WEAPON_MOLOTOV" }, -- Weapon names allowed to create Sky fires; {} allows none.
     },
     dispatch = {
         enabled = true,
-        jobs = {}
+        jobs = {},
     },
     render = {
         -- Visual distance in meters. Smoke may remain visible farther away than flames.
@@ -1111,8 +1111,8 @@ Config.FireSystem = {
                 enabled = true,
                 volume = 0.65,
                 range = 10.0
-            }
-        }
+            },
+        },
     },
     ignition = {
         startScale = 0.2, -- Default initial flame size in /skyfiremenu, relative to its full profile size.
@@ -1165,7 +1165,7 @@ Config.FireSystem = {
                     enabled = true,
                     fillRateBarPerSecond = 10.0,
                     stationRange = 5.0
-                }
+                },
             },
             protectiveMask = {
                 enabled = true,
@@ -1184,18 +1184,18 @@ Config.FireSystem = {
                 },
                 femaleRequiredComponents = {
                     { component = 1, gearKey = "mask", label = "wildfire protective mask", drawable = 46, texture = 0 }
-                }
+                },
             },
-            requiredComponents = {
-                { component = 1, gearKey = "mask", label = "breathing mask", drawable = 261, texture = 0 },
-                { component = 5, gearKey = "undershirt", label = "air tank", drawable = 48, texture = 0 },
-                { component = 7, gearKey = "other", label = "breathing harness", drawable = 45, texture = 0 }
+            --requiredComponents = {
+            --    { component = 1, gearKey = "mask", label = "breathing mask", drawable = 261, texture = 0 },
+            --    { component = 5, gearKey = "undershirt", label = "air tank", drawable = 48, texture = 0 },
+            --    { component = 7, gearKey = "other", label = "breathing harness", drawable = 45, texture = 0 }
             },
             femaleRequiredComponents = {
                 { component = 1, gearKey = "mask", label = "breathing mask", drawable = 0, texture = 0 },
                 { component = 5, gearKey = "other", label = "air tank", drawable = 48, texture = 0 },
                 { component = 7, gearKey = "other", label = "breathing harness", drawable = 32, texture = 0 }
-            }
+            },
         },
         heat = {
             damageMultiplier = 0.35,
@@ -1224,8 +1224,8 @@ Config.FireSystem = {
             },
             femaleRequiredProps = {
                 { prop = 0, gearKey = "helmet", label = "firefighter helmet", drawable = 44, texture = 0 }
-            }
-        }
+            },
+        },
     },
     npcReactions = {
         enabled = true,
