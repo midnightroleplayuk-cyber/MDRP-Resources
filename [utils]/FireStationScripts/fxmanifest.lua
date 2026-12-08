@@ -13,7 +13,7 @@ client_scripts {
 }
 
 server_scripts {
-    "VespucciFireStation.Server.net.dll"
+    "server.lua"
 }
 
 escrow_ignore { "*.lua" }
