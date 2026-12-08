@@ -878,6 +878,6 @@ Config.FireScenarioCreator.assets.vehicles = {
     { model = "formula", label = "PR4" },
     { model = "formula2", label = "R88" },
     { model = "openwheel1", label = "BR8" },
-    { model = "openwheel2", label = "DR1" }
-    { model = "spirit2fire", label = "Spirit Fire"}
+    { model = "openwheel2", label = "DR1" },
+    { model = "spirit2fire", label = "Spirit Fire"},
 }

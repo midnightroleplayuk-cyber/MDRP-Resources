@@ -72,7 +72,7 @@ elseif Config.Banking == 'lgmods' then
 
 elseif Config.Banking == 'tgg' then
 
-    .
+
     Banking.AddMoney = function(account, amount, reason)
         return exports['tgg-banking']:AddSocietyMoney(account, amount)
     end
