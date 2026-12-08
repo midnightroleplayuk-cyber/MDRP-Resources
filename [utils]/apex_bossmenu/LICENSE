@@ -1,0 +1,30 @@
+Apex Scriptz: Commercial License (apex_bossmenu)
+
+Copyright (c) 2026 Apex Scriptz.
+All rights reserved.
+
+This software ("apex_bossmenu") is licensed, not sold. Purchasing the
+script via Tebex / Keymaster grants the buyer a non-exclusive,
+non-transferable, single-server license to deploy the resource on
+their own FiveM server.
+
+YOU MAY:
+  • Use apex_bossmenu on one (1) production FiveM server.
+  • Edit the open-source files listed in fxmanifest.lua's
+    `escrow_ignore` block (shared/, locales/, build/html/, README,
+    LICENSE) for your server.
+  • Use the public exports listed in the docs to integrate
+    apex_bossmenu with the rest of your server.
+
+YOU MAY NOT:
+  • Redistribute, sublicense, sell or share the protected build with
+    third parties.
+  • Re-upload the resource (in whole or part) to public file hosts.
+  • Bypass the Cfx asset-escrow protection.
+  • Use the resource on a server you don't own without an additional
+    license.
+
+Support is provided through the official Apex Scriptz Discord and is
+limited to the original buyer.
+
+For multi-server / network licenses, contact Apex Scriptz directly.
