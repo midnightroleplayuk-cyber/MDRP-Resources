@@ -1,0 +1,317 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1"/>
+  <title>RPX DJ Controller</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;700;900&family=Rajdhani:wght@300;400;500;600;700&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css"/>
+</head>
+<body>
+<div id="root" class="hidden">
+  <!-- no backdrop canvas – transparent background shows FiveM world -->
+  <div class="backdrop"></div>
+
+  <div class="controller">
+
+    <!-- ═══ HEADER ═══ -->
+    <header class="hdr">
+      <div class="hdr__left">
+        <div class="logo">
+          <div class="logo__hex">
+            <svg viewBox="0 0 40 46" width="26"><polygon points="20,1 39,11.5 39,34.5 20,45 1,34.5 1,11.5" fill="none" stroke="url(#lg1)" stroke-width="2"/><polygon points="20,8 33,15.5 33,30.5 20,38 7,30.5 7,15.5" fill="url(#lg2)" opacity=".25"/><defs><linearGradient id="lg1" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#00FFD1"/><stop offset="100%" stop-color="#FF2D78"/></linearGradient><linearGradient id="lg2" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#00FFD1"/><stop offset="100%" stop-color="#FF2D78"/></linearGradient></defs></svg>
+          </div>
+          <div>
+            <div class="logo__name">RPX DJ</div>
+            <div class="logo__sub">CONTROLLER v3</div>
+          </div>
+        </div>
+      </div>
+      <div class="hdr__center">
+        <div class="station-display">
+          <div class="station-display__label">STATION</div>
+          <div class="station-display__name" id="stationLabel">—</div>
+        </div>
+        <div class="master-status" id="masterStatus">
+          <div class="pulse-ring"></div>
+          <span class="status-led" id="statusLed"></span>
+          <span class="status-txt" id="statusText">STANDBY</span>
+        </div>
+      </div>
+      <div class="hdr__right">
+        <div class="clock" id="clockDisplay">00:00</div>
+        <button class="hdr-btn" id="btnClose" title="Close">
+          <svg width="11" height="11" viewBox="0 0 24 24" fill="none"><path d="M18 6L6 18M6 6l12 12" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- ═══ BODY ═══ -->
+    <div class="body">
+
+      <!-- LEFT PANEL: DECK / LIBRARY -->
+      <aside class="panel">
+        <div class="panel-tabs">
+          <button class="ptab active" data-ptab="deck">DECK</button>
+          <button class="ptab" data-ptab="library">LIBRARY</button>
+        </div>
+
+        <div class="ppane active" id="ppane-deck">
+          <div class="platter-wrap">
+            <div class="platter" id="platter">
+              <div class="platter__groove platter__groove--1"></div>
+              <div class="platter__groove platter__groove--2"></div>
+              <div class="platter__groove platter__groove--3"></div>
+              <div class="platter__label">
+                <div class="platter__label-inner">
+                  <div class="platter__title" id="vinylTitle">— NO TRACK —</div>
+                  <div class="platter__artist" id="vinylArtist">LOAD A TRACK</div>
+                </div>
+              </div>
+              <div class="platter__spindle"></div>
+              <div class="platter__marker"></div>
+            </div>
+            <div class="platter__bpm-ring">
+              <svg viewBox="0 0 130 130" width="130"><circle cx="65" cy="65" r="59" fill="none" stroke="rgba(0,255,209,.07)" stroke-width="1.5"/><circle cx="65" cy="65" r="59" fill="none" stroke="url(#bpmGrad)" stroke-width="2" stroke-dasharray="370" stroke-dashoffset="370" id="bpmArc" stroke-linecap="round"/><defs><linearGradient id="bpmGrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#00FFD1"/><stop offset="100%" stop-color="#FF2D78"/></linearGradient></defs></svg>
+            </div>
+          </div>
+
+          <div class="transport">
+            <button class="tbtn tbtn--danger" id="btnStop">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><rect x="4" y="4" width="16" height="16" rx="2.5"/></svg>
+            </button>
+            <button class="tbtn tbtn--main" id="btnPauseResume">
+              <span id="prIcon">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><polygon points="6,3 20,12 6,21"/></svg>
+              </span>
+            </button>
+            <button class="tbtn" id="btnSkip">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M6 18L14 12L6 6V18Z"/><rect x="16" y="6" width="2.5" height="12" rx="1"/></svg>
+            </button>
+          </div>
+
+          <div class="spectrum-wrap">
+            <canvas id="specCanvas" width="208" height="40"></canvas>
+          </div>
+        </div>
+
+        <div class="ppane" id="ppane-library">
+          <div class="lib-search-row">
+            <input class="lib-search" id="libSearch" placeholder="Search history…" autocomplete="off"/>
+          </div>
+          <div class="lib-list" id="libList"></div>
+        </div>
+      </aside>
+
+      <!-- CENTER: MIXER -->
+      <main class="mixer">
+
+        <div class="now-strip">
+          <div class="now-strip__track">
+            <div class="now-strip__label">NOW PLAYING</div>
+            <div class="now-strip__title" id="nowTitle">—</div>
+            <div class="now-strip__url" id="nowUrl">—</div>
+          </div>
+          <div class="now-strip__badge" id="chipMode">IDLE</div>
+        </div>
+
+        <!-- Crossfader: MASTER ←→ NEXT -->
+        <div class="crossfader-section">
+          <div class="cf-label cf-label--l">MASTER</div>
+          <div class="cf-track">
+            <div class="cf-fill" id="cfFill"></div>
+            <input type="range" class="cf-slider" id="crossfader" min="0" max="100" value="50"/>
+          </div>
+          <div class="cf-label cf-label--r">NEXT</div>
+        </div>
+
+        <div class="channels">
+          <!-- Channel MASTER (playing) -->
+          <div class="channel channel--a">
+            <div class="ch-head">
+              <div class="ch-label">PLAYING</div>
+              <div class="ch-dot ch-dot--a" id="chDotA"></div>
+            </div>
+            <div class="ch-vu" id="vuA">
+              <div class="vu-bar" style="--delay:0s"></div><div class="vu-bar" style="--delay:.05s"></div>
+              <div class="vu-bar" style="--delay:.1s"></div><div class="vu-bar" style="--delay:.15s"></div>
+              <div class="vu-bar" style="--delay:.2s"></div><div class="vu-bar" style="--delay:.05s"></div>
+              <div class="vu-bar" style="--delay:.12s"></div><div class="vu-bar" style="--delay:.08s"></div>
+            </div>
+            <div class="ch-vol-wrap">
+              <input type="range" class="ch-fader" id="volSlider" min="0" max="100" value="60" orient="vertical"/>
+            </div>
+            <div class="ch-vol-val" id="volValue">60%</div>
+          </div>
+
+          <!-- EQ Knobs -->
+          <div class="center-knobs">
+            <div class="knob-group">
+              <div class="knob-label">EQ HI</div>
+              <div class="knob" id="knobHi"><div class="knob__dot"></div></div>
+            </div>
+            <div class="knob-group">
+              <div class="knob-label">EQ MID</div>
+              <div class="knob" id="knobMid"><div class="knob__dot"></div></div>
+            </div>
+            <div class="knob-group">
+              <div class="knob-label">EQ LO</div>
+              <div class="knob" id="knobLo"><div class="knob__dot"></div></div>
+            </div>
+          </div>
+
+          <!-- Channel NEXT (queue preview) -->
+          <div class="channel channel--b">
+            <div class="ch-head">
+              <div class="ch-dot ch-dot--b" id="chDotB"></div>
+              <div class="ch-label">NEXT UP</div>
+            </div>
+            <div class="ch-vu" id="vuB">
+              <div class="vu-bar" style="--delay:.07s"></div><div class="vu-bar" style="--delay:.13s"></div>
+              <div class="vu-bar" style="--delay:.02s"></div><div class="vu-bar" style="--delay:.18s"></div>
+              <div class="vu-bar" style="--delay:.09s"></div><div class="vu-bar" style="--delay:.14s"></div>
+              <div class="vu-bar" style="--delay:.06s"></div><div class="vu-bar" style="--delay:.11s"></div>
+            </div>
+            <div class="ch-vol-wrap">
+              <div class="ch-fader-placeholder">QUEUE</div>
+            </div>
+            <div class="ch-vol-val" id="nextLabel">—</div>
+          </div>
+        </div>
+
+        <div class="queue-preview">
+          <div class="qp-head">
+            <span class="qp-label">QUEUE</span>
+            <span class="qp-count" id="queueCount">0</span>
+            <button class="qp-clear" id="btnClearQueue" title="Clear">✕</button>
+          </div>
+          <div class="qp-list" id="queueList"></div>
+        </div>
+
+      </main>
+
+      <!-- RIGHT PANEL: ADD / PLAYLISTS -->
+      <aside class="panel panel--right">
+        <div class="panel-tabs">
+          <button class="ptab active" data-ptab="add">ADD</button>
+          <button class="ptab" data-ptab="playlists">PLAYLISTS</button>
+        </div>
+
+        <div class="ppane active" id="ppane-add">
+          <div class="add-section">
+            <div class="field-label">YOUTUBE URL</div>
+            <div class="url-row">
+              <input class="url-input" id="linkInput" placeholder="youtu.be/… or youtube.com/watch?v=…" autocomplete="off"/>
+              <button class="icon-action" id="btnPaste" title="Paste">
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg>
+              </button>
+            </div>
+
+            <div class="track-preview">
+              <div class="tp-icon">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="3"/><line x1="12" y1="2" x2="12" y2="5"/><line x1="12" y1="19" x2="12" y2="22"/><line x1="2" y1="12" x2="5" y2="12"/><line x1="19" y1="12" x2="22" y2="12"/></svg>
+              </div>
+              <div class="tp-info">
+                <div class="tp-title" id="songTitle">Paste a URL to load track</div>
+                <div class="tp-badge" id="badge">WAITING</div>
+              </div>
+            </div>
+
+            <div class="action-row">
+              <button class="act-btn act-btn--play" id="btnPlayNow" disabled>
+                <svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor"><polygon points="5,3 19,12 5,21"/></svg>
+                PLAY NOW
+              </button>
+              <button class="act-btn" id="btnAddQueue" disabled>+ QUEUE</button>
+            </div>
+
+            <div class="playlist-save" id="playlistSaveArea" style="display:none">
+              <div class="field-label" style="margin-top:4px">SAVE TO PLAYLIST</div>
+              <div class="pl-chips" id="plChips"></div>
+            </div>
+          </div>
+
+          <div class="fx-section">
+            <div class="fx-label">FX PADS</div>
+            <div class="fx-grid">
+              <button class="fx-pad" data-fx="echo">ECHO</button>
+              <button class="fx-pad" data-fx="flanger">FLANGE</button>
+              <button class="fx-pad" data-fx="filter">FILTER</button>
+              <button class="fx-pad" data-fx="reverb">REVERB</button>
+              <button class="fx-pad" data-fx="loop">LOOP</button>
+              <button class="fx-pad" data-fx="stutter">STUTTER</button>
+            </div>
+            <div class="fx-note">Visual FX pads (UI feedback)</div>
+          </div>
+
+          <button class="hide-btn" id="btnHide">HIDE CONTROLLER</button>
+        </div>
+
+        <div class="ppane" id="ppane-playlists">
+          <div id="pl-list-view">
+            <div class="pl-header">
+              <span class="field-label" style="margin:0">PLAYLISTS</span>
+              <button class="act-btn act-btn--sm" id="btnNewPl">+ NEW</button>
+            </div>
+            <div class="create-pl-form hidden" id="createPlForm">
+              <input class="url-input" id="newPlName" placeholder="Playlist name…" maxlength="28" autocomplete="off"/>
+              <div style="display:flex;gap:6px;margin-top:6px">
+                <button class="act-btn act-btn--play act-btn--sm" id="btnCreatePl" style="flex:1">CREATE</button>
+                <button class="act-btn act-btn--sm" id="btnCancelPl">✕</button>
+              </div>
+            </div>
+            <div class="pl-grid" id="plGrid"></div>
+            <div class="pl-empty hidden" id="plEmpty">
+              <div class="pl-empty__icon">♬</div>
+              <div>No playlists yet</div>
+            </div>
+          </div>
+
+          <div id="pl-detail-view" class="hidden">
+            <div class="pl-header">
+              <button class="act-btn act-btn--sm" id="btnBackPl">← BACK</button>
+              <span class="pl-detail-name" id="plDetailName"></span>
+              <button class="act-btn act-btn--sm act-btn--danger" id="btnDeletePl">DEL</button>
+            </div>
+            <div class="pl-detail-actions">
+              <button class="act-btn act-btn--sm act-btn--play" id="btnPlPlayAll">▶ ALL</button>
+              <button class="act-btn act-btn--sm" id="btnPlQueueAll">+ QUEUE ALL</button>
+              <span class="field-label" style="margin:0;margin-left:auto"><span id="plDetailCount">0</span> tracks</span>
+            </div>
+            <div class="pl-track-list" id="plDetailList"></div>
+          </div>
+        </div>
+      </aside>
+
+    </div>
+
+    <!-- FOOTER -->
+    <footer class="ftr">
+      <div class="ftr__hint"><kbd>ESC</kbd> Close</div>
+      <div class="ftr__hist-toggle" id="histToggle">▲ HISTORY</div>
+      <div class="ftr__right">
+        <div class="ftr__meter">
+          <div class="mm-bar" style="--h:60%"></div><div class="mm-bar" style="--h:80%"></div>
+          <div class="mm-bar" style="--h:45%"></div><div class="mm-bar" style="--h:90%"></div>
+          <div class="mm-bar" style="--h:70%"></div><div class="mm-bar" style="--h:55%"></div>
+        </div>
+      </div>
+    </footer>
+
+    <!-- HISTORY DRAWER -->
+    <div class="hist-drawer hidden" id="histDrawer">
+      <div class="hist-drawer__head">
+        <span>TRACK HISTORY</span>
+        <span class="count-badge" id="historyCount">0</span>
+        <button class="act-btn act-btn--sm" id="histClose" style="margin-left:auto">✕</button>
+      </div>
+      <div class="hist-list" id="historyList"></div>
+    </div>
+
+  </div>
+</div>
+<script src="js/app.js"></script>
+</body>
+</html>
