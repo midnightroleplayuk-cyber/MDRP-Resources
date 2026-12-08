@@ -1186,10 +1186,10 @@ Config.FireSystem = {
                     { component = 1, gearKey = "mask", label = "wildfire protective mask", drawable = 46, texture = 0 }
                 }
             },
-            --requiredComponents = {
-            --    { component = 1, gearKey = "mask", label = "breathing mask", drawable = 261, texture = 0 },
-            --    { component = 5, gearKey = "undershirt", label = "air tank", drawable = 48, texture = 0 },
-            --    { component = 7, gearKey = "other", label = "breathing harness", drawable = 45, texture = 0 }
+            requiredComponents = {
+                { component = 1, gearKey = "mask", label = "breathing mask", drawable = 261, texture = 0 },
+                { component = 5, gearKey = "undershirt", label = "air tank", drawable = 48, texture = 0 },
+                { component = 7, gearKey = "other", label = "breathing harness", drawable = 45, texture = 0 }
             },
             femaleRequiredComponents = {
                 { component = 1, gearKey = "mask", label = "breathing mask", drawable = 0, texture = 0 },
