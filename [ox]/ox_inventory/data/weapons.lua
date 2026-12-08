@@ -1493,6 +1493,15 @@ return {
 			weight = 200,
 			ammoname = 'ammo-spraypaint'
 		},
+        ['WEAPON_SKY_HOSE'] = {
+            label = 'Fire Hose',
+            weight = 1,
+        },
+
+        ['WEAPON_SKY_HOSE_EU'] = {
+            label = 'Fire Hose (EU Nozzle)',
+            weight = 1,
+        },
 	},
 
 	Components = {
