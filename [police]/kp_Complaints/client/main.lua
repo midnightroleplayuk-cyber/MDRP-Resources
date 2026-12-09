@@ -221,6 +221,16 @@ RegisterNUICallback('updateWorkflow', function(data, callback)
     callback(result or { ok = false, error = 'Could not update this complaint.' })
 end)
 
+RegisterNUICallback('deleteComplaint', function(data, callback)
+    local result = lib.callback.await(
+        'kp_complaints:deleteComplaint',
+        false,
+        data.department,
+        data.complaintId
+    )
+    callback(result or { ok = false, error = 'Could not delete this complaint.' })
+end)
+
 RegisterNUICallback('addInternalNote', function(data, callback)
     local result = lib.callback.await(
         'kp_complaints:addInternalNote',

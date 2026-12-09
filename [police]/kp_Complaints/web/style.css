@@ -40,7 +40,7 @@ button { cursor: pointer; }
     --force-field: #fbfcfd;
     --force-border: #e2e7ee;
     --force-focus: rgba(53, 105, 212, .16);
-    --force-muted: #526077;
+    --force-muted: #3f4d61;
 }
 
 .app[data-department="police"] {
@@ -50,7 +50,7 @@ button { cursor: pointer; }
     --force-field: #f8fbff;
     --force-border: #b8cce5;
     --force-focus: rgba(29, 78, 216, .18);
-    --force-muted: #4f657c;
+    --force-muted: #3d5267;
 }
 
 .app[data-department="ambulance"] {
@@ -60,7 +60,7 @@ button { cursor: pointer; }
     --force-field: #f8fcf9;
     --force-border: #bcd8c5;
     --force-focus: rgba(23, 107, 58, .18);
-    --force-muted: #4e6755;
+    --force-muted: #3e5545;
 }
 
 .app[data-department="fire"] {
@@ -70,16 +70,16 @@ button { cursor: pointer; }
     --force-field: #fffbfb;
     --force-border: #e3bfc2;
     --force-focus: rgba(166, 27, 41, .18);
-    --force-muted: #70484d;
+    --force-muted: #5b373c;
 }
 
 .device {
     position: relative;
-    width: min(1510px, 94vw, 145.6vh);
+    width: min(1430px, 90vw, 138.24vh);
     height: auto;
-    max-height: 91vh;
+    max-height: 87vh;
     aspect-ratio: 16 / 10;
-    min-height: 560px;
+    min-height: 530px;
     --blue: #c28a31;
     --blue-dark: #9c6a20;
     --canvas: #e9ebe3;
@@ -414,7 +414,7 @@ h1 { color: #172235; font-size: clamp(22px, 2.2vw, 29px); font-weight: 750; lett
 @keyframes fade-in { from { opacity: 0; } to { opacity: 1; } }
 
 @media (max-width: 1000px) {
-    .device { width: min(96vw, 150.4vh); height: auto; max-height: 94vh; aspect-ratio: 16 / 10; min-height: 0; padding: 10px; border-radius: 24px; }
+    .device { width: min(92vw, 144.64vh); height: auto; max-height: 90vh; aspect-ratio: 16 / 10; min-height: 0; padding: 10px; border-radius: 24px; }
     .device { --shell-layer-1: 1px; --shell-layer-2: 2px; --shell-layer-3: 2px; --shell-layer-4: 2px; }
     .screen { border-radius: 16px; }
     .rail { flex-basis: 190px; padding: 21px 12px 15px; }
@@ -615,6 +615,23 @@ h1 { color: #172235; font-size: clamp(22px, 2.2vw, 29px); font-weight: 750; lett
     border-color: var(--force-accent);
     box-shadow: 0 0 0 3px var(--force-focus);
 }
+.danger-button {
+    display: inline-flex;
+    grid-column: 1 / -1;
+    align-items: center;
+    justify-content: center;
+    min-height: 34px;
+    padding: 8px 12px;
+    border: 1px solid #d99a9f;
+    border-radius: 6px;
+    color: #8f202a;
+    background: #fff;
+    font: inherit;
+    font-size: 11px;
+    font-weight: 700;
+}
+.danger-button:hover { border-color: #b52e39; background: #fff1f2; }
+.danger-button:disabled { opacity: .6; cursor: wait; }
 .review-fields { max-height: 32vh; overflow: auto; padding: 9px 16px; }
 .review-fields .detail-field { border-color: #edf0f4; }
 .review-fields .detail-field strong { color: var(--force-dark); font-size: 9px; }
@@ -631,6 +648,44 @@ h1 { color: #172235; font-size: clamp(22px, 2.2vw, 29px); font-weight: 750; lett
 #internal-note-form { display: grid; grid-template-columns: 1fr auto; align-items: end; gap: 8px; }
 #internal-note-form label { grid-column: 1 / -1; color: #46556a; font-size: 9px; font-weight: 650; }
 #internal-note-form .secondary-button { grid-column: 2; }
+
+.device .eyebrow,
+.device .rail .eyebrow,
+.device .section-kicker { font-size: 10px; }
+.device .intro-copy,
+.device .field label,
+.device .workflow-controls label,
+.device .progress-summary p,
+.device .view-heading p { color: #39485e; font-size: 12px; }
+.device .privacy-copy span,
+.device .field-hint,
+.device .required-note,
+.device .form-footer p,
+.device #privacy-reminder,
+.device .field-section-heading p,
+.device .record-copy span,
+.device .empty-state,
+.device .privacy-note,
+.device .record-date,
+.device .internal-note-meta span,
+.device .note-empty { color: #4b596d; font-size: 10px; }
+.device .field input,
+.device .field textarea,
+.device .field select,
+.device .workflow-controls select,
+.device #internal-note { color: #26364c; font-size: 12px; }
+.device .field label,
+.device .workflow-controls label,
+.device #internal-note-form label { color: #304158; font-size: 12px; }
+.device .breadcrumb,
+.device .workspace-tab,
+.device .submit-button,
+.device .secondary-button { font-size: 11px; }
+.device .panel-heading h2 { font-size: 15px; }
+.device .progress-steps li { color: #455369; font-size: 10px; }
+.device .internal-note p,
+.device .review-fields .detail-field span,
+.device .submission-confirmation p { color: #3f4d61; font-size: 11px; }
 
 .app[data-department] .workspace-tabs { background: var(--force-tint); }
 .app[data-department] .workspace-tab { color: var(--force-muted); }

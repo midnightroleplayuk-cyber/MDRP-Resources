@@ -22,6 +22,7 @@
     const reviewFields = document.getElementById('review-fields');
     const workflowStatus = document.getElementById('workflow-status');
     const workflowAssignee = document.getElementById('workflow-assignee');
+    const deleteComplaintButton = document.getElementById('delete-complaint');
     const internalNoteList = document.getElementById('internal-note-list');
     const internalNote = document.getElementById('internal-note');
     const toast = document.getElementById('toast');
@@ -70,18 +71,27 @@
     let complaintsRequestId = 0;
     let complaintDetailRequestId = 0;
     const previewRecords = {};
+    const previewReferences = {};
+    const deletedPreviewRecords = {};
 
     function fetchNui(endpoint, payload = {}) {
         if (previewMode) {
             if (endpoint === 'list') {
                 return Promise.resolve({
                     ok: true,
-                    complaints: [getPreviewRecord(payload.department)],
+                    complaints: deletedPreviewRecords[payload.department] ? [] : [getPreviewRecord(payload.department)],
                     assignees: [{ serverId: 1, name: 'Taylor Staff' }],
                 });
             }
             if (endpoint === 'getComplaintDetail') {
+                if (deletedPreviewRecords[payload.department]) {
+                    return Promise.resolve({ ok: false, error: 'This complaint is no longer available.' });
+                }
                 return Promise.resolve({ ok: true, complaint: getPreviewRecord(payload.department) });
+            }
+            if (endpoint === 'deleteComplaint') {
+                deletedPreviewRecords[payload.department] = true;
+                return Promise.resolve({ ok: true });
             }
             if (endpoint === 'updateWorkflow') {
                 const record = getPreviewRecord(payload.department);
@@ -95,7 +105,13 @@
                 return Promise.resolve({ ok: true, id: record.notes.length });
             }
             if (endpoint === 'submit') {
-                return Promise.resolve({ ok: true, id: 'PREVIEW-1042' });
+                const department = payload.department;
+                previewReferences[department] = (previewReferences[department] || 0) + 1;
+                return Promise.resolve({
+                    ok: true,
+                    id: `PREVIEW-${department}-${previewReferences[department]}`,
+                    reference: previewReferences[department],
+                });
             }
             return Promise.resolve({ ok: true });
         }
@@ -123,6 +139,7 @@
             };
             previewRecords[departmentId] = {
                 id: `${departmentId === 'police' ? 'P' : departmentId === 'ambulance' ? 'A' : 'F'}-1042`,
+                reference: 1,
                 submitter: 'Alex Morgan',
                 status: 'received',
                 assignedName: null,
@@ -495,7 +512,7 @@
             button.classList.toggle('is-selected', String(complaint.id) === String(selectedComplaint?.id));
             const marker = document.createElement('span');
             marker.className = 'record-marker';
-            marker.textContent = String(index + 1).padStart(2, '0');
+            marker.textContent = String(complaint.reference || index + 1).padStart(2, '0');
             const copy = document.createElement('span');
             copy.className = 'record-copy';
             const title = document.createElement('strong');
@@ -546,9 +563,10 @@
         selectedComplaint = complaint;
         reviewEmpty.classList.add('is-hidden');
         reviewRecord.classList.remove('is-hidden');
-        reviewRecordTitle.textContent = `Complaint ${complaint.id}`;
+        reviewRecordTitle.textContent = `Complaint ${complaint.reference || complaint.id}`;
         reviewRecordDate.textContent = complaint.createdAt || '';
         workflowStatus.value = statusLabels[complaint.status] ? complaint.status : 'received';
+        deleteComplaintButton.classList.toggle('is-hidden', complaint.status !== 'resolved');
 
         workflowAssignee.replaceChildren();
         const keep = document.createElement('option');
@@ -646,6 +664,31 @@
         await loadComplaintDetail(complaintId);
     }
 
+    async function deleteResolvedComplaint() {
+        if (!selectedComplaint || selectedComplaint.status !== 'resolved') return;
+
+        const departmentId = activeDepartment.id;
+        const complaintId = selectedComplaint.id;
+        const reference = selectedComplaint.reference || complaintId;
+        if (!window.confirm(`Permanently delete resolved complaint ${reference} and its internal notes?`)) return;
+
+        deleteComplaintButton.disabled = true;
+        const result = await fetchNui('deleteComplaint', { department: departmentId, complaintId });
+        deleteComplaintButton.disabled = false;
+        if (activeDepartment?.id !== departmentId || String(selectedComplaint?.id) !== String(complaintId)) return;
+        if (!result?.ok) {
+            showToast(result?.error || 'Could not delete this complaint.', true);
+            return;
+        }
+
+        complaints = complaints.filter((complaint) => String(complaint.id) !== String(complaintId));
+        selectedComplaint = null;
+        reviewRecord.classList.add('is-hidden');
+        reviewEmpty.classList.remove('is-hidden');
+        renderComplaintList();
+        showToast('Resolved complaint and its notes deleted.');
+    }
+
     async function addInternalNote(event) {
         event.preventDefault();
         if (!selectedComplaint) return;
@@ -708,7 +751,7 @@
         }
 
         confirmationDepartment.textContent = departmentLabel;
-        confirmationReference.textContent = String(result.id);
+        confirmationReference.textContent = String(result.reference || result.id);
         complaintForm.classList.add('is-hidden');
         confirmation.classList.remove('is-hidden');
     }
@@ -751,6 +794,7 @@
     });
     document.getElementById('refresh-complaints').addEventListener('click', loadComplaints);
     document.getElementById('save-workflow').addEventListener('click', saveWorkflow);
+    deleteComplaintButton.addEventListener('click', deleteResolvedComplaint);
     document.getElementById('internal-note-form').addEventListener('submit', addInternalNote);
     complaintForm.addEventListener('submit', submitComplaint);
     closeButton.addEventListener('click', closeInterface);

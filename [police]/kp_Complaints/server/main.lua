@@ -384,7 +384,7 @@ lib.callback.register('kp_complaints:list', function(source, departmentId)
 
     local limit = math.max(1, tonumber(Config.MaxVisibleComplaints) or 50)
     local rows = MySQL.query.await([[
-        SELECT id, submitter_name, form_data, status, assigned_name, created_at
+        SELECT id, department_reference, submitter_name, form_data, status, assigned_name, created_at
         FROM kp_complaints
         WHERE department = ?
         ORDER BY created_at DESC
@@ -400,6 +400,7 @@ lib.callback.register('kp_complaints:list', function(source, departmentId)
         if decoded and type(data) == 'table' then
             complaints[#complaints + 1] = {
                 id = row.id,
+                reference = row.department_reference,
                 submitter = row.submitter_name,
                 status = row.status,
                 assignedName = row.assigned_name,
@@ -440,7 +441,7 @@ lib.callback.register('kp_complaints:getComplaintDetail', function(source, depar
     end
 
     local row = MySQL.single.await([[
-        SELECT id, submitter_name, form_data, status, assigned_name, created_at
+        SELECT id, department_reference, submitter_name, form_data, status, assigned_name, created_at
         FROM kp_complaints
         WHERE id = ? AND department = ?
         LIMIT 1
@@ -477,6 +478,7 @@ lib.callback.register('kp_complaints:getComplaintDetail', function(source, depar
         ok = true,
         complaint = {
             id = row.id,
+            reference = row.department_reference,
             submitter = row.submitter_name,
             status = row.status,
             assignedName = row.assigned_name,
@@ -557,6 +559,33 @@ lib.callback.register('kp_complaints:updateWorkflow', function(source, departmen
     return { ok = true }
 end)
 
+lib.callback.register('kp_complaints:deleteComplaint', function(source, departmentId, complaintId)
+    if not getAuthorizedDepartment(source, departmentId) then
+        return { ok = false, error = 'You are not authorised to delete complaints in this department.' }
+    end
+
+    local id = tostring(complaintId or '')
+    if #id > 20 or not id:match('^%d+$') then
+        return { ok = false, error = 'Invalid complaint reference.' }
+    end
+
+    local result = MySQL.update.await([[
+        DELETE complaint, note
+        FROM kp_complaints AS complaint
+        LEFT JOIN kp_complaints_notes AS note
+            ON note.complaint_id = complaint.id AND note.department = complaint.department
+        WHERE complaint.id = ? AND complaint.department = ? AND complaint.status = 'resolved'
+    ]], { id, departmentId })
+    if result == nil then
+        return { ok = false, error = 'Could not delete the complaint.' }
+    end
+    if result == 0 then
+        return { ok = false, error = 'Only resolved complaints in this department can be deleted.' }
+    end
+
+    return { ok = true }
+end)
+
 lib.callback.register('kp_complaints:addInternalNote', function(source, departmentId, complaintId, note)
     if not getAuthorizedDepartment(source, departmentId) then
         return { ok = false, error = 'You are not authorised to add notes to this department.' }
@@ -627,14 +656,23 @@ lib.callback.register('kp_complaints:submit', function(source, departmentId, sub
         return { ok = false, error = 'Your player identifier is unavailable; the complaint was not saved.' }
     end
 
+    local departmentReference = tonumber(MySQL.insert.await([[
+        INSERT INTO kp_complaints_department_sequences (department, last_reference)
+        VALUES (?, LAST_INSERT_ID(1))
+        ON DUPLICATE KEY UPDATE last_reference = LAST_INSERT_ID(last_reference + 1)
+    ]], { departmentId }))
+    if not departmentReference or departmentReference < 1 then
+        return { ok = false, error = 'A department complaint reference could not be created.' }
+    end
+
     local complaintId = MySQL.insert.await([[
-        INSERT INTO kp_complaints (department, submitter_identifier, submitter_name, form_data)
-        VALUES (?, ?, ?, ?)
-    ]], { departmentId, identifier, submitterName, json.encode(values) })
+        INSERT INTO kp_complaints (department, department_reference, submitter_identifier, submitter_name, form_data)
+        VALUES (?, ?, ?, ?, ?)
+    ]], { departmentId, departmentReference, identifier, submitterName, json.encode(values) })
 
     if not complaintId then
         return { ok = false, error = 'The complaint could not be saved. Please try again.' }
     end
 
-    return { ok = true, id = complaintId }
+    return { ok = true, id = complaintId, reference = departmentReference }
 end)
