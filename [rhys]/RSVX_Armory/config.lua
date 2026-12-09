@@ -1,6 +1,6 @@
 Config = {}
 
-Config.Department = 'Midnight Police Department'
+Config.Department = 'Midnight Police Constabulary'
 
 Config.PoliceJobs = { 'police' }
 
@@ -40,7 +40,7 @@ Config.Armories = {
         model = 's_m_y_cop_01',
         scenario = 'WORLD_HUMAN_CLIPBOARD',
         blip = true,
-        weapons = { 'WEAPON_PISTOL', 'WEAPON_COMBATPISTOL', 'WEAPON_STUNGUN', 'WEAPON_NIGHTSTICK' },
+        weapons = { 'WEAPON_PISTOL', 'WEAPON_COMBATPISTOL', 'WEAPON_STUNGUN', 'WEAPON_NIGHTSTICK', 'WEAPON_PEPPERSPRAY', 'WEAPON_ANTIDOTE' },
         ammo = { 'ammo-9' },
         -- Item names must exist in the equipment catalog. Use {} to issue none.
         items = { 'radio', 'bodycam' },
@@ -75,6 +75,10 @@ Config.Weapons = {
       desc = 'Conducted energy weapon. Less-lethal option for compliance.' },
     { name = 'WEAPON_NIGHTSTICK',   label = 'Baton',         prefix = 'BT', stock = 12,
       desc = 'Standard issue impact weapon.' },
+    { name = 'WEAPON_PEPPERSPRAY',  label = 'PAVA SPRAY',    prefix = 'PS', stock = 10,
+      desc = 'Less-lethal pepper spray for crowd control.' },
+    { name = 'WEAPON_ANTIDOTE',     label = 'PAVA ANTIDOTE', prefix = 'PA', stock = 10,
+      desc = 'Antidote for neutralizing the effects of pepper spray.' },
 }
 
 Config.Ammo = {

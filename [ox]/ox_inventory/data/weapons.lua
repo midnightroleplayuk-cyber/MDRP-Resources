@@ -599,6 +599,16 @@ return {
 			ammoname = 'ammo-44'
 		},
 
+		['WEAPON_PEPPERSPRAY'] = {
+            label = 'PAVA SPRAY',
+            weight = 100,
+		},
+		
+		['WEAPON_ANTIDOTE'] = {
+            label = 'PAVA ANTIDOTE',
+            weight = 100,
+		},
+
 		['WEAPON_RPG'] = {
 			label = 'RPG',
 			weight = 5000,

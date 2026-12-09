@@ -29,10 +29,9 @@ Config = {
 
     -- Recharge Settings
     RechargeLocations = { 
-        vector3(-323.72, -1465.74, 30.55),
-        vector3(-313.63, -1461.49, 30.54),
+        vector3(392.01, -310.91, 45.94), -- PD ARMORY LOCKERS
     },
-    RechargeRadius = 3.0, -- Radius around the recharge point where the player can refill their sprays
+    RechargeRadius = 2.0, -- Radius around the recharge point where the player can refill their sprays
 
     -- Player Control Settings
     DisableControl = {
@@ -55,15 +54,15 @@ Config = {
         ['pepperspray'] = {
             weaponModel = 'WEAPON_PEPPERSPRAY', -- Model of the weapon for the spray
 
-            sprayQuantity = 500, -- Total quantity of spray in the canister
+            sprayQuantity = 1250, -- Total quantity of spray in the canister
             sprayDescentSpeed = 10, -- Rate at which spray quantity decreases (higher = slower)
             sprayRange = 4, -- Range of the pepper spray
             sprayDamageMultiplier = 1, -- 25*the multiplier (for the bar to be at 100, the multiplier must be at 4 the maximum of the multiplier) (by default the multiplier is set to 1 so the bar will rise in 25)
 
             gasDescentSpeed = 500, -- Rate at which the gas effect fades
 
-            coughEnabled = true, -- Enable coughing when the player is affected by the gas.
-            coughSound = true, -- Enable sound effect when the player coughs. (only if the cough system is enabled)
+            coughEnabled = false, -- Enable coughing when the player is affected by the gas.
+            coughSound = false, -- Enable sound effect when the player coughs. (only if the cough system is enabled)
 
             spitEnabled = true, -- Allow player to spit out the gas
             spitDescentSpeed = 5, -- Rate at which the gas decreases when spitting
@@ -121,11 +120,11 @@ Config = {
         command = 'antidote', -- Command to recover the decontamination spray (you can modify the command from cl_utils.lua)
         weaponModel = 'WEAPON_ANTIDOTE', -- Weapon model for the decontamination spray
 
-        decontaminationQuantity = 100, -- Total quantity of decontamination spray
+        decontaminationQuantity = 1000, -- Total quantity of decontamination spray
         decontaminationDescent = 10, -- Time in milliseconds to lower the recovery rate (The higher the number, the longer the time)
-        decontaminationCooldown = 2000, -- Time in miliseconds to use the decontamination spray
+        decontaminationCooldown = 1000, -- Time in miliseconds to use the decontamination spray
 
-        decreaseLevel = 10, -- How much the effect decreases when using the decontamination spray
+        decreaseLevel = 33, -- How much the effect decreases when using the decontamination spray
 
         -- Particle Effects for Decontamination Spray
         particle = {
@@ -141,7 +140,7 @@ Config = {
 Config.Design = {
     ProgressBar = {
         color = {52, 152, 219}, -- RGB color of the progress bar.
-        text = 'RECOVERY' -- Max 8 caracters. (If you don't put anything here, the text will be deleted and the bar will become bigger)
+        text = 'RECOVER' -- Max 8 caracters. (If you don't put anything here, the text will be deleted and the bar will become bigger)
     }
 }
 
