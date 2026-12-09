@@ -9,9 +9,9 @@ Config.Target = {
     distance = 2.0,
     zones = {
         -- Add vector3 coordinates for each department's complaints desk.
-        police = {vec3(413.11, -333.94, 47.03)},
-        ambulance = {},
-        fire = {},
+        police = {vec3(413.49, -332.73, 47.04)},
+        ambulance = {vec3(-307.56, -126.61, 40.28)},
+        fire = {vec3(-1189.81, -1317.37, 5.31)},
     },
 }
 
