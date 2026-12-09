@@ -28,7 +28,21 @@ elseif Config.Banking == 'tgiann' then
         return exports['tgiann-bank']:GetAccount(account)
     end
 
-elseif Config.Banking == 'qb' then
+elseif Config.Banking == 'apex' then
+
+    Banking.AddMoney = function(account, amount, reason)
+        return exports['apex_banking']:AddBusinessMoney(account, amount, reason)
+    end
+
+    Banking.RemoveMoney = function(account, amount, reason)
+        return exports['apex_banking']:RemoveBusinessMoney(account, amount, reason)
+    end
+
+    Banking.GetBalance = function(account)
+        return exports['apex_banking']:GetBusinessBalance(account)
+    end
+
+    elseif Config.Banking == 'qb' then
 
     Banking.AddMoney = function(account, amount, reason)
         return exports['qb-banking']:AddMoney(account, amount, reason)
