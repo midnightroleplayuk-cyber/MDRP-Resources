@@ -1,4 +1,4 @@
-# Mission Plaza UK Police Station 1.2.3 - NO BS SCRIPTS. Add these lines to your own server.cfg.
+# Mission Plaza UK Police Station 1.2.4 - NO BS SCRIPTS. Add these lines to your own server.cfg.
 # Game build 2545 or newer. Keep exactly one sv_enforceGameBuild line in your server.cfg.
 sv_enforceGameBuild 2545
 
