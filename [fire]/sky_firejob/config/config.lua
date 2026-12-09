@@ -1196,7 +1196,7 @@ Config.FireSystem = {
                 { component = 5, gearKey = "other", label = "air tank", drawable = 48, texture = 0 },
                 { component = 7, gearKey = "other", label = "breathing harness", drawable = 32, texture = 0 }
             },
-        },
+
         heat = {
             damageMultiplier = 0.35,
             burnDurationMultiplier = 0.45,
