@@ -702,6 +702,7 @@ h1 { color: #172235; font-size: clamp(22px, 2.2vw, 29px); font-weight: 750; lett
 .device .field label,
 .device .workflow-controls label,
 .device #internal-note-form label { color: #304158; font-size: 12px; }
+.device .progress-steps li.is-current { color: #111; }
 .device .breadcrumb,
 .device .workspace-tab,
 .device .submit-button,
