@@ -23,6 +23,10 @@
     const workflowStatus = document.getElementById('workflow-status');
     const workflowAssignee = document.getElementById('workflow-assignee');
     const deleteComplaintButton = document.getElementById('delete-complaint');
+    const deleteConfirmation = document.getElementById('delete-confirmation');
+    const deleteConfirmationReference = document.getElementById('delete-confirmation-reference');
+    const cancelDeleteComplaintButton = document.getElementById('cancel-delete-complaint');
+    const confirmDeleteComplaintButton = document.getElementById('confirm-delete-complaint');
     const internalNoteList = document.getElementById('internal-note-list');
     const internalNote = document.getElementById('internal-note');
     const toast = document.getElementById('toast');
@@ -70,6 +74,8 @@
     let departmentImageRequest = 0;
     let complaintsRequestId = 0;
     let complaintDetailRequestId = 0;
+    let resolveDeleteConfirmation = null;
+    let deleteConfirmationReturnFocus = null;
     const previewRecords = {};
     const previewReferences = {};
     const deletedPreviewRecords = {};
@@ -163,6 +169,33 @@
         toast.classList.add('is-visible');
         window.clearTimeout(toastTimer);
         toastTimer = window.setTimeout(() => toast.classList.remove('is-visible'), 3200);
+    }
+
+    function requestDeleteConfirmation(reference) {
+        if (resolveDeleteConfirmation) return Promise.resolve(false);
+
+        deleteConfirmationReference.textContent = String(reference);
+        deleteConfirmationReturnFocus = document.activeElement;
+        deleteConfirmation.classList.remove('is-hidden');
+
+        return new Promise((resolve) => {
+            resolveDeleteConfirmation = resolve;
+            cancelDeleteComplaintButton.focus();
+        });
+    }
+
+    function closeDeleteConfirmation(confirmed) {
+        if (!resolveDeleteConfirmation) return;
+
+        const resolve = resolveDeleteConfirmation;
+        resolveDeleteConfirmation = null;
+        deleteConfirmation.classList.add('is-hidden');
+        resolve(confirmed);
+
+        if (!confirmed && deleteConfirmationReturnFocus?.isConnected) {
+            deleteConfirmationReturnFocus.focus();
+        }
+        deleteConfirmationReturnFocus = null;
     }
 
     function escapeId(value) {
@@ -670,7 +703,7 @@
         const departmentId = activeDepartment.id;
         const complaintId = selectedComplaint.id;
         const reference = selectedComplaint.reference || complaintId;
-        if (!window.confirm(`Permanently delete resolved complaint ${reference} and its internal notes?`)) return;
+        if (!await requestDeleteConfirmation(reference)) return;
 
         deleteComplaintButton.disabled = true;
         const result = await fetchNui('deleteComplaint', { department: departmentId, complaintId });
@@ -795,12 +828,33 @@
     document.getElementById('refresh-complaints').addEventListener('click', loadComplaints);
     document.getElementById('save-workflow').addEventListener('click', saveWorkflow);
     deleteComplaintButton.addEventListener('click', deleteResolvedComplaint);
+    cancelDeleteComplaintButton.addEventListener('click', () => closeDeleteConfirmation(false));
+    confirmDeleteComplaintButton.addEventListener('click', () => closeDeleteConfirmation(true));
+    deleteConfirmation.addEventListener('click', (event) => {
+        if (event.target === deleteConfirmation) closeDeleteConfirmation(false);
+    });
+    deleteConfirmation.addEventListener('keydown', (event) => {
+        if (event.key !== 'Tab') return;
+
+        if (event.shiftKey && document.activeElement === cancelDeleteComplaintButton) {
+            event.preventDefault();
+            confirmDeleteComplaintButton.focus();
+        } else if (!event.shiftKey && document.activeElement === confirmDeleteComplaintButton) {
+            event.preventDefault();
+            cancelDeleteComplaintButton.focus();
+        }
+    });
     document.getElementById('internal-note-form').addEventListener('submit', addInternalNote);
     complaintForm.addEventListener('submit', submitComplaint);
     closeButton.addEventListener('click', closeInterface);
     workspaceTabs.forEach((tab) => tab.addEventListener('click', () => selectTab(tab.dataset.tab)));
     window.addEventListener('keydown', (event) => {
-        if (event.key === 'Escape' && !app.classList.contains('is-hidden')) closeInterface();
+        if (event.key !== 'Escape' || app.classList.contains('is-hidden')) return;
+        if (!deleteConfirmation.classList.contains('is-hidden')) {
+            closeDeleteConfirmation(false);
+            return;
+        }
+        closeInterface();
     });
     window.addEventListener('message', (event) => {
         if (event.data?.action === 'open') openInterface(event.data);

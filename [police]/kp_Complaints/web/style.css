@@ -136,6 +136,7 @@ button { cursor: pointer; }
 .corner-guards { position: absolute; z-index: 5; inset: 0; display: block; pointer-events: none; }
 
 .screen {
+    position: relative;
     display: flex;
     width: 100%;
     height: 100%;
@@ -632,6 +633,30 @@ h1 { color: #172235; font-size: clamp(22px, 2.2vw, 29px); font-weight: 750; lett
 }
 .danger-button:hover { border-color: #b52e39; background: #fff1f2; }
 .danger-button:disabled { opacity: .6; cursor: wait; }
+.delete-confirmation {
+    position: absolute;
+    z-index: 10;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    padding: 24px;
+    background: rgba(15, 23, 38, .56);
+}
+.delete-confirmation-panel {
+    width: min(420px, 100%);
+    padding: 24px;
+    border: 1px solid var(--force-border);
+    border-radius: 12px;
+    color: #273549;
+    background: #fff;
+    box-shadow: 0 18px 50px rgba(0, 0, 0, .24);
+}
+.delete-confirmation-panel h2 { margin-top: 8px; color: #172235; font-size: 19px; }
+.delete-confirmation-panel p { margin-top: 10px; color: #46556a; font-size: 12px; line-height: 1.6; }
+.delete-confirmation-panel p strong { color: #26364c; }
+.delete-confirmation-actions { display: flex; justify-content: flex-end; gap: 9px; margin-top: 22px; }
+.delete-confirmation-actions .danger-button { grid-column: auto; }
+.delete-confirmation button:focus-visible { outline: 3px solid var(--force-accent); outline-offset: 2px; }
 .review-fields { max-height: 32vh; overflow: auto; padding: 9px 16px; }
 .review-fields .detail-field { border-color: #edf0f4; }
 .review-fields .detail-field strong { color: var(--force-dark); font-size: 9px; }

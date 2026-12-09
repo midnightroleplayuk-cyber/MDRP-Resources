@@ -159,6 +159,17 @@
                         <div id="toast" class="toast" role="status" aria-live="polite"></div>
                     </div>
                 </section>
+                <div id="delete-confirmation" class="delete-confirmation is-hidden" role="alertdialog" aria-modal="true" aria-labelledby="delete-confirmation-title" aria-describedby="delete-confirmation-description">
+                    <div class="delete-confirmation-panel">
+                        <span class="eyebrow">PERMANENT ACTION</span>
+                        <h2 id="delete-confirmation-title">Delete resolved complaint?</h2>
+                        <p id="delete-confirmation-description">This permanently deletes complaint <strong id="delete-confirmation-reference"></strong> and its internal notes. This cannot be undone.</p>
+                        <div class="delete-confirmation-actions">
+                            <button id="cancel-delete-complaint" class="secondary-button" type="button">Keep complaint</button>
+                            <button id="confirm-delete-complaint" class="danger-button" type="button">Delete complaint</button>
+                        </div>
+                    </div>
+                </div>
             </div>
             <div class="hardware-controls" aria-hidden="true">
                 <span class="hardware-button hardware-button--volume"></span>
