@@ -1,3 +1,4 @@
+
 Bridge = Bridge or {}
 
 local detectedDispatch
@@ -35,7 +36,10 @@ end
 
 function Bridge.SendDispatch(store, coords, alertType)
     local dispatch = detectDispatch()
-    local message = alertType == 'fight' and locale('police_alert_fight', store.label, store.cameraId or 'N/A') or locale('police_alert', store.label, store.cameraId or 'N/A')
+
+    local message = alertType == 'fight'
+        and locale('police_alert_fight', store.label, store.cameraId or 'N/A')
+        or locale('police_alert', store.label, store.cameraId or 'N/A')
 
     if dispatch == 'ps-dispatch' then
         exports['ps-dispatch']:CustomAlert({
@@ -103,7 +107,11 @@ function Bridge.SendDispatch(store, coords, alertType)
             showLocation = true,
             showGender = true,
             playSound = true,
-            blip = { color = 1, sprite = 59, scale = 1.1 },
+            blip = {
+                color = 1,
+                sprite = 59,
+                scale = 1.1
+            },
             jobs = Config.PoliceJobs
         })
         return
@@ -122,9 +130,21 @@ function Bridge.SendDispatch(store, coords, alertType)
             description = message,
             coords = coords,
             fields = {
-                { icon = 'fa-solid fa-store', label = 'Store', value = store.label },
-                { icon = 'fa-solid fa-video', label = 'Camera', value = tostring(store.cameraId or 'N/A') },
-                { icon = 'fa-solid fa-triangle-exclamation', label = 'Alert', value = alertType }
+                {
+                    icon = 'fa-solid fa-store',
+                    label = 'Store',
+                    value = store.label
+                },
+                {
+                    icon = 'fa-solid fa-video',
+                    label = 'Camera',
+                    value = tostring(store.cameraId or 'N/A')
+                },
+                {
+                    icon = 'fa-solid fa-triangle-exclamation',
+                    label = 'Alert',
+                    value = alertType
+                }
             },
             alertTime = 120,
             sound = 'shots_fired',
@@ -139,18 +159,18 @@ function Bridge.SendDispatch(store, coords, alertType)
         return
     end
 
-        if dispatch == 'custom' then
-            exports['vinewood-dispatch']:StoreRobbery({
-                title = ('Shop robbery - %s'):format(store.label),
-                desription = message,
-                coords = coords,
-            })
+    if dispatch == 'custom' then
+        exports['vinewood-dispatch']:StoreRobbery({
+            title = ('Shop robbery - %s'):format(store.label),
+            description = message,
+            coords = coords,
+        })
         return
     end
 
-  -- if dispatch == 'custom' then
-        -- put your dispatch export over here, if you want it added to the script, please contact us at our discord -> discord.gg/ePYv5V5b8w
-      --  print('No dispatch system detected. Please configure one in the bridge/client/dispatch.lua file.')
-  --  end
---end 
-
+    -- No dispatch system detected
+    if dispatch == 'none' then
+        print('[fa_shoprobbery] No dispatch system detected. Please configure one in bridge/client/dispatch.lua.')
+        return
+    end
+end
