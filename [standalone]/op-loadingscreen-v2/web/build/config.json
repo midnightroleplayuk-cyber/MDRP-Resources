@@ -22,9 +22,9 @@
         "playerStyle": "classic",
         "tracks": [{
                 "id": "track1",
-                "label": "Deaf Havana - Worship",
-                "file": "music/worship.mp3",
-                "image": "music/worship.png"
+                "label": "EBEN - Hurts",
+                "file": "music/Hurts.mp3",
+                "image": "music/Hurts.png"
             },
             {
                 "id": "track2",
