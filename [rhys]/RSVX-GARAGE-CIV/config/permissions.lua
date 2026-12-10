@@ -24,7 +24,7 @@ Config.ESXGangsAsJobs = true
 
 -- Command names. Set one to false to remove it.
 Config.Commands = {
-    admin = 'garageadmin',          -- opens the management interface
+    admin = 'rsvxgarageadmin',      -- opens the management interface
     impound = 'impound',            -- staff: impound the vehicle you are in or looking at
     forceStore = 'forcestore',      -- admin: /forcestore [plate] [garage id]
     adminImpound = 'adminimpound',  -- admin: /adminimpound [plate] [fee] [reason...]

@@ -1,7 +1,7 @@
 --[[
     Garage definitions.
 
-    Everything here can also be created, edited and removed in game with /garageadmin.
+    Everything here can also be created, edited and removed in game with /rsvxgarageadmin.
     In-game changes are saved to the database and win over this file for the same id.
 
     Fields
@@ -30,7 +30,7 @@
 
     Personal garages
       property      Any string your housing script uses to identify the property.
-                    Access is granted with /garageadmin or the exports in the README.
+                    Access is granted with /rsvxgarageadmin or the exports in the README.
 ]]
 
 Config.Garages = {
