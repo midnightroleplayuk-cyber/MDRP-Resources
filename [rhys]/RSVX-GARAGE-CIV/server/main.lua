@@ -216,7 +216,7 @@ local function command(name, handler)
     RegisterCommand(name, function(src, args)
         if not Boot.ready then
             local msg = ('%s did not start, check the server console for the error.'):format(RES)
-            if src == 0 then print(msg) else TriggerClientEvent('chat:addMessage', src, { args = { 'Garage', msg } }) end
+            if src == 0 then print(msg) else Framework.notify(src, msg, 'error') end
             return
         end
         local ok, problem = pcall(handler, src, args)

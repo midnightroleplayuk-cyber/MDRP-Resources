@@ -4,7 +4,7 @@
 -- (player_vehicles on QBCore/Qbox, owned_vehicles on ESX). Nothing here copies them.
 
 -- Garages created or edited in game. Rows here win over config/garages.lua for the same id.
-CREATE TABLE IF NOT EXISTS `rsvx_garages` (
+CREATE TABLE IF NOT EXISTS `rsvx_civ_garages` (
     `id` VARCHAR(64) NOT NULL,
     `data` LONGTEXT NOT NULL,
     `enabled` TINYINT(1) NOT NULL DEFAULT 1,
@@ -14,7 +14,7 @@ CREATE TABLE IF NOT EXISTS `rsvx_garages` (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 -- Who can use a personal (property) garage.
-CREATE TABLE IF NOT EXISTS `rsvx_garage_access` (
+CREATE TABLE IF NOT EXISTS `rsvx_civ_garage_access` (
     `garage_id` VARCHAR(64) NOT NULL,
     `identifier` VARCHAR(80) NOT NULL,
     `role` VARCHAR(16) NOT NULL DEFAULT 'resident',
@@ -24,7 +24,7 @@ CREATE TABLE IF NOT EXISTS `rsvx_garage_access` (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 -- Where each vehicle is, what state it is in, and its condition.
-CREATE TABLE IF NOT EXISTS `rsvx_garage_vehicles` (
+CREATE TABLE IF NOT EXISTS `rsvx_civ_garage_vehicles` (
     `plate` VARCHAR(16) NOT NULL,
     `garage_id` VARCHAR(64) DEFAULT NULL,
     `state` VARCHAR(12) NOT NULL DEFAULT 'stored',
@@ -44,7 +44,7 @@ CREATE TABLE IF NOT EXISTS `rsvx_garage_vehicles` (
     KEY `idx_state` (`state`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
-CREATE TABLE IF NOT EXISTS `rsvx_garage_impounds` (
+CREATE TABLE IF NOT EXISTS `rsvx_civ_garage_impounds` (
     `id` INT UNSIGNED NOT NULL AUTO_INCREMENT,
     `plate` VARCHAR(16) NOT NULL,
     `owner` VARCHAR(80) DEFAULT NULL,
@@ -64,7 +64,7 @@ CREATE TABLE IF NOT EXISTS `rsvx_garage_impounds` (
     KEY `idx_owner` (`owner`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
-CREATE TABLE IF NOT EXISTS `rsvx_garage_transfers` (
+CREATE TABLE IF NOT EXISTS `rsvx_civ_garage_transfers` (
     `id` INT UNSIGNED NOT NULL AUTO_INCREMENT,
     `plate` VARCHAR(16) NOT NULL,
     `owner` VARCHAR(80) NOT NULL,
@@ -77,7 +77,7 @@ CREATE TABLE IF NOT EXISTS `rsvx_garage_transfers` (
     KEY `idx_owner` (`owner`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
-CREATE TABLE IF NOT EXISTS `rsvx_garage_logs` (
+CREATE TABLE IF NOT EXISTS `rsvx_civ_garage_logs` (
     `id` BIGINT UNSIGNED NOT NULL AUTO_INCREMENT,
     `action` VARCHAR(32) NOT NULL,
     `actor` VARCHAR(80) DEFAULT NULL,

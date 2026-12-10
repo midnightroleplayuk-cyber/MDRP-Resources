@@ -4,7 +4,7 @@ Config = {}
 Config.Debug = false
 
 -- 'auto' | 'qbox' | 'qbcore' | 'esx'
-Config.Framework = 'auto'
+Config.Framework = 'qbox'
 
 Config.Database = {
     -- Creates the rsvx_* tables on start if they are missing.
@@ -225,7 +225,7 @@ Config.Security = {
 }
 
 Config.Logging = {
-    -- Writes every action to rsvx_garage_logs.
+    -- Writes every action to rsvx_civ_garage_logs.
     database = true,
     console = false,
     -- The Discord webhook is read from a server convar so it never reaches clients:

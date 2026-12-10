@@ -4,14 +4,14 @@
     come from config or from the database itself, and those are checked first.
 
     Ownership, model and modifications are read from (and written back to)
-    the framework's own table. rsvx_garage_vehicles only adds where the
+    the framework's own table. rsvx_civ_garage_vehicles only adds where the
     vehicle is and what condition it is in.
 ]]
 
 DB = {}
 Log = {}
 
-local META = 'rsvx_garage_vehicles'
+local META = 'rsvx_civ_garage_vehicles'
 local META_COLS = 'plate, garage_id, state, vtype, fuel, engine, body, dirt, mileage, nickname, favourite, cond, last_transfer'
 
 local fw = { cols = {} }
@@ -379,18 +379,18 @@ end
 
 function DB.addImpound(rec)
     return MySQL.insert.await(
-        'INSERT INTO rsvx_garage_impounds (plate, owner, lot_id, officer_id, officer_name, reason, fee, hold, impounded_at, release_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)',
+        'INSERT INTO rsvx_civ_garage_impounds (plate, owner, lot_id, officer_id, officer_name, reason, fee, hold, impounded_at, release_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)',
         { rec.plate, rec.owner, rec.lot, rec.officerId, rec.officerName, rec.reason, rec.fee, rec.hold and 1 or 0, now(), rec.releaseAt }
     )
 end
 
 function DB.getImpound(id)
-    return impoundRow(MySQL.single.await(('SELECT %s FROM rsvx_garage_impounds WHERE id = ?'):format(IMPOUND_COLS), { id }))
+    return impoundRow(MySQL.single.await(('SELECT %s FROM rsvx_civ_garage_impounds WHERE id = ?'):format(IMPOUND_COLS), { id }))
 end
 
 function DB.activeImpound(plate)
     return impoundRow(MySQL.single.await(
-        ('SELECT %s FROM rsvx_garage_impounds WHERE plate = ? AND released_at IS NULL ORDER BY id DESC LIMIT 1'):format(IMPOUND_COLS),
+        ('SELECT %s FROM rsvx_civ_garage_impounds WHERE plate = ? AND released_at IS NULL ORDER BY id DESC LIMIT 1'):format(IMPOUND_COLS),
         { plate }
     ))
 end
@@ -400,7 +400,7 @@ function DB.activeImpoundsFor(plates)
     local map = {}
     if #plates == 0 then return map end
     local rows = MySQL.query.await(
-        ('SELECT %s FROM rsvx_garage_impounds WHERE released_at IS NULL AND plate IN (%s) ORDER BY id'):format(IMPOUND_COLS, marks(#plates)),
+        ('SELECT %s FROM rsvx_civ_garage_impounds WHERE released_at IS NULL AND plate IN (%s) ORDER BY id'):format(IMPOUND_COLS, marks(#plates)),
         plates
     )
     for i = 1, #rows do
@@ -414,12 +414,12 @@ function DB.activeImpoundsAt(lotId)
     local rows
     if lotId then
         rows = MySQL.query.await(
-            ('SELECT %s FROM rsvx_garage_impounds WHERE lot_id = ? AND released_at IS NULL ORDER BY id DESC LIMIT 200'):format(IMPOUND_COLS),
+            ('SELECT %s FROM rsvx_civ_garage_impounds WHERE lot_id = ? AND released_at IS NULL ORDER BY id DESC LIMIT 200'):format(IMPOUND_COLS),
             { lotId }
         )
     else
         rows = MySQL.query.await(
-            ('SELECT %s FROM rsvx_garage_impounds WHERE released_at IS NULL ORDER BY id DESC LIMIT 200'):format(IMPOUND_COLS)
+            ('SELECT %s FROM rsvx_civ_garage_impounds WHERE released_at IS NULL ORDER BY id DESC LIMIT 200'):format(IMPOUND_COLS)
         )
     end
     for i = 1, #rows do impoundRow(rows[i]) end
@@ -427,20 +427,20 @@ function DB.activeImpoundsAt(lotId)
 end
 
 function DB.releaseImpound(id, by)
-    MySQL.update.await('UPDATE rsvx_garage_impounds SET released_at = ?, released_by = ? WHERE id = ? AND released_at IS NULL', { now(), by, id })
+    MySQL.update.await('UPDATE rsvx_civ_garage_impounds SET released_at = ?, released_by = ? WHERE id = ? AND released_at IS NULL', { now(), by, id })
 end
 
 function DB.releaseAllFor(plate, by)
-    MySQL.update.await('UPDATE rsvx_garage_impounds SET released_at = ?, released_by = ? WHERE plate = ? AND released_at IS NULL', { now(), by, plate })
+    MySQL.update.await('UPDATE rsvx_civ_garage_impounds SET released_at = ?, released_by = ? WHERE plate = ? AND released_at IS NULL', { now(), by, plate })
 end
 
 function DB.setHold(id, hold)
-    MySQL.update.await('UPDATE rsvx_garage_impounds SET hold = ? WHERE id = ? AND released_at IS NULL', { hold and 1 or 0, id })
+    MySQL.update.await('UPDATE rsvx_civ_garage_impounds SET hold = ? WHERE id = ? AND released_at IS NULL', { hold and 1 or 0, id })
 end
 
 function DB.impoundHistory(plate, limit)
     local rows = MySQL.query.await(
-        ('SELECT %s FROM rsvx_garage_impounds WHERE plate = ? ORDER BY id DESC LIMIT %d'):format(IMPOUND_COLS, math.floor(limit or 10)),
+        ('SELECT %s FROM rsvx_civ_garage_impounds WHERE plate = ? ORDER BY id DESC LIMIT %d'):format(IMPOUND_COLS, math.floor(limit or 10)),
         { plate }
     )
     for i = 1, #rows do impoundRow(rows[i]) end
@@ -451,14 +451,14 @@ end
 
 function DB.addTransfer(plate, owner, from, to, fee)
     MySQL.insert.await(
-        'INSERT INTO rsvx_garage_transfers (plate, owner, from_garage, to_garage, fee, created_at) VALUES (?, ?, ?, ?, ?, ?)',
+        'INSERT INTO rsvx_civ_garage_transfers (plate, owner, from_garage, to_garage, fee, created_at) VALUES (?, ?, ?, ?, ?, ?)',
         { plate, owner, from or '', to, fee, now() }
     )
 end
 
 function DB.transferHistory(plate, limit)
     return MySQL.query.await(
-        ('SELECT from_garage, to_garage, fee, created_at FROM rsvx_garage_transfers WHERE plate = ? ORDER BY id DESC LIMIT %d'):format(math.floor(limit or 10)),
+        ('SELECT from_garage, to_garage, fee, created_at FROM rsvx_civ_garage_transfers WHERE plate = ? ORDER BY id DESC LIMIT %d'):format(math.floor(limit or 10)),
         { plate }
     )
 end
@@ -466,12 +466,12 @@ end
 -- ------------------------------------------------------------------- garages
 
 function DB.loadGarages()
-    return MySQL.query.await('SELECT id, data, enabled FROM rsvx_garages')
+    return MySQL.query.await('SELECT id, data, enabled FROM rsvx_civ_garages')
 end
 
 function DB.saveGarage(id, data, by)
     MySQL.query.await(
-        'INSERT INTO rsvx_garages (id, data, enabled, updated_by) VALUES (?, ?, 1, ?) ON DUPLICATE KEY UPDATE data = VALUES(data), enabled = 1, updated_by = VALUES(updated_by)',
+        'INSERT INTO rsvx_civ_garages (id, data, enabled, updated_by) VALUES (?, ?, 1, ?) ON DUPLICATE KEY UPDATE data = VALUES(data), enabled = 1, updated_by = VALUES(updated_by)',
         { id, json.encode(data), by }
     )
 end
@@ -479,28 +479,28 @@ end
 --- Config garages cannot be deleted from the file at runtime, so they are switched off instead.
 function DB.disableGarage(id, by)
     MySQL.query.await(
-        'INSERT INTO rsvx_garages (id, data, enabled, updated_by) VALUES (?, ?, 0, ?) ON DUPLICATE KEY UPDATE enabled = 0, updated_by = VALUES(updated_by)',
+        'INSERT INTO rsvx_civ_garages (id, data, enabled, updated_by) VALUES (?, ?, 0, ?) ON DUPLICATE KEY UPDATE enabled = 0, updated_by = VALUES(updated_by)',
         { id, '{}', by }
     )
 end
 
 function DB.deleteGarage(id)
-    MySQL.query.await('DELETE FROM rsvx_garages WHERE id = ?', { id })
-    MySQL.query.await('DELETE FROM rsvx_garage_access WHERE garage_id = ?', { id })
+    MySQL.query.await('DELETE FROM rsvx_civ_garages WHERE id = ?', { id })
+    MySQL.query.await('DELETE FROM rsvx_civ_garage_access WHERE garage_id = ?', { id })
 end
 
 function DB.loadAccess()
-    return MySQL.query.await('SELECT garage_id, identifier, role FROM rsvx_garage_access')
+    return MySQL.query.await('SELECT garage_id, identifier, role FROM rsvx_civ_garage_access')
 end
 
 function DB.setAccess(garageId, identifier, role)
     if role then
         MySQL.query.await(
-            'INSERT INTO rsvx_garage_access (garage_id, identifier, role) VALUES (?, ?, ?) ON DUPLICATE KEY UPDATE role = VALUES(role)',
+            'INSERT INTO rsvx_civ_garage_access (garage_id, identifier, role) VALUES (?, ?, ?) ON DUPLICATE KEY UPDATE role = VALUES(role)',
             { garageId, identifier, role }
         )
     else
-        MySQL.query.await('DELETE FROM rsvx_garage_access WHERE garage_id = ? AND identifier = ?', { garageId, identifier })
+        MySQL.query.await('DELETE FROM rsvx_civ_garage_access WHERE garage_id = ? AND identifier = ?', { garageId, identifier })
     end
 end
 
@@ -525,7 +525,7 @@ function Log.add(action, src, plate, garageId, details)
 
     if Config.Logging.database then
         MySQL.insert(
-            'INSERT INTO rsvx_garage_logs (action, actor, actor_name, plate, garage_id, details) VALUES (?, ?, ?, ?, ?, ?)',
+            'INSERT INTO rsvx_civ_garage_logs (action, actor, actor_name, plate, garage_id, details) VALUES (?, ?, ?, ?, ?, ?)',
             { action, actor, name, plate or '', garageId or '', detailText or '' }
         )
     end
@@ -559,7 +559,7 @@ function DB.logs(page, action, search)
     end
     local offset = math.max(0, math.floor(page) - 1) * 40
     return MySQL.query.await(
-        ('SELECT id, action, actor, actor_name, plate, garage_id, details, UNIX_TIMESTAMP(created_at) AS at FROM rsvx_garage_logs %s ORDER BY id DESC LIMIT 40 OFFSET %d'):format(
+        ('SELECT id, action, actor, actor_name, plate, garage_id, details, UNIX_TIMESTAMP(created_at) AS at FROM rsvx_civ_garage_logs %s ORDER BY id DESC LIMIT 40 OFFSET %d'):format(
             #where > 0 and ('WHERE ' .. table.concat(where, ' AND ')) or '', offset
         ),
         params
