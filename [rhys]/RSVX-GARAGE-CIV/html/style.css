@@ -535,3 +535,44 @@ tr:hover td { background: var(--panel); }
 .pill.out { color: var(--amber); border-color: var(--amber); }
 .pill.impounded { color: var(--red); border-color: var(--red); }
 .pill.stored { color: var(--green); border-color: var(--green); }
+
+/* Interaction prompt */
+
+#prompt {
+    position: fixed;
+    left: 50%;
+    bottom: 14vh;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 0.7rem 1.5rem 0.7rem 0.7rem;
+    background: rgba(11, 9, 16, 0.9);
+    border: 1px solid var(--line);
+    border-left: 0.125rem solid var(--accent);
+    opacity: 0;
+    transform: translate(-50%, 0.4rem);
+    transition: opacity 0.15s, transform 0.15s;
+    pointer-events: none;
+}
+#prompt.on { opacity: 1; transform: translate(-50%, 0); }
+#prompt kbd {
+    min-width: 2.75rem;
+    height: 2.75rem;
+    display: grid;
+    place-items: center;
+    padding: 0 0.4rem;
+    font-size: 1.25rem;
+    font-weight: 700;
+    line-height: 1;
+    color: #fff;
+    background: var(--accent);
+}
+#prompt small {
+    display: block;
+    font-size: 0.75rem;
+    letter-spacing: 0.16em;
+    margin-bottom: 0.15rem;
+    text-transform: uppercase;
+    color: var(--mute);
+}
+#prompt b { display: block; font-size: 1.3rem; font-weight: 600; letter-spacing: 0.01em; }

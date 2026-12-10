@@ -1,7 +1,8 @@
 -- All player-facing text. Keys under `ui` are sent to the interface.
 Locale = {
     -- interaction
-    prompt_open = 'Open %s',
+    prompt_open = 'Open garage',
+    prompt_open_impound = 'Open impound',
     prompt_store = 'Store vehicle',
     target_open = 'Open garage',
     target_store = 'Store vehicle',

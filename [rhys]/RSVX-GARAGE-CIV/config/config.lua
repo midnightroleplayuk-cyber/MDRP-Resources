@@ -20,13 +20,13 @@ Config.Database = {
 -- Interaction
 -- ---------------------------------------------------------------------------
 Config.Interaction = {
-    -- 'textui' (marker + 3D text + key) | 'ox_target' | 'qb-target'
+    -- 'textui' (marker + on-screen prompt + key) | 'ox_target' | 'qb-target'
     system = 'textui',
     -- How close you need to be on foot to open a garage.
     distance = 2.5,
-    -- How far away markers and 3D text start drawing.
+    -- How far away markers start drawing.
     drawDistance = 20.0,
-    -- Draw the floating text above the access point (textui mode).
+    -- Show the on-screen prompt at the access point (textui mode).
     text3d = true,
     -- Default keys. Players can rebind both in Settings > Key Bindings > FiveM.
     keybinds = {
@@ -183,7 +183,7 @@ Config.Blips = {
 }
 
 Config.Markers = {
-    enabled = true,
+    enabled = false,
     type = 36,
     scale = { x = 0.7, y = 0.7, z = 0.7 },
     colour = { r = 109, g = 40, b = 255, a = 190 },

@@ -142,24 +142,13 @@ local function nearest(coords)
     return best, bestDist
 end
 
-local function drawText3D(x, y, z, text)
-    local onScreen, sx, sy = World3dToScreen2d(x, y, z)
-    if not onScreen then return end
-    SetTextScale(0.34, 0.34)
-    SetTextFont(4)
-    SetTextProportional(true)
-    SetTextColour(255, 255, 255, 235)
-    SetTextOutline()
-    SetTextCentre(true)
-    BeginTextCommandDisplayText('STRING')
-    AddTextComponentSubstringPlayerName(text)
-    EndTextCommandDisplayText(sx, sy)
-end
+local shown
 
-local function helpText(text)
-    BeginTextCommandDisplayHelp('STRING')
-    AddTextComponentSubstringPlayerName(text)
-    EndTextCommandDisplayHelp(0, false, false, -1)
+local function prompt(key, title, label)
+    local id = key and (key .. title .. (label or '')) or nil
+    if id == shown then return end
+    shown = id
+    SendNUIMessage({ action = 'prompt', key = key, title = title, label = label })
 end
 
 --- Runs only while a garage is in range, and stops by itself when it is not.
@@ -178,11 +167,12 @@ local function drawLoop()
             local dist = #(coords - g.vec)
             local vehicle = GetVehiclePedIsIn(ped, false)
             local idle = true
+            local want = false
 
             if vehicle ~= 0 then
                 if g.type ~= 'impound' and dist <= g.radius and GetPedInVehicleSeat(vehicle, -1) == ped then
-                    helpText(('~b~[%s]~s~ %s'):format(storeKey, L('prompt_store')))
-                    idle = false
+                    prompt(storeKey, L('prompt_store'), g.label)
+                    want = true
                 end
             elseif system == 'textui' then
                 if marker.enabled and dist <= Config.Interaction.drawDistance then
@@ -192,17 +182,16 @@ local function drawLoop()
                         marker.bob, false, 2, marker.rotate, nil, nil, false)
                     idle = false
                 end
-                if Config.Interaction.text3d and dist <= 8.0 then
-                    local label = dist <= Config.Interaction.distance
-                        and ('[%s] %s'):format(openKey, L('prompt_open', g.label))
-                        or g.label
-                    drawText3D(g.vec.x, g.vec.y, g.vec.z + 0.9, label)
-                    idle = false
+                if Config.Interaction.text3d and dist <= Config.Interaction.distance then
+                    prompt(openKey, L(g.type == 'impound' and 'prompt_open_impound' or 'prompt_open'), g.label)
+                    want = true
                 end
             end
 
-            Wait(idle and 300 or 0)
+            if not want then prompt() end
+            Wait(idle and 200 or 0)
         end
+        prompt()
         drawing = false
     end)
 end

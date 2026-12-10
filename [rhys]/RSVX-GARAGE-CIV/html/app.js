@@ -991,8 +991,11 @@
         previewBar.hidden = true;
 
         if (data.view === 'admin') {
-            Object.assign(A, { tab: 'garages', q: '', sel: null, draft: null, isNew: false, access: [], vehicles: [], vq: '', impounds: [], logs: [], logPage: 1, logAction: '', logSearch: '' });
+            // A is kept between openings so you can close the menu, walk to the next spot and carry on.
+            if (A.sel && !(S.garages || []).some((g) => g.id === A.sel)) Object.assign(A, { sel: null, draft: null });
             renderAdmin();
+            if (A.tab === 'impounds') loadImpounds();
+            else if (A.tab === 'logs') loadLogs();
         } else if (data.view === 'impoundForm') {
             renderImpoundForm();
         } else {
@@ -1011,6 +1014,15 @@
         const msg = e.data || {};
         if (msg.action === 'open') open(msg.data || {});
         else if (msg.action === 'close') closeAll();
+        else if (msg.action === 'prompt') {
+            const el = $('#prompt');
+            if (msg.key) {
+                $('kbd', el).textContent = msg.key;
+                $('b', el).textContent = msg.title || '';
+                $('small', el).textContent = msg.label || '';
+            }
+            el.classList.toggle('on', !!msg.key);
+        }
     });
 
     app.addEventListener('click', (e) => {
