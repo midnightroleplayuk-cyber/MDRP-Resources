@@ -31,6 +31,7 @@ client_scripts {
     'client/c_draw.lua',
     'client/c_commands.lua',
     'client/c_minigames.lua',
+    '@helm/commands.lua',
 }
 
 server_scripts {
