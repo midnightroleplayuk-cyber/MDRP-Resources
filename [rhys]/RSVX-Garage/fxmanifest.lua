@@ -4,8 +4,8 @@ lua54 'yes'
 
 name 'RSVX_Garage'
 author 'RSVX'
-description 'Emergency services garage'
-version '1.0'
+description 'Emergency services garage with preset mods, extras and liveries'
+version '2.1.0'
 
 shared_scripts {
     '@ox_lib/init.lua',

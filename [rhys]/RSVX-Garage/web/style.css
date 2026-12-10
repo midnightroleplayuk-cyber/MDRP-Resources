@@ -5,13 +5,13 @@
 }
 
 :root {
-    --bg: #17191c;
-    --raised: #1f2226;
-    --line: #33383e;
-    --text: #e4e3de;
-    --muted: #8a9097;
-    --accent: #e3c022;
-    --danger: #c9503f;
+    --bg: #0d0d10;
+    --raised: #1c1c22;
+    --line: #2a2a32;
+    --text: #ecebef;
+    --muted: #8d8c97;
+    --accent: #7d00fd;
+    --danger: #d9534a;
 }
 
 html, body {
@@ -47,8 +47,8 @@ button {
 }
 button:hover { border-color: var(--muted); }
 button:disabled { opacity: 0.4; cursor: default; border-color: var(--line); }
-button.primary { background: var(--accent); border-color: var(--accent); color: #17191c; font-weight: 600; }
-button.primary:hover { background: #f0cf3a; }
+button.primary { background: var(--accent); border-color: var(--accent); color: #ffffff; font-weight: 600; }
+button.primary:hover { background: #8f1fff; }
 button.danger { color: var(--danger); }
 button.small { padding: 3px 9px; font-size: 12px; }
 

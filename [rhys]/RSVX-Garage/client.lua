@@ -288,6 +288,7 @@ AddStateBagChangeHandler('rsvxGarage', nil, function(bagName, _, value)
 
         if veh ~= 0 and NetworkGetEntityOwner(veh) == cache.playerId then
             applySetup(veh, value)
+            Config.SetFuel(veh, Config.FuelLevel)
         end
     end)
 end)

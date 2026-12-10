@@ -45,3 +45,22 @@ function Config.RemoveKeys(source, vehicle, plate)
         end)
     end
 end
+
+-- Runs on the client that owns the vehicle, right after it spawns. Covers the common fuel resources.
+function Config.SetFuel(vehicle, level)
+    level += 0.0
+    SetVehicleFuelLevel(vehicle, level)
+    Entity(vehicle).state:set('fuel', level, true)
+
+    if DecorIsRegisteredAsType('_FUEL_LEVEL', 1) then
+        DecorSetFloat(vehicle, '_FUEL_LEVEL', level)
+    end
+
+    for _, resource in ipairs({ 'LegacyFuel', 'cdn-fuel', 'ps-fuel', 'lc_fuel', 'Renewed-Fuel' }) do
+        if GetResourceState(resource) == 'started' then
+            attempt(resource .. ' SetFuel', function()
+                exports[resource]:SetFuel(vehicle, level)
+            end)
+        end
+    end
+end
