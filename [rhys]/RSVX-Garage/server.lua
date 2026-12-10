@@ -21,7 +21,7 @@ end
 
 local function store(garage)
     MySQL.prepare.await(
-        'INSERT INTO rsvx_es_garages (id, data) VALUES (?, ?) ON DUPLICATE KEY UPDATE data = VALUES(data)',
+        'INSERT INTO rsvx_garages (id, data) VALUES (?, ?) ON DUPLICATE KEY UPDATE data = VALUES(data)',
         { garage.id, json.encode(garage) }
     )
     sync()
@@ -29,14 +29,14 @@ end
 
 MySQL.ready(function()
     MySQL.query.await([[
-        CREATE TABLE IF NOT EXISTS rsvx_es_garages (
+        CREATE TABLE IF NOT EXISTS rsvx_garages (
             id VARCHAR(24) NOT NULL PRIMARY KEY,
             data LONGTEXT NOT NULL,
             created TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP
         )
     ]])
 
-    local rows = MySQL.query.await('SELECT data FROM rsvx_es_garages ORDER BY created, id') or {}
+    local rows = MySQL.query.await('SELECT data FROM rsvx_garages ORDER BY created, id') or {}
     for _, row in ipairs(rows) do
         local garage = json.decode(row.data)
         if garage then garages[#garages + 1] = garage end
@@ -340,7 +340,7 @@ lib.callback.register('rsvx_garage:delete', function(src, id)
     if not index then return { ok = false, error = 'Garage not found.' } end
 
     table.remove(garages, index)
-    MySQL.prepare.await('DELETE FROM rsvx_es_garages WHERE id = ?', { id })
+    MySQL.prepare.await('DELETE FROM rsvx_garages WHERE id = ?', { id })
     sync()
     return { ok = true, garages = garages }
 end)

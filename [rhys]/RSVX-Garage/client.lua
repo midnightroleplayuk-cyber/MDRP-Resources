@@ -16,6 +16,7 @@ local preview = { token = 0 }
 
 local function clearPreview()
     preview.token += 1
+    preview.sirens = false
     if preview.veh then
         DeleteEntity(preview.veh)
         preview.veh = nil
@@ -55,13 +56,16 @@ local function openGarage(garage)
                 model = vehicle.model,
                 grade = vehicle.grade,
                 locked = locked,
+                mods = vehicle.mods,
+                livery = vehicle.livery,
+                extras = vehicle.extras,
             }
         end
     end
 
     SendNUIMessage({
         action = 'garage',
-        garage = { id = garage.id, label = garage.label, job = job.label, rank = job.grade.name, vehicles = vehicles },
+        garage = { id = garage.id, label = garage.label, job = job.label, rank = job.grade.name, plate = garage.platePrefix, vehicles = vehicles },
     })
     SetNuiFocus(true, true)
 end
@@ -105,7 +109,7 @@ local function findGarage(id)
 end
 
 -- Local-only vehicle in a bay so the player can see the preset before taking it out.
-local function showPreview(garage, vehicle)
+local function showPreview(garage, vehicle, index)
     clearPreview()
     local token = preview.token
 
@@ -121,6 +125,19 @@ local function showPreview(garage, vehicle)
         end
     end
 
+    SendNUIMessage({
+        action = 'stats',
+        index = index,
+        stats = {
+            speed = GetVehicleModelEstimatedMaxSpeed(model),
+            acceleration = GetVehicleModelAcceleration(model),
+            braking = GetVehicleModelMaxBraking(model),
+            traction = GetVehicleModelMaxTraction(model),
+            seats = GetVehicleModelNumberOfSeats(model),
+            class = GetVehicleClassFromName(model),
+        },
+    })
+
     local veh = CreateVehicle(model, bay.x, bay.y, bay.z, bay.w, false, false)
     SetModelAsNoLongerNeeded(model)
     SetVehicleOnGroundProperly(veh)
@@ -128,17 +145,53 @@ local function showPreview(garage, vehicle)
     SetEntityInvincible(veh, true)
     SetVehicleDoorsLocked(veh, 2)
     applySetup(veh, vehicle)
+    SetVehicleLights(veh, 2)
+    SetVehicleHasMutedSirens(veh, true)
     preview.veh = veh
 
     local min, max = GetModelDimensions(model)
     local length = math.max(max.y - min.y, 4.0)
-    local camPos = GetOffsetFromEntityInWorldCoords(veh, -length * 0.6, length * 0.95, (max.z - min.z) * 0.5 + 0.4)
+    local base = GetEntityCoords(veh)
+    preview.centre = vec3(base.x, base.y, base.z + (max.z + min.z) * 0.5)
+    preview.dist, preview.minDist, preview.maxDist = length * 1.1, length * 0.7, length * 2.0
+    preview.yaw = math.rad(GetEntityHeading(veh) + 140.0)
+    preview.pitch = math.rad(12.0)
+    preview.input = 0
 
-    local cam = CreateCamWithParams('DEFAULT_SCRIPTED_CAMERA', camPos.x, camPos.y, camPos.z, 0.0, 0.0, 0.0, 45.0, false, 0)
-    PointCamAtEntity(cam, veh, 0.0, 0.0, 0.0, true)
-    SetCamActive(cam, true)
-    RenderScriptCams(true, true, 400, true, false)
+    local cam = CreateCam('DEFAULT_SCRIPTED_CAMERA', true)
+    SetCamFov(cam, 40.0)
     preview.cam = cam
+
+    local function place()
+        local c, d = preview.centre, preview.dist
+        SetCamCoord(cam,
+            c.x + d * math.cos(preview.pitch) * math.sin(preview.yaw),
+            c.y - d * math.cos(preview.pitch) * math.cos(preview.yaw),
+            c.z + d * math.sin(preview.pitch))
+        PointCamAtCoord(cam, c.x, c.y, c.z)
+    end
+
+    place()
+    RenderScriptCams(true, true, 500, true, false)
+
+    CreateThread(function()
+        while preview.cam == cam do
+            -- idle showroom spin until the player drags
+            if GetGameTimer() - preview.input > 2500 then
+                preview.yaw += math.rad(9.0) * GetFrameTime()
+            end
+            place()
+            Wait(0)
+        end
+    end)
+end
+
+local function orbit(data)
+    if not preview.cam then return end
+    preview.input = GetGameTimer()
+    preview.yaw -= math.rad((tonumber(data.dx) or 0) * 0.3)
+    preview.pitch = math.max(math.rad(-4.0), math.min(math.rad(40.0), preview.pitch + math.rad((tonumber(data.dy) or 0) * 0.2)))
+    preview.dist = math.max(preview.minDist, math.min(preview.maxDist, preview.dist + (tonumber(data.zoom) or 0) * 0.004 * preview.dist))
 end
 
 -- Reads the vehicle the admin is sitting in so it can be saved as a preset.
@@ -314,7 +367,20 @@ RegisterNUICallback('preview', function(data, cb)
     cb(1)
     local garage = findGarage(data.garage)
     local vehicle = garage and garage.vehicles[data.index]
-    if vehicle then showPreview(garage, vehicle) end
+    if vehicle then showPreview(garage, vehicle, data.index) end
+end)
+
+RegisterNUICallback('orbit', function(data, cb)
+    cb(1)
+    orbit(data)
+end)
+
+RegisterNUICallback('lights', function(_, cb)
+    if preview.veh then
+        preview.sirens = not preview.sirens
+        SetVehicleSiren(preview.veh, preview.sirens)
+    end
+    cb(preview.sirens or false)
 end)
 
 RegisterNUICallback('takeOut', function(data, cb)

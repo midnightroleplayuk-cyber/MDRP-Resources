@@ -1,6 +1,6 @@
 Config = {}
 
-Config.Command = 'ems_garageadmin'
+Config.Command = 'esgarage'
 Config.AdminGroup = 'group.admin'
 
 Config.RequireDuty = true
