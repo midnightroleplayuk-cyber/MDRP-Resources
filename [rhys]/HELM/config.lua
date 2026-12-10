@@ -62,6 +62,7 @@ Config.ConnectCards = {
     Links = {
          { label = 'Discord', url = 'https://discord.gg/midnightrpuk' },
          { label = 'Store - Coming Soon', url = 'https://yourserver.tebex.io' },
+         { label = 'Website' url = 'https://midnightroleplay.co.uk' },
         -- Ban cards already get an Appeal button to the panel's appeal page, with the ban ID filled in.
     },
 }
