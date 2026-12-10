@@ -445,6 +445,21 @@ Config.Stores = {
       { item = 'water_bottle', min = 1, max = 2, chance = 31 },
     },
   },
+
+  {
+    name = '24/7 Legion Square',
+    coords = vector3(209.13, -868.23, 30.29),
+    heading = 80.0, radius = 2.0,
+
+    shopliftLoot = {
+      { item = 'water_bottle', min = 1, max = 2, chance = 28 },
+      { item = 'sandwich', min = 1, max = 2, chance = 25 },
+      { item = 'tosti', min = 1, max = 2, chance = 20 },
+      { item = 'kurkakola', min = 1, max = 2, chance = 15 },
+      { item = 'bandage', min = 1, max = 2, chance = 10 },
+      { item = 'lockpick', min = 1, max = 1, chance = 2 },
+    },
+  },
 }
 
 -- ////// Shoplifting //////
