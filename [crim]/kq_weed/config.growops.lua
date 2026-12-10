@@ -37,7 +37,7 @@ Config.growops = {
                 --jobs = { 'unemployed'},
 
                 -- Set a required item which player will need to have in their inventory to open the grow op
-                requiredItem = 'access_card',
+                requiredItem = 'red_acess_card',
 
                 color = 12,
             },
@@ -45,36 +45,43 @@ Config.growops = {
                 coords = vec3(1094.57, -2245.65, 29.30),
                 rotation = vec3(0, 0, 170),
                 color = 2,
+                requiredItem = 'gold_acess_card',
             },
             {
                 coords = vec3(1038.96, -2980.47, 4.90),
                 rotation = vec3(0, 0, 270),
                 color = 4,
+                requiredItem = 'white_acess_card',
             },
             {
                 coords = vec3(829.63, 2171.94, 51.28),
                 rotation = vec3(0.5, -0.25, 148),
                 color = 12,
+                requiredItem = 'purple_acess_card',
             },
             {
                 coords = vec3(-415.02, -2752.08, 5.0),
                 rotation = vec3(0, 0, 0),
                 color = 15,
+                requiredItem = 'green_acess_card',
             },
             {
                 coords = vec3(2350.77, 4878.22, 40.84),
                 rotation = vec3(0, 0, 141),
                 color = 0,
+                requiredItem = 'pink_acess_card',
             },
             {
                 coords = vec3(662.66, 3099.49, 42.99),
                 rotation = vec3(-1.9, -0.7, 350),
                 color = 6,
+                requiredItem = 'pink_acess_card',
             },
             {
                 coords = vec3(-64.10, 6405.16, 30.50),
                 rotation = vec3(0, 0, 43),
                 color = 3,
+                requiredItem = 'grey_acess_card',
             },
         },
 
