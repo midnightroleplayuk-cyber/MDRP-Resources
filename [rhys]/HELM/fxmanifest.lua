@@ -33,6 +33,7 @@ ui_page 'html/index.html'
 
 files {
     'hook.lua',
+    'commands.lua',
     'html/index.html',
     'html/helm-wordmark.png',
     'html/helm-logo.png',
@@ -43,6 +44,7 @@ escrow_ignore {
     'server_config.lua',
     'bridge.lua',
     'hook.lua',
+    'commands.lua',
     'html/index.html',
 }
 

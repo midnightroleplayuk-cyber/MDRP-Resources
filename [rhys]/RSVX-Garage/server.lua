@@ -260,7 +260,7 @@ RegisterNetEvent('rsvx_garage:takeOut', function(id, index)
     local ok, _, veh = pcall(qbx.spawnVehicle, {
         model = joaat(vehicle.model),
         spawnSource = spawn,
-        props = { plate = plate },
+        props = { plate = plate, fuelLevel = Config.FuelLevel },
     })
     if not ok or not veh or veh == 0 then
         out[cid] = nil

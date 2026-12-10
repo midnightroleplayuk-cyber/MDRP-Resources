@@ -70,6 +70,10 @@ Config.NonELS = {
     [`speedfiune`]  = { PrimaryLights = {1, 2, 12}, SecondaryLights = {}, WarningLights = {}, OnSceneLights = {} },
     [`spirit2fire`] = { PrimaryLights = {1, 2},     SecondaryLights = {}, WarningLights = {}, OnSceneLights = {} },
     [`straferfire`] = { PrimaryLights = {1, 2},     SecondaryLights = {}, WarningLights = {}, OnSceneLights = {} },
+    [`straferems`] = { PrimaryLights = {1, 2, 3, 4},     SecondaryLights = {}, WarningLights = {}, OnSceneLights = {} },
+    [`straferhems`] = { PrimaryLights = {1, 2, 3, 4},     SecondaryLights = {}, WarningLights = {}, OnSceneLights = {} },
+    [`bruteambo`] = { PrimaryLights = {1, 2, 3, 4},     SecondaryLights = {}, WarningLights = {}, OnSceneLights = {} },
+    [`guardambo`] = { PrimaryLights = {1, 2, 3, 4},     SecondaryLights = {}, WarningLights = {}, OnSceneLights = {} },
 }
 
 Config.WigWags = true
