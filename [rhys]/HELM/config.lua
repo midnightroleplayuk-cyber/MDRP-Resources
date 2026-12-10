@@ -138,8 +138,9 @@ Config.Logging = {
     FlushSeconds = 5,          -- how often queued events are sent
     Connections = true,        -- join / leave
     Chat = true,               -- chat messages
-    Commands = true,           -- slash commands
-    CommandArguments = false,  -- false = log the command name only (arguments can hold private text); true = log everything
+    Commands = true,           -- every slash command typed in chat (/me, /do, /e ...); needs the one line in commands.lua added to your chat resource
+    ChatResource = 'chat',     -- name of your chat resource, used to check that line is there
+    CommandArguments = true,   -- true = log what was typed (needed for /me text); false = log the command name only
     -- Commands whose arguments are never logged (the command name still is).
     RedactCommands = { 'login', 'register', 'password' },
     Deaths = true,             -- needs the standard 'baseevents' resource
