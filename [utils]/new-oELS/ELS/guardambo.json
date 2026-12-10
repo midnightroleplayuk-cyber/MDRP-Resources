@@ -148,21 +148,21 @@
         "enabled": true,
         "bullHorn": {
             "enabled": true,
-            "soundFile": "SIREN_TANGO",
-            "soundPack": "SIRENPACK_THREE_SOUNDSET"
+            "soundFile": "SIREN_DELTA",
+            "soundPack": "SIRENPACK_ONE_SOUNDSET"
         },
         "sounds": [
             {
-                "soundFile": "SIREN_QUEBEC",
-                "soundPack": "SIRENPACK_THREE_SOUNDSET"
+                "soundFile": "SIREN_ALPHA",
+                "soundPack": "SIRENPACK_ONE_SOUNDSET"
             },
             {
-                "soundFile": "SIREN_ROMEO",
-                "soundPack": "SIRENPACK_THREE_SOUNDSET"
+                "soundFile": "SIREN_BRAVO",
+                "soundPack": "SIRENPACK_ONE_SOUNDSET"
             },
             {
-                "soundFile": "SIREN_WHISKEYE",
-                "soundPack": "SIRENPACK_THREE_SOUNDSET"
+                "soundFile": "SIREN_CHARLIE",
+                "soundPack": "SIRENPACK_ONE_SOUNDSET"
             }
         ]
     },
@@ -170,7 +170,7 @@
         "enabled": false,
         "sounds": [
             {
-                "soundFile": "SIREN_TANGO",
+                "soundFile": "SIREN_ALPHA",
                 "soundPack": "SIRENPACK_ONE_SOUNDSET"
             }
         ]
