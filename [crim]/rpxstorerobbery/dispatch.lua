@@ -22,8 +22,10 @@ local function detectDispatch()
     if pref == 'tk' or pref == 'tk_dispatch'        then return resStarted('tk_dispatch')    and 'tk_dispatch'    or 'none' end
     if pref == 'rc' or pref == 'rcore_dispatch'     then return resStarted('rcore_dispatch') and 'rcore_dispatch' or 'none' end
     if pref == 'rm' or pref == 'redutzu-mdt'        then return resStarted('redutzu-mdt')   and 'redutzu-mdt'   or 'none' end
+    if pref == 'vw' or pref == 'vinewood' or pref == 'vinewood-dispatch' then return resStarted('vinewood-dispatch') and 'vinewood-dispatch' or 'none' end
 
     -- Auto-detect order
+    if resStarted('vinewood-dispatch') then return 'vinewood-dispatch' end
     if resStarted('rcore_dispatch') then return 'rcore_dispatch' end
     if resStarted('redutzu-mdt')    then return 'redutzu-mdt'   end
     if resStarted('cd_dispatch')    then return 'cd_dispatch'    end
@@ -195,12 +197,29 @@ local function redutzuDispatch(coords, title, message, storeName)
 end
 
 -- =========================
+-- VINEWOOD-DISPATCH (CLIENT EXPORT)
+-- =========================
+local function vinewoodDispatch(coords, title, message)
+    return safeCall(function()
+        exports['vinewood-dispatch']:StoreRobbery({
+            title = title,
+            description = message,
+            coords = vector3(coords.x, coords.y, coords.z),
+        })
+    end)
+end
+
+-- =========================
 -- INTERNAL: GENERIC ALERT
 -- =========================
 local function sendDispatch(coords, reason, storeName)
     local sys   = detectDispatch()
     local title   = reason or 'Suspicious Activity'
     local message = reason or 'Suspicious activity reported'
+
+    if sys == 'vinewood-dispatch' then
+        return vinewoodDispatch(coords, title, message)
+    end
 
     if sys == 'rcore_dispatch' then
         rcoreDispatch(coords, '10-31 - ' .. title, message)
