@@ -262,6 +262,14 @@ return {
 	consume = 0
 },
 
+['pawnshop_keys'] = {
+	label = 'Pawnshop Keys',
+	weight = 5,
+	stack = false,
+	close = false,
+	consume = 0
+},
+
 
     ['screwdriverset'] = {
         label = 'Screwdriver Set',

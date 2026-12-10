@@ -4,8 +4,8 @@ lua54 'yes'
 
 name 'RSVX_Garage'
 author 'RSVX'
-description 'Emergency services garage'
-version '1.0'
+description 'Midnight RP emergency services garage with preset mods, extras, liveries and a showroom preview'
+version '2.2.0-midnight'
 
 shared_scripts {
     '@ox_lib/init.lua',
@@ -29,6 +29,7 @@ files {
     'web/index.html',
     'web/style.css',
     'web/app.js',
+    'web/img/logo.png',
 }
 
 dependencies {

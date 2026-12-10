@@ -5,20 +5,22 @@
 }
 
 :root {
-    --bg: #17191c;
-    --raised: #1f2226;
-    --line: #33383e;
-    --text: #e4e3de;
-    --muted: #8a9097;
-    --accent: #e3c022;
-    --danger: #c9503f;
+    --bg: #0b0910;
+    --raised: #1a1622;
+    --line: #2b2636;
+    --text: #f1eff6;
+    --muted: #8f8a9c;
+    --accent: #9d5aff;
+    --accent-hi: #b07cff;
+    --chip: #2d2b36;
+    --danger: #e0524a;
 }
 
 html, body {
     height: 100%;
     background: transparent;
     color: var(--text);
-    font: 14px/1.4 "Segoe UI", Tahoma, Arial, sans-serif;
+    font: 14px/1.4 "Segoe UI", "Helvetica Neue", Arial, sans-serif;
     user-select: none;
     overflow: hidden;
 }
@@ -47,8 +49,8 @@ button {
 }
 button:hover { border-color: var(--muted); }
 button:disabled { opacity: 0.4; cursor: default; border-color: var(--line); }
-button.primary { background: var(--accent); border-color: var(--accent); color: #17191c; font-weight: 600; }
-button.primary:hover { background: #f0cf3a; }
+button.primary { background: var(--accent); border-color: var(--accent); color: #ffffff; font-weight: 600; }
+button.primary:hover { background: var(--accent-hi); border-color: var(--accent-hi); }
 button.danger { color: var(--danger); }
 button.small { padding: 3px 9px; font-size: 12px; }
 
@@ -74,51 +76,155 @@ input[type="checkbox"]:checked { background: var(--accent); box-shadow: inset 0 
 label { display: block; font-size: 12px; color: var(--muted); }
 label > input, label > select { margin-top: 3px; }
 
-/* Vehicle list for officers */
+/* Showroom */
+
+body.showroom::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    background:
+        linear-gradient(270deg, rgba(8, 6, 12, 0.92) 0, rgba(8, 6, 12, 0.55) 470px, transparent 900px),
+        linear-gradient(0deg, rgba(8, 6, 12, 0.6) 0, transparent 160px);
+}
+body.showroom { cursor: grab; }
+body.dragging { cursor: grabbing; }
+
+.eyebrow {
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--muted);
+}
 
 #garage {
     position: absolute;
-    right: 5vw;
-    top: 50%;
-    transform: translateY(-50%);
-    width: 400px;
-    max-height: 72vh;
+    right: 4vw;
+    top: 0;
+    bottom: 0;
+    margin: auto 0;
+    height: fit-content;
+    max-height: 86vh;
+    width: 420px;
     display: flex;
     flex-direction: column;
-    background: var(--bg);
+    background: rgba(11, 9, 16, 0.94);
     border: 1px solid var(--line);
-    border-left: 4px solid var(--accent);
+    border-top: 2px solid var(--accent);
+    cursor: default;
 }
 
 #garage header {
     display: flex;
-    justify-content: space-between;
-    align-items: flex-start;
-    padding: 14px 16px;
+    align-items: center;
+    gap: 14px;
+    padding: 18px 18px 16px;
     border-bottom: 1px solid var(--line);
 }
-#garage header p { font-size: 12px; color: var(--muted); margin-top: 2px; }
-
-.rows { list-style: none; padding: 0; overflow-y: auto; flex: 1; }
-.rows li {
-    display: grid;
-    grid-template-columns: 1fr auto;
-    gap: 2px 12px;
-    padding: 10px 16px;
-    border-bottom: 1px solid var(--line);
-    cursor: pointer;
+#garage .logo { width: 58px; height: 58px; flex: none; }
+#garage .h-text { flex: 1; min-width: 0; }
+#garage h1 {
+    font-size: 21px;
+    font-weight: 800;
+    letter-spacing: -0.01em;
+    line-height: 1.15;
+    margin: 3px 0 2px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
 }
-.rows li:hover { background: var(--raised); }
-.rows li.selected { background: var(--raised); box-shadow: inset 3px 0 0 var(--accent); }
-.rows li.locked { color: var(--muted); }
-.rows li.empty { display: block; color: var(--muted); cursor: default; }
-.rows .name { font-weight: 600; }
-.rows .tag { grid-row: 1 / span 2; grid-column: 2; align-self: center; font-size: 11px; text-transform: uppercase; letter-spacing: 0.06em; }
+#garage .who { font-size: 12px; color: var(--muted); }
+#garage .who b { color: var(--accent); font-weight: 400; margin: 0 2px; }
+#garage .x { align-self: flex-start; padding: 2px 8px; font-size: 10px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); background: none; }
 
-#garage footer {
+.list-head {
     display: flex;
     justify-content: space-between;
-    padding: 12px 16px;
+    padding: 12px 18px 8px;
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--muted);
+}
+
+.rows { list-style: none; padding: 0; overflow-y: auto; flex: 0 1 auto; min-height: 120px; border-top: 1px solid var(--line); }
+.rows li {
+    display: grid;
+    grid-template-columns: 34px 1fr auto;
+    align-items: center;
+    padding: 11px 18px;
+    border-bottom: 1px solid var(--line);
+    cursor: pointer;
+    transition: background 0.12s;
+}
+.rows li:hover { background: var(--raised); }
+.rows li.selected { background: linear-gradient(90deg, rgba(157, 90, 255, 0.18), rgba(157, 90, 255, 0.04)); box-shadow: inset 2px 0 0 var(--accent); }
+.rows li.locked { opacity: 0.45; }
+.rows li.empty { display: block; color: var(--muted); cursor: default; }
+.rows .num { font: 12px Consolas, "Courier New", monospace; color: var(--muted); }
+.rows li.selected .num { color: var(--accent); }
+.rows .name { font-weight: 600; display: flex; flex-direction: column; min-width: 0; }
+.rows .name em { font: normal 11px Consolas, "Courier New", monospace; color: var(--muted); margin-top: 1px; }
+.rows .tag { font-size: 10px; text-transform: uppercase; letter-spacing: 0.1em; color: var(--muted); }
+
+.detail { padding: 16px 18px; border-top: 1px solid var(--line); background: var(--raised); }
+.detail.empty { color: var(--muted); font-size: 12px; }
+.d-title { display: flex; justify-content: space-between; align-items: flex-end; gap: 12px; margin-bottom: 14px; }
+.d-title h2 {
+    font-size: 19px;
+    font-weight: 800;
+    letter-spacing: -0.01em;
+    text-transform: none;
+    color: var(--text);
+    margin: 3px 0 0;
+}
+.speed { text-align: right; }
+.speed strong { font-size: 26px; font-weight: 800; line-height: 1; }
+.speed small { font-size: 11px; font-weight: 600; color: var(--muted); margin-left: 3px; }
+
+.stats { display: grid; gap: 7px; margin-bottom: 14px; }
+.stats > div { display: grid; grid-template-columns: 92px 1fr; align-items: center; font-size: 11px; color: var(--muted); }
+.bar { height: 4px; background: var(--line); display: block; }
+.bar i { display: block; height: 100%; background: var(--accent); }
+
+.chips { display: flex; flex-wrap: wrap; gap: 5px; }
+.chips span { background: var(--chip); color: var(--text); font-size: 11px; padding: 3px 8px; letter-spacing: 0.02em; }
+.lock-note { margin-top: 10px; font-size: 11px; color: var(--danger); text-transform: uppercase; letter-spacing: 0.1em; }
+
+#garage footer {
+    display: grid;
+    grid-template-columns: 1fr 1.4fr;
+    gap: 8px;
+    padding: 14px 18px;
+    border-top: 1px solid var(--line);
+}
+#garage footer button { padding: 11px 14px; text-transform: uppercase; letter-spacing: 0.1em; font-size: 12px; font-weight: 600; }
+
+.hint {
+    position: fixed;
+    left: 50%;
+    bottom: 5vh;
+    transform: translateX(-50%);
+    display: flex;
+    gap: 22px;
+    align-items: center;
+    font-size: 11px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--muted);
+    pointer-events: none;
+}
+.hint button { pointer-events: auto; background: none; border: 0; padding: 0; font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+.hint button.on { color: var(--accent-hi); }
+kbd {
+    font: 600 10px "Segoe UI", Arial, sans-serif;
+    color: var(--text);
+    border: 1px solid var(--line);
+    background: rgba(11, 9, 16, 0.85);
+    padding: 2px 6px;
+    margin-right: 5px;
 }
 
 /* Setup panel */
@@ -146,8 +252,11 @@ label > input, label > select { margin-top: 3px; }
     align-items: center;
     padding: 12px 16px;
     border-bottom: 1px solid var(--line);
-    border-left: 4px solid var(--accent);
+    border-top: 2px solid var(--accent);
+    gap: 12px;
 }
+#admin > header h1 { flex: 1; }
+#admin > header .logo { width: 34px; height: 34px; }
 
 #admin aside { border-right: 1px solid var(--line); overflow-y: auto; }
 #admin aside h2 {

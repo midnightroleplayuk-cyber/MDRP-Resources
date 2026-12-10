@@ -453,7 +453,8 @@ function Heists.RunView(run)
         steps[i] = { i = i, type = s.type, label = s.label, done = run.done[i] == true, available = avail[i] == true,
             busy = run.locks[i] ~= nil, x = p and p.x, y = p and p.y, z = p and p.z, w = p and p.w,
             ped = s.ped, time = s.type == 'hostage' and s.time or nil, pay = s.pay,
-            guards = run.guards and run.guards[i] or nil, guardsUp = run.guards and run.guards[i] ~= nil or nil }
+            guards = run.guards and run.guards[i] or nil, guardsUp = run.guards and run.guards[i] ~= nil or nil,
+            killed = run.killed and run.killed[i] or nil }
     end
     local start = run.heist.data.start
     return {
@@ -721,7 +722,7 @@ function Heists.FinishStep(src, runId, i, success)
     if tool and tool.item and tool.consume then Bridge.RemoveItem(src, tool.item, 1) end
     if s.doorId and s.doorId ~= '' then Bridge.UnlockDoor(s.doorId) end
     openStepDoors(run, i)
-    if killed then alarm(run, 'loud', p) end
+    if killed then alarm(run, 'loud', p) run.killed = run.killed or {} run.killed[i] = true end
     if s.alert and s.alert ~= 'none' then alarm(run, s.alert, p) end
     local reward = s.type == 'loot' and payLoot(run, src, s) or nil
     run.done[i] = true
@@ -744,6 +745,8 @@ function Heists.HostageKilled(src, runId, i)
     if not ok or dist(pedPos(src), s) > cfg.npc.spawnDistance then return false end
     run.locks[i] = nil
     run.done[i] = true
+    run.killed = run.killed or {}
+    run.killed[i] = true
     openStepDoors(run, i)
     alarm(run, 'loud', s)
     if #availableSteps(run) == 0 then run.escaping = true end
@@ -775,10 +778,16 @@ function Heists.GuardsSpawned(src, runId, i, nets)
     i = tonumber(i)
     if not run or not run.guardClaims or not run.guardClaims[i] or run.guardClaims[i].src ~= src or type(nets) ~= 'table' then return false end
     local list = {}
-    for _, n in ipairs(nets) do
-        n = tonumber(n)
-        local ped = n and NetworkGetEntityFromNetworkId(n)
-        if ped and ped ~= 0 and DoesEntityExist(ped) and GetEntityType(ped) == 1 then list[#list + 1] = n end
+    -- Peds the client just made can take a moment to reach the server
+    for _ = 1, 20 do
+        list = {}
+        for _, n in ipairs(nets) do
+            n = tonumber(n)
+            local ped = n and NetworkGetEntityFromNetworkId(n)
+            if ped and ped ~= 0 and DoesEntityExist(ped) and GetEntityType(ped) == 1 then list[#list + 1] = n end
+        end
+        if #list == #nets then break end
+        Wait(150)
     end
     if #list == 0 then run.guardClaims[i] = nil return false end
     run.guards = run.guards or {}

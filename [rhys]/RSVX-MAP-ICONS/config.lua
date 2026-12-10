@@ -21,6 +21,7 @@ Config.Icons = {
     mannys   = { label = "Manny's",     sprite = 767, colour = 0,  scale = 1.00, shortRange = true },
     burger   = { label = 'Burger Bar',  sprite = 770, colour = 0,  scale = 1.00, shortRange = true },
     fookyus  = { label = 'Fook Yus Chip Shop', sprite = 773, colour = 0, scale = 1.00, shortRange = true },
+    dvla     = { label = 'DVLA Driving School', sprite = 771, colour = 0, scale = 1.00, shortRange = true },
 }
 
 -- Fixed locations. More can be added in game with /mapicon add, those are saved to SQL.

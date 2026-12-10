@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <title>kv-recycle</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="rep" class="hidden">
+        <div class="rep-txt">
+            <div id="rep-center"></div>
+            <div id="rep-title"></div>
+            <div id="rep-xp"></div>
+        </div>
+        <div class="rep-ring">
+            <svg viewBox="0 0 100 100" aria-hidden="true">
+                <circle class="ring-bg" cx="50" cy="50" r="42"></circle>
+                <circle id="rep-arc" cx="50" cy="50" r="42"></circle>
+            </svg>
+            <div id="rep-level">1</div>
+        </div>
+    </div>
+
+    <div id="mg" class="hidden">
+        <div class="mg-title">Check the load</div>
+        <div class="mg-bar">
+            <div id="mg-zone"></div>
+            <div id="mg-cursor"></div>
+        </div>
+        <div id="mg-hint"><kbd>Enter</kbd> when the marker is in the green &nbsp; <kbd>Backspace</kbd> to cancel</div>
+    </div>
+
+    <div id="prog" class="hidden">
+        <div class="p-row"><span id="p-label"></span><span id="p-time"></span></div>
+        <div class="track hazard-track"><div id="p-fill"></div></div>
+        <div class="p-hint"><kbd>Backspace</kbd> to stop</div>
+    </div>
+    <div id="admin" class="hidden">
+        <header>
+            <h2>Crate &amp; pile editor</h2>
+            <button id="a-close" title="Close">&times;</button>
+        </header>
+        <section>
+            <button id="a-save" class="primary">Save all</button>
+        </section>
+        <section>
+            <h3>Rep system</h3>
+            <button id="a-rep"></button>
+        </section>
+        <section>
+            <h3>Collection points <span id="pt-count"></span></h3>
+            <div id="pt-list"></div>
+            <button id="pt-add" class="primary">Add point where I stand</button>
+            <button id="pt-save" class="primary save-piles">Piles saved</button>
+        </section>
+        <section>
+            <h3>New crate</h3>
+            <label>Style <select id="a-style"></select></label>
+            <div class="field">Stack <div id="a-stack" class="seg"></div></div>
+            <button id="a-add" class="primary">Add crate in front of me</button>
+        </section>
+        <section>
+            <h3>Every crate</h3>
+            <div class="row"><select id="a-all"></select><button id="a-allgo">Apply style</button></div>
+        </section>
+        <section class="grow">
+            <h3>Crates near you <span id="a-count"></span></h3>
+            <div id="a-list"></div>
+        </section>
+        <footer>
+            <button id="a-reset" class="danger">Purge all crates</button>
+            <span class="hint"><kbd>Esc</kbd> closes</span>
+        </footer>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>

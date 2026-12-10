@@ -6,7 +6,7 @@ Config = {}
 Config.Framework = 'qbox'          -- 'qb' | 'qbox'
 Config.Target    = 'ox_target'   -- 'ox_target' | 'qb-target'
 Config.Inventory = 'ox_inventory' -- 'ox_inventory' | 'qb-inventory' | 'qs-inventory'
-Config.Banking   = 'apex'     -- 'renewed' | 'tgiann' | 'qb' | 'okok' | 'lgmods' | 'tgg' | 'nn' | 'qs'
+Config.Banking   = 'apex'     -- 'renewed' | 'tgiann' | 'qb' | 'okok' | 'lgmods' | 'tgg' | 'nn' | 'qs' | 'apex'
 
 -- ONLY needed for Config.Banking = 'nn' (Nano Banking). Nano works on
 -- real account numbers, not arbitrary society names, and has no

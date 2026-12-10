@@ -106,12 +106,12 @@ function Inventory.OpenTrunk(entity)
 end
 
 if shared.target then
-    exports.ox_target:addModel(Inventory.Dumpsters, {
+--[[     exports.ox_target:addModel(Inventory.Dumpsters, {
         icon = 'fas fa-dumpster',
         label = locale('search_dumpster'),
         onSelect = function(data) return Inventory.OpenDumpster(data.entity) end,
         distance = 2
-    })
+    }) ]]
 
     exports.ox_target:addGlobalVehicle({
         icon = 'fas fa-truck-ramp-box',
