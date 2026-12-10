@@ -141,7 +141,7 @@
     },
     "lightSetup": {
         "lightPattern": "leds",
-        "seconaryWithPrimary": false,
+        "seconaryWithPrimary": true,
         "warningWithPrimary": false
     },
     "sirens": {
