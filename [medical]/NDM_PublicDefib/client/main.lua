@@ -26,20 +26,34 @@ local function vec4(t) return vector4(t.x, t.y, t.z, t.w or 0.0) end
 -- Hand prop
 ---------------------------------------------------------------------------
 local function removeHandProp()
-    if handProp and DoesEntityExist(handProp) then DeleteEntity(handProp) end
+    for _, obj in ipairs(handProp or {}) do
+        if DoesEntityExist(obj) then DeleteEntity(obj) end
+    end
     handProp = nil
 end
 
 local function attachHandProp()
     removeHandProp()
     local p = Config.HandProp
-    if not p or not p.model then return end
-    lib.requestModel(p.model)
+    if not p then return end
+    local models = p.models or { p.model }
     local c = GetEntityCoords(cache.ped)
-    handProp = CreateObject(p.model, c.x, c.y, c.z, true, true, false)
-    SetModelAsNoLongerNeeded(p.model)
-    AttachEntityToEntity(handProp, cache.ped, GetPedBoneIndex(cache.ped, p.bone), p.offset.x, p.offset.y, p.offset.z,
-        p.rotation.x, p.rotation.y, p.rotation.z, true, true, false, true, 1, true)
+    local bone = GetPedBoneIndex(cache.ped, p.bone)
+    handProp = {}
+    for _, m in ipairs(models) do
+        local hash = type(m) == 'string' and joaat(m) or m
+        if IsModelInCdimage(hash) then
+            lib.requestModel(hash)
+            local obj = CreateObject(hash, c.x, c.y, c.z, true, true, false)
+            SetModelAsNoLongerNeeded(hash)
+            SetEntityCollision(obj, false, false)
+            AttachEntityToEntity(obj, cache.ped, bone, p.offset.x, p.offset.y, p.offset.z,
+                p.rotation.x, p.rotation.y, p.rotation.z, true, true, false, true, 1, true)
+            handProp[#handProp + 1] = obj
+        else
+            print(('^3[NDM_PublicDefib] hand prop model %s is not streamed - is NDM_AED started?^0'):format(m))
+        end
+    end
 end
 
 local function refreshTextUI()
