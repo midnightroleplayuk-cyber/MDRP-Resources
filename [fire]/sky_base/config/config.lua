@@ -37,7 +37,7 @@ Config = {
     fuel = "auto", -- auto, custom, msk, lc, cdn, ox, qb, legacy, rcore, hex, myFuel, okokGasStation, qs-fuelstation, stg-van, xfuel, native - can be customized in config/integration/fuel
     weather = "auto", -- auto, native, esx_weather, Renewed-Weathersync, weathersync, qb-weathersync, cd_easytime, custom; adapters in config/integration/weather
     medical = "auto", -- auto, none, visn_are, custom; external injury-buffer reset after the owning resource revives a player.
-    inventory = "auto", -- auto, custom, esx, qb, qb-inv, qbox, vrp, ox, qs, ps, codem, codemv2, tgiann, jaksam, ak47, one, core, origen, jpr, hex - can be customized in config/integration/inventory
+    inventory = "ox", -- auto, custom, esx, qb, qb-inv, qbox, vrp, ox, qs, ps, codem, codemv2, tgiann, jaksam, ak47, one, core, origen, jpr, hex - can be customized in config/integration/inventory
     -- Society banking is independent of the billing provider. Select the owner of the society funds:
     -- "esx": ESX shared accounts via esx_addonaccount (e.g. okok uses UseAddonAccount = true
     --        or SocietyResource = "esx_addonaccount").
