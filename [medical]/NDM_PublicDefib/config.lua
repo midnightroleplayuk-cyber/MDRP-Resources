@@ -42,7 +42,7 @@ Config.HandProp = {               -- what you carry
     rotation = vector3(-90.0, 0.0, 90.0),
 }
 
-Config.Blip = { sprite = 153, colour = 2, scale = 0.6, label = 'Public defibrillator' } -- nil = no blips
+Config.Blip = nil -- no map blips. To show them: { sprite = 153, colour = 2, scale = 0.6, label = 'Public defibrillator' }
 
 Config.TakeDistance = 2.0         -- metres from the cabinet to take / return / restock
 
