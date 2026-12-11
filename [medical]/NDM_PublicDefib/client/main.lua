@@ -20,6 +20,12 @@ local function cabinetState(id)
     return s and s.cabinets and s.cabinets[id] or 'ready'
 end
 
+-- the server also publishes whether cabinets are unlocked (no paramedics on duty)
+local function cabinetsUnlocked()
+    local s = GlobalState.NDM_PublicDefib
+    return not s or s.unlocked ~= false
+end
+
 local function vec4(t) return vector4(t.x, t.y, t.z, t.w or 0.0) end
 
 ---------------------------------------------------------------------------
@@ -160,19 +166,33 @@ local function addCabinet(id, def)
                 icon = 'fa-solid fa-heart-pulse',
                 label = 'Take defibrillator',
                 distance = Config.TakeDistance,
-                canInteract = function() return not carrying and cabinetState(id) == 'ready' end,
+                canInteract = function() return not carrying and cabinetState(id) == 'ready' and cabinetsUnlocked() end,
                 onSelect = function() run('take', id) end,
             },
+            -- "Unavailable" options: only one shows at a time, and the label says why
             {
-                name = 'NDM_PublicDefib_status',
-                icon = 'fa-solid fa-circle-info',
-                label = 'Defibrillator cabinet',
+                name = 'NDM_PublicDefib_locked',
+                icon = 'fa-solid fa-lock',
+                label = 'Unavailable: paramedics on duty',
                 distance = Config.TakeDistance,
-                canInteract = function() return not carrying and cabinetState(id) ~= 'ready' end,
-                onSelect = function()
-                    notify(cabinetState(id) == 'out' and 'The defibrillator is in use. Call 111 for an ambulance'
-                        or 'Empty: waiting to be restocked by the medical service', 'error')
-                end,
+                canInteract = function() return not carrying and cabinetState(id) == 'ready' and not cabinetsUnlocked() end,
+                onSelect = function() notify('Locked while paramedics are on duty. Call 111 for an ambulance', 'error') end,
+            },
+            {
+                name = 'NDM_PublicDefib_out',
+                icon = 'fa-solid fa-ban',
+                label = 'Unavailable: defibrillator in use',
+                distance = Config.TakeDistance,
+                canInteract = function() return carrying ~= id and cabinetState(id) == 'out' end,
+                onSelect = function() notify('Someone has taken this defibrillator. Call 111 for an ambulance', 'error') end,
+            },
+            {
+                name = 'NDM_PublicDefib_empty',
+                icon = 'fa-solid fa-ban',
+                label = 'Unavailable: needs restocking',
+                distance = Config.TakeDistance,
+                canInteract = function() return cabinetState(id) == 'restock' end,
+                onSelect = function() notify('Empty: waiting to be restocked by the medical service', 'error') end,
             },
             {
                 name = 'NDM_PublicDefib_return',
