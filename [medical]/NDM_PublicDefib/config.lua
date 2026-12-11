@@ -35,12 +35,8 @@ Config.CabinetProp = 'uk_aed_cabinet'         -- e.g. `prop_ld_health_pack`; per
 -- Per cabinet you can instead set propCoords = vector4(...) for the exact prop position + heading.
 Config.CabinetPropOffset = { forward = 0.6, up = 0.0 }
 Config.HandProp = {               -- what you carry
-    -- [props]/[NDM_Props]/NDM_AED (HeartSine SP1) is split into parts; all are attached at the same offset
-    models = {
-        'ndm_defib_body', 'ndm_defib_batt_holder', 'ndm_defib_plug', 'ndm_defib_battery',
-        'ndm_defib_electrode', 'ndm_defib_button_red', 'ndm_defib_button_green', 'ndm_defib_button_orange',
-        'ndm_defib_grill', 'ndm_defib_rubber', 'ndm_defib_lights', 'ndm_defib_loft01',
-    },
+    -- [props]/[NDM_Props]/NDM_AED; list several models here to attach them all at the same offset
+    models = { 'ndm_aed1' },
     bone = 57005,
     offset = vector3(0.22, 0.0, -0.08),   -- 1st number: bigger = lower in the hand
     rotation = vector3(-90.0, 0.0, 90.0),
