@@ -96,7 +96,7 @@ Config.Restock = {
     RequireOnDuty = true,
     Time = 6,                     -- seconds
     AutoMinutes = 60,             -- restocks itself after this long (0 = only by medics)
-    Reward = 0,                   -- cash to the medic per restock (0 = none)
+    Reward = 30,                   -- cash to the medic per restock (0 = none)
 }
 
 ---------------------------------------------------------------------------

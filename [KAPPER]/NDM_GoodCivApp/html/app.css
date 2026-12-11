@@ -1,0 +1,60 @@
+/* GoodCiv app: only what the Apex UI kit doesn't already draw. Animations use transform / opacity only (CEF). */
+:root { --gc: #00A651; --gc-soft: rgba(0, 166, 81, .14); --gc-red: #FF3B30; --gc-red-soft: rgba(255, 59, 48, .14); }
+
+.gc-icon-green { background: var(--gc); }
+.gc-offline { margin-bottom: 14px; }
+
+/* tags: Not breathing / Unconscious / Major bleeding */
+.gc-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+.gc-tags:empty { display: none; }
+.gc-tag { font-size: var(--t-cap1); font-weight: 600; padding: 4px 9px; border-radius: 999px; background: var(--gc-red-soft); color: var(--gc-red); }
+
+/* alert rows */
+.gc-alert .ap-li-icon { background: var(--gc-red); }
+.gc-alert .ap-li-label { font-weight: 600; }
+.gc-alert-right { display: flex; flex-direction: column; align-items: flex-end; gap: 4px; flex: none; margin-left: auto; }
+.gc-alert-dist { font-size: var(--t-subhead); font-weight: 600; color: var(--label); white-space: nowrap; }
+.gc-alert-time { font-size: var(--t-cap2); color: var(--label3); white-space: nowrap; }
+.gc-alert.ap-new { animation: gcIn .35s var(--spring) both; }
+@keyframes gcIn { from { opacity: 0; transform: translateY(-6px); } to { opacity: 1; transform: none; } }
+
+/* current call */
+.gc-active { border: 1.5px solid var(--gc); }
+.gc-active-head { gap: 12px; align-items: center; }
+.gc-pulse { width: 12px; height: 12px; border-radius: 50%; background: var(--gc); flex: none; animation: gcPulse 1.4s ease-in-out infinite; }
+@keyframes gcPulse { 0%, 100% { opacity: 1; transform: scale(1); } 50% { opacity: .35; transform: scale(.7); } }
+.gc-steps { display: flex; gap: 6px; margin: 14px 0 12px; }
+.gc-steps > div { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 6px; font-size: var(--t-cap2); color: var(--label3); }
+.gc-steps i { display: block; width: 100%; height: 4px; border-radius: 2px; background: var(--fill2); }
+.gc-steps .done i { background: var(--gc); }
+.gc-steps .done { color: var(--label2); }
+.gc-steps .now i { background: var(--gc); opacity: .5; }
+.gc-steps .now { color: var(--label); font-weight: 600; }
+.gc-accept { background: var(--gc); }
+
+/* stats */
+.gc-hero { text-align: center; padding-top: 22px; padding-bottom: 20px; }
+.gc-hero-heart svg { width: 34px; height: 34px; fill: var(--gc-red); stroke: none; }
+.gc-hero-num { font-size: 64px; font-weight: 700; line-height: 1.05; letter-spacing: -1px; color: var(--label); margin-top: 4px; }
+.gc-hero-label { font-size: var(--t-headline); font-weight: 600; color: var(--label2); }
+.gc-hero-sub { font-size: var(--t-foot); color: var(--label3); margin-top: 6px; }
+.gc-hero-sub:empty { display: none; }
+.gc-hero.ap-new .gc-hero-num { animation: gcBump .5s var(--spring) both; }
+@keyframes gcBump { 0% { transform: scale(1); } 40% { transform: scale(1.18); } 100% { transform: scale(1); } }
+.gc-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 12px; }
+.gc-grid .ap-card { margin: 0; }
+.gc-grid .ap-stat { margin-top: 4px; }
+
+/* leaderboard */
+.ap-seg { margin-bottom: 14px; }
+.gc-rank { width: 28px; flex: none; font-weight: 700; color: var(--label3); text-align: center; }
+.gc-lb .gc-top1 .gc-rank { color: #E0A800; }
+.gc-lb .gc-top2 .gc-rank { color: #9AA0A6; }
+.gc-lb .gc-top3 .gc-rank { color: #B87333; }
+.gc-lb .gc-me { background: var(--gc-soft); }
+.gc-lb-val { font-weight: 700; color: var(--label); margin-left: auto; flex: none; }
+
+/* defibs */
+.gc-defib .ap-li-icon { background: var(--gc); }
+.gc-defib.gc-out .ap-li-icon, .gc-defib.gc-restock .ap-li-icon { background: var(--gray); }
+.gc-pill-red { background: var(--gc-red-soft); color: var(--gc-red); }

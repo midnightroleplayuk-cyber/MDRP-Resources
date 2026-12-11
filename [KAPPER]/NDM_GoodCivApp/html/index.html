@@ -1,0 +1,209 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GoodCiv</title>
+<link rel="stylesheet" href="apexphone-ui.css">
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<div class="ap-screen">
+
+  <div class="ap-navbar ap-large" id="nav">
+    <div class="ap-nb-left"></div>
+    <div class="ap-nb-title" id="navTitle">Respond</div>
+    <div class="ap-nb-right">
+      <div class="ap-nb-btn ap-glass" id="btnSettings" title="Settings">
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M2 12h3M19 12h3M4.9 19.1L7 17M17 7l2.1-2.1"/></svg>
+      </div>
+    </div>
+  </div>
+
+  <!-- RESPOND -->
+  <div class="ap-content ap-has-tabbar" id="pageRespond">
+    <div class="ap-large-title">GoodCiv<small id="respondSub">Loading</small></div>
+
+    <div class="ap-card gc-offline" id="offline" hidden>
+      <div class="ap-card-title">GoodCiv is offline</div>
+      <div class="ap-card-sub">The volunteer service isn't running right now. Try again later.</div>
+    </div>
+
+    <div class="ap-group" id="dutyGroup">
+      <label class="ap-li ap-static ap-has-icon" id="dutyRow">
+        <div class="ap-li-icon gc-icon-green"><svg viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg></div>
+        <div class="ap-li-body"><div class="ap-li-label">Volunteer on duty</div><div class="ap-li-sub" id="dutySub"></div></div>
+        <span class="ap-toggle"><input type="checkbox" id="dutyToggle"><span></span></span>
+      </label>
+    </div>
+    <div class="ap-group-footer" id="dutyFoot"></div>
+
+    <!-- current call -->
+    <div id="activeWrap" hidden>
+      <div class="ap-group-header">Your call</div>
+      <div class="ap-card gc-active">
+        <div class="ap-row gc-active-head">
+          <div class="gc-pulse"></div>
+          <div class="ap-grow">
+            <div class="ap-card-title" id="aStep"></div>
+            <div class="ap-card-sub" id="aMeta"></div>
+          </div>
+        </div>
+        <div class="gc-tags" id="aTags"></div>
+        <div class="gc-steps" id="aSteps">
+          <div data-s="assess"><i></i><span>Assess</span></div>
+          <div data-s="treat"><i></i><span>Treat</span></div>
+          <div data-s="transport"><i></i><span>Transport</span></div>
+          <div data-s="handover"><i></i><span>Handover</span></div>
+        </div>
+        <div class="ap-btn-row">
+          <div class="ap-btn ap-secondary" id="btnActiveWaypoint">Waypoint</div>
+          <div class="ap-btn ap-secondary ap-danger" id="btnAbandon">Stand down</div>
+        </div>
+      </div>
+      <div class="ap-group-footer">Press G next to the patient to open the treatment panel.</div>
+    </div>
+
+    <!-- alerts -->
+    <div id="alertsWrap">
+      <div class="ap-group-header">Nearby emergencies</div>
+      <div class="ap-group" id="alertList"></div>
+      <div class="ap-empty" id="alertsEmpty">
+        <svg viewBox="0 0 24 24"><path d="M7 18v-6a5 5 0 0 1 10 0v6"/><path d="M5 18h14"/><path d="M12 3v2M4.2 6.2l1.4 1.4M19.8 6.2l-1.4 1.4"/></svg>
+        <b>No emergencies</b>
+        <span id="alertsEmptyText">You'll get a notification when someone nearby needs help.</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- STATS -->
+  <div class="ap-content ap-has-tabbar" id="pageStats" hidden>
+    <div class="ap-large-title">Your impact<small id="statsSub">Loading</small></div>
+    <div class="ap-card gc-hero">
+      <div class="gc-hero-heart"><svg viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg></div>
+      <div class="gc-hero-num" id="sSaves">0</div>
+      <div class="gc-hero-label" id="sSavesLabel">lives saved</div>
+      <div class="gc-hero-sub" id="sHeroSub"></div>
+    </div>
+    <div class="gc-grid" id="statGrid">
+      <div class="ap-card"><div class="ap-card-sub">Hospital handovers</div><div class="ap-stat" data-k="handovers">0</div></div>
+      <div class="ap-card"><div class="ap-card-sub">Assists</div><div class="ap-stat" data-k="assists">0</div></div>
+      <div class="ap-card"><div class="ap-card-sub">Calls answered</div><div class="ap-stat" data-k="responses">0</div></div>
+      <div class="ap-card"><div class="ap-card-sub">Alerts received</div><div class="ap-stat" data-k="alerts">0</div></div>
+      <div class="ap-card"><div class="ap-card-sub">CPR given</div><div class="ap-stat" data-k="cpr">0</div></div>
+      <div class="ap-card"><div class="ap-card-sub">Tourniquets</div><div class="ap-stat" data-k="tourniquets">0</div></div>
+      <div class="ap-card"><div class="ap-card-sub">Defib shocks</div><div class="ap-stat" data-k="aed_shocks">0</div></div>
+      <div class="ap-card"><div class="ap-card-sub">Defib saves</div><div class="ap-stat" data-k="aed_saves">0</div></div>
+    </div>
+    <div class="ap-group-footer">A save is a patient you handed over at hospital, brought round yourself, or revived with a public defib. An assist is a patient you treated who was then revived by someone else. Add the "Lives saved" widget from your home screen.</div>
+  </div>
+
+  <!-- LEADERBOARD -->
+  <div class="ap-content ap-has-tabbar" id="pageLeaders" hidden>
+    <div class="ap-large-title">Leaderboard<small>Lives saved by volunteers</small></div>
+    <div class="ap-seg" id="segPeriod"><div class="on" data-p="month">This month</div><div data-p="all">All time</div></div>
+    <div class="ap-group gc-lb" id="lbList"></div>
+    <div class="ap-empty" id="lbEmpty" hidden>
+      <svg viewBox="0 0 24 24"><path d="M8 4h8v5a4 4 0 0 1-8 0V4z"/><path d="M8 6H5a3 3 0 0 0 3 4M16 6h3a3 3 0 0 1-3 4M12 13v4M9 20h6"/></svg>
+      <b>No saves yet</b>
+      <span>Be the first volunteer on the board.</span>
+    </div>
+    <div class="ap-group-footer" id="lbMe"></div>
+  </div>
+
+  <!-- DEFIBS -->
+  <div class="ap-content ap-has-tabbar" id="pageDefibs" hidden>
+    <div class="ap-large-title">Public defibs<small id="defibSub">Loading</small></div>
+    <div class="ap-group" id="defibList"></div>
+    <div class="ap-empty" id="defibEmpty" hidden>
+      <svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M13 7l-3 5h4l-3 5"/></svg>
+      <b>No defibs listed</b>
+      <span id="defibEmptyText">There are no public defibrillator cabinets on the map yet.</span>
+    </div>
+    <div class="ap-group-footer">Tap a cabinet to set a waypoint. Cabinets unlock when no paramedics are on duty.</div>
+  </div>
+
+  <!-- tab bar -->
+  <div class="ap-tabbar" id="tabbar">
+    <div class="ap-tb-pill">
+      <div class="ap-tab on" data-tab="respond"><svg viewBox="0 0 24 24"><path d="M7 18v-6a5 5 0 0 1 10 0v6"/><path d="M5 18h14"/><path d="M12 3v2M4.2 6.2l1.4 1.4M19.8 6.2l-1.4 1.4"/></svg><span>Respond</span><i class="ap-tb-badge" id="tabBadge"></i></div>
+      <div class="ap-tab" data-tab="stats"><svg viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg><span>Impact</span></div>
+      <div class="ap-tab" data-tab="leaders"><svg viewBox="0 0 24 24"><path d="M8 4h8v5a4 4 0 0 1-8 0V4z"/><path d="M8 6H5a3 3 0 0 0 3 4M16 6h3a3 3 0 0 1-3 4M12 13v4M9 20h6"/></svg><span>Leaders</span></div>
+      <div class="ap-tab" data-tab="defibs" id="tabDefibs"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M13 7l-3 5h4l-3 5"/></svg><span>Defibs</span></div>
+    </div>
+  </div>
+
+  <!-- alert sheet -->
+  <div class="ap-sheet-wrap" id="alertSheet">
+    <div class="ap-sheet">
+      <div class="ap-sheet-grab"></div>
+      <div class="ap-sheet-head"><div class="ap-sh-l" id="alertSheetClose">Close</div><b>Emergency</b><div class="ap-sh-r"></div></div>
+      <div class="ap-sheet-body">
+        <div class="ap-card">
+          <div class="ap-card-title" id="dTitle"></div>
+          <div class="ap-card-sub" id="dMeta"></div>
+          <div class="gc-tags" id="dTags"></div>
+        </div>
+        <div class="ap-group" style="margin-top:12px">
+          <div class="ap-li ap-static"><div class="ap-li-body"><div class="ap-li-label">Distance</div></div><div class="ap-li-value" id="dDist"></div></div>
+          <div class="ap-li ap-static"><div class="ap-li-body"><div class="ap-li-label">Responding</div></div><div class="ap-li-value" id="dResp"></div></div>
+          <div class="ap-li ap-static"><div class="ap-li-body"><div class="ap-li-label">Nearest hospital</div></div><div class="ap-li-value" id="dHosp"></div></div>
+        </div>
+        <div class="ap-group-footer">Only respond if it's safe. You'll get a GPS route to the patient when you accept.</div>
+      </div>
+      <div class="ap-sheet-foot">
+        <div class="ap-btn gc-accept" id="btnAccept">Accept and respond</div>
+        <div class="ap-btn-row">
+          <div class="ap-btn ap-secondary" id="btnAlertWaypoint">Waypoint</div>
+          <div class="ap-btn ap-secondary ap-danger" id="btnDecline">Decline</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- settings sheet -->
+  <div class="ap-sheet-wrap" id="settingsSheet">
+    <div class="ap-sheet">
+      <div class="ap-sheet-grab"></div>
+      <div class="ap-sheet-head"><div class="ap-sh-l"></div><b>Settings</b><div class="ap-sh-r" id="settingsDone">Done</div></div>
+      <div class="ap-sheet-body">
+        <div class="ap-group-header">Notifications</div>
+        <div class="ap-group">
+          <label class="ap-li ap-static">
+            <div class="ap-li-body"><div class="ap-li-label">Emergency alerts</div><div class="ap-li-sub">When someone nearby needs help</div></div>
+            <span class="ap-toggle"><input type="checkbox" id="setAlerts" checked><span></span></span>
+          </label>
+          <label class="ap-li ap-static">
+            <div class="ap-li-body"><div class="ap-li-label">Lives saved</div><div class="ap-li-sub">When a patient you helped pulls through</div></div>
+            <span class="ap-toggle"><input type="checkbox" id="setOutcomes" checked><span></span></span>
+          </label>
+          <label class="ap-li ap-static">
+            <div class="ap-li-body"><div class="ap-li-label">Sounds in the app</div></div>
+            <span class="ap-toggle"><input type="checkbox" id="setSound" checked><span></span></span>
+          </label>
+        </div>
+        <div class="ap-group-footer">The on-screen alert card (Page Up / Page Down) always shows while you're on duty.</div>
+        <div class="ap-group-header">About</div>
+        <div class="ap-group">
+          <div class="ap-li ap-static"><div class="ap-li-body"><div class="ap-li-label">Volunteer</div></div><div class="ap-li-value" id="aboutName"></div></div>
+          <div class="ap-li ap-static"><div class="ap-li-body"><div class="ap-li-label">Medics on duty</div></div><div class="ap-li-value" id="aboutMedics"></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- confirm stand down -->
+  <div class="ap-alert-wrap" id="confirmAbandon">
+    <div class="ap-alert">
+      <div class="ap-alert-body"><div class="ap-alert-title">Stand down?</div><div class="ap-alert-msg">The patient will be told you're no longer coming.</div></div>
+      <div class="ap-alert-btns"><div id="abandonNo">Cancel</div><div class="ap-danger ap-bold" id="abandonYes">Stand down</div></div>
+    </div>
+  </div>
+
+  <div class="ap-toast" id="toast"></div>
+</div>
+
+<script src="apexphone-sdk.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

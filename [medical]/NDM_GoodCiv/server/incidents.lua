@@ -75,7 +75,9 @@ end
 ---Push the latest incident state to the patient and every responder.
 function Incidents.Sync(inc)
     for src in pairs(inc.responders) do
-        TriggerClientEvent('goodciv:client:incidentUpdate', src, view(inc, src))
+        local v = view(inc, src)
+        TriggerClientEvent('goodciv:client:incidentUpdate', src, v)
+        TriggerEvent('ndm_goodciv:server:updated', src, v) -- phone app (NDM_GoodCivApp)
     end
     local names = {}
     for src in pairs(inc.responders) do names[#names + 1] = Bridge.GetName(src) end
@@ -104,6 +106,7 @@ function Incidents.Alert(inc)
         local src = carriers[i]
         inc.alerted[src] = true
         TriggerClientEvent('goodciv:client:alert', src, v, Config.Alerts.Timeout)
+        TriggerEvent('ndm_goodciv:server:alerted', src, v)
     end
     inc.lastAlert = now()
     GoodCiv.Debug(('incident %d alerted %d carriers'):format(inc.id, #carriers))
@@ -158,6 +161,28 @@ function Incidents.Close(inc, reason)
     end
     TriggerClientEvent('goodciv:client:patientClosed', inc.patient, reason and L(reason))
     if Incidents.OnClosed then Incidents.OnClosed(inc, reason) end
+    do
+        -- Outcome for other resources (phone app stats). Responders here are still on the incident.
+        local report = Player(inc.patient).state['goodciv:patient'] or {}
+        local responders, alerted = {}, {}
+        for src in pairs(inc.responders) do
+            responders[#responders + 1] = {
+                src = src,
+                treated = inc.treated and inc.treated[src] == true or false,
+                attacker = inc.attacker == src or report.attacker == src,
+            }
+        end
+        for src in pairs(inc.alerted) do alerted[#alerted + 1] = src end
+        TriggerEvent('ndm_goodciv:server:closed', {
+            id = inc.id,
+            patient = inc.patient,
+            reason = reason,
+            handedOverAt = inc.handedOverAt,
+            wokenBy = inc.wokenBy,
+            responders = responders,
+            alerted = alerted,
+        })
+    end
     local names = {}
     for src in pairs(inc.responders) do names[#names + 1] = Logs.Player(src) end
     Logs.Send('incidents', ('Call #%d closed'):format(inc.id), 'blue', {
@@ -180,6 +205,7 @@ function Incidents.RemoveResponder(inc, src)
         inc.transport = nil
     end
     TriggerClientEvent('goodciv:client:incidentClosed', src, inc.id)
+    TriggerEvent('ndm_goodciv:server:responderLeft', src, inc.id)
     TriggerClientEvent('goodciv:client:toast', inc.patient, 'warning', L('responder_dropped'))
     Logs.Send('incidents', ('Responder left call #%d'):format(inc.id), 'orange', {
         { 'Responder', Logs.Player(src) },
@@ -188,15 +214,18 @@ function Incidents.RemoveResponder(inc, src)
     Incidents.Sync(inc)
 end
 
-RegisterNetEvent('goodciv:server:accept', function(id)
-    local src = source
+---Accept an alert for src (from the alert card or the phone app).
+---@return boolean accepted
+function Incidents.Accept(src, id)
     local inc = incidents[id]
     if not inc or not inc.alerted[src] or inc.responders[src] then
-        return TriggerClientEvent('goodciv:client:toast', src, 'error', L('not_available'))
+        TriggerClientEvent('goodciv:client:toast', src, 'error', L('not_available'))
+        return false
     end
     if inc.responderCount >= Config.Alerts.MaxResponders or byResponder[src] or Carriers.Ineligible(src) then
         TriggerClientEvent('goodciv:client:dismissAlert', src, id)
-        return TriggerClientEvent('goodciv:client:toast', src, 'error', L('not_available'))
+        TriggerClientEvent('goodciv:client:toast', src, 'error', L('not_available'))
+        return false
     end
 
     inc.responders[src] = true
@@ -218,8 +247,25 @@ RegisterNetEvent('goodciv:server:accept', function(id)
     if inc.responderCount >= Config.Alerts.MaxResponders then
         dismissAlerts(inc, 'alert_filled')
     end
+    TriggerEvent('ndm_goodciv:server:accepted', src, view(inc, src))
     Incidents.Sync(inc)
+    return true
+end
+
+RegisterNetEvent('goodciv:server:accept', function(id)
+    Incidents.Accept(source, id)
 end)
+
+---Open alerts src was sent and could still accept (for the phone app).
+function Incidents.AlertsFor(src)
+    local list = {}
+    for _, inc in pairs(incidents) do
+        if inc.alerted[src] and not inc.responders[src] and inc.responderCount < Config.Alerts.MaxResponders then
+            list[#list + 1] = view(inc)
+        end
+    end
+    return list
+end
 
 -- Patient checked in at a hospital themselves: cancel alerts and stand responders down.
 RegisterNetEvent('goodciv:server:checkedIn', function()

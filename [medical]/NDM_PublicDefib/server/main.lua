@@ -402,6 +402,8 @@ DO.shock = function(src, patient)
 
     local chance = Config.Use.SuccessChance + (s.ospShockable and Config.Use.OspShockableBonus or 0)
     local success = math.random() < math.min(chance, 0.95)
+    -- for other resources (GoodCiv phone app stats). Server-only event, clients can't trigger it.
+    TriggerEvent('NDM_PublicDefib:server:shock', src, patient, success, Defs[carry.cabinet] and Defs[carry.cabinet].label)
     ospLog(patient, ('Public defibrillator: shock %d delivered%s'):format(s.shocks, success and ', pulse returned' or ''))
     log(success and 'Defib shock - ROSC' or 'Defib shock - no change', success and GREEN or ORANGE, {
         { 'User', playerName(src) }, { 'Patient', playerName(patient) },
