@@ -13,6 +13,23 @@
   var pages = { respond: $('pageRespond'), stats: $('pageStats'), leaders: $('pageLeaders'), defibs: $('pageDefibs') };
   var titles = { respond: 'Respond', stats: 'Impact', leaders: 'Leaderboard', defibs: 'Public defibs' };
 
+  /* ---------- requests to our own server ----------
+     Not ApexPhone.call: apex_phone refuses RegisterAppRPC handlers from other resources. The page is served
+     from nui://<resource>/ (newer CEF: https://cfx-nui-<resource>/), so POST to that resource's NUI callback,
+     which client/main.lua relays to the server. */
+  var RES = (location.hostname || '').replace(/^cfx-nui-/, '') || 'ndm_goodcivapp';
+  function rpc(name, data) {
+    return fetch('https://' + RES + '/call', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json; charset=UTF-8' },
+      body: JSON.stringify({ name: name, data: data || {} })
+    }).then(function (r) { return r.json(); }, function () { var e = new Error('nophone'); e.code = ApexPhone.inPhone ? 'timeout' : 'nophone'; throw e; })
+      .then(function (res) {
+        if (res && res.error) { var e = new Error(res.error); e.code = res.error; throw e; }
+        return res;
+      });
+  }
+
   /* ---------- helpers ---------- */
   function sound(n) { if (S.settings.sound) ApexPhone.sound(n); }
   function toast(msg) { var t = $('toast'); t.textContent = msg; t.classList.add('in'); clearTimeout(toast.t); toast.t = setTimeout(function () { t.classList.remove('in'); }, 2000); }
@@ -152,12 +169,12 @@
 
   function setBadge(n) { $('tabBadge').textContent = n > 0 ? String(n) : ''; ApexPhone.setBadge(n); }
 
-  function loadState() { return ApexPhone.call('state').then(renderState).catch(fail); }
+  function loadState() { return rpc('state').then(renderState).catch(fail); }
 
   $('dutyToggle').addEventListener('change', function () {
     var t = $('dutyToggle');
     t.disabled = true;
-    ApexPhone.call('duty').then(function (r) {
+    rpc('duty').then(function (r) {
       renderState(r.state);
       sound(r.state && r.state.onDuty ? 'success' : 'click');
       toast(r.state && r.state.onDuty ? 'You are on duty' : 'You are off duty');
@@ -183,13 +200,13 @@
   $('btnAccept').addEventListener('click', function () {
     var id = S.open; if (id == null) return;
     var b = $('btnAccept'); b.classList.add('ap-dis');
-    ApexPhone.call('accept', { id: id }).then(function (r) {
+    rpc('accept', { id: id }).then(function (r) {
       closeAlert(); renderState(r.state); sound('success'); toast('Responding. Follow the GPS route.');
     }).catch(function (e) { closeAlert(); fail(e); loadState(); }).then(function () { b.classList.remove('ap-dis'); });
   });
   $('btnDecline').addEventListener('click', function () {
     var id = S.open; if (id == null) return;
-    ApexPhone.call('decline', { id: id }).then(function (r) { closeAlert(); renderState(r.state); toast('Declined'); }).catch(fail);
+    rpc('decline', { id: id }).then(function (r) { closeAlert(); renderState(r.state); toast('Declined'); }).catch(fail);
   });
   $('btnAlertWaypoint').addEventListener('click', function () {
     var a = alertById(S.open); if (!a || a.x == null) return;
@@ -205,7 +222,7 @@
   $('abandonNo').addEventListener('click', function () { $('confirmAbandon').classList.remove('in'); });
   $('abandonYes').addEventListener('click', function () {
     $('confirmAbandon').classList.remove('in');
-    ApexPhone.call('abandon').then(function (r) { renderState(r.state); toast('You stood down'); }).catch(fail);
+    rpc('abandon').then(function (r) { renderState(r.state); toast('You stood down'); }).catch(fail);
   });
 
   /* ---------- stats ---------- */
@@ -230,7 +247,7 @@
       data: { title: 'Lives saved', value: String(saves), sub: st.rank ? '#' + st.rank + ' GoodCiv volunteer' : 'GoodCiv volunteer', color: '#00A651' }
     });
   }
-  function loadStats() { return ApexPhone.call('stats').then(renderStats).catch(fail); }
+  function loadStats() { return rpc('stats').then(renderStats).catch(fail); }
 
   /* ---------- leaderboard ---------- */
   function renderLeaders(r) {
@@ -251,7 +268,7 @@
       ? 'You are #' + me.rank + ' with ' + plural(me.value, 'life', 'lives') + ' saved ' + when + '.'
       : 'You haven\'t saved a life ' + when + ' yet.';
   }
-  function loadLeaders() { return ApexPhone.call('leaderboard', { period: S.period }).then(renderLeaders).catch(fail); }
+  function loadLeaders() { return rpc('leaderboard', { period: S.period }).then(renderLeaders).catch(fail); }
   $('segPeriod').addEventListener('click', function (e) {
     var d = e.target.closest('[data-p]'); if (!d) return;
     S.period = d.getAttribute('data-p');
@@ -286,7 +303,7 @@
     box.hidden = items.length === 0;
     $('defibEmpty').hidden = items.length > 0;
   }
-  function loadDefibs() { return ApexPhone.call('defibs').then(renderDefibs).catch(fail); }
+  function loadDefibs() { return rpc('defibs').then(renderDefibs).catch(fail); }
 
   /* ---------- settings (saved per character on the server; the server reads alerts / outcomes) ---------- */
   var SET = { alerts: 'setAlerts', outcomes: 'setOutcomes', sound: 'setSound' };

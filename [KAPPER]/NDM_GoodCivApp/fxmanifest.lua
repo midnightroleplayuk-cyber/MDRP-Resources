@@ -7,6 +7,8 @@ author 'NDM Development'
 description 'GoodCiv phone app for Apex Phone: emergency alerts, accept from the phone, lives-saved stats, leaderboard and nearby public defibs'
 version '1.0.0'
 
+client_script 'client/main.lua'
+
 server_scripts {
     '@oxmysql/lib/MySQL.lua',
     'config.lua',

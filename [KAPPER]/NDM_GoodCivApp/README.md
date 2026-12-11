@@ -35,5 +35,6 @@ Everything is in `config.lua`: app name and icon, phone category, notification d
 
 ## Notes
 
+- The page doesn't use `ApexPhone.call` / `RegisterAppRPC`: apex_phone only accepts real Lua functions there, and a function sent from another resource always arrives as a function reference, so every handler gets refused ("third argument must be a function"). Instead the page POSTs to this resource's NUI callback (`client/main.lua`), which relays to the server with `ndm_goodcivapp:server:call` (rate limited per player). Pushes, badges, notifications and storage still go through apex_phone.
 - Widgets can only be registered from the app page (Apex Phone has no Lua export for them), so the home-screen widget updates when the player opens the app.
 - The on-screen GoodCiv alert card (Page Up / Page Down) still works as before. The phone is an extra way to respond.

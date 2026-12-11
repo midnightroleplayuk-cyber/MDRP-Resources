@@ -559,23 +559,35 @@ RPC.duty = function(src)
     return { ok = true, state = buildState(src) }
 end
 
-local function registerRPCs(quiet)
-    local failed = {}
-    for name, fn in pairs(RPC) do
-        local ok, why = phone('RegisterAppRPC', APP, name, fn)
-        if not ok then failed[#failed + 1] = name .. (why and (' (' .. tostring(why) .. ')') or '') end
+-- Requests from the page come through client/main.lua (NUI callback -> this event), not apex_phone's
+-- RegisterAppRPC: apex only accepts real Lua functions there, and a function sent from another resource
+-- always arrives as a function reference, so it refuses every handler.
+local RATE_WINDOW, RATE_MAX = 5, 20  -- at most 20 requests per player per 5 seconds
+local rate = {}
+
+RegisterNetEvent('ndm_goodcivapp:server:call', function(id, name, data)
+    local src = source
+    if type(id) ~= 'number' or type(name) ~= 'string' then return end
+    local fn = RPC[name]
+    if not fn then
+        return TriggerClientEvent('ndm_goodcivapp:client:reply', src, id, { error = 'nohandler' })
     end
-    if #failed > 0 then
-        print(('^1[goodcivapp]^7 apex_phone refused these handlers: %s'):format(table.concat(failed, ', ')))
-    elseif not quiet then
-        print('^2[goodcivapp]^7 phone handlers registered')
+    local now = os.time()
+    local r = rate[src]
+    if not r or now - r.start >= RATE_WINDOW then r = { start = now, n = 0 } rate[src] = r end
+    r.n = r.n + 1
+    if r.n > RATE_MAX then
+        return TriggerClientEvent('ndm_goodcivapp:client:reply', src, id, { error = 'ratelimit' })
     end
-    return #failed == 0
-end
+    local ok, result = pcall(fn, src, type(data) == 'table' and data or {})
+    if not ok then
+        print(('^1[goodcivapp]^7 %s failed: %s'):format(name, tostring(result)))
+        result = { error = 'internal' }
+    end
+    TriggerClientEvent('ndm_goodcivapp:client:reply', src, id, result or {})
+end)
 
 local function setup()
-    -- handlers first (the SDK keeps them until the app is registered by this resource)
-    registerRPCs(true)
     local ok = phone('RegisterApp', {
         id = APP,
         name = Config.App.Name,
@@ -588,13 +600,9 @@ local function setup()
         statusBar = 'auto',
     })
     print(('^2[goodcivapp]^7 app "%s" %s on apex_phone'):format(APP, ok and 'registered' or 'could NOT be registered'))
-    registerRPCs(false)
-    -- apex_phone cleans up a stopped resource's app a moment after it stops; on a quick restart that clean-up
-    -- can land after we registered again. Register the handlers once more when things have settled.
-    SetTimeout(5000, function() registerRPCs(true) end)
 end
 
--- console: goodcivapp_register (re-sends the app and its handlers to apex_phone)
+-- console: goodcivapp_register (re-sends the app to apex_phone)
 RegisterCommand('goodcivapp_register', function(src)
     if src ~= 0 then return end
     setup()
@@ -614,5 +622,5 @@ end)
 
 AddEventHandler('playerDropped', function()
     local src = source
-    alertedAt[src], declined[src], queued[src] = nil, nil, nil
+    alertedAt[src], declined[src], queued[src], rate[src] = nil, nil, nil, nil
 end)
