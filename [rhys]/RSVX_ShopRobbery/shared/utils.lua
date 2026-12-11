@@ -1,5 +1,10 @@
 Utils = {}
 
+function Utils.hash(h)
+    if type(h) ~= 'number' then return h end
+    return (math.tointeger(h) or math.floor(h)) & 0xFFFFFFFF
+end
+
 function Utils.debug(...)
     if Config.Debug then print(('[%s]'):format(RESOURCE), ...) end
 end

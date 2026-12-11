@@ -224,23 +224,27 @@ RegisterNetEvent('rsvx_sr:aim', function(id, aiming)
     local loc, rt = Locations[id], Runtime[id]
     if not loc or not rt or not aiming then return end
     if loc.test and loc.testAdmin ~= src then return end
-    if EmergencyDisabled and not loc.test then return end
+    local function reject(key, msg, detail)
+        Utils.debug(('aim rejected for %s at %s: %s'):format(src, id, detail or key))
+        if msg then warnOnce(src, key, msg) end
+    end
+    if EmergencyDisabled and not loc.test then return reject('disabled', locale('shop_unavailable'), 'emergency disable') end
     local st = rt.state
-    if st ~= States.AVAILABLE and st ~= States.THREATENED and st ~= States.INTIMIDATING then return end
-    if blockedJob(src) or not Security.alive(src) or not inLocation(src, loc) then return end
-    if not Shopkeeper.alive(id) then return end
-    local ped = Shopkeeper.entity(id)
-    local c = Security.coords(src)
-    if #(c - GetEntityCoords(ped)) > Config.Intimidation.maxDistance then return end
-    if not Security.armedWith(src, loc) then
-        warnOnce(src, 'weapon', locale('weapon_not_allowed'))
+    if st ~= States.AVAILABLE and st ~= States.THREATENED and st ~= States.INTIMIDATING then
+        if st == States.COOLDOWN or st == States.DISABLED then return reject('state', locale('shop_unavailable'), st) end
         return
     end
+    if blockedJob(src) then return reject('job', locale('job_blocked')) end
+    if not Security.alive(src) then return reject('dead') end
+    if not inLocation(src, loc) then return reject('zone', locale('outside_zone')) end
+    if not Shopkeeper.alive(id) then return reject('ped', nil, 'shopkeeper missing or dead on server') end
+    local ped = Shopkeeper.entity(id)
+    local c = Security.coords(src)
+    if #(c - GetEntityCoords(ped)) > Config.Intimidation.maxDistance then return reject('distance', nil, 'too far from shopkeeper') end
+    local armed, why = Security.armedWith(src, loc)
+    if not armed then return reject('weapon', locale('weapon_not_allowed'), why) end
     if st == States.AVAILABLE then
-        if not policeOk(loc) then
-            warnOnce(src, 'police', locale('not_enough_police'))
-            return
-        end
+        if not policeOk(loc) then return reject('police', locale('not_enough_police'), ('%d on duty'):format(Bridge.policeCount())) end
         begin(src, id)
         return
     end

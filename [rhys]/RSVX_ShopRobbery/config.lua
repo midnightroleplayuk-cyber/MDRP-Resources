@@ -53,6 +53,7 @@ Config.Intimidation = {
     tickMs = 250,
     heartbeatMs = 400,
     maxDistance = 9.0,
+    meleeDistance = 3.5,
     graceMs = 900,
 }
 

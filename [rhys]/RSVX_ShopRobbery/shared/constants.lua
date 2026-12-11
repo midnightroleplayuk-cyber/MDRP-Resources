@@ -38,6 +38,6 @@ WeaponHashGroups = {}
 for group, list in pairs(groups) do
     for _, w in ipairs(list) do
         WeaponGroups['WEAPON_' .. w] = group
-        WeaponHashGroups[joaat('WEAPON_' .. w)] = group
+        WeaponHashGroups[joaat('WEAPON_' .. w) & 0xFFFFFFFF] = group
     end
 end

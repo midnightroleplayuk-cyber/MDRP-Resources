@@ -38,12 +38,13 @@ function Client.blockedJob()
 end
 
 function Client.weaponAllowed(hash, loc)
-    if hash == `WEAPON_UNARMED` then return false end
-    for _, name in ipairs(Config.Weapons.blacklist) do if joaat(name) == hash then return false end end
-    for _, name in ipairs(Config.Weapons.whitelist) do if joaat(name) == hash then return true end end
+    hash = Utils.hash(hash)
+    if hash == 0 or hash == Utils.hash(`WEAPON_UNARMED`) then return false end
+    for _, name in ipairs(Config.Weapons.blacklist) do if Utils.hash(joaat(name)) == hash then return false end end
+    for _, name in ipairs(Config.Weapons.whitelist) do if Utils.hash(joaat(name)) == hash then return true end end
     local group = WeaponHashGroups[hash]
     if not group then
-        for name, g in pairs(Config.Weapons.addonGroups) do if joaat(name) == hash then group = g break end end
+        for name, g in pairs(Config.Weapons.addonGroups) do if Utils.hash(joaat(name)) == hash then group = g break end end
     end
     if loc.weaponGroups and #loc.weaponGroups > 0 then return group ~= nil and lib.table.contains(loc.weaponGroups, group) end
     if Config.Weapons.allowAny then return true end

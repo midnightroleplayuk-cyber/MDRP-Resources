@@ -81,13 +81,29 @@ function Security.weaponAllowed(name, loc)
     return group ~= nil and Config.Weapons.groups[group] == true
 end
 
+local weaponNames
+
+local function weaponName(hash)
+    if not weaponNames then
+        weaponNames = {}
+        for name in pairs(exports.ox_inventory:Items()) do
+            if name:upper():find('^WEAPON_') then weaponNames[Utils.hash(joaat(name))] = name end
+        end
+    end
+    return weaponNames[hash]
+end
+
 function Security.armedWith(src, loc)
-    local ped = GetPlayerPed(src)
-    local selected = GetSelectedPedWeapon(ped)
-    if not selected or selected == `WEAPON_UNARMED` then return false end
-    local invWeapon = Bridge.currentWeapon(src)
-    if not invWeapon or joaat(invWeapon) ~= selected then return false end
-    return Security.weaponAllowed(invWeapon, loc)
+    local selected = Utils.hash(GetSelectedPedWeapon(GetPlayerPed(src)))
+    if not selected or selected == 0 or selected == Utils.hash(`WEAPON_UNARMED`) then return false, 'unarmed' end
+    local name = Bridge.currentWeapon(src)
+    if not name or Utils.hash(joaat(name)) ~= selected then
+        name = weaponName(selected)
+        if not name then return false, 'weapon not registered in ox_inventory' end
+        if (exports.ox_inventory:Search(src, 'count', name) or 0) < 1 then return false, 'weapon not in inventory: ' .. name end
+    end
+    if not Security.weaponAllowed(name, loc) then return false, 'weapon not allowed: ' .. name end
+    return true, name
 end
 
 Webhook = {}

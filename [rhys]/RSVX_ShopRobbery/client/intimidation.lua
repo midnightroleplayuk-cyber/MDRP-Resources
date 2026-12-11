@@ -10,29 +10,47 @@ local function aimingAt(id, loc)
     if not ped or IsEntityDead(ped) then return false end
     local me = cache.ped
     if IsPedInAnyVehicle(me, false) or IsEntityDead(me) then return false end
-    local aimed = false
-    if IsPlayerFreeAiming(cache.playerId) then
-        local ok, target = GetEntityPlayerIsFreeAimingAt(cache.playerId)
-        aimed = ok and target == ped
-    end
-    if not aimed and not IsPlayerTargettingEntity(cache.playerId, ped) then return false end
-    if #(GetEntityCoords(me) - GetEntityCoords(ped)) > Config.Intimidation.maxDistance then return false end
     if not Client.weaponAllowed(GetSelectedPedWeapon(me), loc) then return false end
+    local myPos, pedPos = GetEntityCoords(me), GetEntityCoords(ped)
+    local dist = #(myPos - pedPos)
+    local targeting = IsPlayerTargettingEntity(cache.playerId, ped)
+    if not IsPedArmed(me, 4) then
+        if dist > Config.Intimidation.meleeDistance then return false end
+        if not targeting then
+            if not (IsControlPressed(0, 25) or IsDisabledControlPressed(0, 25)) then return false end
+            local fwd = GetEntityForwardVector(me)
+            local dir = (pedPos - myPos) / math.max(dist, 0.01)
+            if fwd.x * dir.x + fwd.y * dir.y < 0.6 then return false end
+        end
+    else
+        if dist > Config.Intimidation.maxDistance then return false end
+        if not targeting then
+            if not IsPlayerFreeAiming(cache.playerId) then return false end
+            local ok, target = GetEntityPlayerIsFreeAimingAt(cache.playerId)
+            if not ok or target ~= ped then return false end
+        end
+    end
     if loc.requireLos ~= false and not HasEntityClearLosToEntity(me, ped, 17) then return false end
     return true
 end
 
 Client.onEnter(function(id, loc)
-    if Client.blockedJob() then return end
     CreateThread(function()
-        local lastBeat, lastShot = 0, 0
+        local lastBeat, lastShot, lastWarn = 0, 0, 0
         while Client.current == id do
             local st = Client.state(id).state
             local now = GetGameTimer()
             if threatenable(st) then
                 if aimingAt(id, loc) and now - lastBeat >= Config.Intimidation.heartbeatMs then
                     lastBeat = now
-                    TriggerServerEvent('rsvx_sr:aim', id, true)
+                    if Client.blockedJob() then
+                        if now - lastWarn > 15000 then
+                            lastWarn = now
+                            Bridge.notify(locale('job_blocked'), 'error')
+                        end
+                    else
+                        TriggerServerEvent('rsvx_sr:aim', id, true)
+                    end
                 end
             end
             if IsPedShooting(cache.ped) and now - lastShot > 5000 then
