@@ -28,7 +28,7 @@ Config.RepPerDelivery = 1           -- rep gained (shared by all 4 centers) for 
 Config.BoxModel = 'prop_cs_cardbox_01'
 
  Config.Peds = {
-  entry     = 's_m_y_garbage',        -- the ped you press E on outside
+ entry     = 's_m_y_garbage',        -- the ped you press E on outside
  clipboard = 's_m_m_dockwork_01',    -- the ped holding the clipboard inside
 }
 Config.Blip = { enabled = false, sprite = 365, colour = 2, scale = 0.8, label = 'Recycling Center' }  -- shared name of all 4 blips
