@@ -33,6 +33,7 @@ Config.Dispatch = {
 }
 
 Config.Weapons = {
+    allowAny = true, -- any WEAPON_* held through ox_inventory counts; per-shop groups in the wizard still apply
     groups = {
         GROUP_PISTOL = true,
         GROUP_SMG = true,
@@ -40,12 +41,12 @@ Config.Weapons = {
         GROUP_SHOTGUN = true,
         GROUP_MG = true,
         GROUP_SNIPER = false,
-        GROUP_MELEE = false,
+        GROUP_MELEE = true,
         GROUP_STUNGUN = false,
     },
     whitelist = {},
     addonGroups = {}, -- e.g. WEAPON_GLOCK17 = 'GROUP_PISTOL'
-    blacklist = { 'WEAPON_FLAREGUN', 'WEAPON_STUNGUN' },
+    blacklist = {},
 }
 
 Config.Intimidation = {

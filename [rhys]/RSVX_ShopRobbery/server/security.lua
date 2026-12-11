@@ -73,11 +73,12 @@ function Security.weaponAllowed(name, loc)
     name = name:upper()
     if lib.table.contains(Config.Weapons.blacklist, name) then return false end
     if lib.table.contains(Config.Weapons.whitelist, name) then return true end
+    if name == 'WEAPON_UNARMED' or not name:find('^WEAPON_') then return false end
     local group = WeaponGroups[name] or Config.Weapons.addonGroups[name]
-    if not group then return false end
     local groups = loc and loc.settings.weaponGroups
-    if groups and #groups > 0 then return lib.table.contains(groups, group) end
-    return Config.Weapons.groups[group] == true
+    if groups and #groups > 0 then return group ~= nil and lib.table.contains(groups, group) end
+    if Config.Weapons.allowAny then return true end
+    return group ~= nil and Config.Weapons.groups[group] == true
 end
 
 function Security.armedWith(src, loc)

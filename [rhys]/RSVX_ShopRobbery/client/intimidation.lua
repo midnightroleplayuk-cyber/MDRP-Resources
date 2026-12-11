@@ -10,9 +10,12 @@ local function aimingAt(id, loc)
     if not ped or IsEntityDead(ped) then return false end
     local me = cache.ped
     if IsPedInAnyVehicle(me, false) or IsEntityDead(me) then return false end
-    if not IsPlayerFreeAiming(cache.playerId) then return false end
-    local ok, target = GetEntityPlayerIsFreeAimingAt(cache.playerId)
-    if not ok or target ~= ped then return false end
+    local aimed = false
+    if IsPlayerFreeAiming(cache.playerId) then
+        local ok, target = GetEntityPlayerIsFreeAimingAt(cache.playerId)
+        aimed = ok and target == ped
+    end
+    if not aimed and not IsPlayerTargettingEntity(cache.playerId, ped) then return false end
     if #(GetEntityCoords(me) - GetEntityCoords(ped)) > Config.Intimidation.maxDistance then return false end
     if not Client.weaponAllowed(GetSelectedPedWeapon(me), loc) then return false end
     if loc.requireLos ~= false and not HasEntityClearLosToEntity(me, ped, 17) then return false end

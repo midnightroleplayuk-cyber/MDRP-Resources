@@ -45,9 +45,9 @@ function Client.weaponAllowed(hash, loc)
     if not group then
         for name, g in pairs(Config.Weapons.addonGroups) do if joaat(name) == hash then group = g break end end
     end
-    if not group then return false end
-    if loc.weaponGroups and #loc.weaponGroups > 0 then return lib.table.contains(loc.weaponGroups, group) end
-    return Config.Weapons.groups[group] == true
+    if loc.weaponGroups and #loc.weaponGroups > 0 then return group ~= nil and lib.table.contains(loc.weaponGroups, group) end
+    if Config.Weapons.allowAny then return true end
+    return group ~= nil and Config.Weapons.groups[group] == true
 end
 
 function Client.subtitle(text, ms)
