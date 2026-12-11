@@ -38,7 +38,7 @@ Config.HandProp = {               -- what you carry
     -- [props]/[NDM_Props]/NDM_AED; list several models here to attach them all at the same offset
     models = { 'ndm_aed1' },
     bone = 57005,
-    offset = vector3(0.22, 0.0, -0.08),   -- 1st number: bigger = lower in the hand
+    offset = vector3(0.30, 0.05, -0.08),   -- 1st number: bigger = lower in the hand
     rotation = vector3(-90.0, 0.0, 90.0),
 }
 
