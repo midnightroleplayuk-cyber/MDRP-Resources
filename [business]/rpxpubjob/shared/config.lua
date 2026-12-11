@@ -1,9 +1,9 @@
 Config = {}
 
-Config.JobName      = 'pub'
+Config.JobName      = 'maggies'
 Config.MinGrade     = 0
 Config.ManagerGrade = 4
-Config.BankAccount  = 'pub'      -- Job/society account identifier. For 'dhs' banking, set this to the DHS-BankingSim businessId (number) instead.
+Config.BankAccount  = 'maggies'      -- Job/society account identifier. For 'dhs' banking, set this to the DHS-BankingSim businessId (number) instead.
 Config.MerchantId   = nil            -- DHS-BankingSim only: merchant record ID from GetMerchantByBusiness(Config.BankAccount). Leave nil if not using DHS-BankingSim POS.
 
 -- Only used if you're on tgiann-bank (Config.Banking = 'tgiann', must be changed)

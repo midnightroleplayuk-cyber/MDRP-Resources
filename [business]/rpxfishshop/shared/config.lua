@@ -1,9 +1,9 @@
 Config = {}
 
-Config.JobName      = 'fishshop'
+Config.JobName      = 'fookyus'
 Config.MinGrade     = 0
 Config.ManagerGrade = 4
-Config.BankAccount  = 'fishshop'
+Config.BankAccount  = 'fookyus'
 
 -- Only used if you're on tgiann-bank (Config.Banking = 'tgiann', must be changed) 
 Config.TgiannIban = 'FSFISHSHOP001'
