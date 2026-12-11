@@ -559,7 +559,23 @@ RPC.duty = function(src)
     return { ok = true, state = buildState(src) }
 end
 
+local function registerRPCs(quiet)
+    local failed = {}
+    for name, fn in pairs(RPC) do
+        local ok, why = phone('RegisterAppRPC', APP, name, fn)
+        if not ok then failed[#failed + 1] = name .. (why and (' (' .. tostring(why) .. ')') or '') end
+    end
+    if #failed > 0 then
+        print(('^1[goodcivapp]^7 apex_phone refused these handlers: %s'):format(table.concat(failed, ', ')))
+    elseif not quiet then
+        print('^2[goodcivapp]^7 phone handlers registered')
+    end
+    return #failed == 0
+end
+
 local function setup()
+    -- handlers first (the SDK keeps them until the app is registered by this resource)
+    registerRPCs(true)
     local ok = phone('RegisterApp', {
         id = APP,
         name = Config.App.Name,
@@ -571,11 +587,18 @@ local function setup()
         defaultInstalled = Config.App.DefaultInstalled,
         statusBar = 'auto',
     })
-    for name, fn in pairs(RPC) do
-        phone('RegisterAppRPC', APP, name, fn)
-    end
     print(('^2[goodcivapp]^7 app "%s" %s on apex_phone'):format(APP, ok and 'registered' or 'could NOT be registered'))
+    registerRPCs(false)
+    -- apex_phone cleans up a stopped resource's app a moment after it stops; on a quick restart that clean-up
+    -- can land after we registered again. Register the handlers once more when things have settled.
+    SetTimeout(5000, function() registerRPCs(true) end)
 end
+
+-- console: goodcivapp_register (re-sends the app and its handlers to apex_phone)
+RegisterCommand('goodcivapp_register', function(src)
+    if src ~= 0 then return end
+    setup()
+end, true)
 
 -- apex_phone keeps registrations in memory: register now and again whenever it restarts
 CreateThread(function()
