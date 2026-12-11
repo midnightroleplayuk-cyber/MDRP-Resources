@@ -62,7 +62,14 @@ return {
 			Items = {
 				-- Food
 				--{ name = "fries", label = "Fries", category = "food", price = 30 },
-				{ name = "burger", label = "Burger", category = "food", price = 40 },
+				{ name = "sausage_roll", label = "Sausage Roll", category = "food", price = 25 },
+				{ name = "cornish_pasty", label = "Cornish Pasty", category = "food", price = 25 },
+				{ name = "pork_pie", label = "Pork Pie", category = "food", price = 25 },
+				{ name = "scotch_egg", label = "scotch Egg", category = "food", price = 25 },
+				{ name = "cheese_onion_crisps", label = "Cheese Onion Crisps", category = "food", price = 25 },
+				{ name = "flapjack", label = "Flapjack", category = "food", price = 25 },
+				{ name = "jam_doughnut", label = "Jam Doughnut", category = "food", price = 25 },
+				{ name = "choc_bar", label = "Chocolate Bar", category = "food", price = 25 },
 				--{ name = "burger_chicken", label = "Chicken Burger", category = "food", price = 50 },
 
 				-- Drinks
@@ -84,15 +91,6 @@ return {
 				--{ name = "weed", label = "Weed", category = "healing", price = 15 },
 				--{ name = "bandage", label = "Bandage", category = "healing", price = 50 },
 				--{ name = "medikit", label = "Medikit", category = "healing", price = 200 },
-
-				{ name = "sausage_roll", label = "Sausage Roll", category = "food", price = 25 },
-				{ name = "cornish_pasty", label = "Cornish Pasty", category = "food", price = 25 },
-				{ name = "pork_pie", label = "Pork Pie", category = "food", price = 25 },
-				{ name = "scotch_egg", label = "scotch Egg", category = "food", price = 25 },
-				{ name = "cheese_onion_crisps", label = "Cheese Onion Crisps", category = "food", price = 25 },
-				{ name = "flapjack", label = "Flapjack", category = "food", price = 25 },
-				{ name = "jam_doughnut", label = "Jam Doughnut", category = "food", price = 25 },
-				{ name = "choc_bar", label = "Chocolate Bar", category = "food", price = 25 },
 				
 			},
 
@@ -279,5 +277,141 @@ return {
 			},
 			
 		},
+
+		["asco"] = {
+			PointRadius = 25.0, -- The radius within which markers, peds, and other game elements related to the shop are displayed
+
+			Locations = {
+				vec4(444.31, -990.74, 29.75, 355.89), -- Sinner Street
+				
+			},
+
+			--? For icons, use Iconify: https://icon-sets.iconify.design
+			Categories = { --! Required for all shops
+				{ name = "Meat", type = "meat", icon = "mdi:food-drumstick" },
+				{ name = "Fish", type = "fish", icon = "ion:water-sharp" },
+				{ name = "Vegetables", type = "Vegetables", icon = "ion:hammer" },
+				{ name = "Alcohol", type = "Alcohol", icon = "ic:round-clear-all" }, --! Required for all shops
+				{ name = "Soft Drinks", type = "soft", icon = "material-symbols:healing" },
+			},
+
+			Items = {
+				-- Meat
+				--{ name = "fries", label = "Fries", category = "food", price = 30 },
+				{ name = "burger", label = "Burger", category = "food", price = 40 },
+				--{ name = "burger_chicken", label = "Chicken Burger", category = "food", price = 50 },
+
+				-- Fish
+				{ name = "water", label = "Water Bottle", category = "drinks", price = 25 },
+				{ name = "sprunk", label = "Sprunk Can", category = "drinks", price = 35 },
+				--{ name = "WEAPON_PETROLCAN", label = "Petrol Can", category = "drinks", price = 35 },
+
+				-- Veg
+				--{ name = "radio", label = "Radio", category = "electronics", price = 300 },
+				--{ name = "phone", label = "Phone", category = "electronics", price = 800 },
+				--{ name = "usb_black", label = "USB", category = "electronics", price = 10000 },
+
+				-- Alcohol
+				{ name = "kq_weed_bag_empty", label = "Empty Baggie", category = "other", price = 2 },
+				{ name = "lighter", label = "Lighter", category = "other", price = 1 },
+				--{ name = "paperbag", label = "Paper bag", category = "tools", price = 200 },
+
+				-- Soft Drinks
+				--{ name = "weed", label = "Weed", category = "healing", price = 15 },
+				--{ name = "bandage", label = "Bandage", category = "healing", price = 50 },
+				--{ name = "medikit", label = "Medikit", category = "healing", price = 200 },
+
+				{ name = "sausage_roll", label = "Sausage Roll", category = "food", price = 25 },
+				{ name = "cornish_pasty", label = "Cornish Pasty", category = "food", price = 25 },
+				{ name = "pork_pie", label = "Pork Pie", category = "food", price = 25 },
+				{ name = "scotch_egg", label = "scotch Egg", category = "food", price = 25 },
+				{ name = "cheese_onion_crisps", label = "Cheese Onion Crisps", category = "food", price = 25 },
+				{ name = "flapjack", label = "Flapjack", category = "food", price = 25 },
+				{ name = "jam_doughnut", label = "Jam Doughnut", category = "food", price = 25 },
+				{ name = "choc_bar", label = "Chocolate Bar", category = "food", price = 25 },
+				
+			},
+
+			Requirement = {
+				Job = {
+					required = false, -- Whether a job is required to access the shop
+					jobs = {
+						{
+							label = "Police", -- The display name of the required job
+							name = "police", -- The name of the required job
+							grade = 0, -- Minimum job grade required to access the shop
+						},
+					},
+				},
+				License = {
+					required = false, -- Whether a license is required to access the shop
+					buyDialog = true, -- Displays a dialog prompting the player to purchase the required license
+					label = "Weapon License", -- The display name of the required license
+					type = "weapon", -- The type of the required license (e.g., "weapon")
+					price = 1000, -- The cost of the license
+				},
+			},
+
+			Locales = { --? More locales including the currency symbol, button text and more can be found in "locales/"
+				MainHeader = {
+					title = "Asco",
+					tag = "24/7",
+					description = "Welcome to your local market, where we're always here for you, day or night!\nExplore a curated selection of premium goods, tailored to meet your every need.",
+				},
+				CartHeader = {
+					title = "Shopping",
+					tag = "Cart",
+					description = "Review your chosen items and proceed to secure, easy\ncheckout with multiple payment options.",
+				},
+			},
+
+			Blip = {
+				enabled = true, -- If true, displays a map blip for the shop locations
+				name = "Shop [24/7]", -- Name displayed on the map
+				sprite = 59, -- Blip icon type --? Reference: https://docs.fivem.net/docs/game-references/blips
+				color = 2, -- Blip color --? Reference: https://docs.fivem.net/docs/game-references/blips/#blip-colors
+				scale = 0.8, -- Size of the blip
+			},
+
+			Indicator = {
+				Ped = {
+					enabled = true, -- If true, spawns a ped (NPC) at the locations
+					model = `mp_m_shopkeep_01`, -- Ped model type --? Reference: https://docs.fivem.net/docs/game-references/ped-models
+					scenario = "WORLD_HUMAN_AA_SMOKE", -- Animation scenario for the ped --? Reference: https://github.com/DioneB/gtav-scenarios
+				},
+				Marker = {
+					enabled = false, -- If true, displays a marker at the shop locations
+					type = 20, -- Marker type --? Reference: https://docs.fivem.net/docs/game-references/markers
+					size = vec3(0.7, 0.7, 0.7), -- Size of the marker
+					color = { 65, 133, 235, 120 }, -- RGBA color of the marker
+					bobUpAndDown = false, -- If true, marker moves up and down
+					faceCamera = false, -- If true, marker faces the player's camera
+					rotate = true, -- If true, marker rotates
+				},
+			},
+
+			Interaction = {
+				OpenKey = 3, -- Default: 38 (E key) --? Reference: https://docs.fivem.net/docs/game-references/controls
+
+				HelpText = {
+					enabled = false, -- If true, displays floating help text near the interaction point
+					distance = 2.5, -- Distance within which help text appears and is interactable
+				},
+				FloatingText = {
+					enabled = false, -- If true, displays floating text above the shop NPC
+					distance = 2.5, -- Distance within which floating text is visible and interactable
+				},
+				Target = { -- Uses ox_target by default --? (modifiable in config/functions.lua)
+					enabled = true, -- If true, enables targeting system
+					boxZoneSize = vec3(4, 4, 4), -- Size of the target zone
+					drawSprite = false, -- If true, displays a sprite for the target zone
+					distance = 2.5, -- Interaction distance
+				},
+			},
+		},
+		
+		
 	},
+
+	
 }
