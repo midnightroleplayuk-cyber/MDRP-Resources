@@ -19,9 +19,26 @@ RegisterNUICallback('call', function(data, cb)
     end)
 end)
 
+local testing = {}
+
 RegisterNetEvent('ndm_goodcivapp:client:reply', function(id, result)
+    if testing[id] then
+        testing[id] = nil
+        print(('^2[goodcivapp]^7 server answered: %s'):format(json.encode(result)))
+        return
+    end
     local cb = pending[id]
     if not cb then return end
     pending[id] = nil
     cb(type(result) == 'table' and result or {})
 end)
+
+-- /goodcivapp_test (F8 shows the result): checks the client script is running and the server answers
+RegisterCommand('goodcivapp_test', function()
+    print('^2[goodcivapp]^7 client script is running, asking the server...')
+    nextId = nextId + 1
+    testing[nextId] = true
+    TriggerServerEvent('ndm_goodcivapp:server:call', nextId, 'stats', {})
+end, false)
+
+print('^2[goodcivapp]^7 client loaded')

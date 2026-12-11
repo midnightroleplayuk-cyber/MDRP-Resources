@@ -15,8 +15,13 @@ server_scripts {
     'server/main.lua',
 }
 
+-- An empty, invisible page. FiveM only routes NUI callbacks (https://<resource>/call, used by the phone
+-- page through client/main.lua) to resources that have a ui_page.
+ui_page 'html/blank.html'
+
 -- everything the phone loads into its iframe must be listed here
 files {
+    'html/blank.html',
     'html/index.html',
     'html/app.css',
     'html/app.js',

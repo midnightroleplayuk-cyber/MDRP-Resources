@@ -32,7 +32,7 @@
       .then(function (txt) {
         /* empty body = nobody answered the callback (client script not loaded, or wrong resource) */
         var res; try { res = txt ? JSON.parse(txt) : null; } catch (err) { res = null; }
-        if (!res) { var x = new Error('norelay'); x.code = 'norelay'; throw x; }
+        if (!res) { console.warn('[goodcivapp] empty reply from https://' + RES + '/call'); var x = new Error('norelay'); x.code = 'norelay'; throw x; }
         if (res && res.error) { var e = new Error(res.error); e.code = res.error; throw e; }
         return res;
       });
