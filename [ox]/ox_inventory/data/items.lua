@@ -9047,7 +9047,7 @@ return {
 
     ['hydraulic_spreader'] = {
         label = 'Hydraulic Spreader',
-        weight = 6000,
+        weight = 500,
         stack = false,
         close = true,
         description = 'Hydraulic rescue tool for forcing open vehicles',
