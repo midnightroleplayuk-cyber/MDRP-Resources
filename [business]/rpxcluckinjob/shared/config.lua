@@ -1,15 +1,15 @@
 Config = {}
 
-Config.JobName      = 'mannys'
+Config.JobName      = 'cluckin'
 Config.MinGrade     = 0
 Config.ManagerGrade = 4
-Config.BankAccount  = 'mannys'      -- Job/society account identifier. For 'dhs' banking, set this to the DHS-BankingSim businessId (number) instead.
+Config.BankAccount  = 'cluckin'      -- Job/society account identifier. For 'dhs' banking, set this to the DHS-BankingSim businessId (number) instead.
 Config.MerchantId   = nil            -- DHS-BankingSim only: merchant record ID from GetMerchantByBusiness(Config.BankAccount). Leave nil if not using DHS-BankingSim POS.
 
 -- Only used if you're on tgiann-bank (Config.Banking = 'tgiann', must be changed)
 Config.TgiannIban  = 'CBCLUCKINJOB001'
 Config.Framework    = nil            -- nil = auto-detect | 'qbox' | 'qb'
-Config.Banking      = nil            -- nil = auto-detect | 'renewed' | 'tgiann' | 'qb' | 'lg' | 'tgg' | 'okok' | 'dhs' | 'qs'
+Config.Banking      = 'apex'            -- nil = auto-detect | 'renewed' | 'tgiann' | 'qb' | 'lg' | 'tgg' | 'okok' | 'dhs' | 'qs' | 'apex'
 Config.Target        = nil           -- nil = auto-detect | 'ox' | 'qb'
 Config.TaxRate      = 0.08
 Config.OrderStart   = 100

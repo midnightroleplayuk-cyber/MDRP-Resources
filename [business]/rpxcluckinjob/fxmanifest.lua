@@ -4,7 +4,7 @@ game 'gta5'
 name        'rpxcluckinjob'
 description "RPX Cluckin' Bell Job"
 author      'RPX'
-version     '1.1.0'
+version     '1.1.1'
 
 shared_scripts {
     '@ox_lib/init.lua',

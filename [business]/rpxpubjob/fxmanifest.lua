@@ -3,8 +3,8 @@ game 'gta5'
 
 name        'rpxpubjob'
 description "RPX Vinewood Pub Job"
-author      'RPX.TEBEX.IO'
-version     '1.0.1'
+author      'RPX'
+version     '1.0.2'
 
 shared_scripts {
     '@ox_lib/init.lua',

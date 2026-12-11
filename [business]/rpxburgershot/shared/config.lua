@@ -5,7 +5,7 @@ Config.MinGrade     = 0
 Config.ManagerGrade = 2
 Config.BankAccount  = 'burgershot'
 Config.Framework    = nil            -- nil = auto-detect | 'qbox' | 'qb'
-Config.Banking      = nil            -- nil = auto-detect | 'renewed' | 'tgiann' | 'qb' | 'lg' | 'tgg' | 'okok'
+Config.Banking      = 'apex'            -- nil = auto-detect | 'renewed' | 'tgiann' | 'qb' | 'lg' | 'tgg' | 'okok' | 'qs' | 'apex'
 Config.TaxRate      = 0.08
 Config.OrderStart   = 100
 
@@ -29,10 +29,10 @@ Config.Collection = {
     label = 'Staff Till', radius = 1.5,
 }
 
---Config.Collection2 = {
---    coords = vector3(-1191.07, -897.69, 14.48), heading = 163.0,
---    label = 'Staff Till 2', radius = 1.5,
---}
+--[[ Config.Collection2 = {
+    coords = vector3(-1191.07, -897.69, 14.48), heading = 163.0,
+    label = 'Staff Till 2', radius = 1.5,
+} ]]
 
 Config.MeatFridge = {
     coords = vec3(-580.47, -895.0, 25.0),

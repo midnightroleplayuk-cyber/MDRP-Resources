@@ -9,7 +9,7 @@ Config.MerchantId   = nil            -- DHS-BankingSim only: merchant record ID 
 -- Only used if you're on tgiann-bank (Config.Banking = 'tgiann', must be changed)
 Config.TgiannIban  = 'PUBVINEWOODJOB001'
 Config.Framework    = nil            -- nil = auto-detect | 'qbox' | 'qb'
-Config.Banking      = nil            -- nil = auto-detect | 'renewed' | 'tgiann' | 'qb' | 'lg' | 'tgg' | 'okok' | 'dhs'
+Config.Banking      = 'apex'         -- nil = auto-detect | 'renewed' | 'tgiann' | 'qb' | 'qs' | 'apex' | 'lg' | 'tgg' | 'okok' | 'dhs'
 Config.Target        = nil           -- nil = auto-detect | 'ox' | 'qb'
 Config.TaxRate      = 0.08
 Config.OrderStart   = 100

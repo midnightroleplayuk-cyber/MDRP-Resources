@@ -4,7 +4,7 @@ game 'gta5'
 name        'rpxfishshop'
 description 'RPX Fish & Chip Shop Job'
 author      'RPX.TEBEX.IO'
-version     '1.1.1'
+version     '1.1.2'
 
 shared_scripts {
     '@ox_lib/init.lua',

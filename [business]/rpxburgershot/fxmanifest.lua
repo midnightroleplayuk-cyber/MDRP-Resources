@@ -4,7 +4,7 @@ game 'gta5'
 name        'rpxburgershot'
 description 'RPX BurgerShot Job'
 author      'RPX.TEBEX.IO'
-version     '1.2.3'
+version     '1.2.4'
 
 shared_scripts {
     '@ox_lib/init.lua',

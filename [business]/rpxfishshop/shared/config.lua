@@ -8,7 +8,7 @@ Config.BankAccount  = 'fishshop'
 -- Only used if you're on tgiann-bank (Config.Banking = 'tgiann', must be changed) 
 Config.TgiannIban = 'FSFISHSHOP001'
 Config.Framework    = nil            -- nil = auto-detect | 'qbox' | 'qb'
-Config.Banking      = nil            -- nil = auto-detect | 'renewed' | 'tgiann' | 'qb' | 'lg' | 'tgg' | 'okok' | 'qs'
+Config.Banking      = 'apex'            -- nil = auto-detect | 'renewed' | 'tgiann' | 'qb' | 'lg' | 'tgg' | 'okok' | 'qs' | 'apex'
 Config.TaxRate      = 0.08
 Config.OrderStart   = 100
 
