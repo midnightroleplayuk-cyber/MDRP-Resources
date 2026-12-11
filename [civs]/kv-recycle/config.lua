@@ -8,7 +8,7 @@ Config.Framework = 'auto'
 Config.Interact = 'auto'
 
 -- /recyclepos prints your coords as a vec4 (F8 console + chat) so you can place peds / spots. Turn off when you are done.
-Config.Debug = true
+Config.Debug = false
 
 -- The rep system (centers 2-4 locked behind rep, rep gained per box) can be switched off and on by admins in the /recycleadmin panel.
 -- That choice is saved in settings.json. Off = every center is open and no rep is gained.
@@ -31,7 +31,7 @@ Config.Peds = {
     entry     = 's_m_y_garbage',        -- the ped you press E on outside
     clipboard = 's_m_m_dockwork_01',    -- the ped holding the clipboard inside
 }
-Config.Blip = { enabled = true, sprite = 365, colour = 2, scale = 0.8, label = 'Recycling Center' }  -- shared name of all 4 blips
+Config.Blip = { enabled = false, sprite = 365, colour = 2, scale = 0.8, label = 'Recycling Center' }  -- shared name of all 4 blips
 
 -- ---------------------------------------------------------------------------
 -- The inside. All 4 centers lead here.
@@ -84,8 +84,8 @@ Config.Interior = {
 -- Coordinates are approximate starting points (the ped is snapped to the ground automatically), move them with /recyclepos.
 -- ---------------------------------------------------------------------------
 Config.Centers = {
-    {   -- Davis
-        label = 'Recycling Center 1', entry = vec4(-322.2, -1545.9, 31.0, 250.0), payMult = 1.00, minRep = 0, bucket = 5101,
+    {   -- Sheffield 810
+        label = 'Recycling Center', entry = vec4(746.76, -1399.52, 25.61, 184.06), payMult = 1.00, minRep = 0, bucket = 5101,
         items = {
             { item = 'steel',      label = 'Steel',      min = 1, max = 2, chance = 60 },
             { item = 'scrap_metal',      label = 'Scrap Metal',      min = 1, max = 10, chance = 60 },
@@ -93,8 +93,8 @@ Config.Centers = {
             { item = 'iron',      label = 'iron',      min = 1, max = 3, chance = 40 },
         },
     },
-    {   -- La Mesa
-        label = 'Recycling Center 2', entry = vec4(975.0, -1830.0, 31.2, 85.0), payMult = 1.05, minRep = 250, bucket = 5102,
+    {   -- Wigan 115
+        label = 'Recycling Center', entry = vec4(1696.19, 4785.37, 41.03, 92.83), payMult = 1.05, minRep = 250, bucket = 5102,
         items = {
             { item = 'steel',      label = 'Steel',      min = 2, max = 4, chance = 100 },
             { item = 'aluminum',   label = 'Aluminum',   min = 1, max = 4, chance = 60 },
@@ -103,8 +103,8 @@ Config.Centers = {
             { item = 'silver_ingot',      label = 'silver ingot',      min = 1, max = 3, chance = 40 },
         },
     },
-    {   -- Cypress Flats
-        label = 'Recycling Center 3', entry = vec4(1040.0, -2171.0, 30.6, 175.0), payMult = 1.10, minRep = 700, bucket = 5103,
+    {   -- York 087
+        label = 'Recycling Center', entry = vec4(2923.96, 4486.42, 47.06, 33.11), payMult = 1.10, minRep = 700, bucket = 5103,
         items = {
             { item = 'aluminum',   label = 'Aluminum',   min = 2, max = 8, chance = 100 },
             { item = 'copper',     label = 'Copper',     min = 1, max = 4, chance = 25 },
@@ -115,8 +115,8 @@ Config.Centers = {
 
         },
     },
-    {   -- Sandy Shores
-        label = 'Recycling Center 4', entry = vec4(1695.0, 3757.0, 34.4, 135.0), payMult = 1.15, minRep = 1200, bucket = 5101,
+    {   -- Chester 440
+        label = 'Recycling Center', entry = vec4(-2953.24, 49.25, 10.61, 349.12), payMult = 1.15, minRep = 1200, bucket = 5101,
         items = {
             { item = 'copper',     label = 'Copper',     min = 2, max = 30, chance = 30 },
             { item = 'steel',      label = 'Steel',      min = 1, max = 3, chance = 20 },
@@ -151,7 +151,7 @@ Config.Minigame = { TimeoutMs = 9000 }   -- the marker sweeps until you press En
 -- What a delivered box pays. Money is shared by all centers; Items below are only the DEFAULT, each center can have its own `items` list (see Config.Centers).
 -- ---------------------------------------------------------------------------
 Config.Rewards = {
-    Money = { min = 60, max = 110 },
+    Money = { min = 10, max = 30 },
     Items = {
             { item = 'copper',     label = 'Copper',     min = 2, max = 3, chance = 100 },
             { item = 'steel',      label = 'Steel',      min = 1, max = 3, chance = 70 },
