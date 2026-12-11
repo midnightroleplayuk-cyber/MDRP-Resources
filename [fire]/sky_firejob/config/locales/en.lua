@@ -2557,7 +2557,7 @@ Locales["en"] = {
             },
         },
         IntlLocale = "en-US",
-        currency = "$",
+        currency = "£",
         waterMonitorHud = {
             title = "Water Monitor",
             brand = "Fire & Rescue",
