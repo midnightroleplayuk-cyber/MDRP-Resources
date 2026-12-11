@@ -9045,7 +9045,7 @@ return {
         description = 'Breaks vehicle glass for rescues',
     },
 
-    ['hydraulic_spreader'] = {
+    ['hydrualic_spreader'] = {
         label = 'Hydraulic Spreader',
         weight = 500,
         stack = false,
