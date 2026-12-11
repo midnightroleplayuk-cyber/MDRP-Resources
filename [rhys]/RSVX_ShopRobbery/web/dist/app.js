@@ -522,6 +522,7 @@ function stepPed(body, d) {
   </div>`));
   body.appendChild(h(`<div class="row">
     <button class="primary" id="pPlace">Place with preview</button>
+    <button id="pPick">Select existing shopkeeper</button>
     <button id="pHere">Use my position</button>
     <button id="pPreview">Preview in world</button>
   </div>`));
@@ -531,7 +532,7 @@ function stepPed(body, d) {
   </div>`));
   const extra = h('<div class="grid2"></div>');
   body.appendChild(extra);
-  body.appendChild(h('<div class="callout">Tip: stand behind the counter and use <b>Place with preview</b>. Scroll rotates the shopkeeper, PgUp/PgDn adjusts height, E confirms.</div>'));
+  body.appendChild(h('<div class="callout">Tip: if the shop already has a clerk, use <b>Select existing shopkeeper</b> and aim at them; their model and spot are copied and the original is hidden in game. Otherwise stand behind the counter and use <b>Place with preview</b>. Scroll rotates the shopkeeper, PgUp/PgDn adjusts height, E confirms.</div>'));
   const drawExtra = () => {
     if ($('#pMode').value === 'anim') {
       d.ped.scenario = '';
@@ -564,6 +565,14 @@ function stepPed(body, d) {
   $('#pHere').addEventListener('click', async () => {
     const c = await post('myPosition');
     if (c) setCoords(c);
+  });
+  $('#pPick').addEventListener('click', async () => {
+    const r = await place('pedEntity');
+    if (!r || !r.coords) return;
+    d.ped.model = String(r.model);
+    $('#pModel').value = d.ped.model;
+    setCoords(r.coords);
+    toast('Shopkeeper copied. The original clerk is hidden while the robbery ped is there.');
   });
   $('#pPreview').addEventListener('click', () => post('previewLocation', { def: d }));
 }

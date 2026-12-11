@@ -22,7 +22,7 @@ local function idle(ped, loc)
     ClearPedTasks(ped)
     FreezeEntityPosition(ped, true)
     local c = loc.ped.coords
-    SetEntityCoordsNoOffset(ped, c.x, c.y, c.z - 1.0, false, false, false)
+    SetEntityCoords(ped, c.x, c.y, c.z - 1.0, false, false, false, false)
     SetEntityHeading(ped, c.w or 0.0)
     if loc.ped.anim and loadDict(loc.ped.anim.dict) then
         TaskPlayAnim(ped, loc.ped.anim.dict, loc.ped.anim.clip, 8.0, -8.0, -1, 1, 0, false, false, false)
@@ -86,7 +86,27 @@ AddStateBagChangeHandler('rsvxMood', nil, function(bagName)
     SetTimeout(0, function() apply(ped) end)
 end)
 
-Client.onEnter(function(id)
+local blocking = {}
+
+local function removeOtherClerks(loc, own)
+    local spot = Utils.vec3(loc.ped.coords)
+    for _, p in ipairs(GetGamePool('CPed')) do
+        if p ~= own and not IsPedAPlayer(p) and not Entity(p).state.rsvxShop and #(GetEntityCoords(p) - spot) < 1.5 then
+            if IsEntityAMissionEntity(p) then
+                SetEntityVisible(p, false, false)
+                SetEntityCollision(p, false, false)
+            else
+                NetworkRequestControlOfEntity(p)
+                SetEntityAsMissionEntity(p, true, true)
+                DeleteEntity(p)
+            end
+        end
+    end
+end
+
+Client.onEnter(function(id, loc)
+    local c = loc.ped.coords
+    blocking[id] = AddScenarioBlockingArea(c.x - 2.0, c.y - 2.0, c.z - 2.0, c.x + 2.0, c.y + 2.0, c.z + 2.0, false, true, true, true)
     CreateThread(function()
         while Client.current == id do
             local ped = Client.ped(id)
@@ -94,9 +114,17 @@ Client.onEnter(function(id)
                 if not NetworkHasControlOfEntity(ped) then applied[ped] = nil end
                 apply(ped)
             end
+            removeOtherClerks(loc, ped)
             Wait(1000)
         end
     end)
+end)
+
+Client.onExit(function(id)
+    if blocking[id] then
+        RemoveScenarioBlockingArea(blocking[id], false)
+        blocking[id] = nil
+    end
 end)
 
 RegisterNetEvent('rsvx_sr:speech', function(id, kind)

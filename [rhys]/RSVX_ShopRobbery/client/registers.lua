@@ -11,6 +11,32 @@ function Props.spawn(model, coords)
     return obj
 end
 
+function Props.attach(entry, spawned, option)
+    local ent = spawned
+    if not ent and entry.model then
+        local hash = Client.model(entry.model)
+        local c = entry.coords
+        local found = GetClosestObjectOfType(c.x, c.y, c.z, 1.5, hash, false, false, false)
+        if found ~= 0 then ent = found end
+    end
+    if ent and DoesEntityExist(ent) then
+        exports.ox_target:addLocalEntity(ent, { option })
+        return { entity = ent, name = option.name }
+    end
+    local c = entry.coords
+    return { zone = exports.ox_target:addSphereZone({
+        coords = vec3(c.x, c.y, c.z + 0.5), radius = 1.0, debug = Config.Debug, options = { option },
+    }) }
+end
+
+function Props.detach(t)
+    if t.zone then
+        exports.ox_target:removeZone(t.zone)
+    elseif DoesEntityExist(t.entity) then
+        exports.ox_target:removeLocalEntity(t.entity, t.name)
+    end
+end
+
 local targets, props = {}, {}
 local busy = false
 
@@ -57,13 +83,9 @@ end
 Client.onEnter(function(id, loc)
     targets[id], props[id] = {}, {}
     for i, reg in ipairs(loc.registers) do
-        if reg.spawn and reg.model then props[id][#props[id] + 1] = Props.spawn(reg.model, reg.coords) end
-        targets[id][#targets[id] + 1] = exports.ox_target:addSphereZone({
-            coords = Utils.vec3(reg.coords),
-            radius = 0.6,
-            debug = Config.Debug,
-            options = {
-                {
+        local obj = reg.spawn and reg.model and Props.spawn(reg.model, reg.coords) or nil
+        if obj then props[id][#props[id] + 1] = obj end
+        targets[id][#targets[id] + 1] = Props.attach(reg, obj, {
                     name = ('rsvx_sr_reg_%s_%d'):format(id, i),
                     icon = 'fas fa-cash-register',
                     label = locale('target_register'),
@@ -73,14 +95,12 @@ Client.onEnter(function(id, loc)
                         return not busy and s.state == States.ROBBERY_ACTIVE and s.registers and s.registers[i] == false and not Client.blockedJob()
                     end,
                     onSelect = function() rob(id, i, reg) end,
-                },
-            },
         })
     end
 end)
 
 Client.onExit(function(id)
-    for _, t in ipairs(targets[id] or {}) do exports.ox_target:removeZone(t) end
+    for _, t in ipairs(targets[id] or {}) do Props.detach(t) end
     for _, p in ipairs(props[id] or {}) do if DoesEntityExist(p) then DeleteEntity(p) end end
     targets[id], props[id] = nil, nil
 end)

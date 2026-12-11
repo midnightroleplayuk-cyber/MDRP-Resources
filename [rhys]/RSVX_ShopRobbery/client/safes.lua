@@ -88,13 +88,9 @@ end)
 Client.onEnter(function(id, loc)
     targets[id], props[id] = {}, {}
     for i, safe in ipairs(loc.safes) do
-        if safe.spawn and safe.model then props[id][#props[id] + 1] = Props.spawn(safe.model, safe.coords) end
-        targets[id][#targets[id] + 1] = exports.ox_target:addSphereZone({
-            coords = Utils.vec3(safe.coords),
-            radius = 0.7,
-            debug = Config.Debug,
-            options = {
-                {
+        local obj = safe.spawn and safe.model and Props.spawn(safe.model, safe.coords) or nil
+        if obj then props[id][#props[id] + 1] = obj end
+        targets[id][#targets[id] + 1] = Props.attach(safe, obj, {
                     name = ('rsvx_sr_safe_%s_%d'):format(id, i),
                     icon = 'fas fa-vault',
                     label = locale('target_safe'),
@@ -105,8 +101,6 @@ Client.onEnter(function(id, loc)
                         return not busy and s.state == States.ROBBERY_ACTIVE and st and not st.looted and not Client.blockedJob()
                     end,
                     onSelect = function() use(id, i, safe) end,
-                },
-            },
         })
     end
 end)
@@ -116,7 +110,7 @@ Client.onExit(function(id)
         closeKeypad()
         busy = false
     end
-    for _, t in ipairs(targets[id] or {}) do exports.ox_target:removeZone(t) end
+    for _, t in ipairs(targets[id] or {}) do Props.detach(t) end
     for _, p in ipairs(props[id] or {}) do if DoesEntityExist(p) then DeleteEntity(p) end end
     targets[id], props[id] = nil, nil
 end)

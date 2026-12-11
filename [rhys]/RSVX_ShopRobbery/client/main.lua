@@ -157,33 +157,7 @@ RegisterNetEvent('rsvx_sr:robberyEnded', function(id, outcome)
     SendNUIMessage({ action = 'meter', show = false })
 end)
 
-local alertBlips = {}
-RegisterNetEvent('rsvx_sr:policeAlert', function(data)
-    local c = data.coords
-    Bridge.notify(('%s %s\n%s'):format(data.code, data.title, data.message), data.type == 'update' and 'inform' or 'warning', 12000)
-    if data.type == 'update' then return end
-    PlaySoundFrontend(-1, 'Lose_1st', 'GTAO_FM_Events_Soundset', false)
-    if alertBlips[data.id] then RemoveBlip(alertBlips[data.id]) end
-    local blip = AddBlipForCoord(c.x, c.y, c.z)
-    local cfg = Config.Dispatch.blip
-    SetBlipSprite(blip, cfg.sprite)
-    SetBlipColour(blip, cfg.colour)
-    SetBlipScale(blip, cfg.scale)
-    SetBlipFlashes(blip, true)
-    BeginTextCommandSetBlipName('STRING')
-    AddTextComponentSubstringPlayerName(('%s %s'):format(data.code, data.title))
-    EndTextCommandSetBlipName(blip)
-    alertBlips[data.id] = blip
-    SetTimeout(cfg.time * 1000, function()
-        if alertBlips[data.id] == blip then
-            RemoveBlip(blip)
-            alertBlips[data.id] = nil
-        end
-    end)
-end)
-
 AddEventHandler('onResourceStop', function(res)
     if res ~= RESOURCE then return end
     clear()
-    for _, b in pairs(alertBlips) do RemoveBlip(b) end
 end)

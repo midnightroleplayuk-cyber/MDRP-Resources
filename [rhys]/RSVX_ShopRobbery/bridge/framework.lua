@@ -28,13 +28,12 @@ if IsDuplicityVersion() then
     function Bridge.isPolice(src)
         local job = Bridge.job(src)
         if not job then return false end
-        local match = lib.table.contains(Config.Police.jobs, job.name) or lib.table.contains(Config.Police.jobTypes, job.type)
-        if not match then return false end
+        if not lib.table.contains(Config.Police.jobs, job.name) then return false end
         return not Config.Police.requireOnDuty or job.onduty
     end
 
     function Bridge.policeCount()
-        if Config.Dispatch.system == 'vinewood-dispatch' and GetResourceState('vinewood-dispatch') == 'started' then
+        if GetResourceState('vinewood-dispatch') == 'started' then
             local ok, count = pcall(function() return exports['vinewood-dispatch']:GetOnDutyCount('police') end)
             if ok and tonumber(count) then return tonumber(count) end
         end
@@ -43,15 +42,6 @@ if IsDuplicityVersion() then
             if Bridge.isPolice(tonumber(src)) then n = n + 1 end
         end
         return n
-    end
-
-    function Bridge.policePlayers()
-        local list = {}
-        for _, src in ipairs(GetPlayers()) do
-            src = tonumber(src)
-            if Bridge.isPolice(src) then list[#list + 1] = src end
-        end
-        return list
     end
 
     function Bridge.isAdmin(src)

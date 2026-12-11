@@ -20,16 +20,14 @@ Config.Inventory = 'ox_inventory'
 
 Config.Police = {
     jobs = { 'police' },
-    jobTypes = { 'leo' },
     requireOnDuty = true,
 }
 
 Config.Dispatch = {
-    system = 'vinewood-dispatch', -- vinewood-dispatch | builtin | ps-dispatch | cd_dispatch | event | none
     services = { 'police' },
     code = '10-90',
     title = 'Store Robbery',
-    blip = { sprite = 156, colour = 27, scale = 1.1, time = 180 },
+    blip = { sprite = 156, colour = 27, scale = 1.1 },
     shotsFiredChance = 100,
     shotsFiredCooldown = 30,
 }
@@ -133,7 +131,7 @@ Config.Security = {
 Config.Defaults = {
     difficulty = 'normal',
     minPolice = 4,
-    cooldown = 1800,
+    cooldown = 300,
     robberyDuration = 600,
     dispatchChance = 75,
     dispatchDelay = 15,

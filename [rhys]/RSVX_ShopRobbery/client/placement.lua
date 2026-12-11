@@ -70,7 +70,7 @@ local function controls()
     DisableControlAction(0, 200, true)
 end
 
--- kind: point | prop | ped | entity
+-- kind: point | prop | ped | entity | pedEntity
 function Placement.single(kind, model, heading)
     if active then return nil end
     active = true
@@ -78,23 +78,25 @@ function Placement.single(kind, model, heading)
     local h = heading or GetEntityHeading(cache.ped)
     local zOff = 0.0
     local result, outlined
-    if kind == 'entity' then
-        help({ locale('place_entity_aim'), '[E] ' .. locale('place_select'), '[Backspace] ' .. locale('place_cancel') })
+    local picking = kind == 'entity' or kind == 'pedEntity'
+    if picking then
+        help({ locale(kind == 'pedEntity' and 'place_ped_aim' or 'place_entity_aim'), '[E] ' .. locale('place_select'), '[Backspace] ' .. locale('place_cancel') })
     else
         help({ '[Scroll] ' .. locale('place_rotate'), '[PgUp/PgDn] ' .. locale('place_height'), '[E] ' .. locale('place_confirm'), '[Backspace] ' .. locale('place_cancel') })
     end
     while true do
         Wait(0)
         controls()
-        local hit, coords, entity = raycast(kind == 'entity' and 16 or -1, ent)
+        local hit, coords, entity = raycast(kind == 'entity' and 16 or kind == 'pedEntity' and 12 or -1, ent)
         local fine = IsControlPressed(0, 21)
         local step = fine and 1.0 or 5.0
         if IsDisabledControlPressed(0, 15) or IsDisabledControlJustPressed(0, 15) then h = (h + step) % 360 end
         if IsDisabledControlPressed(0, 14) or IsDisabledControlJustPressed(0, 14) then h = (h - step) % 360 end
         if IsControlJustPressed(0, 10) then zOff = zOff + (fine and 0.01 or 0.05) end
         if IsControlJustPressed(0, 11) then zOff = zOff - (fine and 0.01 or 0.05) end
-        if kind == 'entity' then
-            local valid = hit and entity ~= 0 and GetEntityType(entity) == 3
+        if picking then
+            local valid = hit and entity ~= 0 and DoesEntityExist(entity)
+                and (kind == 'pedEntity' and GetEntityType(entity) == 1 and not IsPedAPlayer(entity) or kind == 'entity' and GetEntityType(entity) == 3)
             if outlined and outlined ~= entity then
                 if DoesEntityExist(outlined) then SetEntityDrawOutline(outlined, false) end
                 outlined = nil
