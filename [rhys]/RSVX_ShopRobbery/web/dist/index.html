@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>RSVX Shop Robbery</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<section id="meter" class="hidden">
+  <div class="meter-head">
+    <span class="eyebrow" data-l="title">Shopkeeper status</span>
+    <span class="meter-pers" id="meterPers"></span>
+  </div>
+  <div class="meter-status" id="meterStatus">Nervous</div>
+  <div class="meter-row">
+    <span class="eyebrow">Intimidation</span>
+    <span class="meter-pct" id="meterPct">0%</span>
+  </div>
+  <div class="bar"><div class="bar-fill" id="meterFill"></div><div class="bar-ticks"></div></div>
+  <div class="meter-hint" id="meterHint"></div>
+  <ul class="locks">
+    <li><i class="lock"></i><span id="meterRegs">Cash registers locked</span></li>
+    <li><i class="lock"></i><span id="meterCombo">Safe combination unknown</span></li>
+  </ul>
+</section>
+
+<section id="combo" class="hidden">
+  <span class="eyebrow">Safe combination</span>
+  <div class="combo-codes" id="comboCodes"></div>
+  <ul class="locks open">
+    <li><i class="lock open"></i><span>Cash registers unlocked</span></li>
+    <li><i class="lock open"></i><span>Safe accessible</span></li>
+  </ul>
+</section>
+
+<section id="keypad" class="hidden">
+  <div class="kp-head">
+    <span class="eyebrow" id="kpTitle">Security safe</span>
+    <span class="kp-state" id="kpState">Locked</span>
+  </div>
+  <div class="kp-display" id="kpDisplay"></div>
+  <div class="kp-msg" id="kpMsg">Enter security combination</div>
+  <div class="kp-grid" id="kpGrid"></div>
+  <div class="kp-foot"><span id="kpAttempts"></span><span>ESC to step away</span></div>
+</section>
+
+<section id="testHud" class="hidden">
+  <span class="eyebrow" id="thTitle">Test robbery</span>
+  <dl>
+    <dt>State</dt><dd id="thState">-</dd>
+    <dt>Registers</dt><dd id="thRegs">-</dd>
+    <dt>Safes</dt><dd id="thSafes">-</dd>
+    <dt>Codes</dt><dd id="thCodes">-</dd>
+  </dl>
+  <small id="thHint">/srtestend to stop</small>
+</section>
+
+<section id="admin" class="hidden">
+  <aside class="side">
+    <div class="brand">
+      <img id="brandLogo" alt="">
+      <div>
+        <strong id="brandName">MIDNIGHT RP</strong>
+        <span id="brandSub">Shop Robbery</span>
+      </div>
+    </div>
+    <nav>
+      <button data-view="dashboard" class="active">Dashboard</button>
+      <button data-view="loot">Loot tables</button>
+      <button data-view="history">Robbery history</button>
+      <button data-view="audit">Admin audit log</button>
+      <button data-view="io">Import / export</button>
+    </nav>
+    <div class="side-foot">
+      <div class="field">
+        <span class="eyebrow">Police override</span>
+        <div class="row"><input type="number" id="policeOv" min="0" max="50" placeholder="Per shop"><button class="sm" id="policeOvSet">Set</button><button class="sm ghost" id="policeOvClear">Clear</button></div>
+        <small class="muted" id="policeOvNote"></small>
+      </div>
+      <label class="switch danger">
+        <input type="checkbox" id="emergency">
+        <span></span>
+        <em>Emergency disable</em>
+      </label>
+      <button class="ghost" id="adminClose">Close panel</button>
+    </div>
+  </aside>
+  <main class="content">
+
+    <div class="view" id="view-dashboard">
+      <header class="vhead">
+        <div><h1>Administration dashboard</h1><p class="muted" id="testingNote"></p></div>
+        <button class="primary" id="createBtn">Create robbery location</button>
+      </header>
+      <div class="stats" id="stats"></div>
+      <div class="toolbar">
+        <input type="search" id="search" placeholder="Search by name or id">
+        <select id="filter">
+          <option value="">All states</option>
+          <option value="AVAILABLE">Available</option>
+          <option value="busy">Being robbed</option>
+          <option value="COOLDOWN">Cooldown</option>
+          <option value="DISABLED">Disabled</option>
+        </select>
+      </div>
+      <div class="loc-list" id="locList"></div>
+    </div>
+
+    <div class="view hidden" id="view-wizard">
+      <header class="vhead">
+        <div><h1 id="wizTitle">Create robbery location</h1><p class="muted" id="wizSub"></p></div>
+        <button class="ghost" id="wizCancel">Back to dashboard</button>
+      </header>
+      <ol class="steps" id="steps"></ol>
+      <div class="step-body" id="stepBody"></div>
+      <footer class="wiz-foot">
+        <button class="ghost" id="wizPrev">Previous</button>
+        <span class="wiz-err" id="wizErr"></span>
+        <button class="primary" id="wizNext">Next</button>
+      </footer>
+    </div>
+
+    <div class="view hidden" id="view-loot">
+      <header class="vhead">
+        <div><h1>Loot tables</h1><p class="muted">Registers and safes draw rewards from these tables. All rolls happen on the server.</p></div>
+        <button class="primary" id="lootNew">New loot table</button>
+      </header>
+      <div class="split">
+        <div class="loot-list" id="lootList"></div>
+        <div class="loot-edit" id="lootEdit"></div>
+      </div>
+    </div>
+
+    <div class="view hidden" id="view-history">
+      <header class="vhead">
+        <div><h1>Robbery history</h1><p class="muted">Last 100 robberies.</p></div>
+        <select id="histFilter"><option value="">All locations</option></select>
+      </header>
+      <div class="table-wrap"><table id="histTable"></table></div>
+    </div>
+
+    <div class="view hidden" id="view-audit">
+      <header class="vhead"><div><h1>Admin audit log</h1><p class="muted">Every administrative change, newest first.</p></div></header>
+      <div class="table-wrap"><table id="auditTable"></table></div>
+    </div>
+
+    <div class="view hidden" id="view-io">
+      <header class="vhead"><div><h1>Import / export</h1><p class="muted">Move locations between servers as JSON.</p></div></header>
+      <div class="io">
+        <div class="card">
+          <h3>Export</h3>
+          <div class="row">
+            <select id="exportSel"><option value="">All locations</option></select>
+            <button id="exportBtn">Generate</button>
+            <button class="ghost" id="exportCopy">Copy</button>
+          </div>
+          <textarea id="exportOut" readonly spellcheck="false"></textarea>
+        </div>
+        <div class="card">
+          <h3>Import</h3>
+          <textarea id="importIn" spellcheck="false" placeholder="Paste exported JSON"></textarea>
+          <div class="row">
+            <label class="check"><input type="checkbox" id="importOverwrite"> Overwrite existing ids</label>
+            <button class="primary" id="importBtn">Import</button>
+          </div>
+          <pre id="importOut" class="muted"></pre>
+        </div>
+      </div>
+    </div>
+
+  </main>
+  <div class="modal hidden" id="modal">
+    <div class="modal-box">
+      <h3 id="modalTitle"></h3>
+      <div id="modalBody"></div>
+      <div class="row end">
+        <button class="ghost" id="modalCancel">Cancel</button>
+        <button class="primary" id="modalOk">Confirm</button>
+      </div>
+    </div>
+  </div>
+  <div class="toast hidden" id="toast"></div>
+</section>
+
+<datalist id="itemList"></datalist>
+<script src="app.js"></script>
+</body>
+</html>
