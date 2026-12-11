@@ -591,7 +591,8 @@ local function setup()
     local ok = phone('RegisterApp', {
         id = APP,
         name = Config.App.Name,
-        url = ('nui://%s/html/index.html'):format(RES),
+        -- ?res= tells the page which resource's NUI callback to call
+        url = ('nui://%s/html/index.html?res=%s'):format(RES, RES),
         icon = Config.App.Icon,
         category = Config.App.Category,
         description = Config.App.Description,

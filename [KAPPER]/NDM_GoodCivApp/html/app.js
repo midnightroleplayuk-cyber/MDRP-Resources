@@ -17,14 +17,22 @@
      Not ApexPhone.call: apex_phone refuses RegisterAppRPC handlers from other resources. The page is served
      from nui://<resource>/ (newer CEF: https://cfx-nui-<resource>/), so POST to that resource's NUI callback,
      which client/main.lua relays to the server. */
-  var RES = (location.hostname || '').replace(/^cfx-nui-/, '') || 'ndm_goodcivapp';
+  var RES = (function () {
+    var m = /[?&]res=([\w.-]+)/.exec(location.search || '');   /* set by server/main.lua in the app url */
+    if (m) return m[1];
+    var h = (location.hostname || '').replace(/^cfx-nui-/, '');
+    return h && h !== 'apex_phone' ? h : 'NDM_GoodCivApp';
+  })();
   function rpc(name, data) {
     return fetch('https://' + RES + '/call', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json; charset=UTF-8' },
       body: JSON.stringify({ name: name, data: data || {} })
-    }).then(function (r) { return r.json(); }, function () { var e = new Error('nophone'); e.code = ApexPhone.inPhone ? 'timeout' : 'nophone'; throw e; })
-      .then(function (res) {
+    }).then(function (r) { return r.text(); }, function () { var e = new Error('nophone'); e.code = ApexPhone.inPhone ? 'timeout' : 'nophone'; throw e; })
+      .then(function (txt) {
+        /* empty body = nobody answered the callback (client script not loaded, or wrong resource) */
+        var res; try { res = txt ? JSON.parse(txt) : null; } catch (err) { res = null; }
+        if (!res) { var x = new Error('norelay'); x.code = 'norelay'; throw x; }
         if (res && res.error) { var e = new Error(res.error); e.code = res.error; throw e; }
         return res;
       });
@@ -34,6 +42,7 @@
   function sound(n) { if (S.settings.sound) ApexPhone.sound(n); }
   function toast(msg) { var t = $('toast'); t.textContent = msg; t.classList.add('in'); clearTimeout(toast.t); toast.t = setTimeout(function () { t.classList.remove('in'); }, 2000); }
   var MSG = {
+    norelay: 'GoodCiv app not loaded. Reconnect to the server and try again.',
     unavailable: 'That call is no longer available.', offline: 'GoodCiv is offline right now.',
     noplayer: 'Your character is still loading.', nohandler: 'The GoodCiv app server is not running.',
     ratelimit: 'Too fast. Try again in a moment.', timeout: 'No signal. Try again.', nophone: 'Open this inside the phone.'
