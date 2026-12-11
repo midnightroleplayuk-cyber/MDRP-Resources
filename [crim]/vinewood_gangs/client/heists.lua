@@ -202,18 +202,40 @@ local function removeNpc(i)
     npcs[i] = nil
 end
 
+-- Peds made before the floor's collision loads fall through it (or hang frozen in the air), so hold them
+-- in place until it's loaded, then put them back on their spot and let them settle.
+local function settle(ped, x, y, z, w, freeze)
+    FreezeEntityPosition(ped, true)
+    CreateThread(function()
+        RequestCollisionAtCoord(x, y, z)
+        local giveUp = GetGameTimer() + 60000
+        while DoesEntityExist(ped) and not HasCollisionLoadedAroundEntity(ped) and GetGameTimer() < giveUp do
+            RequestCollisionAtCoord(x, y, z)
+            Wait(250)
+        end
+        if not DoesEntityExist(ped) or (NetworkGetEntityIsNetworked(ped) and not NetworkHasControlOfEntity(ped)) then return end
+        SetEntityCoords(ped, x, y, z, false, false, false, false)
+        SetEntityHeading(ped, w)
+        FreezeEntityPosition(ped, false)
+        if freeze then
+            Wait(750)
+            if DoesEntityExist(ped) then FreezeEntityPosition(ped, true) end
+        end
+    end)
+end
+
 local function spawnNpc(s)
     local model = loadPed(s.ped or cfg.npc.ped, cfg.npc.ped)
     if not model then return end
     local ped = CreatePed(4, model, s.x, s.y, s.z - 1.0, s.w or 0.0, false, true)
     SetModelAsNoLongerNeeded(model)
+    settle(ped, s.x, s.y, s.z - 1.0, s.w or 0.0, s.type == 'talk')
     SetEntityAsMissionEntity(ped, true, true)
     SetBlockingOfNonTemporaryEvents(ped, true)
     SetPedFleeAttributes(ped, 0, false)
     SetPedCanRagdollFromPlayerImpact(ped, false)
     if s.type == 'talk' then
         SetEntityInvincible(ped, true)
-        FreezeEntityPosition(ped, true)
         TaskStartScenarioInPlace(ped, 'WORLD_HUMAN_STAND_IMPATIENT', 0, true)
     else
         TaskStartScenarioInPlace(ped, 'WORLD_HUMAN_STAND_MOBILE', 0, true)
@@ -258,14 +280,19 @@ local function spawnGuards(runId, i)
             local r = g.radius * (0.4 + math.random() * 0.6)
             x, y = g.x + math.cos(a) * r, g.y + math.sin(a) * r
             local found, gz = GetGroundZFor_3dCoord(x, y, g.z + 3.0, false)
-            z, w = found and gz or g.z, math.random(0, 359) + 0.0
+            z, w = found and gz or g.z - 1.0, math.random(0, 359) + 0.0
         end
         local ped = CreatePed(4, model, x, y, z, w, true, true)
         if ped and ped ~= 0 then
             SetEntityAsMissionEntity(ped, true, true)
+            settle(ped, x, y, z, w, false)
             GiveWeaponToPed(ped, GetHashKey(g.weapon), 250, false, true)
             armGuard(ped, g)
             TaskGuardCurrentPosition(ped, 15.0, 10.0, true)
+            -- A ped's network id isn't real until it's networked; reporting it early made the server think
+            -- no guards spawned, so a fresh set appeared 25 seconds later
+            local t = GetGameTimer() + 3000
+            while not NetworkGetEntityIsNetworked(ped) and GetGameTimer() < t do Wait(0) end
             nets[#nets + 1] = NetworkGetNetworkIdFromEntity(ped)
         end
     end
@@ -347,9 +374,12 @@ CreateThread(function()
                 end
             end
             -- A talk step that's done keeps its NPC a moment (they just spoke); a dead hostage stays where they fell
-            for i in pairs(npcs) do
+            for i, ped in pairs(npcs) do
                 local s = run.steps[i]
-                if not wanted[i] and not (s and s.type == 'hostage' and s.done) then removeNpc(i) end
+                local dead = DoesEntityExist(ped) and IsEntityDead(ped)
+                -- Killed in a crewmate's game: make it so in ours too
+                if s and s.killed and not dead and DoesEntityExist(ped) then SetEntityHealth(ped, 0) dead = true end
+                if not wanted[i] and not dead and not (s and s.type == 'hostage' and s.done) then removeNpc(i) end
             end
             -- Guards we control: keep them hostile and fighting
             for n in pairs(guardsOwned) do

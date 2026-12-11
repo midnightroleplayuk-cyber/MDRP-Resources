@@ -1,7 +1,7 @@
-# Mission Plaza UK Police Station 1.2.3 - install guide (NO BS SCRIPTS)
+# Mission Plaza UK Police Station 1.2.4 - install guide (NO BS SCRIPTS)
 
-One resource: `nobs_ukpd_missionplaza`. Game build 2545 or newer (tested on 3258). Version 1.2.3,
-2026-11-11. Paths in this guide are inside the `nobs_ukpd_missionplaza` folder.
+One resource: `nobs_ukpd_missionplaza`. Game build 2545 or newer (tested on 3258). Version 1.2.4,
+2026-12-07. Paths in this guide are inside the `nobs_ukpd_missionplaza` folder.
 
 ## Install
 

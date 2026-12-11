@@ -1,5 +1,18 @@
 # Changelog - Mission Plaza UK Police Station (NO BS SCRIPTS)
 
+## 1.2.4 (2026-12-07)
+
+- Lighter on streaming: the station's largest texture file (about 30 MB in memory, over FiveM's 16 MB per-file
+  limit) is split into three files of about 10 MB each. FiveM no longer warns that the station has an
+  oversized asset, and the game loads three smaller files instead of one large one. The textures are the same
+  images and look exactly as before; the station's total texture memory is about the same.
+- Nothing else changed: the same models, placements, doors, lights, settings and minimum game build
+  (2545).
+- Updating from 1.2.3, 1.2.2, 1.2.1 or 1.2.0: replace the folder as usual and set your settings again in the new
+  `config.lua` (no new settings). If you edited the branding dictionary, import your edited textures into the NEW
+  `stream/branding/nobs_ukpd_branding.ytd`. The edited GTA files in `stream/vanilla/` did not change. Updating from
+  1.1.x: back up all four 1.1.x settings files first, then follow `install/docs/INSTALL.md`, "Updating".
+
 ## 1.2.3 (2026-11-11)
 
 - Runs on older servers: the minimum game build is now 2545 (The Contract), down from 3258. Servers on

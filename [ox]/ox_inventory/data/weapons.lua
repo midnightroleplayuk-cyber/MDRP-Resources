@@ -598,6 +598,11 @@ return {
 			durability = 0.1,
 			ammoname = 'ammo-44'
 		},
+		
+		['WEAPON_ANTIDOTE'] = {
+            label = 'PAVA ANTIDOTE',
+            weight = 100,
+		},
 
 		['WEAPON_RPG'] = {
 			label = 'RPG',
@@ -1340,7 +1345,7 @@ return {
 			weight = 500,
 		},
 		['WEAPON_PEPPERSPRAY'] = {           
-			label = '200ML Pepper Spray',
+			label = 'PAVA Spray',
 			weight = 200,
 			ammoname = 'ammo-pepperspray'
 		},

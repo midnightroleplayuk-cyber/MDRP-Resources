@@ -76,6 +76,7 @@ actions.cpr = {
         GoodCiv.Debug(('cpr quality %.2f chance %.2f'):format(quality, chance))
         if math.random() < chance then
             inc.state.breathing = true
+            inc.wokenBy = src
             -- Patient gets up; the incident closes as 'resolved' once their client reports it.
             if T.CPR.WakeOnSuccess and Bridge.WakeUp(inc.patient, src) then
                 toast(inc.patient, 'warning', L('cpr_woken'))
@@ -110,6 +111,7 @@ actions.rouse = {
         GoodCiv.Debug(('rouse attempt %d chance %.2f'):format(inc.rouseAttempts, chance))
         if math.random() < chance then
             inc.state.conscious = true
+            inc.wokenBy = src
             -- Patient gets up; the incident closes as 'resolved' once their client reports it.
             if Bridge.WakeUp(inc.patient, src) then
                 toast(inc.patient, 'warning', L('cpr_woken'))
@@ -157,6 +159,7 @@ RegisterNetEvent('goodciv:server:completeAction', function(name, result)
         if name ~= 'assess' then Incidents.MarkTreated(inc, src) end
         local kind, msg = def.apply(inc, src, result)
         toast(src, kind, msg)
+        TriggerEvent('ndm_goodciv:server:treatment', src, inc.id, name, kind == 'success')
         if name ~= 'assess' then
             local fields = {
                 { 'Responder', Logs.Player(src) },

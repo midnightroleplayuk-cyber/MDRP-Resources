@@ -21,44 +21,53 @@ Config.cellars = {
                 rotation = vec3(0, 0, -136),
 
                 -- jobs = { 'gang1', 'mafia' }, -- You can limit the specific cellar location to certain jobs only
-                 requiredItem = 'cellar_key', -- You can also set a required item for the cellar
+                 requiredItem = 'key_white', -- You can also set a required item for the cellar
                 -- requireBoth = false, -- If both jobs and requiredItem are enabled, you can set whether just one of them is enough or both
             },
             {
                 coords = vec3(-272.50, 6410.48, 29.9),
                 rotation = vec3(0, 0, 30),
+                requiredItem = 'key_blue',
             },
             {
                 coords = vec3(1520.46, 6316.74, 23.08),
                 rotation = vec3(0, 0, 240),
+                requiredItem = 'key_green',
             },
             {
                 coords = vec3(1664.08, 4683.77, 42.1),
                 rotation = vec3(0, 0, 180),
+                requiredItem = 'key_purple',
             },
             {
                 coords = vec3(2636.0, 4233.65, 43.8),
                 rotation = vec3(0, 0, 224),
+                requiredItem = 'key_yellow',
             },
             {
                 coords = vec3(788.31, 4189.45, 39.65),
                 rotation = vec3(0, 0, 90),
+                requiredItem = 'key_baby_blue',
             },
             {
                 coords = vec3(-1102.64, 4893.50, 214.53),
                 rotation = vec3(0, 0, 156),
+                requiredItem = 'key_black',
             },
             {
                 coords = vec3(-121.73, 2798.01, 52.15),
                 rotation = vec3(0, 0, 97),
+                requiredItem = 'key_orange',
             },
             {
                 coords = vec3(1366.24, -1736.51, 64.2),
                 rotation = vec3(0, 0, 286),
+                requiredItem = 'key_pink',
             },
             {
                 coords = vec3(-936.89, 845.38, 184.8),
                 rotation = vec3(0, 0, 310),
+                requiredItem = 'key_red',
             },
         },
 

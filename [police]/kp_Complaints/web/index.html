@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Service complaints</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <main id="app" class="app is-hidden" aria-hidden="true">
+        <section class="device" aria-label="Emergency services complaints tablet">
+            <div class="device-camera" aria-hidden="true"></div>
+            <div class="screen">
+                <aside class="rail">
+                    <div class="brand-copy">
+                        <span class="eyebrow">PUBLIC SERVICES</span>
+                        <strong>Complaints</strong>
+                    </div>
+                    <div class="rail-divider"></div>
+                    <nav id="departments" class="department-list" aria-label="Available departments"></nav>
+                    <div class="rail-footer">
+                        <span class="secure-dot" aria-hidden="true"></span>
+                        <span>Private session</span>
+                    </div>
+                </aside>
+
+                <section class="workspace">
+                    <header class="topbar">
+                        <div class="breadcrumb">
+                            <span>Service desk</span>
+                            <span aria-hidden="true">/</span>
+                            <strong id="department-name">Complaints</strong>
+                        </div>
+                        <div class="topbar-actions">
+                            <button id="close" class="icon-button" type="button" aria-label="Close complaints form">
+                                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg>
+                            </button>
+                        </div>
+                    </header>
+
+                    <nav class="workspace-tabs" aria-label="Complaints workspace">
+                        <button class="workspace-tab is-active" type="button" data-tab="submit" aria-selected="true">Submit a complaint</button>
+                        <button id="review-tab" class="workspace-tab is-hidden" type="button" data-tab="review" aria-selected="false">Staff review</button>
+                    </nav>
+
+                    <div class="content">
+                        <section id="submit-view" class="tab-view">
+                            <section class="intro department-hero">
+                                <div class="hero-logo" aria-hidden="true">
+                                    <svg id="department-image-fallback" viewBox="0 0 24 24"><path d="M12 3 4.5 6v5.3c0 4.4 3.2 8.5 7.5 9.7 4.3-1.2 7.5-5.3 7.5-9.7V6L12 3Z"/><path d="m9 12 2 2 4-4"/></svg>
+                                    <img id="department-image" class="department-photo is-hidden" alt="" aria-hidden="true">
+                                </div>
+                                <div class="hero-copy">
+                                    <div class="section-kicker"><span class="kicker-line"></span> FEEDBACK &amp; COMPLAINTS</div>
+                                    <h1 id="form-title">Make a complaint</h1>
+                                    <p id="form-description" class="intro-copy"></p>
+                                    <div class="privacy-copy">
+                                        <strong>Privacy matters</strong>
+                                        <span>Only authorised staff in this department can review your complaint.</span>
+                                    </div>
+                                </div>
+                            </section>
+
+                            <section class="form-panel panel submission-panel">
+                                <div class="panel-heading">
+                                    <div>
+                                        <span class="eyebrow">PRIVATE SUBMISSION</span>
+                                        <h2>We’ll guide you through each step</h2>
+                                    </div>
+                                    <span class="required-note"><i aria-hidden="true">*</i> Required</span>
+                                </div>
+                                <div id="submission-confirmation" class="submission-confirmation is-hidden" role="status" aria-live="polite">
+                                    <span class="confirmation-mark" aria-hidden="true">✓</span>
+                                    <span class="eyebrow">COMPLAINT RECEIVED</span>
+                                    <h2>Thank you for telling us</h2>
+                                    <p>Your complaint has been sent to <strong id="confirmation-department"></strong>.</p>
+                                    <p class="confirmation-reference">Reference <strong id="confirmation-reference"></strong></p>
+                                    <p class="confirmation-privacy">Your submission is stored privately and is visible only to authorised staff for this department.</p>
+                                    <button id="another-complaint" class="secondary-button" type="button">Make another complaint</button>
+                                </div>
+                                <form id="complaint-form" novalidate>
+                                    <div id="complaint-progress" class="complaint-progress"></div>
+                                    <div id="form-fields" class="form-fields"></div>
+                                    <div class="form-footer">
+                                        <button id="step-back" class="secondary-button" type="button">Back</button>
+                                        <span id="privacy-reminder">Your details are shared only with authorised department staff.</span>
+                                        <button id="step-next" class="submit-button" type="button">Continue</button>
+                                        <button id="submit-complaint" class="submit-button is-hidden" type="submit">Submit complaint</button>
+                                    </div>
+                                </form>
+                            </section>
+                        </section>
+
+                        <section id="review-view" class="tab-view is-hidden">
+                            <header class="view-heading">
+                                <div>
+                                    <span class="eyebrow">AUTHORISED DEPARTMENT STAFF</span>
+                                    <h1>Complaint review</h1>
+                                    <p>Records and internal notes are visible only to staff within this department’s review grade range.</p>
+                                </div>
+                                <button id="refresh-complaints" class="secondary-button" type="button">Refresh</button>
+                            </header>
+                            <div class="review-layout">
+                                <aside class="inbox-panel panel">
+                                    <div class="panel-heading inbox-heading">
+                                        <div>
+                                            <span class="eyebrow">DEPARTMENT RECORDS</span>
+                                            <h2>Recent complaints</h2>
+                                        </div>
+                                        <span id="complaint-count" class="count-badge">0</span>
+                                    </div>
+                                    <div id="complaints" class="complaints-list" aria-live="polite"></div>
+                                </aside>
+                                <section class="review-detail panel">
+                                    <div id="review-empty" class="empty-state">Choose a complaint to review.</div>
+                                    <div id="review-record" class="is-hidden">
+                                        <div class="panel-heading">
+                                            <div>
+                                                <span class="eyebrow">COMPLAINT RECORD</span>
+                                                <h2 id="review-record-title"></h2>
+                                            </div>
+                                            <span id="review-record-date" class="record-date"></span>
+                                        </div>
+                                        <div class="workflow-controls">
+                                            <label>Status
+                                                <select id="workflow-status">
+                                                    <option value="received">Received</option>
+                                                    <option value="in_review">In review</option>
+                                                    <option value="resolved">Resolved</option>
+                                                    <option value="closed">Closed</option>
+                                                </select>
+                                            </label>
+                                            <label>Assign to
+                                                <select id="workflow-assignee"></select>
+                                            </label>
+                                            <button id="save-workflow" class="submit-button" type="button">Save updates</button>
+                                            <button id="delete-complaint" class="danger-button is-hidden" type="button">Delete resolved complaint</button>
+                                        </div>
+                                        <div id="review-fields" class="review-fields"></div>
+                                        <section class="internal-notes">
+                                            <div class="notes-heading">
+                                                <div>
+                                                    <span class="eyebrow">STAFF ONLY</span>
+                                                    <h3>Internal notes</h3>
+                                                </div>
+                                            </div>
+                                            <div id="internal-note-list" class="internal-note-list"></div>
+                                            <form id="internal-note-form">
+                                                <label for="internal-note">Add a private note</label>
+                                                <textarea id="internal-note" rows="3" maxlength="2000" required></textarea>
+                                                <button class="secondary-button" type="submit">Add note</button>
+                                            </form>
+                                        </section>
+                                    </div>
+                                </section>
+                            </div>
+                        </section>
+
+                        <div id="toast" class="toast" role="status" aria-live="polite"></div>
+                    </div>
+                </section>
+                <div id="delete-confirmation" class="delete-confirmation is-hidden" role="alertdialog" aria-modal="true" aria-labelledby="delete-confirmation-title" aria-describedby="delete-confirmation-description">
+                    <div class="delete-confirmation-panel">
+                        <span class="eyebrow">PERMANENT ACTION</span>
+                        <h2 id="delete-confirmation-title">Delete resolved complaint?</h2>
+                        <p id="delete-confirmation-description">This permanently deletes complaint <strong id="delete-confirmation-reference"></strong> and its internal notes. This cannot be undone.</p>
+                        <div class="delete-confirmation-actions">
+                            <button id="cancel-delete-complaint" class="secondary-button" type="button">Keep complaint</button>
+                            <button id="confirm-delete-complaint" class="danger-button" type="button">Delete complaint</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="hardware-controls" aria-hidden="true">
+                <span class="hardware-button hardware-button--volume"></span>
+                <span class="hardware-button hardware-button--power"></span>
+                <span class="hardware-button hardware-button--function"></span>
+            </div>
+            <div class="corner-guards" aria-hidden="true">
+                <span class="corner-guard corner-guard--top-left"></span>
+                <span class="corner-guard corner-guard--top-right"></span>
+                <span class="corner-guard corner-guard--bottom-left"></span>
+                <span class="corner-guard corner-guard--bottom-right"></span>
+            </div>
+            <div class="device-home" aria-hidden="true"></div>
+        </section>
+    </main>
+    <script src="app.js"></script>
+</body>
+</html>

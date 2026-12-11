@@ -11,6 +11,8 @@ const state = {
     editing: null,
     status: '',
     error: false,
+    stats: {},
+    lights: false,
 };
 
 const MODS = [
@@ -49,34 +51,93 @@ function setStatus(text, error = false) {
 
 /* ---------- officer view ---------- */
 
+const CLASSES = ['Compact', 'Saloon', 'SUV', 'Coupe', 'Muscle', 'Sports classic', 'Sports', 'Super', 'Motorcycle',
+    'Off-road', 'Industrial', 'Utility', 'Van', 'Cycle', 'Boat', 'Helicopter', 'Plane', 'Service', 'Emergency',
+    'Military', 'Commercial', 'Train', 'Open wheel'];
+const TINTS = ['None', 'Pure black', 'Dark smoke', 'Light smoke', 'Stock', 'Limo', 'Green'];
+const STATS = [['acceleration', 'Acceleration', 0.45], ['braking', 'Braking', 1.6], ['traction', 'Traction', 3.2]];
+
 function canTake() {
     const vehicle = state.garage.vehicles.find((v) => v.index === state.selected);
     return !!vehicle && !vehicle.locked;
 }
 
+function bar(value, max) {
+    const pct = Math.max(4, Math.min(100, (value / max) * 100));
+    return `<span class="bar"><i style="width:${pct.toFixed(0)}%"></i></span>`;
+}
+
+function specChips(v) {
+    const mods = v.mods && !Array.isArray(v.mods) ? v.mods : {};
+    const chips = [];
+    for (const [key, label] of MODS) if (mods[key] >= 0) chips.push(`${label} ${mods[key] + 1}`);
+    if (mods.turbo) chips.push('Turbo');
+    if (mods.windowTint > 0) chips.push(`${TINTS[mods.windowTint] || 'Tint'} glass`);
+    if (v.livery != null) chips.push(`Livery ${v.livery}`);
+    if (Array.isArray(v.extras) && v.extras.length) chips.push(`Extras ${v.extras.join(' · ')}`);
+    return chips.length ? chips.map((c) => `<span>${esc(c)}</span>`).join('') : '<span>Factory spec</span>';
+}
+
+function detail(v) {
+    if (!v) return '<div class="detail empty">Select a vehicle to bring it into the bay.</div>';
+    const s = state.stats[v.index];
+    const speed = s ? `${Math.round(s.speed * 2.236936)}<small>mph</small>` : '<small>loading</small>';
+
+    return `
+        <div class="detail">
+            <div class="d-title">
+                <div>
+                    <p class="eyebrow">${s ? esc(CLASSES[s.class] || 'Vehicle') : '&nbsp;'}${s ? ` / ${s.seats} seats` : ''}</p>
+                    <h2>${esc(v.label)}</h2>
+                </div>
+                <div class="speed"><p class="eyebrow">Top speed</p><strong>${speed}</strong></div>
+            </div>
+            <div class="stats">${STATS.map(([key, label, max]) => `
+                <div><span>${label}</span>${s ? bar(s[key], max) : bar(0, 1)}</div>`).join('')}
+            </div>
+            <div class="chips">${specChips(v)}</div>
+            ${v.locked ? `<p class="lock-note">Requires grade ${esc(v.grade)} or above</p>` : ''}
+        </div>`;
+}
+
 function renderGarage() {
     const g = state.garage;
-    const rows = g.vehicles.map((v) => `
+    const selected = g.vehicles.find((v) => v.index === state.selected);
+    const scroll = garageEl.querySelector('.rows')?.scrollTop ?? 0;
+
+    const rows = g.vehicles.map((v, n) => `
         <li class="${v.locked ? 'locked' : ''} ${state.selected === v.index ? 'selected' : ''}"
             data-action="select" data-index="${v.index}">
-            <span class="name">${esc(v.label)}</span>
-            <span class="tag">${v.locked ? `Grade ${v.grade}+` : ''}</span>
-            <span class="mono">${esc(v.model)}</span>
+            <span class="num">${String(n + 1).padStart(2, '0')}</span>
+            <span class="name">${esc(v.label)}<em>${esc(v.model)}</em></span>
+            <span class="tag">${v.locked ? `Grade ${esc(v.grade)}+` : ''}</span>
         </li>`).join('');
 
     garageEl.innerHTML = `
         <header>
-            <div>
+            <img class="logo" src="img/logo.png" alt="">
+            <div class="h-text">
+                <p class="eyebrow">Midnight RP${g.plate ? ` / ${esc(g.plate)}` : ''}</p>
                 <h1>${esc(g.label)}</h1>
-                <p>${esc(g.job)} / ${esc(g.rank)}</p>
+                <p class="who">${esc(g.job)} <b>/</b> ${esc(g.rank)}</p>
             </div>
-            <button class="small" data-action="close">Close</button>
+            <button class="x" data-action="close" title="Close (Esc)">Esc</button>
         </header>
+        <div class="list-head"><span>Fleet</span><span>${g.vehicles.length} available</span></div>
         <ul class="rows">${rows || '<li class="empty">No vehicles are available to you here.</li>'}</ul>
+        ${detail(selected)}
         <footer>
             <button data-action="return">Return vehicle</button>
             <button class="primary" data-action="takeout" ${canTake() ? '' : 'disabled'}>Take out</button>
-        </footer>`;
+        </footer>
+        <div class="hint">
+            <span><kbd>Drag</kbd> rotate</span>
+            <span><kbd>Scroll</kbd> zoom</span>
+            <button data-action="lights" class="${state.lights ? 'on' : ''}" ${selected ? '' : 'disabled'}><kbd>L</kbd> Emergency lights</button>
+        </div>`;
+
+    const list = garageEl.querySelector('.rows');
+    if (list) list.scrollTop = scroll;
 }
 
 /* ---------- setup view ---------- */
@@ -358,6 +419,7 @@ function renderAdmin() {
 
     adminEl.innerHTML = `
         <header>
+            <img class="logo" src="img/logo.png" alt="">
             <h1>Garage setup</h1>
             <button class="small" data-action="close">Close</button>
         </header>
@@ -378,6 +440,7 @@ function renderAdmin() {
 /* ---------- shared ---------- */
 
 function render() {
+    document.body.classList.toggle('showroom', state.view === 'garage');
     garageEl.hidden = state.view !== 'garage';
     adminEl.hidden = state.view !== 'admin';
     if (state.view === 'garage') renderGarage();
@@ -397,7 +460,11 @@ const actions = {
         const index = Number(el.dataset.index);
         if (state.selected === index) return;
         state.selected = index;
+        state.lights = false;
         post('preview', { garage: state.garage.id, index });
+    },
+    async lights() {
+        state.lights = !!(await post('lights'));
     },
     takeout() {
         if (!canTake()) return;
@@ -525,14 +592,64 @@ document.addEventListener('change', (event) => {
 
 document.addEventListener('keydown', (event) => {
     if (event.key === 'Escape' && state.view) close();
+    if (event.key.toLowerCase() === 'l' && state.view === 'garage' && state.selected != null
+        && !event.target.closest('input, select')) {
+        actions.lights().then(render);
+    }
 });
+
+let drag = null;
+let pending = { dx: 0, dy: 0, zoom: 0 };
+let queued = false;
+
+function sendOrbit() {
+    queued = false;
+    post('orbit', pending);
+    pending = { dx: 0, dy: 0, zoom: 0 };
+}
+
+function queueOrbit() {
+    if (!queued) { queued = true; requestAnimationFrame(sendOrbit); }
+}
+
+document.addEventListener('mousedown', (event) => {
+    if (state.view !== 'garage' || event.target.closest('#garage')) return;
+    drag = { x: event.clientX, y: event.clientY };
+    document.body.classList.add('dragging');
+});
+document.addEventListener('mousemove', (event) => {
+    if (!drag) return;
+    pending.dx += event.clientX - drag.x;
+    pending.dy += event.clientY - drag.y;
+    drag = { x: event.clientX, y: event.clientY };
+    queueOrbit();
+});
+document.addEventListener('mouseup', () => {
+    drag = null;
+    document.body.classList.remove('dragging');
+});
+document.addEventListener('wheel', (event) => {
+    if (state.view !== 'garage' || event.target.closest('.rows')) return;
+    pending.zoom += event.deltaY;
+    queueOrbit();
+}, { passive: true });
 
 window.addEventListener('message', ({ data }) => {
     if (data.action === 'garage') {
         state.view = 'garage';
         state.garage = data.garage;
         state.garage.vehicles = Array.isArray(data.garage.vehicles) ? data.garage.vehicles : [];
+        state.stats = {};
+        state.lights = false;
         state.selected = null;
+        const first = state.garage.vehicles.find((v) => !v.locked);
+        if (first) {
+            state.selected = first.index;
+            post('preview', { garage: state.garage.id, index: first.index });
+        }
+    } else if (data.action === 'stats') {
+        state.stats[data.index] = data.stats;
+        if (state.view !== 'garage') return;
     } else if (data.action === 'admin') {
         state.view = 'admin';
         state.garages = Array.isArray(data.garages) ? data.garages : [];

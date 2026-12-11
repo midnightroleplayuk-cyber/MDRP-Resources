@@ -2,7 +2,7 @@
 
 A British police station at Mission Plaza (Hawick), Los Santos: interior MLO, exterior shell and site works, vehicle
 gates, entrance and garage doors, armoury display and map fixes, all in ONE resource: `nobs_ukpd_missionplaza`.
-Version 1.2.3 (2026-11-11).
+Version 1.2.4 (2026-12-07).
 
 ## What is in the folder
 

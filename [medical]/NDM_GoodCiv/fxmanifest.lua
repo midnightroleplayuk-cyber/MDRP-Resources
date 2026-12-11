@@ -38,6 +38,7 @@ server_scripts {
     'server/treatment.lua',
     'server/dispatch.lua',
     'server/vinewood.lua',
+    'server/api.lua',
 }
 
 ui_page 'html/index.html'

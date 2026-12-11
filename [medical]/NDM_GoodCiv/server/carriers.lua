@@ -44,6 +44,7 @@ end
 function Carriers.Set(src, enabled)
     active[src] = enabled or nil
     Player(src).state:set('goodciv:carrier', enabled, true)
+    TriggerEvent('ndm_goodciv:server:carrierChanged', src, enabled == true)
     if Config.Carriers.Persist then
         if enabled then
             SetResourceKvpInt(kvpKey(src), 1)

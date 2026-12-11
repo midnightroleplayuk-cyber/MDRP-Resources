@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<style>
+html,body{margin:0;background:transparent;font:13px/1.45 "Segoe UI",system-ui,sans-serif;color:#f4f4f5;user-select:none}
+#p{position:absolute;top:24px;right:24px;width:330px;background:rgba(0,0,0,.88);border:1px solid #26262b;border-top:3px solid #8b5cf6;display:none}
+.h{display:flex;justify-content:space-between;align-items:baseline;padding:10px 14px;border-bottom:1px solid #26262b}
+.logo{font:700 20px/1 Bahnschrift,"Segoe UI",sans-serif;letter-spacing:.03em}.logo b{color:#8b5cf6}
+.h span{color:#9a9aa3;font-size:12px}
+.v{padding:10px 14px;border-bottom:1px solid #26262b;font:13px/1.6 Consolas,monospace}
+.v div{white-space:nowrap}.v small{color:#9a9aa3;font:11px "Segoe UI",sans-serif;display:block}
+table{width:100%;border-collapse:collapse;padding:6px 0}
+td{padding:3px 14px;color:#c9c9cf}
+td:first-child{width:96px;color:#fff;font:600 12px Bahnschrift,"Segoe UI",sans-serif}
+#t{position:absolute;left:-9999px}
+</style>
+</head>
+<body>
+<div id="p">
+  <div class="h"><div class="logo">RSV<b>X</b></div><span>Vector tool</span></div>
+  <div class="v">
+    <small>vector4</small><div id="v4"></div>
+    <small>vector3</small><div id="v3"></div>
+  </div>
+  <table>
+    <tr><td>Arrows</td><td>Move (follows camera)</td></tr>
+    <tr><td>PgUp / PgDn</td><td>Up / down</td></tr>
+    <tr><td>Q / E</td><td>Rotate heading</td></tr>
+    <tr><td>Shift / Alt</td><td>Fast / fine</td></tr>
+    <tr><td>G</td><td>Snap to ground</td></tr>
+    <tr><td>R</td><td>Reset to you</td></tr>
+    <tr><td>B</td><td>Preview blip on map</td></tr>
+    <tr><td>Enter / C</td><td>Copy vector4 / vector3</td></tr>
+    <tr><td>Backspace</td><td>Close</td></tr>
+  </table>
+</div>
+<textarea id="t"></textarea>
+<script>
+{
+const p=document.getElementById('p'),t=document.getElementById('t');
+window.addEventListener('message',({data:d})=>{
+  if(d.action==='show')p.style.display='block';
+  else if(d.action==='hide')p.style.display='none';
+  else if(d.action==='update'){document.getElementById('v4').textContent=d.v4;document.getElementById('v3').textContent=d.v3}
+  // CEF has no clipboard permission, execCommand on a textarea still works
+  else if(d.action==='copy'){t.value=d.text;t.select();document.execCommand('copy')}
+});
+}
+</script>
+</body>
+</html>

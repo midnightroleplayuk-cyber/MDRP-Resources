@@ -52,6 +52,10 @@ AddEventHandler("cx-chat:sendMessage", function(message, channel)
     local clean, blocked = FilterText(src, message)
     if blocked then return end
 
+    if GetResourceState('HELM') == 'started' then
+        pcall(exports.HELM.Log, exports.HELM, src, 'chat', channel or 'message', clean)
+    end
+
     local name     = Config.GetCharacterName(src)
     local tag      = nil
     local tagColor = nil

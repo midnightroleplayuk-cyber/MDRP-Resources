@@ -112,14 +112,43 @@ if cfg.Chat ~= false or cfg.Commands ~= false then
     local redact = {}
     for _, c in ipairs(cfg.RedactCommands or {}) do redact[c:lower()] = true end
 
+    local function logCommand(src, text)
+        local name, args = text:match('^/?(%S+)%s*(.*)$')
+        if not name then return end
+        if args ~= '' and (redact[name:lower()] or cfg.CommandArguments == false) then args = '[hidden]' end
+        log(src, 'command', name:lower(), ('%s: /%s %s'):format(playerLabel(src), name, args))
+    end
+
+    local chatHooked = false
+    local chatRes = cfg.ChatResource or 'chat'
+    for i = 0, GetNumResourceMetadata(chatRes, 'client_script') - 1 do
+        if (GetResourceMetadata(chatRes, 'client_script', i) or ''):find('commands.lua', 1, true) then chatHooked = true end
+    end
+    if cfg.Commands ~= false and not chatHooked then
+        print(("^3[helm]^7 commands typed in chat (/me etc.) are not logged: add  client_script '@%s/commands.lua'  to %s's fxmanifest.lua"):format(GetCurrentResourceName(), chatRes))
+    end
+
+    if cfg.Commands ~= false then
+        local sent = {}
+        RegisterNetEvent('helm:log:command', function(text)
+            local src = source
+            if type(text) ~= 'string' or text == '' then return end
+            local now = os.time()
+            local s = sent[src]
+            if not s or now - s.at >= 60 then s = { at = now, n = 0 }; sent[src] = s end
+            s.n = s.n + 1
+            if s.n > 40 then return end
+            logCommand(src, text:sub(1, 400))
+        end)
+        AddEventHandler('playerDropped', function() sent[source] = nil end)
+    end
+
     AddEventHandler('chatMessage', function(src, _, message)
         if type(message) ~= 'string' or message == '' then return end
         if message:sub(1, 1) == '/' then
-            if cfg.Commands == false then return end
-            local name, args = message:match('^/(%S+)%s*(.*)$')
-            if not name then return end
-            if redact[name:lower()] or cfg.CommandArguments == false then args = '[hidden]' end
-            log(src, 'command', name:lower(), ('/%s %s'):format(name, args))
+            -- Unknown commands land here too; with the chat hook they are already logged.
+            if cfg.Commands == false or chatHooked then return end
+            logCommand(src, message)
         elseif cfg.Chat ~= false then
             log(src, 'chat', 'message', message)
         end
