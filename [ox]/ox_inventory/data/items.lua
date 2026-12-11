@@ -8776,7 +8776,87 @@ return {
 
 
 -- BARS & CLUBS
-    
+
+	['kapper_bar_milk'] = {
+		label = 'Kapper Bar Milk Chocolate',
+		weight = 50,
+		stack = true,
+		close = true,
+		description = 'Classic milk chocolate bar.',
+		client = {
+			image = 'kapper_bar_milk.png',
+			status = { hunger = 150000 },
+			anim = 'eating',
+			prop = { model = `prop_choc_ego`, bone = 60309, pos = vec3(0.0, 0.0, 0.0), rot = vec3(0.0, 0.0, 0.0) },
+			usetime = 2500,
+			notification = 'You ate a Kapper Bar'
+		}
+	},
+
+	['kapper_bar_dark'] = {
+		label = 'Kapper Bar Dark Chocolate',
+		weight = 50,
+		stack = true,
+		close = true,
+		description = 'Rich dark chocolate bar.',
+		client = {
+			image = 'kapper_bar_dark.png',
+			status = { hunger = 150000 },
+			anim = 'eating',
+			prop = { model = `prop_choc_ego`, bone = 60309, pos = vec3(0.0, 0.0, 0.0), rot = vec3(0.0, 0.0, 0.0) },
+			usetime = 2500,
+			notification = 'You ate a Kapper Bar'
+		}
+	},
+
+	['kapper_bar_white'] = {
+		label = 'Kapper Bar White Chocolate',
+		weight = 50,
+		stack = true,
+		close = true,
+		description = 'Creamy white chocolate bar.',
+		client = {
+			image = 'kapper_bar_white.png',
+			status = { hunger = 150000 },
+			anim = 'eating',
+			prop = { model = `prop_choc_ego`, bone = 60309, pos = vec3(0.0, 0.0, 0.0), rot = vec3(0.0, 0.0, 0.0) },
+			usetime = 2500,
+			notification = 'You ate a Kapper Bar'
+		}
+	},
+
+	['kapper_bar_caramel'] = {
+		label = 'Kapper Bar Caramel',
+		weight = 55,
+		stack = true,
+		close = true,
+		description = 'Milk chocolate with a gooey caramel centre.',
+		client = {
+			image = 'kapper_bar_caramel.png',
+			status = { hunger = 175000 },
+			anim = 'eating',
+			prop = { model = `prop_choc_ego`, bone = 60309, pos = vec3(0.0, 0.0, 0.0), rot = vec3(0.0, 0.0, 0.0) },
+			usetime = 2500,
+			notification = 'You ate a Kapper Bar'
+		}
+	},
+
+	['kapper_bar_almond'] = {
+		label = 'Kapper Bar Almond',
+		weight = 55,
+		stack = true,
+		close = true,
+		description = 'Milk chocolate packed with roasted almonds.',
+		client = {
+			image = 'kapper_bar_almond.png',
+			status = { hunger = 175000 },
+			anim = 'eating',
+			prop = { model = `prop_choc_ego`, bone = 60309, pos = vec3(0.0, 0.0, 0.0), rot = vec3(0.0, 0.0, 0.0) },
+			usetime = 2500,
+			notification = 'You ate a Kapper Bar'
+		}
+	},
+
     
 -- ---------- Raw ingredients (crafting only, not consumable) ----------
 ['whiskey'] = { label = 'Whiskey', weight = 500, stack = true, close = true },
