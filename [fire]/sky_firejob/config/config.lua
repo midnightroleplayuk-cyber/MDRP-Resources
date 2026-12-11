@@ -659,18 +659,18 @@ Config.Jobs = {
             job = "off_firefighter"
         },
         shop = {
-            { name = "oil_absorbent", label = "Oil Absorbent", price = 35 },
-            { name = "broom", label = "Broom", price = 25 },
-            { name = "foam_canister", label = "Foam Canister", price = 85 },
-            { name = "fire_extinguisher_mount_kit", label = "Fire Extinguisher Mount Kit", price = 250 },
-            { name = "rescue_cushion", label = "Rescue Cushion", price = 250 },
-            { name = "water_monitor", label = "Water Monitor", price = 750 },
-            { name = "fire_heli_bucket", label = "Helicopter Bucket", price = 1500 },
-            { name = "lighter", label = "Lighter", price = 15 },
-            { name = "fire_air_bottle", label = "SCBA Air Bottle", price = 500 },
-            { name = "fire_protective_mask", label = "Wildfire Protective Mask", price = 175 },
-            { name = "glas_hammer", label = "Glass Hammer", price = 350 },
-            { name = "hydrualic_spreader", label = "Hydraulic Spreader", price = 750 }
+            { name = "oil_absorbent", label = "Oil Absorbent", price = 0 },
+            { name = "broom", label = "Broom", price = 0 },
+            { name = "foam_canister", label = "Foam Canister", price = 0 },
+            { name = "fire_extinguisher_mount_kit", label = "Fire Extinguisher Mount Kit", price = 0 },
+            { name = "rescue_cushion", label = "Rescue Cushion", price = 0 },
+            { name = "water_monitor", label = "Water Monitor", price = 0 },
+            { name = "fire_heli_bucket", label = "Helicopter Bucket", price = 0 },
+            { name = "lighter", label = "Lighter", price = 0 },
+            { name = "fire_air_bottle", label = "SCBA Air Bottle", price = 0 },
+            { name = "fire_protective_mask", label = "Wildfire Protective Mask", price = 0 },
+            { name = "glas_hammer", label = "Glass Hammer", price = 0 },
+            { name = "hydrualic_spreader", label = "Hydraulic Spreader", price = 0 }
         },
         props = {
             { model = "prop_roadcone02a", label = "Traffic Cone" },
