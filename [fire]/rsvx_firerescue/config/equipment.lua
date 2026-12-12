@@ -5,9 +5,9 @@ Config.Props = {
     branch = { model = 'rsvx_branch', fallback = 'prop_hose_nozzle', bone = 57005, pos = vec3(0.12, 0.02, -0.03), rot = vec3(-90.0, 0.0, 0.0) },
     -- Branch while a hose is out: held at chest height in front of the body, pitched to where you aim.
     branchHeld = { pos = vec3(0.0, 0.36, 0.16), idlePitch = 0.0, minPitch = -45.0, maxPitch = 45.0 },
-    -- Extinguisher offsets from the ped's root (hips). carry = hanging in the right hand, aim = held up in front.
+    -- Extinguisher offsets. carry hangs from the right hand bone (x runs down the fingers); aim is from the hips, held in front.
     extHeld = {
-        carry = { pos = vec3(0.30, 0.02, -0.78), rot = vec3(0.0, 0.0, 90.0) },
+        carry = { bone = 57005, pos = vec3(0.58, 0.0, -0.02), rot = vec3(0.0, 270.0, 60.0) },
         aim = { pos = vec3(0.10, 0.40, -0.30), rot = vec3(0.0, 0.0, 90.0) },
     },
     cutter = { model = 'rsvx_hyd_cutter', bone = 28422, pos = vec3(0.0, 0.0, -0.02), rot = vec3(0.0, 0.0, 90.0) },
@@ -16,10 +16,30 @@ Config.Props = {
     chock = { model = 'rsvx_step_chock', bone = 28422, pos = vec3(0.0, -0.05, -0.15), rot = vec3(0.0, 0.0, 90.0) },
     tic = { model = 'rsvx_tic', fallback = 'prop_pap_camera_01', bone = 57005, pos = vec3(0.12, 0.0, -0.02), rot = vec3(-90.0, 0.0, -10.0) },
     gasmon = { model = 'rsvx_gas_monitor', fallback = 'prop_cs_hand_radio', bone = 57005, pos = vec3(0.13, 0.02, 0.0), rot = vec3(-90.0, 0.0, 0.0) },
-    ba = { model = 'rsvx_ba_set', bone = 24818, pos = vec3(-0.25, -0.16, 0.0), rot = vec3(0.0, 90.0, 180.0) },
+    ba = { model = 'rsvx_ba_set', bone = 24818, pos = vec3(-0.25, -0.16, 0.0), rot = vec3(0.0, -90.0, 0.0) },
     eco = { model = 'rsvx_eco_board' },
     standpipe = { model = 'rsvx_standpipe' },
 }
+
+-- How the hydraulic tools are held (from the hips, pointing forward) and their moving parts, attached to the tool body.
+-- open = rotation (or slide) at full travel. cycle = cuts open and closed; otherwise the jaws open steadily.
+Config.ToolRig = {
+    hold = { pos = vec3(0.0, 0.42, 0.05), rot = vec3(-8.0, 0.0, 0.0) },
+    spreader = { parts = {
+        { model = 'rsvx_hyd_spreader_arm_u', pos = vec3(0.0, 0.295, 0.024), open = vec3(26.0, 0.0, 0.0) },
+        { model = 'rsvx_hyd_spreader_arm_l', pos = vec3(0.0, 0.295, -0.024), open = vec3(-26.0, 0.0, 0.0) },
+    } },
+    cutter = { cycle = true, parts = {
+        { model = 'rsvx_hyd_cutter_blade_u', pos = vec3(0.0, 0.31, 0.0), open = vec3(32.0, 0.0, 0.0) },
+        { model = 'rsvx_hyd_cutter_blade_l', pos = vec3(0.0, 0.31, 0.0), open = vec3(-32.0, 0.0, 0.0) },
+    } },
+    ram = { parts = {
+        { model = 'rsvx_hyd_ram_rod', pos = vec3(0.0, 0.265, 0.0), slide = vec3(0.0, 0.25, 0.0) },
+    } },
+}
+
+-- Skill check minigame while using rescue tools. One check per this many seconds of work; this many slips and the job is abandoned.
+Config.ToolGame = { secondsPerCheck = 3, difficulty = 'medium', keys = { 'e' }, maxSlips = 3 }
 
 -- Prop held during a progress bar for the item a stage needs.
 Config.PropForItem = {

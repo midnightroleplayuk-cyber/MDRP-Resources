@@ -55,17 +55,9 @@ local function uniformMenu(stationId)
 end
 
 local function lockerMenu(stationId)
-    local opts = {}
-    for _, e in ipairs(Config.Locker) do
-        local locked = (FR.data.grade or 0) < e.minGrade
-        opts[#opts + 1] = {
-            title = Config.ItemLabels[e.item] or e.item, icon = locked and 'lock' or 'box', disabled = locked,
-            onSelect = function()
-                local ok, err = lib.callback.await('rsvx_fire:locker:issue', false, stationId, e.item)
-                FR.Notify(ok and ('Issued: %s'):format(Config.ItemLabels[e.item] or e.item) or err or 'Unable', ok and 'success' or 'error')
-            end,
-        }
-    end
+    local opts = {
+        { title = 'Take equipment', description = 'Open the locker', icon = 'toolbox', onSelect = function() exports.ox_inventory:openInventory('shop', { type = 'rsvx_fire_locker' }) end },
+    }
     opts[#opts + 1] = {
         title = 'Return all fire service equipment', icon = 'rotate-left',
         onSelect = function()
@@ -149,7 +141,10 @@ local function buildStations()
                 if not ok and err then FR.Notify(err, 'error') end
             end,
         } })
-        zone(st.equipment, { { name = 'rsvx_fire_locker', icon = 'fa-solid fa-toolbox', label = 'Equipment locker', canInteract = function() return FR.onDuty end, onSelect = function() lockerMenu(id) end } })
+        zone(st.equipment, {
+            { name = 'rsvx_fire_locker', icon = 'fa-solid fa-toolbox', label = 'Equipment locker', canInteract = function() return FR.onDuty end, onSelect = function() exports.ox_inventory:openInventory('shop', { type = 'rsvx_fire_locker' }) end },
+            { name = 'rsvx_fire_locker_more', icon = 'fa-solid fa-clipboard-check', label = 'Return equipment / inspection', canInteract = function() return FR.onDuty end, onSelect = function() lockerMenu(id) end },
+        })
         zone(st.uniform, { { name = 'rsvx_fire_uniform', icon = 'fa-solid fa-shirt', label = 'Uniform locker', canInteract = isFire, onSelect = function() uniformMenu(id) end } })
         zone(st.baService, { {
             name = 'rsvx_fire_baservice', icon = 'fa-solid fa-lungs', label = 'Service BA sets and extinguishers', canInteract = function() return FR.Can('station.maintain') end,

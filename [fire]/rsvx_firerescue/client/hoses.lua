@@ -84,7 +84,7 @@ local function holdExt(ped, prop, pose, force)
     if not prop or not DoesEntityExist(prop) or (pose == extPose and not force) then return end
     extPose = pose
     local o = Config.Props.extHeld[pose]
-    AttachEntityToEntity(prop, ped, 0, o.pos.x, o.pos.y, o.pos.z, o.rot.x, o.rot.y, o.rot.z, true, true, false, true, 1, true)
+    AttachEntityToEntity(prop, ped, o.bone and GetPedBoneIndex(ped, o.bone) or 0, o.pos.x, o.pos.y, o.pos.z, o.rot.x, o.rot.y, o.rot.z, true, true, false, true, 1, true)
 end
 
 local function holdBranch(ped, prop, pitch)
@@ -403,23 +403,53 @@ local function layout(l, pts)
     end
 end
 
--- Straight line lying on the ground between two raised end points.
-local function groundRun(a, b)
-    local pts = { a }
-    local d = b - a
-    local steps = math.max(1, math.floor(#d / 2.0))
-    for k = 0, steps do pts[#pts + 1] = ground(a + d * (k / steps)) end
-    pts[#pts + 1] = b
-    return pts
+local function flat(v)
+    local l = math.sqrt(v.x * v.x + v.y * v.y)
+    return l > 0.01 and vec3(v.x / l, v.y / l, 0.0) or vec3(0.0, 0.0, 0.0)
 end
 
-local function hydrantOutlet(f, veh)
+-- Where a line joins an appliance: dropped to the bottom of the bodywork, then out onto the ground.
+local function vehEnd(veh, off)
+    local p = GetOffsetFromEntityInWorldCoords(veh, off.x, off.y, off.z)
+    local g = ground(p)
+    local at = vec3(p.x, p.y, math.min(p.z, g.z + 0.35))
+    return at, ground(at + flat(p - GetEntityCoords(veh)) * 0.35)
+end
+
+local hydrantHashes
+local function hydrantEnd(f, veh)
     local h = vec3(f.x, f.y, f.z)
-    if f.standpipe then return vec3(f.x, f.y, f.z + 0.8) end
-    local dir = GetEntityCoords(veh) - h
-    dir = vec3(dir.x, dir.y, 0.0)
-    dir = #dir > 0.01 and dir / #dir or vec3(0.0, 0.0, 0.0)
-    return h + dir * 0.22 + vec3(0.0, 0.0, 0.45)
+    if f.standpipe then
+        local top = h + vec3(0.0, 0.0, 0.8)
+        return top, ground(top + flat(GetEntityCoords(veh) - h) * 0.4)
+    end
+    if not hydrantHashes then
+        hydrantHashes = {}
+        for _, m in ipairs(Config.Water.hydrantModels) do hydrantHashes[#hydrantHashes + 1] = joaat(m) end
+    end
+    local o = Config.Water.hydrantOutlet
+    local vpos = GetEntityCoords(veh)
+    for _, hash in ipairs(hydrantHashes) do
+        local e = GetClosestObjectOfType(h.x, h.y, h.z, 1.5, hash, false, false, false)
+        if e ~= 0 then
+            local a = GetOffsetFromEntityInWorldCoords(e, o.x, o.y, o.z)
+            local b = GetOffsetFromEntityInWorldCoords(e, -o.x, o.y, o.z)
+            local outlet = #(a - vpos) <= #(b - vpos) and a or b
+            return outlet, ground(outlet + flat(outlet - GetEntityCoords(e)) * 0.35)
+        end
+    end
+    local outlet = h + flat(vpos - h) * 0.22 + vec3(0.0, 0.0, 0.45)
+    return outlet, ground(outlet + flat(vpos - h) * 0.35)
+end
+
+-- Line from one raised end, along the ground, to the other.
+local function run(aAt, aOut, bOut, bAt)
+    local pts = { aAt }
+    local d = bOut - aOut
+    local steps = math.max(1, math.floor(#d / 2.0))
+    for k = 0, steps do pts[#pts + 1] = ground(aOut + d * (k / steps)) end
+    pts[#pts + 1] = bAt
+    return pts
 end
 
 CreateThread(function()
@@ -440,9 +470,9 @@ CreateThread(function()
             if veh ~= 0 and prop ~= 0 and ped ~= 0 and #(GetEntityCoords(veh) - pos) < 150.0 then
                 busy = true
                 local l = hoseLines[src]
-                local outlet = GetOffsetFromEntityInWorldCoords(veh, h.off.x, h.off.y, h.off.z)
+                local outlet, out = vehEnd(veh, h.off)
                 if not l then
-                    l = { segs = {}, path = { ground(outlet) } }
+                    l = { segs = {}, path = { out } }
                     hoseLines[src] = l
                 end
                 local feet = ground(GetEntityCoords(ped))
@@ -470,7 +500,9 @@ CreateThread(function()
                 local veh = FR.NetEntity(f.veh)
                 if veh ~= 0 and #(vec3(f.x, f.y, f.z) - pos) < 150.0 then
                     feedLines[plate] = feedLines[plate] or { segs = {} }
-                    layout(feedLines[plate], groundRun(hydrantOutlet(f, veh), GetOffsetFromEntityInWorldCoords(veh, f.off.x, f.off.y, f.off.z)))
+                    local hAt, hOut = hydrantEnd(f, veh)
+                    local vAt, vOut = vehEnd(veh, f.off)
+                    layout(feedLines[plate], run(hAt, hOut, vOut, vAt))
                 else
                     clearLine(feedLines, plate)
                 end
@@ -481,7 +513,9 @@ CreateThread(function()
                 local a, b = FR.NetEntity(t.from), FR.NetEntity(t.to)
                 if a ~= 0 and b ~= 0 and #(GetEntityCoords(a) - pos) < 150.0 then
                     transferLines[plate] = transferLines[plate] or { segs = {} }
-                    layout(transferLines[plate], groundRun(GetOffsetFromEntityInWorldCoords(a, t.offA.x, t.offA.y, t.offA.z), GetOffsetFromEntityInWorldCoords(b, t.offB.x, t.offB.y, t.offB.z)))
+                    local aAt, aOut = vehEnd(a, t.offA)
+                    local bAt, bOut = vehEnd(b, t.offB)
+                    layout(transferLines[plate], run(aAt, aOut, bOut, bAt))
                 else
                     clearLine(transferLines, plate)
                 end

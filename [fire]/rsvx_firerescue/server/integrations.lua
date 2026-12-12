@@ -8,8 +8,8 @@ function SpawnWorldProp(key, coords, heading)
     local timeout = GetGameTimer() + 3000
     while not DoesEntityExist(e) and GetGameTimer() < timeout do Wait(25) end
     if not DoesEntityExist(e) then return nil end
-    SetEntityHeading(e, heading or 0.0)
     FreezeEntityPosition(e, true)
+    SetEntityRotation(e, 0.0, 0.0, heading or 0.0, 2, false)
     return e
 end
 

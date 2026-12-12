@@ -21,8 +21,12 @@ end
 
 local function rtcAction(scene, key, action, arg, label)
     local a = Config.RTC.actions[action]
-    local prop = Config.PropForItem[a.item]
-    local ok, msg = FR.Timed('rsvx_fire:rtc:begin', 'rsvx_fire:rtc:complete', label or a.label, prop and { prop = prop } or nil, scene.id, key, action, arg)
+    local ok, msg
+    if a.item then
+        ok, msg = FR.ToolTimed('rsvx_fire:rtc:begin', 'rsvx_fire:rtc:complete', label or a.label, a.item, scene.id, key, action, arg)
+    else
+        ok, msg = FR.Timed('rsvx_fire:rtc:begin', 'rsvx_fire:rtc:complete', label or a.label, nil, scene.id, key, action, arg)
+    end
     if ok then FR.Notify(msg or L('stage_done', label or action), 'success') end
 end
 
@@ -269,10 +273,10 @@ local function applyWreck(veh, bag, net)
         RemoveVehicleWindow(veh, 7)
     end
     for i = 0, 3 do
-        if bag.doors and bag.doors['d' .. i] then SetVehicleDoorBroken(veh, i, true) end
+        if bag.doors and bag.doors['d' .. i] and not IsVehicleDoorDamaged(veh, i) then SetVehicleDoorBroken(veh, i, false) end
     end
     if bag.roof then
-        for i = 0, 5 do SetVehicleDoorBroken(veh, i, true) end
+        for i = 0, 5 do if not IsVehicleDoorDamaged(veh, i) then SetVehicleDoorBroken(veh, i, false) end end
     end
     if bag.leak then SetVehiclePetrolTankHealth(veh, 300.0) end
 end

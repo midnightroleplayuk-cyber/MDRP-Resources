@@ -57,6 +57,7 @@ RegisterNetEvent('rsvx_fire:client:ba', function(data)
             local still, pos = 0, GetEntityCoords(cache.ped)
             while FR.ba do
                 Wait(1000)
+                if not FR.ba then break end -- taken off during the wait
                 local now = GetEntityCoords(cache.ped)
                 local committed = next(FR.baCommitted) ~= nil
                 if committed and #(now - pos) < 0.2 and not distress then

@@ -106,6 +106,8 @@ Config.Water = {
     -- Every base-game hydrant. More models and placed hydrant points (UK pillar/underground hydrants, MLOs) are added in /fireadmin.
     hydrantModels = { 'prop_fire_hydrant_1', 'prop_fire_hydrant_2', 'prop_fire_hydrant_2_l1', 'prop_fire_hydrant_3', 'prop_fire_hydrant_4', 'prop_fire_hydrant_1_l1' },
     hydrantFeedLength = 60.0,
+    -- Side outlet on a pillar hydrant, from the model's base. The side nearest the appliance is used.
+    hydrantOutlet = vec3(0.19, 0.0, 0.42),
     -- Tanker to appliance transfer
     transferPerSecond = 60.0,
     transferLength = 45.0,

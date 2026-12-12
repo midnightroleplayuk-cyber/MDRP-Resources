@@ -5,6 +5,7 @@ local CATEGORIES = { engine = true, tender = true, aerial = true, rescue = true,
 local function publish()
     GlobalState.rsvxFireSettings = Settings.data
     ApplySettings(Settings.data)
+    if FR_RegisterLocker then FR_RegisterLocker() end
 end
 
 local function save(key, value, by)

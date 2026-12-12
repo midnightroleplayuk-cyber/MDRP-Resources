@@ -97,6 +97,41 @@ lib.callback.register('rsvx_fire:locker:issue', function(src, stationId, item)
     return true
 end)
 
+-- The locker is an ox_inventory shop at no cost, so the kit is laid out as a grid you drag from.
+local function nearAnyLocker(src)
+    for id in pairs(Config.Stations) do if nearStationPoint(src, id, 'equipment', 4.0) then return id end end
+end
+
+local function registerLocker()
+    local groups, stock = {}, {}
+    for job in pairs(Config.Departments) do groups[job] = 0 end
+    for _, e in ipairs(Config.Locker) do
+        stock[#stock + 1] = { name = e.item, price = 0, grade = e.minGrade > 0 and e.minGrade or nil, metadata = Appliances.StockMeta(e.item) }
+    end
+    exports.ox_inventory:RegisterShop('rsvx_fire_locker', { name = 'Equipment locker', groups = groups, inventory = stock })
+end
+FR_RegisterLocker = registerLocker
+
+CreateThread(function()
+    Wait(1000)
+    registerLocker()
+    exports.ox_inventory:registerHook('buyItem', function(p)
+        if p.shopType ~= 'rsvx_fire_locker' then return end
+        local src = p.source
+        local stationId = nearAnyLocker(src)
+        if not stationId or not Perm.OnDuty(src) then return false end
+        local entry
+        for _, e in ipairs(Config.Locker) do if e.item == p.itemName then entry = e break end end
+        if not entry then return false end
+        if (exports.ox_inventory:Search(src, 'count', p.itemName) or 0) + p.count > entry.max then
+            Framework.Notify(src, 'You already carry the maximum.', 'error')
+            return false
+        end
+        local d = Perm.Info(src)
+        DB.Audit(d and d.name or tostring(src), 'locker_issue', { item = p.itemName, station = stationId })
+    end)
+end)
+
 lib.callback.register('rsvx_fire:locker:return', function(src, stationId)
     local d = Perm.Info(src)
     if not d or not nearStationPoint(src, stationId, 'equipment', 4.0) then return false end

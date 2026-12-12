@@ -35,7 +35,7 @@ local function context(src, net, action, arg)
     return veh, bag, a
 end
 
-local function key(src, net, action, arg) return ('tool:%s:%s:%s'):format(net, action, tostring(arg)) end
+local function key(src, net, action, arg) return ('tool:%s:%s:%s'):format(net, action, type(arg) == 'table' and 'dim' or tostring(arg)) end
 
 lib.callback.register('rsvx_fire:tool:begin', function(src, net, action, arg)
     local veh, bag, a = context(src, net, action, arg)
@@ -51,9 +51,12 @@ lib.callback.register('rsvx_fire:tool:complete', function(src, net, action, arg)
     if action == 'stabilise' then
         bag.stab = true
         FreezeEntityPosition(veh, true)
+        -- arg = { half width, half length, origin height } from the client's model dimensions
+        local dim = type(arg) == 'table' and arg or {}
+        local w, l, z = Utils.clamp(tonumber(dim[1]) or 0.95, 0.6, 1.5), Utils.clamp(tonumber(dim[2]) or 2.2, 1.2, 7.0), Utils.clamp(tonumber(dim[3]) or 0.5, 0.2, 1.5)
         local pos, h, props = GetEntityCoords(veh), GetEntityHeading(veh), {}
-        for _, off in ipairs({ { -1.05, 1.3 }, { 1.05, 1.3 }, { -1.05, -1.3 }, { 1.05, -1.3 } }) do
-            local p = Utils.Offset(pos, h, { x = off[1], y = off[2], z = -0.45 })
+        for _, off in ipairs({ { -w, l * 0.45 }, { w, l * 0.45 }, { -w, -l * 0.45 }, { w, -l * 0.45 } }) do
+            local p = Utils.Offset(pos, h, { x = off[1], y = off[2], z = -z })
             props[#props + 1] = SpawnWorldProp('chock', vec3(p.x, p.y, p.z), h + (off[1] < 0 and 90.0 or -90.0))
         end
         chocks[net] = { veh = veh, props = props }
