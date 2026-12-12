@@ -29,6 +29,7 @@ local function stopLocalFx()
 end
 
 local function cleanupLocal()
+    SetPlayerForcedAim(cache.playerId, false)
     local s = FR.spray
     FR.spray = nil
     stopLocalFx()
@@ -54,16 +55,18 @@ local function statusText(st)
     if not s or not st then return end
     local lines
     if s.kind == 'ext' then
-        lines = ('**Extinguisher** (%s)  \nCharge: %d%%  \n[LMB] discharge  [X] put away'):format(s.agent:upper(), st.charge or 0)
+        lines = ('**Extinguisher** (%s)  \nCharge: %d%%  \n[RMB] aim + [LMB] discharge  [X] put away'):format(s.agent:upper(), st.charge or 0)
     else
         local head = s.kind == 'monitor' and 'Monitor' or s.label
         local tank = st.waterMax > 0 and ('%d / %d L'):format(st.water, st.waterMax) or (st.feed and 'Hydrant feed' or 'No supply')
         local len = s.kind == 'hose' and ('  \nHose: %d / %d m'):format(st.distance, st.length) or ''
-        lines = ('**%s** - %s - %s  \nPressure: %.1f bar  \nTank: %s  \nFoam: %d L%s  \n[LMB] flow  [%s] nozzle  [%s] foam  [X] stow'):format(
+        lines = ('**%s** - %s - %s  \nPressure: %.1f bar  \nTank: %s  \nFoam: %d L%s  \n[RMB] aim + [LMB] flow  [%s] nozzle  [%s] foam  [X] stow'):format(
             head, Config.Nozzle[st.mode] and Config.Nozzle[st.mode].label or st.mode, st.agent:upper(), st.pressure, tank, st.foam, len, Config.Keys.nozzle, Config.Keys.foam)
     end
     lib.showTextUI(lines, { position = 'right-center' })
 end
+
+local forcedAim = false
 
 local function sprayLoop()
     CreateThread(function()
@@ -76,7 +79,15 @@ local function sprayLoop()
                 FR.StopSpray()
                 break
             end
-            local pressing = IsDisabledControlPressed(0, 24) and not IsPedInAnyVehicle(ped, false) and not IsPedRagdoll(ped)
+            local free = not IsPedInAnyVehicle(ped, false) and not IsPedRagdoll(ped)
+            local aiming = s.kind ~= 'monitor' and free and IsDisabledControlPressed(0, 25)
+            local pressing = free and IsDisabledControlPressed(0, 24) and (s.kind == 'monitor' or aiming)
+            -- Forced aim makes the ped strafe facing the camera, so you can move side to side while flowing.
+            if aiming ~= forcedAim then forcedAim = aiming SetPlayerForcedAim(cache.playerId, aiming) end
+            if aiming then
+                ShowHudComponentThisFrame(14)
+                DisablePlayerFiring(cache.playerId, true)
+            end
             local cam = GetGameplayCamRot(2)
             local pitch = Utils.clamp(cam.x, -60.0, 60.0)
             local origin, entity, off, rel
@@ -89,7 +100,7 @@ local function sprayLoop()
                 origin = GetOffsetFromEntityInWorldCoords(s.veh, s.off.x, s.off.y, s.off.z)
                 entity, off = s.veh, s.off
             else
-                if pressing then SetEntityHeading(ped, cam.z) end
+                if aiming and math.abs(GetDisabledControlNormal(0, 30)) < 0.1 and math.abs(GetDisabledControlNormal(0, 31)) < 0.1 then SetEntityHeading(ped, cam.z) end
                 origin = GetOffsetFromEntityInWorldCoords(ped, pedOffset.x, pedOffset.y, pedOffset.z)
                 entity, off = ped, pedOffset
                 if s.kind == 'hose' then
@@ -137,6 +148,7 @@ local function sprayLoop()
             end
             Wait(0)
         end
+        if forcedAim then forcedAim = false SetPlayerForcedAim(cache.playerId, false) end
         stopLocalFx()
     end)
 end
@@ -250,16 +262,37 @@ RegisterNetEvent('rsvx_fire:client:sprayFx', function(src, data)
     remoteFx[src] = { h = startFx(entity, data, off, rot), key = key }
 end)
 
+RegisterNetEvent('rsvx_fire:client:decal', function(hit, agent, mode)
+    local D = Config.Decals
+    local p = vec3(hit.x, hit.y, hit.z)
+    if #(GetEntityCoords(cache.ped) - p) > 150.0 then return end
+    local size = (D.size[mode] or D.size.default) * (0.8 + math.random() * 0.4)
+    local a = math.random() * math.pi * 2
+    AddDecal(D.agents[agent], p.x, p.y, p.z + 0.05, 0.0, 0.0, -1.0, math.cos(a), math.sin(a), 0.0, size, size, 1.0, 1.0, 1.0, 1.0, D.seconds + 0.0, false, false, false)
+end)
+
 -- Hose and hydrant feed ropes for every client in range.
 RegisterNetEvent('rsvx_fire:client:hoses', function(hoses, feeds, transfers)
     hoseData, feedData, transferData = hoses or {}, feeds or {}, transfers or {}
 end)
 
+-- Other scripts (tow trucks, winches) unload rope textures; without them GTA draws nothing.
+local function ropeTextures()
+    if RopeAreTexturesLoaded() then return true end
+    RopeLoadTextures()
+    local timeout = GetGameTimer() + 3000
+    while not RopeAreTexturesLoaded() and GetGameTimer() < timeout do Wait(0) end
+    return RopeAreTexturesLoaded()
+end
+
 local function makeRope(a, b, length, offA, offB)
+    ropeTextures()
     local pa = offA and GetOffsetFromEntityInWorldCoords(a, offA.x, offA.y, offA.z) or GetEntityCoords(a)
     local pb = offB and GetOffsetFromEntityInWorldCoords(b, offB.x, offB.y, offB.z) or GetEntityCoords(b)
     local rope = AddRope(pa.x, pa.y, pa.z, 0.0, 0.0, 0.0, length, Config.Hoses.ropeType, length, 0.5, 0.5, false, false, false, 1.0, false, 0)
     AttachEntitiesToRope(rope, a, b, pa.x, pa.y, pa.z, pb.x, pb.y, pb.z, length, false, false, nil, nil)
+    ActivatePhysics(rope)
+    if Config.Debug then print(('[rsvx_fire] rope %s exists=%s textures=%s'):format(rope, DoesRopeExist(rope), RopeAreTexturesLoaded())) end
     return rope
 end
 
@@ -272,11 +305,11 @@ local function dropRope(t, k)
 end
 
 CreateThread(function()
-    RopeLoadTextures()
     local hydrantAnchor = joaat('prop_golf_ball')
     while true do
         Wait(1000)
         local pos = GetEntityCoords(cache.ped)
+        if (next(hoseRopes) or next(feedRopes) or next(transferRopes)) and not RopeAreTexturesLoaded() then RopeLoadTextures() end
         for src, h in pairs(hoseData) do
             local veh, prop = FR.NetEntity(h.veh), FR.NetEntity(h.prop)
             local ok = veh ~= 0 and prop ~= 0 and #(GetEntityCoords(veh) - pos) < 120.0
@@ -293,7 +326,13 @@ CreateThread(function()
             local ok = veh ~= 0 and #(vec3(f.x, f.y, f.z) - pos) < 120.0
             if ok and not feedRopes[plate] then
                 lib.requestModel(hydrantAnchor)
-                local anchor = CreateObject(hydrantAnchor, f.x, f.y, f.z + 0.5, false, false, false)
+                -- Pillar hydrant: side outlet facing the appliance. Standpipe: its outlet head.
+                local h = vec3(f.x, f.y, f.z)
+                local dir = GetEntityCoords(veh) - h
+                dir = vec3(dir.x, dir.y, 0.0)
+                dir = #dir > 0.01 and dir / #dir or vec3(0.0, 0.0, 0.0)
+                local a = f.standpipe and vec3(f.x, f.y, f.z + 0.8) or (h + dir * 0.22 + vec3(0.0, 0.0, 0.45))
+                local anchor = CreateObject(hydrantAnchor, a.x, a.y, a.z, false, false, false)
                 FreezeEntityPosition(anchor, true)
                 SetEntityVisible(anchor, false, false)
                 SetEntityCollision(anchor, false, false)

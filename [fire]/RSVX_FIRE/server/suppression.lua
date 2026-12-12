@@ -134,6 +134,7 @@ function Spray.Apply(src, hit, agent, power, flow, radius)
     local eff = Config.Effectiveness[agent]
     local reach = radius + 1.5
     local t = os.time()
+    local k0 = State[src] and State[src].kind == 'ext' and Config.Fire.extinguisherRate or 1
     for _, inc in pairs(Incidents.active) do
         if #inc.fires > 0 and Utils.dist2d(inc.coords, hit) < inc.radius + 40.0 then
             for _, f in ipairs(inc.fires) do
@@ -146,7 +147,7 @@ function Spray.Apply(src, hit, agent, power, flow, radius)
                                 Framework.Notify(src, L('electrocuted'), 'error')
                             end
                         else
-                            local k = Sim.knockdown(eff[f.c] or 0.5, power, flow, d, reach)
+                            local k = Sim.knockdown(eff[f.c] or 0.5, power, flow, d, reach) * Config.Fire.knockdownRate * (k0 or 1)
                             f.i = Utils.clamp(f.i - k, 0, 100)
                             if k > 0 then
                                 local p = Framework.GetPlayer(src)
@@ -162,7 +163,7 @@ function Spray.Apply(src, hit, agent, power, flow, radius)
                             end
                         end
                     else
-                        f.ov = math.min(100, f.ov + 12 * math.max(0.2, eff[f.c] or 0.5) * math.max(flow, 0.3))
+                        f.ov = math.min(100, f.ov + 12 * Config.Fire.dampingRate * math.max(0.2, eff[f.c] or 0.5) * math.max(flow, 0.3))
                     end
                 end
             end
@@ -224,6 +225,9 @@ RegisterNetEvent('rsvx_fire:server:spray', function(hit)
 
     if #(origin - hit) > range + 3.0 then return end
     Spray.Apply(src, hit, s.agent, power, flow, radius)
+    if Config.Decals.agents[s.agent] and Security.Rate(src, 'decal', Config.Decals.everyMs) then
+        TriggerClientEvent('rsvx_fire:client:decal', -1, hit, s.agent, s.mode)
+    end
 end)
 
 lib.callback.register('rsvx_fire:spray:status', function(src)
