@@ -1,0 +1,175 @@
+CREATE TABLE IF NOT EXISTS `rsvx_fire_personnel` (
+  `citizenid` VARCHAR(64) NOT NULL,
+  `name` VARCHAR(100) NOT NULL,
+  `department` VARCHAR(50) NOT NULL DEFAULT 'fire',
+  `callsign` VARCHAR(20) DEFAULT NULL,
+  `station` VARCHAR(50) DEFAULT NULL,
+  `grade` INT NOT NULL DEFAULT 0,
+  `status` VARCHAR(20) NOT NULL DEFAULT 'unavailable',
+  `joined` TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  `last_duty` TIMESTAMP NULL DEFAULT NULL,
+  `duty_minutes` INT NOT NULL DEFAULT 0,
+  PRIMARY KEY (`citizenid`)
+);
+
+CREATE TABLE IF NOT EXISTS `rsvx_fire_qualifications` (
+  `citizenid` VARCHAR(64) NOT NULL,
+  `qualification` VARCHAR(50) NOT NULL,
+  `awarded_by` VARCHAR(100) DEFAULT NULL,
+  `awarded_at` TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  PRIMARY KEY (`citizenid`, `qualification`)
+);
+
+CREATE TABLE IF NOT EXISTS `rsvx_fire_training` (
+  `id` INT NOT NULL AUTO_INCREMENT,
+  `citizenid` VARCHAR(64) NOT NULL,
+  `qualification` VARCHAR(50) NOT NULL,
+  `instructor` VARCHAR(100) DEFAULT NULL,
+  `score` INT NOT NULL DEFAULT 0,
+  `passed` TINYINT(1) NOT NULL DEFAULT 0,
+  `notes` TEXT DEFAULT NULL,
+  `created_at` TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  PRIMARY KEY (`id`),
+  KEY `idx_training_cid` (`citizenid`)
+);
+
+CREATE TABLE IF NOT EXISTS `rsvx_fire_incidents` (
+  `id` INT NOT NULL AUTO_INCREMENT,
+  `ref` VARCHAR(32) NOT NULL,
+  `type` VARCHAR(40) NOT NULL,
+  `label` VARCHAR(100) NOT NULL,
+  `x` FLOAT NOT NULL,
+  `y` FLOAT NOT NULL,
+  `z` FLOAT NOT NULL,
+  `street` VARCHAR(120) DEFAULT NULL,
+  `priority` TINYINT NOT NULL DEFAULT 2,
+  `severity` TINYINT NOT NULL DEFAULT 1,
+  `status` VARCHAR(20) NOT NULL DEFAULT 'pending',
+  `commander` VARCHAR(100) DEFAULT NULL,
+  `classification` VARCHAR(60) DEFAULT NULL,
+  `outcome` TEXT DEFAULT NULL,
+  `summary` TEXT DEFAULT NULL,
+  `reviewed_by` VARCHAR(100) DEFAULT NULL,
+  `state` LONGTEXT DEFAULT NULL,
+  `created_at` TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  `closed_at` TIMESTAMP NULL DEFAULT NULL,
+  PRIMARY KEY (`id`),
+  UNIQUE KEY `uniq_ref` (`ref`),
+  KEY `idx_incident_status` (`status`)
+);
+
+CREATE TABLE IF NOT EXISTS `rsvx_fire_investigations` (
+  `id` INT NOT NULL AUTO_INCREMENT,
+  `incident_id` INT NOT NULL,
+  `investigator` VARCHAR(100) DEFAULT NULL,
+  `origin_found` TINYINT(1) NOT NULL DEFAULT 0,
+  `true_cause` VARCHAR(40) DEFAULT NULL,
+  `ox` FLOAT DEFAULT NULL,
+  `oy` FLOAT DEFAULT NULL,
+  `oz` FLOAT DEFAULT NULL,
+  `ignition_source` VARCHAR(120) DEFAULT NULL,
+  `cause` VARCHAR(30) DEFAULT NULL,
+  `notes` TEXT DEFAULT NULL,
+  `evidence` LONGTEXT DEFAULT NULL,
+  `photos` LONGTEXT DEFAULT NULL,
+  `statements` LONGTEXT DEFAULT NULL,
+  `status` VARCHAR(20) NOT NULL DEFAULT 'open',
+  `created_at` TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  `updated_at` TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+  PRIMARY KEY (`id`),
+  UNIQUE KEY `uniq_invest_incident` (`incident_id`)
+);
+
+CREATE TABLE IF NOT EXISTS `rsvx_fire_appliances` (
+  `plate` VARCHAR(12) NOT NULL,
+  `vehicle` VARCHAR(40) NOT NULL,
+  `station` VARCHAR(50) NOT NULL,
+  `callsign` VARCHAR(20) DEFAULT NULL,
+  `water` INT NOT NULL DEFAULT 0,
+  `foam` INT NOT NULL DEFAULT 0,
+  `hoses` INT NOT NULL DEFAULT 0,
+  `fuel` FLOAT NOT NULL DEFAULT 100,
+  `body` FLOAT NOT NULL DEFAULT 1000,
+  `engine` FLOAT NOT NULL DEFAULT 1000,
+  `stored` TINYINT(1) NOT NULL DEFAULT 1,
+  `last_service` TIMESTAMP NULL DEFAULT NULL,
+  PRIMARY KEY (`plate`)
+);
+
+CREATE TABLE IF NOT EXISTS `rsvx_fire_dispatch_log` (
+  `id` INT NOT NULL AUTO_INCREMENT,
+  `incident_ref` VARCHAR(32) DEFAULT NULL,
+  `message` VARCHAR(255) NOT NULL,
+  `created_at` TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  PRIMARY KEY (`id`)
+);
+
+CREATE TABLE IF NOT EXISTS `rsvx_fire_ba_log` (
+  `id` INT NOT NULL AUTO_INCREMENT,
+  `incident_ref` VARCHAR(32) NOT NULL,
+  `citizenid` VARCHAR(64) NOT NULL,
+  `name` VARCHAR(100) NOT NULL,
+  `serial` VARCHAR(20) DEFAULT NULL,
+  `entry_pressure` INT NOT NULL,
+  `exit_pressure` INT DEFAULT NULL,
+  `entered_at` TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  `exited_at` TIMESTAMP NULL DEFAULT NULL,
+  PRIMARY KEY (`id`)
+);
+
+CREATE TABLE IF NOT EXISTS `rsvx_fire_station_log` (
+  `id` INT NOT NULL AUTO_INCREMENT,
+  `station` VARCHAR(50) NOT NULL,
+  `kind` VARCHAR(20) NOT NULL,
+  `author` VARCHAR(100) NOT NULL,
+  `message` TEXT NOT NULL,
+  `created_at` TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  PRIMARY KEY (`id`),
+  KEY `idx_station_kind` (`station`, `kind`)
+);
+
+CREATE TABLE IF NOT EXISTS `rsvx_fire_audit` (
+  `id` INT NOT NULL AUTO_INCREMENT,
+  `actor` VARCHAR(100) NOT NULL,
+  `action` VARCHAR(60) NOT NULL,
+  `details` TEXT DEFAULT NULL,
+  `created_at` TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  PRIMARY KEY (`id`)
+);
+
+CREATE TABLE IF NOT EXISTS `rsvx_fire_station_config` (
+  `id` VARCHAR(30) NOT NULL,
+  `data` LONGTEXT DEFAULT NULL,
+  `deleted` TINYINT(1) NOT NULL DEFAULT 0,
+  `updated_by` VARCHAR(100) DEFAULT NULL,
+  `updated_at` TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+  PRIMARY KEY (`id`)
+);
+
+CREATE TABLE IF NOT EXISTS `rsvx_fire_hose_points` (
+  `model` VARCHAR(40) NOT NULL,
+  `data` LONGTEXT NOT NULL,
+  `updated_by` VARCHAR(100) DEFAULT NULL,
+  `updated_at` TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+  PRIMARY KEY (`model`)
+);
+
+CREATE TABLE IF NOT EXISTS `rsvx_fire_settings` (
+  `k` VARCHAR(40) NOT NULL,
+  `data` LONGTEXT NOT NULL,
+  `updated_by` VARCHAR(100) DEFAULT NULL,
+  `updated_at` TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+  PRIMARY KEY (`k`)
+);
+
+CREATE TABLE IF NOT EXISTS `rsvx_fire_payments` (
+  `id` INT NOT NULL AUTO_INCREMENT,
+  `incident_ref` VARCHAR(32) NOT NULL,
+  `citizenid` VARCHAR(64) DEFAULT NULL,
+  `name` VARCHAR(100) DEFAULT NULL,
+  `amount` INT NOT NULL,
+  `kind` VARCHAR(20) NOT NULL,
+  `created_at` TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  PRIMARY KEY (`id`),
+  KEY `idx_pay_cid` (`citizenid`)
+);

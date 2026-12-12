@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Midnight Fire &amp; Rescue</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="mdt" class="hidden">
+  <header class="bar">
+    <img src="logo.png" alt="Midnight Fire &amp; Rescue" class="logo">
+    <div class="bar-title">
+      <span class="dept" id="dept">Midnight Fire &amp; Rescue</span>
+      <span class="sub">Mobile Data Terminal</span>
+    </div>
+    <div class="bar-me" id="me"></div>
+    <div class="bar-clock" id="clock"></div>
+    <button class="x" data-act="close" title="Close">ESC</button>
+  </header>
+  <nav class="side" id="nav"></nav>
+  <main id="view"></main>
+  <div id="toast"></div>
+</div>
+
+<div id="ba" class="hidden">
+  <div class="ba-head"><span>BA</span><span id="ba-serial"></span></div>
+  <div class="ba-gauge"><div id="ba-fill"></div><div id="ba-whistle"></div></div>
+  <div class="ba-read"><span id="ba-bar">300</span> bar <span id="ba-time"></span></div>
+  <div id="ba-alert" class="ba-alert hidden"></div>
+</div>
+
+<div id="quiz" class="hidden"></div>
+
+<div id="pump" class="hidden">
+  <header class="pp-head">
+    <img src="logo.png" alt="Midnight Fire &amp; Rescue" class="logo">
+    <div><b id="pp-call"></b><span id="pp-label"></span></div>
+    <button class="x" data-pp="close">ESC</button>
+  </header>
+  <div class="pp-body">
+    <section class="pp-col">
+      <h3>Tank</h3>
+      <div class="pp-tank"><i id="pp-water"></i></div>
+      <div class="mono" id="pp-water-t"></div>
+      <h3>Foam</h3>
+      <div class="pp-tank short"><i id="pp-foam" class="foam"></i></div>
+      <div class="mono" id="pp-foam-t"></div>
+    </section>
+    <section class="pp-col pp-centre">
+      <svg viewBox="0 0 220 150" class="pp-dial">
+        <path d="M20 130 A90 90 0 0 1 200 130" class="dial-bg"/>
+        <path id="pp-arc" d="M20 130 A90 90 0 0 1 200 130" class="dial-fg"/>
+        <line id="pp-needle" x1="110" y1="74" x2="110" y2="46" class="needle"/>
+        <text x="110" y="112" id="pp-bar" class="dial-read">0.0</text>
+        <text x="110" y="142" class="dial-unit">BAR</text>
+      </svg>
+      <div class="pp-row"><span>Engine</span><b id="pp-rpm" class="mono">0 rpm</b></div>
+      <button id="pp-engage" data-pp="pump" class="pp-big">Engage pump</button>
+      <div class="pp-row"><span>Pressure setpoint</span><b id="pp-set" class="mono"></b></div>
+      <div class="pp-set"><button data-pp="down">-</button><input type="range" id="pp-range" min="0" step="0.5"><button data-pp="up">+</button></div>
+      <div class="pp-row"><span>Foam induction</span><div id="pp-ratio" class="seg"></div></div>
+    </section>
+    <section class="pp-col">
+      <h3>Supply</h3>
+      <div class="pp-row"><span>Hydrant</span><b id="pp-hyd"></b></div>
+      <button id="pp-hyd-b" data-pp="hydrant"></button>
+      <div class="pp-row"><span>Tank fill valve</span><button id="pp-fill" data-pp="tankFill"></button></div>
+      <div class="pp-row"><span>Relay in</span><b id="pp-relay"></b></div>
+      <div id="pp-xfer-box">
+        <div class="pp-row"><span>Transfer out</span><b id="pp-xfer"></b></div>
+        <button id="pp-xfer-b" data-pp="transfer"></button>
+      </div>
+      <h3>Deliveries</h3>
+      <table class="pp-del"><thead><tr><th>Operator</th><th>Line</th><th>m</th><th>bar</th></tr></thead><tbody id="pp-del"></tbody></table>
+    </section>
+  </div>
+  <footer class="pp-foot">
+    <button data-pp="hose" data-v="reel" id="pp-reel">Hose reel</button>
+    <button data-pp="hose" data-v="main">45mm line</button>
+    <button data-pp="hose" data-v="hp">70mm line</button>
+    <button data-pp="monitor" id="pp-mon">Monitor</button>
+    <button data-pp="stow" id="pp-stow">Stow hose</button>
+    <button data-pp="lockers">Lockers</button>
+  </footer>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
