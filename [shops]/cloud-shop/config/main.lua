@@ -340,7 +340,7 @@ return {
 
 				-- Soft Drinks
 				{ name = "cola", label = "cola", category = "soft", price = 10 },
-				{ name = "ice", label = "Ice", category = "soft", price = 2 },
+				--{ name = "ice", label = "Ice", category = "soft", price = 2 },
 				--{ name = "medikit", label = "Medikit", category = "healing", price = 200 },
 
 				-- Other
