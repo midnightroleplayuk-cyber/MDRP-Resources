@@ -23,7 +23,6 @@ function Personnel.Ensure(d)
     local r = Personnel.Get(d.citizenid)
     if not r then
         MySQL.insert.await('INSERT INTO rsvx_fire_personnel (citizenid, name, department, callsign, grade) VALUES (?, ?, ?, ?, ?)', { d.citizenid, d.name, d.job, nextCallsign(), d.grade })
-        for _, q in ipairs(Config.Qualifications.starter) do Quals.Grant(d.citizenid, q, 'Induction') end
         rows[d.citizenid] = nil
         r = Personnel.Get(d.citizenid)
     elseif r.name ~= d.name or r.grade ~= d.grade or r.department ~= d.job then
@@ -68,12 +67,6 @@ function Personnel.Roster()
         online[p.PlayerData.citizenid] = { source = tonumber(src), onduty = p.PlayerData.job.onduty }
     end
     local list = MySQL.query.await('SELECT citizenid, name, department, callsign, station, grade, status, joined, last_duty, duty_minutes FROM rsvx_fire_personnel ORDER BY grade DESC, name ASC') or {}
-    local qrows = MySQL.query.await('SELECT citizenid, qualification FROM rsvx_fire_qualifications') or {}
-    local qmap = {}
-    for _, q in ipairs(qrows) do
-        qmap[q.citizenid] = qmap[q.citizenid] or {}
-        table.insert(qmap[q.citizenid], q.qualification)
-    end
     for _, r in ipairs(list) do
         local o = online[r.citizenid]
         r.rank = Config.Grades[r.grade] or tostring(r.grade)
@@ -81,7 +74,6 @@ function Personnel.Roster()
         r.onduty = o and o.onduty or false
         r.source = o and o.source or nil
         r.status = (o and o.onduty) and (Personnel.status[o.source] or 'available') or 'unavailable'
-        r.qualifications = qmap[r.citizenid] or {}
     end
     return list
 end
@@ -143,9 +135,7 @@ function Personnel.Dismiss(src, cid)
     if not r or cid == d.citizenid or not canManage(d, r.grade) then return false, L('no_permission') end
     if not Framework.RemoveJob(cid, r.department) then return false, 'Player must be online on this framework.' end
     MySQL.update.await('DELETE FROM rsvx_fire_personnel WHERE citizenid = ?', { cid })
-    MySQL.update.await('DELETE FROM rsvx_fire_qualifications WHERE citizenid = ?', { cid })
     rows[cid] = nil
-    Quals.Forget(cid)
     DB.Audit(d.name, 'personnel_dismiss', { target = r.name, citizenid = cid })
     return true
 end

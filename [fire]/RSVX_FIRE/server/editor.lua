@@ -1,6 +1,6 @@
 Editor = { hosePoints = {} }
 local defaults = Utils.ToPlain(Config.Stations)
-local pointKeys = { 'duty', 'equipment', 'uniform', 'baService', 'training', 'noticeboard' }
+local pointKeys = { 'duty', 'equipment', 'uniform', 'baService', 'noticeboard' }
 
 local function publish(stations)
     Config.Stations = Utils.FromPlain(stations)

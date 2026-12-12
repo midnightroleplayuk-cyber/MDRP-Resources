@@ -6,7 +6,6 @@ local POINTS = {
     { key = 'equipment', label = 'Equipment locker' },
     { key = 'uniform', label = 'Uniform locker' },
     { key = 'baService', label = 'BA servicing' },
-    { key = 'training', label = 'Training room' },
     { key = 'noticeboard', label = 'Noticeboard' },
     { garage = 'menu', label = 'Appliance bay menu' },
     { garage = 'returnPoint', label = 'Appliance return point' },

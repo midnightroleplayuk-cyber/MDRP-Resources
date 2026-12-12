@@ -41,7 +41,6 @@ const S = { boot: null, view: 'dashboard', params: {}, incidents: [], incTab: 'o
 const can = (p) => S.boot && S.boot.perms && S.boot.perms[p];
 const statusLabel = (k) => (S.boot && S.boot.statuses[k] ? S.boot.statuses[k].label : k);
 const statusColour = (k) => (S.boot && S.boot.statuses[k] ? S.boot.statuses[k].colour : '#666');
-const qualLabel = (k) => { const q = S.boot.qualifications.find((x) => x.key === k); return q ? q.label : k; };
 const incStatus = { pending: 'Pending', dispatched: 'Dispatched', in_progress: 'In progress', under_control: 'Under control', closed: 'Closed', cancelled: 'Cancelled' };
 
 function chipStatus(s) {
@@ -61,7 +60,6 @@ const NAV = [
   ['personnel', 'Personnel', 'personnel.view'],
   ['appliances', 'Appliances', null],
   ['station', 'Stations', null],
-  ['training', 'Training records', 'personnel.view'],
   ['grp', 'Records'],
   ['reports', 'Incident reports', null],
   ['investigations', 'Fire investigation', 'investigate'],
@@ -288,34 +286,28 @@ V.dispatch = async () => {
 V.personnel = async () => {
   const r = await api('roster');
   const rows = (r.data || []).map((p) => `<tr class="click" data-act="person" data-cid="${esc(p.citizenid)}"><td class="mono">${esc(p.callsign)}</td><td>${esc(p.name)}</td><td>${esc(p.rank)}</td><td>${esc(p.station || '-')}</td>
-    <td>${p.onduty ? unit(p.status) : `<span class="mute">${p.online ? 'Off duty' : 'Offline'}</span>`}</td><td class="mono">${p.qualifications.length}</td><td class="mono">${Math.floor((p.duty_minutes || 0) / 60)}h</td></tr>`).join('');
+    <td>${p.onduty ? unit(p.status) : `<span class="mute">${p.online ? 'Off duty' : 'Offline'}</span>`}</td><td class="mono">${Math.floor((p.duty_minutes || 0) / 60)}h</td></tr>`).join('');
   return `
-    <h1>Personnel</h1><p class="lead">Fire service roster. Select a member for qualifications, training and management.</p>
+    <h1>Personnel</h1><p class="lead">Fire service roster. Select a member to manage them.</p>
     ${can('personnel.manage') ? `<h2>Recruit</h2><div class="row"><input id="h-id" type="number" placeholder="Server ID" style="width:120px"><select id="h-g">${Object.entries(S.boot.grades).map(([g, n]) => `<option value="${g}">${esc(n)}</option>`).join('')}</select><button class="pri" data-act="hire">Appoint</button></div>` : ''}
-    <h2>Roster</h2><table><tr><th>Callsign</th><th>Name</th><th>Rank</th><th>Station</th><th>Status</th><th>Quals</th><th>Duty</th></tr>${rows}</table>`;
+    <h2>Roster</h2><table><tr><th>Callsign</th><th>Name</th><th>Rank</th><th>Station</th><th>Status</th><th>Duty</th></tr>${rows}</table>`;
 };
 
 V.person = async (p) => {
   const r = await api('person', { citizenid: p.cid });
   const d = r.data;
   if (!d) return '<div class="empty">Not found.</div>';
-  const held = new Set(d.qualifications.map((q) => q.qualification));
-  const quals = S.boot.qualifications.map((q) => `<tr><td>${esc(q.label)}</td><td>${held.has(q.key) ? `<span class="ok-t">Qualified</span> <span class="mute">${esc((d.qualifications.find((x) => x.qualification === q.key) || {}).awarded_by || '')}</span>` : '<span class="mute">-</span>'}</td>
-    <td>${can('qualification.award') ? (held.has(q.key) ? `<button class="danger" data-act="qual" data-op="qualRevoke" data-q="${q.key}">Revoke</button>` : `<button data-act="qual" data-op="qualGrant" data-q="${q.key}">Award</button>`) : ''}</td></tr>`).join('');
-  const training = d.training.map((t) => `<tr><td>${esc(qualLabel(t.qualification))}</td><td class="mono">${t.score}%</td><td>${t.passed ? '<span class="ok-t">Pass</span>' : '<span class="danger-t">Fail</span>'}</td><td>${esc(t.instructor)}</td><td class="mono">${dt(t.created_at)}</td></tr>`).join('');
   const ba = d.ba.map((b) => `<tr><td class="ref">${esc(b.incident_ref)}</td><td class="mono">${esc(b.serial)}</td><td class="mono">${b.entry_pressure} &rarr; ${b.exit_pressure ?? '-'}</td><td class="mono">${dt(b.entered_at)}</td></tr>`).join('');
   S.params.cid = d.person.citizenid;
   return `
     <div class="row" style="justify-content:space-between"><div><h1>${esc(d.person.name)}</h1><div class="row"><span class="mono ref">${esc(d.person.callsign)}</span><span>${esc(d.rank)}</span><span class="mute">${esc(d.person.station || '')}</span></div></div><button data-act="go" data-view="personnel">Back</button></div>
     <div class="grid2">
       <div>
-        <h2>Qualifications</h2><table>${quals}</table>
+        <h2>BA wears</h2>${ba ? `<table><tr><th>Incident</th><th>Set</th><th>Bar</th><th>Date</th></tr>${ba}</table>` : '<div class="empty">None.</div>'}
       </div>
       <div>
         ${can('personnel.callsign') ? `<h2>Callsign</h2><div class="row"><input id="p-cs" value="${esc(d.person.callsign)}"><button data-act="callsign">Update</button></div>` : ''}
         ${can('personnel.manage') ? `<h2>Rank</h2><div class="row"><select id="p-g">${Object.entries(S.boot.grades).map(([g, n]) => `<option value="${g}" ${Number(g) === d.person.grade ? 'selected' : ''}>${esc(n)}</option>`).join('')}</select><button data-act="grade">Apply</button><button class="danger" data-act="dismiss" data-confirm="Dismiss ${esc(d.person.name)} from the service?">Dismiss</button></div>` : ''}
-        <h2>Training record</h2>${training ? `<table><tr><th>Course</th><th>Score</th><th>Result</th><th>Instructor</th><th>Date</th></tr>${training}</table>` : '<div class="empty">No assessments.</div>'}
-        <h2>BA wears</h2>${ba ? `<table><tr><th>Incident</th><th>Set</th><th>Bar</th><th>Date</th></tr>${ba}</table>` : '<div class="empty">None.</div>'}
       </div>
     </div>`;
 };
@@ -346,13 +338,6 @@ V.station = async (p) => {
     ${can('station.notice') ? `<div class="row"><input id="st-n" style="flex:1" placeholder="New notice"><button data-act="notice" data-station="${st}">Post</button></div>` : ''}
     <div class="log" style="max-height:200px">${list(d.notices)}</div>
     <div class="grid2"><div><h2>Equipment inspections</h2><div class="log">${list(d.inspections)}</div></div><div><h2>Maintenance &amp; BA servicing</h2><div class="log">${list(d.maintenance)}</div></div></div>`;
-};
-
-V.training = async () => {
-  const r = await api('training');
-  const rows = (r.data || []).map((t) => `<tr><td>${esc(t.name || '-')}</td><td>${esc(qualLabel(t.qualification))}</td><td class="mono">${t.score}%</td><td>${t.passed ? '<span class="ok-t">Pass</span>' : '<span class="danger-t">Fail</span>'}</td><td>${esc(t.instructor)}</td><td class="mono">${dt(t.created_at)}</td></tr>`).join('');
-  return `<h1>Training records</h1><p class="lead">Assessments are started by an instructor in a station training room.</p>
-    ${rows ? `<table><tr><th>Trainee</th><th>Course</th><th>Score</th><th>Result</th><th>Instructor</th><th>Date</th></tr>${rows}</table>` : '<div class="empty">No assessments yet.</div>'}`;
 };
 
 V.reports = async (p) => {
@@ -481,7 +466,6 @@ const A = {
   mystatus: (el) => reloadAfter(api('status', { status: el.dataset.status })),
   person: (el) => go('person', { cid: el.dataset.cid }),
   hire: () => reloadAfter(api('personnel', { op: 'hire', target: Number(val('h-id')), grade: Number(val('h-g')) })),
-  qual: (el) => reloadAfter(api('personnel', { op: el.dataset.op, citizenid: S.params.cid, qualification: el.dataset.q })),
   callsign: () => reloadAfter(api('personnel', { op: 'callsign', citizenid: S.params.cid, callsign: val('p-cs') })),
   grade: () => reloadAfter(api('personnel', { op: 'grade', citizenid: S.params.cid, grade: Number(val('p-g')) })),
   dismiss: async () => { const r = await api('personnel', { op: 'dismiss', citizenid: S.params.cid }); if (r.ok) go('personnel'); },
@@ -592,20 +576,6 @@ function updateBA(m) {
   }
 }
 
-function quiz(q) {
-  const box = $('#quiz');
-  box.classList.remove('hidden');
-  box.innerHTML = `<h1>${esc(q.label)} assessment</h1><p class="lead">Assessed by ${esc(q.instructor)}. Choose one answer for each question.</p>
-    ${q.questions.map((item, i) => `<div class="q"><p>${i + 1}. ${esc(item.q)}</p>${item.a.map((a, j) => `<label><input type="radio" name="q${i}" value="${j + 1}">${esc(a)}</label>`).join('')}</div>`).join('')}
-    <button class="pri" id="quiz-go">Submit answers</button>`;
-  $('#quiz-go').onclick = async () => {
-    const answers = q.questions.map((_, i) => { const c = document.querySelector(`input[name=q${i}]:checked`); return c ? Number(c.value) : 0; });
-    const r = await post('quizSubmit', { answers });
-    box.innerHTML = `<h1>${r && r.passed ? 'Passed' : 'Not passed'}</h1><p class="lead">Score: ${r ? r.score : 0}%</p>`;
-    setTimeout(() => box.classList.add('hidden'), 3500);
-  };
-}
-
 window.addEventListener('message', (e) => {
   const m = e.data || {};
   switch (m.type) {
@@ -626,7 +596,6 @@ window.addEventListener('message', (e) => {
       Tones.loop('evac', () => { Tones.tone(n++ % 2 ? 900 : 650, 450, 'sawtooth', 0.09); if (n > 16) Tones.stop('evac'); }, 500);
       break;
     }
-    case 'quiz': quiz(m.quiz); break;
     case 'turnout':
       if (m.stop || !m.volume) { Tones.stop('turnout'); break; }
       Tones.turnoutVol = m.volume;

@@ -87,8 +87,8 @@ lib.callback.register('rsvx_fire:garage:list', function(src, stationId)
         for _, s in ipairs(a.stations) do
             if s == stationId then
                 list[#list + 1] = {
-                    key = key, label = a.label, locked = d.grade < a.minGrade or not Quals.Check(src, a.qualification, true),
-                    qualification = a.qualification and Config.Qualifications.list[a.qualification].label or nil, minGrade = a.minGrade,
+                    key = key, label = a.label, locked = d.grade < a.minGrade,
+                    minGrade = a.minGrade,
                 }
             end
         end
@@ -128,7 +128,6 @@ lib.callback.register('rsvx_fire:garage:spawn', function(src, stationId, key)
     if not FR_NearStationPoint(src, stationId, 'garage', 5.0) then return false, L('too_far') end
     if not Security.Rate(src, 'spawn', 5000) then return false, L('slow_down') end
     if d.grade < a.minGrade then return false, L('no_permission') end
-    if not Quals.Check(src, a.qualification) then return false end
     local allowed = false
     for _, s in ipairs(a.stations) do if s == stationId then allowed = true end end
     if not allowed then return false end
@@ -233,7 +232,6 @@ lib.callback.register('rsvx_fire:appliance:set', function(src, netId, field, val
     if not ap or not Perm.OnDuty(src) or not Appliances.Near(src, ap, 8.0) then return false, L('too_far') end
     if not Security.Rate(src, 'pumpset', 150) then return false end
     if field == 'pressure' then
-        if not Quals.Check(src, 'pump_operator') then return false end
         local v = Security.Num(value, 0, Config.Water.maxPumpPressure)
         if not v then return false end
         ap.pressure = Utils.round(v, 1)
@@ -278,7 +276,6 @@ lib.callback.register('rsvx_fire:appliance:pump', function(src, netId, state)
     local ap = Appliances.FromNet(netId)
     if not ap or not Perm.OnDuty(src) or not Appliances.Near(src, ap, 6.0) then return false, L('too_far') end
     if Config.Appliances[ap.key].pumpPressure <= 0 then return false, 'This appliance has no pump.' end
-    if state and not Quals.Check(src, 'pump_operator') then return false end
     if state and #GetEntityVelocity(ap.entity) > 1.0 then return false, 'Appliance must be stationary.' end
     ap.pumpOn = state == true
     local inc = Incidents.AttendingOf(src)
@@ -297,7 +294,6 @@ lib.callback.register('rsvx_fire:appliance:hydrant', function(src, netId, hydran
     hydrant = Security.Vec(hydrant)
     if not hydrant or not Security.Near(src, hydrant, 3.0) then return false, L('too_far') end
     if #(Appliances.Point(ap, 'inlet') - hydrant) > Config.Water.hydrantFeedLength then return false, 'The appliance inlet is too far from the hydrant.' end
-    if not Quals.Check(src, 'pump_operator') then return false end
     if not Security.Rate(src, 'hydrant', 2000) then return false end
     Appliances.SetFeed(ap, hydrant)
     local inc = Incidents.AttendingOf(src)

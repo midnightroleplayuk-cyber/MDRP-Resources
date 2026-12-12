@@ -9085,4 +9085,30 @@ return {
         description = 'Free-standing water monitor for high-volume jets',
     },
 
+    -- Rhys Test
+
+    ['ba_set'] = { label = 'BA Set', weight = 12000, stack = false, close = true, client = { export = 'rsvx_firerescue.useItem' } },
+    ['thermal_camera'] = { label = 'Thermal Imaging Camera', weight = 1500, stack = false, close = true, client = { export = 'rsvx_firerescue.useItem' } },
+    ['extinguisher_water'] = { label = 'Water Extinguisher', weight = 9000, stack = false, close = true, client = { export = 'rsvx_firerescue.useItem' } },
+    ['extinguisher_foam'] = { label = 'Foam Extinguisher', weight = 9000, stack = false, close = true, client = { export = 'rsvx_firerescue.useItem' } },
+    ['extinguisher_co2'] = { label = 'CO2 Extinguisher', weight = 6000, stack = false, close = true, client = { export = 'rsvx_firerescue.useItem' } },
+    ['extinguisher_powder'] = { label = 'Dry Powder Extinguisher', weight = 7000, stack = false, close = true, client = { export = 'rsvx_firerescue.useItem' } },
+    ['fire_evidence'] = { label = 'Fire Evidence', weight = 300, stack = false, close = true, client = { export = 'rsvx_firerescue.useItem' } },
+    ['glass_punch'] = { label = 'Glass Punch', weight = 300, stack = false },
+    ['stabilisation_blocks'] = { label = 'Stabilisation Blocks', weight = 6000, stack = false },
+    ['hydraulic_cutter'] = { label = 'Hydraulic Cutter', weight = 14000, stack = false },
+    ['hydraulic_spreader'] = { label = 'Hydraulic Spreader', weight = 16000, stack = false },
+    ['hydraulic_ram'] = { label = 'Hydraulic Ram', weight = 12000, stack = false },
+    ['hv_gloves'] = { label = 'HV Insulated Gloves', weight = 800, stack = false },
+    ['gas_monitor'] = { label = 'Gas Monitor', weight = 700, stack = false },
+    ['rescue_rope'] = { label = 'Rescue Rope', weight = 5000, stack = false },
+    ['harness'] = { label = 'Rescue Harness', weight = 2500, stack = false },
+    ['water_rescue_kit'] = { label = 'Water Rescue Kit', weight = 4000, stack = false },
+    ['spill_kit'] = { label = 'Spill Kit', weight = 5000, stack = false },
+    ['decon_kit'] = { label = 'Decontamination Kit', weight = 6000, stack = false },
+    ['machinery_kit'] = { label = 'Machinery Isolation Kit', weight = 3000, stack = false },
+    ['animal_kit'] = { label = 'Animal Rescue Kit', weight = 3000, stack = false },
+    ['evidence_bag'] = { label = 'Evidence Bag', weight = 50, stack = true },
+    ['evidence_camera'] = { label = 'Evidence Camera', weight = 800, stack = false },
+
 }

@@ -100,19 +100,6 @@ lib.addCommand('fireinspect', {
     reply(src, 'Incident state written to the server console.')
 end)
 
-lib.addCommand('firequal', {
-    help = 'Grant or revoke a qualification',
-    params = { { name = 'target', type = 'playerId' }, { name = 'qualification', type = 'string' }, { name = 'revoke', type = 'number', optional = true } },
-    restricted = Config.Admin.group,
-}, function(src, args)
-    if not admin(src) then return end
-    local d = Framework.GetData(args.target)
-    if not d or not Config.Qualifications.list[args.qualification] then return reply(src, 'Invalid player or qualification', 'error') end
-    if args.revoke == 1 then Quals.Revoke(d.citizenid, args.qualification) else Quals.Grant(d.citizenid, args.qualification, actor(src)) end
-    DB.Audit(actor(src), args.revoke == 1 and 'admin_qual_revoke' or 'admin_qual_grant', { target = d.name, qualification = args.qualification })
-    reply(src, 'Qualification updated for ' .. d.name, 'success')
-end)
-
 lib.addCommand('firepersonnel', {
     help = 'Hire (grade) or dismiss (-1) a player in the fire service',
     params = { { name = 'target', type = 'playerId' }, { name = 'grade', type = 'number' }, { name = 'department', type = 'string', optional = true } },
@@ -188,4 +175,29 @@ end)
 
 exports('GetOnDutyPersonnel', function()
     return Personnel.Online()
+end)
+
+-- Training fires: placed where the trainer aims, no dispatch, pay or investigation.
+lib.callback.register('rsvx_fire:training:fire', function(src, coords, cls, intensity)
+    if not (Perm.Has(src, 'training.fire') or Perm.IsAdmin(src)) then return false, L('no_permission') end
+    local c = Security.Vec(coords)
+    if not c or not Security.Near(src, c, 45.0) then return false, L('too_far') end
+    if not Security.Rate(src, 'trainingfire', 750) then return false end
+    cls = Config.Effectiveness.water[cls] and cls or 'ordinary'
+    intensity = Utils.clamp(tonumber(intensity) or 50, 5, 100)
+    for _, inc in pairs(Incidents.active) do
+        if inc.origin == 'training' and Utils.dist2d(inc.coords, c) < inc.radius then
+            Incidents.NewFire(inc, c, intensity, cls)
+            Incidents.SyncFires(inc)
+            return true, inc.ref
+        end
+    end
+    local inc, err = Incidents.Create({ type = 'bin', coords = c, origin = 'training', by = actor(src), description = 'Training fire' })
+    if not inc then return false, err end
+    inc.label = 'Training fire'
+    inc.fires[1].i, inc.fires[1].c = intensity, cls
+    Incidents.SyncFires(inc)
+    Incidents.PushList()
+    DB.Audit(actor(src), 'training_fire', inc.ref)
+    return true, inc.ref
 end)

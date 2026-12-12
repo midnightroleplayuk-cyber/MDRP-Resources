@@ -3,6 +3,7 @@ Dispatch = {}
 local lastReport = {}
 
 function Dispatch.Announce(inc)
+    if inc.origin == 'training' then return end
     local payload = { id = inc.id, ref = inc.ref, label = inc.label, coords = inc.coords, priority = inc.priority, description = inc.description, type = inc.type }
     for _, src in ipairs(Perm.OnDutyPlayers()) do
         TriggerClientEvent('rsvx_fire:client:dispatch', src, payload)

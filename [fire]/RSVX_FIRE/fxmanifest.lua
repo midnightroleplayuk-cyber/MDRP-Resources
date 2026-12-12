@@ -27,7 +27,6 @@ server_scripts {
     'server/database.lua',
     'server/security.lua',
     'server/permissions.lua',
-    'server/qualifications.lua',
     'server/personnel.lua',
     'server/main.lua',
     'server/settings.lua',
@@ -66,6 +65,7 @@ client_scripts {
     'client/alarms.lua',
     'client/admin.lua',
     'client/assist.lua',
+    'client/training.lua',
 }
 
 ui_page 'html/index.html'

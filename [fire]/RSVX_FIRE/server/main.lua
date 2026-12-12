@@ -46,7 +46,6 @@ lib.callback.register('rsvx_fire:init', function(src)
         grade = d.grade,
         rank = Config.Grades[d.grade],
         callsign = r.callsign,
-        qualifications = Quals.Load(d.citizenid),
         uniform = Uniform[src],
         station = Personnel.station[src],
     }
@@ -67,7 +66,6 @@ lib.callback.register('rsvx_fire:uniform:set', function(src, stationId, key)
     local u = Config.Uniforms[key]
     if not u then return false end
     if d.grade < u.minGrade then return false, L('no_permission') end
-    if not Quals.Check(src, u.qualification, true) then return false, L('not_qualified', Config.Qualifications.list[u.qualification].label) end
     Uniform[src] = key
     return true, (d.gender == 1 or d.gender == '1') and u.female or u.male
 end)
@@ -87,7 +85,6 @@ lib.callback.register('rsvx_fire:locker:issue', function(src, stationId, item)
     local entry
     for _, e in ipairs(Config.Locker) do if e.item == item then entry = e break end end
     if not entry or d.grade < entry.minGrade then return false, L('no_permission') end
-    if not Quals.Check(src, entry.qualification) then return false end
     if (exports.ox_inventory:Search(src, 'count', item) or 0) >= entry.max then return false, 'You already carry the maximum.' end
     local meta = Appliances.StockMeta(item)
     if not exports.ox_inventory:CanCarryItem(src, item, 1, meta) then return false, 'You cannot carry that.' end

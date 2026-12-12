@@ -12,27 +12,6 @@ CREATE TABLE IF NOT EXISTS `rsvx_fire_personnel` (
   PRIMARY KEY (`citizenid`)
 );
 
-CREATE TABLE IF NOT EXISTS `rsvx_fire_qualifications` (
-  `citizenid` VARCHAR(64) NOT NULL,
-  `qualification` VARCHAR(50) NOT NULL,
-  `awarded_by` VARCHAR(100) DEFAULT NULL,
-  `awarded_at` TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
-  PRIMARY KEY (`citizenid`, `qualification`)
-);
-
-CREATE TABLE IF NOT EXISTS `rsvx_fire_training` (
-  `id` INT NOT NULL AUTO_INCREMENT,
-  `citizenid` VARCHAR(64) NOT NULL,
-  `qualification` VARCHAR(50) NOT NULL,
-  `instructor` VARCHAR(100) DEFAULT NULL,
-  `score` INT NOT NULL DEFAULT 0,
-  `passed` TINYINT(1) NOT NULL DEFAULT 0,
-  `notes` TEXT DEFAULT NULL,
-  `created_at` TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
-  PRIMARY KEY (`id`),
-  KEY `idx_training_cid` (`citizenid`)
-);
-
 CREATE TABLE IF NOT EXISTS `rsvx_fire_incidents` (
   `id` INT NOT NULL AUTO_INCREMENT,
   `ref` VARCHAR(32) NOT NULL,

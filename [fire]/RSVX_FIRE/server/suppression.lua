@@ -62,7 +62,6 @@ lib.callback.register('rsvx_fire:hose:take', function(src, netId, hoseType, prop
     local a = Config.Appliances[ap.key]
     if a.pumpPressure <= 0 then return false, 'This appliance has no pump.' end
     if hoseType == 'reel' and not a.reels then return false, 'No hose reels on this appliance.' end
-    if not Quals.Check(src, h.qualification) then return false end
     if h.usesLength and ap.hoses <= 0 then return false, 'No hose lengths left on this appliance.' end
     Spray.Stop(src)
     if h.usesLength then ap.hoses, ap.hosesOut = ap.hoses - 1, ap.hosesOut + 1 end
@@ -78,7 +77,6 @@ lib.callback.register('rsvx_fire:monitor:take', function(src, netId)
     local a = Config.Appliances[ap.key]
     if not a.monitor then return false end
     if not Appliances.Near(src, ap, 6.0) then return false, L('too_far') end
-    if not Quals.Check(src, a.qualification) then return false end
     Spray.Stop(src)
     State[src] = { kind = 'monitor', plate = ap.plate, agent = 'water', mode = 'jet', last = GetGameTimer() }
     logUse(src, 'Monitor - ' .. ap.callsign)

@@ -109,8 +109,6 @@ local appliancesMenu
 
 local function editAppliance(key, a)
     a = a or { label = '', model = '', category = 'engine', minGrade = 0, water = 1800, foam = 200, hoses = 6, reels = true, pumpPressure = 7.0, stations = {}, stock = {}, livery = 0, extras = {} }
-    local quals = { { value = '', label = 'None' } }
-    for _, q in ipairs(S.qualifications) do quals[#quals + 1] = q end
     local extras = {}
     for id, on in pairs(a.extras or {}) do if on then extras[#extras + 1] = id end end
     local m = a.monitor
@@ -128,7 +126,6 @@ local function editAppliance(key, a)
         { type = 'number', label = 'Monitor range (m)', default = m and m.range or 40, min = 5, max = 80 },
         { type = 'checkbox', label = 'Monitor needs a hydrant or tanker supply', checked = m and m.needsFeed },
         { type = 'number', label = 'Minimum grade', default = a.minGrade, min = 0 },
-        { type = 'select', label = 'Qualification needed', options = quals, default = a.qualification or '' },
         { type = 'multi-select', label = 'Stations', options = S.stations, default = a.stations },
         { type = 'input', label = 'Locker stock (item=count, ...)', default = stockText(a.stock) },
         { type = 'number', label = 'Livery', default = a.livery or 0, min = 0 },
@@ -136,11 +133,11 @@ local function editAppliance(key, a)
     })
     if not i then return appliancesMenu() end
     local ex = {}
-    for id in (i[18] or ''):gmatch('%d+') do ex[id] = true end
+    for id in (i[17] or ''):gmatch('%d+') do ex[id] = true end
     local data = {
         label = i[1], model = i[2], category = i[3], water = i[4], foam = i[5], hoses = i[6], reels = i[7], pumpPressure = i[8],
         monitor = i[9] and { enabled = true, height = i[10], range = i[11], flow = m and m.flow or 2.0, needsFeed = i[12] } or nil,
-        minGrade = i[13], qualification = i[14] ~= '' and i[14] or nil, stations = i[15] or {}, stock = parseStock(i[16]), livery = i[17], extras = ex,
+        minGrade = i[13], stations = i[14] or {}, stock = parseStock(i[15]), livery = i[16], extras = ex,
     }
     local ok, err = lib.callback.await('rsvx_fire:admin:saveAppliance', false, key, data)
     if result(ok, err, ('%s saved. Set its pump panel, lockers and hose points with "Vehicle points".'):format(data.label)) then refresh() end

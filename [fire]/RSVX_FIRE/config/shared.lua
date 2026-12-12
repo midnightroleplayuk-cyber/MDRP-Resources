@@ -114,7 +114,7 @@ Config.Hoses = {
     ropeType = 4,
     reel = { label = 'Hose reel', length = 60.0, flow = 0.6, foam = false, usesLength = false },
     main = { label = '45mm main line', length = 75.0, flow = 1.0, foam = true, usesLength = true },
-    hp = { label = '70mm high-pressure line', length = 100.0, flow = 1.5, foam = true, usesLength = true, qualification = 'pump_operator' },
+    hp = { label = '70mm high-pressure line', length = 100.0, flow = 1.5, foam = true, usesLength = true },
 }
 
 Config.BA = {
@@ -123,7 +123,6 @@ Config.BA = {
     whistle = 55,
     consumptionPerMin = 10.0,
     exertionMultiplier = 1.6,
-    requireQualification = true,
     enforceZones = true,
     blockEntry = false,
     autoDistressSeconds = 30,
@@ -167,8 +166,8 @@ Config.Vinewood = {
     resource = 'vinewood-dispatch',
     code = 'FIRE',
     blip = { sprite = 436, colour = 1, scale = 1.0 },
-    -- Vinewood alerts for the fire service from other sources (999 calls, vehicle fires) open a fire incident.
-    linkIncoming = true,
+    -- true: Vinewood fire alerts from other sources (calls, vehicle fires) also spawn a fire at the caller's position.
+    linkIncoming = false,
     -- First keyword found in the alert title/description picks the incident type.
     incomingTypes = {
         { match = { 'vehicle', 'car fire', 'van', 'lorry', 'bike' }, type = 'vehicle' },

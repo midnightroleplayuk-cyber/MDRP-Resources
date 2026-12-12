@@ -154,13 +154,13 @@ Config.RTC = {
     actions = {
         assess = { label = 'Scene safety and hazard identification', duration = 6, anim = { 'amb@code_human_police_investigate@idle_a', 'idle_b' } },
         stabilise = { label = 'Stabilise vehicle', duration = 10, item = 'stabilisation_blocks', requires = { 'assess' }, anim = { 'mini@repair', 'fixing_a_ped' } },
-        isolate = { label = 'Isolate high-voltage battery', duration = 12, item = 'hv_gloves', qualification = 'rtc', requires = { 'assess' }, onlyEV = true, anim = { 'mini@repair', 'fixing_a_ped' } },
+        isolate = { label = 'Isolate high-voltage battery', duration = 12, item = 'hv_gloves', requires = { 'assess' }, onlyEV = true, anim = { 'mini@repair', 'fixing_a_ped' } },
         spill = { label = 'Contain fuel spill', duration = 8, item = 'spill_kit', requires = { 'assess' }, onlyLeak = true, anim = { 'amb@world_human_gardener_plant@male@base', 'base' } },
         glass = { label = 'Glass management', duration = 8, item = 'glass_punch', requires = { 'stabilise' }, anim = { 'melee@small_wpn@streamed_core', 'car_down_attack' } },
-        door = { label = 'Remove door (spread and cut)', duration = 14, item = 'hydraulic_spreader', item2 = 'hydraulic_cutter', qualification = 'rtc', requires = { 'stabilise', 'glass' }, anim = { 'anim@heists@box_carry@', 'idle' } },
-        pillar = { label = 'Cut pillar', duration = 8, item = 'hydraulic_cutter', qualification = 'rtc', requires = { 'stabilise', 'glass' }, anim = { 'anim@heists@box_carry@', 'idle' } },
-        roof = { label = 'Remove roof', duration = 10, qualification = 'rtc', requires = { 'pillars' }, helpers = 2, anim = { 'anim@heists@box_carry@', 'idle' } },
-        dash = { label = 'Dash roll', duration = 14, item = 'hydraulic_ram', qualification = 'rtc', requires = { 'door0' }, anim = { 'anim@heists@box_carry@', 'idle' } },
+        door = { label = 'Remove door (spread and cut)', duration = 14, item = 'hydraulic_spreader', item2 = 'hydraulic_cutter', requires = { 'stabilise', 'glass' }, anim = { 'anim@heists@box_carry@', 'idle' } },
+        pillar = { label = 'Cut pillar', duration = 8, item = 'hydraulic_cutter', requires = { 'stabilise', 'glass' }, anim = { 'anim@heists@box_carry@', 'idle' } },
+        roof = { label = 'Remove roof', duration = 10, requires = { 'pillars' }, helpers = 2, anim = { 'anim@heists@box_carry@', 'idle' } },
+        dash = { label = 'Dash roll', duration = 14, item = 'hydraulic_ram', requires = { 'door0' }, anim = { 'anim@heists@box_carry@', 'idle' } },
         extricate = { label = 'Extricate casualty', duration = 16, helpers = 2, anim = { 'missfinale_c2ig_11', 'pushcar_offcliff_f' } },
     },
     pillars = { 'A-post (driver)', 'A-post (passenger)', 'B-post (driver)', 'B-post (passenger)', 'C-post (driver)', 'C-post (passenger)' },
@@ -175,8 +175,8 @@ Config.Specialist = {
         casualty = 'person', finish = 'swim',
         stages = {
             { key = 'assess', label = 'Talk and assess from the bank', duration = 6 },
-            { key = 'throwline', label = 'Deploy throw line', duration = 8, item = 'water_rescue_kit', qualification = 'water_rescue' },
-            { key = 'recover', label = 'Recover casualty to bank', duration = 10, qualification = 'water_rescue', uniform = 'water' },
+            { key = 'throwline', label = 'Deploy throw line', duration = 8, item = 'water_rescue_kit' },
+            { key = 'recover', label = 'Recover casualty to bank', duration = 10, uniform = 'water' },
         },
     },
     flood = {
@@ -186,7 +186,7 @@ Config.Specialist = {
         stages = {
             { key = 'assess', label = 'Dynamic risk assessment', duration = 6 },
             { key = 'ppe', label = 'Don water rescue PPE and tether', duration = 8, item = 'water_rescue_kit', uniform = 'water' },
-            { key = 'wade', label = 'Wading rescue', duration = 14, qualification = 'water_rescue', helpers = 2 },
+            { key = 'wade', label = 'Wading rescue', duration = 14, helpers = 2 },
         },
     },
     confined = {
@@ -196,7 +196,7 @@ Config.Specialist = {
         stages = {
             { key = 'atmosphere', label = 'Atmospheric monitoring', duration = 8, item = 'gas_monitor' },
             { key = 'ba', label = 'Commit BA team', duration = 6, ba = true },
-            { key = 'package', label = 'Package casualty', duration = 12, qualification = 'first_aid' },
+            { key = 'package', label = 'Package casualty', duration = 12 },
             { key = 'extract', label = 'Extract casualty', duration = 12, helpers = 2 },
         },
     },
@@ -205,9 +205,9 @@ Config.Specialist = {
         locations = { { op = vec3(-1530.7, 4975.9, 62.2), casualty = vec3(-1536.0, 4970.0, 50.0) }, { op = vec3(-791.4, -219.6, 37.1), casualty = vec3(-791.4, -214.0, 23.0) } },
         casualty = 'person', finish = 'lower',
         stages = {
-            { key = 'anchor', label = 'Establish anchor system', duration = 10, item = 'rescue_rope', qualification = 'height' },
-            { key = 'rig', label = 'Rig lowering system', duration = 10, item = 'harness', qualification = 'height', uniform = 'height' },
-            { key = 'lower', label = 'Lower casualty', duration = 14, qualification = 'height', helpers = 2 },
+            { key = 'anchor', label = 'Establish anchor system', duration = 10, item = 'rescue_rope' },
+            { key = 'rig', label = 'Rig lowering system', duration = 10, item = 'harness', uniform = 'height' },
+            { key = 'lower', label = 'Lower casualty', duration = 14, helpers = 2 },
         },
     },
     animal = {
@@ -226,7 +226,7 @@ Config.Specialist = {
         casualty = 'person', finish = 'walk',
         stages = {
             { key = 'isolate', label = 'Isolate machinery (lock-out / tag-out)', duration = 10, item = 'machinery_kit' },
-            { key = 'spread', label = 'Spread machinery', duration = 14, item = 'hydraulic_spreader', qualification = 'rtc' },
+            { key = 'spread', label = 'Spread machinery', duration = 14, item = 'hydraulic_spreader' },
             { key = 'release', label = 'Release casualty', duration = 12, helpers = 2 },
         },
     },
@@ -235,10 +235,10 @@ Config.Specialist = {
         locations = { { op = vec3(2671.0, 1640.0, 24.5), casualty = vec3(2680.0, 1648.0, 24.5) }, { op = vec3(-1105.0, -2000.0, 13.2), casualty = vec3(-1112.0, -2010.0, 13.2) } },
         casualty = nil, finish = 'none',
         stages = {
-            { key = 'identify', label = 'Identify substance (UN number)', duration = 10, item = 'gas_monitor', qualification = 'hazmat' },
+            { key = 'identify', label = 'Identify substance (UN number)', duration = 10, item = 'gas_monitor' },
             { key = 'cordon', label = 'Establish inner cordon', duration = 6 },
-            { key = 'contain', label = 'Contain the release', duration = 16, item = 'spill_kit', qualification = 'hazmat', uniform = 'hazmat' },
-            { key = 'decon', label = 'Decontamination', duration = 12, item = 'decon_kit', qualification = 'hazmat' },
+            { key = 'contain', label = 'Contain the release', duration = 16, item = 'spill_kit', uniform = 'hazmat' },
+            { key = 'decon', label = 'Decontamination', duration = 12, item = 'decon_kit' },
         },
     },
 }

@@ -222,8 +222,7 @@ local function helpersNear(pos, n)
     return count >= n
 end
 
-local function gate(src, item, item2, q, helpers, pos, uniform, needBA)
-    if not Quals.Check(src, q) then return false end
+local function gate(src, item, item2, helpers, pos, uniform, needBA)
     for _, it in ipairs({ item, item2 }) do
         if it and not Security.HasItem(src, it) then return false, L('missing_item', Config.ItemLabels[it] or it) end
     end
@@ -289,7 +288,7 @@ lib.callback.register('rsvx_fire:rtc:begin', function(src, incId, key, action, a
     local locked = rtcLocked(inc, v, action, arg)
     if locked then return false, L('stage_locked', locked) end
     local a = Config.RTC.actions[action]
-    local ok, why = gate(src, a.item, a.item2, a.qualification, a.helpers, GetEntityCoords(e))
+    local ok, why = gate(src, a.item, a.item2, a.helpers, GetEntityCoords(e))
     if not ok then return false, why end
     Security.Begin(src, ('rtc:%d:%s:%s:%s'):format(inc.id, key, action, tostring(arg)), a.duration)
     return true, a.duration, a.anim
@@ -360,7 +359,7 @@ end
 lib.callback.register('rsvx_fire:spec:begin', function(src, incId)
     local inc, st = specContext(src, incId)
     if not inc then return false, L('too_far') end
-    local ok, why = gate(src, st.item, nil, st.qualification, st.helpers, inc.rescue.op, st.uniform, st.ba)
+    local ok, why = gate(src, st.item, nil, st.helpers, inc.rescue.op, st.uniform, st.ba)
     if not ok then return false, why end
     Security.Begin(src, ('spec:%d:%d'):format(inc.id, inc.rescue.stage), st.duration)
     return true, st.duration, st.label
