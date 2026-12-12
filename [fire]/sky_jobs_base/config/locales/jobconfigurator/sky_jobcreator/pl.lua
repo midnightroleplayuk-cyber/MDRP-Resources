@@ -18,8 +18,7 @@ JobConfigLocales["sky_jobcreator:pl"] = {
                 sky_jobscreator_gangs = { title = "Stwórca gangów", subtitle = "Zarządzaj natywnymi gangami i ich rangami." },
             },
             extensions = {
-                billingSettings = { label = "Faktury", description = "Zezwól tej pracy na wystawianie nowych faktur. Istniejące faktury pozostają dostępne." },
-                billingPrices = { label = "Katalog faktur", description = "Powody i ceny faktur dla tej pracy.", itemLabel = "Pozycja faktury" },
+                billingPrices = {   itemLabel = "Pozycja faktury" },
             },
             billingFields = {
                 enabled = "Wystawiaj faktury", reason = "Identyfikator powodu", label = "Wyświetlana nazwa", amount = "Kwota",
@@ -35,7 +34,7 @@ JobConfigLocales["sky_jobcreator:pl"] = {
                 },
                 creatorDefaultDuty = {
                     label = "Rozpocznij na służbie",
-                    description = "Początkowy stan służby nowo utworzonych prac QBCore/Qbox.",
+                    description = "Ustawienie domyślne dla nowych prac QBCore/Qbox: gracze zaczynają służbę po przypisaniu pracy. Przy logowaniu ustawienie działa tylko po włączeniu ForceJobDefaultDutyAtLogin. Oddzielną pracę poza służbą konfiguruje się niezależnie.",
                 },
                 creatorOffDutyPay = {
                     label = "Wypłata poza służbą",

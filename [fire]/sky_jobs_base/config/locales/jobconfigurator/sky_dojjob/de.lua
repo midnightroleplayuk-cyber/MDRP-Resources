@@ -31,13 +31,6 @@ JobConfigLocales["sky_dojjob:de"] = {
                     label = "Gerichtsgebäude",
                 },
             },
-            extensions = {
-                invalidSelection = "Ungültige Auswahl: {value}",
-                trainingSettings = {
-                    description = "Konfiguriert Ausbildungszugriff, Anmeldungen, Freigaben und Lehrgangsplanung für diesen Job.",
-                    label = "Ausbildungseinstellungen",
-                },
-            },
             features = {
                 dojHandovers = {
                     label = "Übergaben",
@@ -318,11 +311,9 @@ JobConfigLocales["sky_dojjob:de"] = {
                 courtroom = "Gerichtssaal",
                 registries = "Register",
                 courthouses = "Gerichtsgebäude",
-                general = "Allgemein",
                 legalCodes = "Gesetzbücher",
                 offences = "Bußgeldkatalog",
                 recordsAccess = "Aktenzugriff",
-                tablet = "Tabletten",
                 taxes = "Steuern",
             },
             gavel = {
@@ -392,6 +383,10 @@ JobConfigLocales["sky_dojjob:de"] = {
                 dojCourtroomGavel = {
                     label = "Richterhammer",
                     description = "Hammermodell, Handbefestigung, Animation, Ton und Schlagfolgen. Änderungen gelten auch ohne Neustart.",
+                },
+                dojHearingSelfCheckInCloseMinutes = {
+                    label = "Frist für die Selbstanmeldung",
+                    description = "Minuten nach dem geplanten Beginn. 0 lässt die Anmeldung bis zum Ende der Verhandlung offen.",
                 },
                 dojHearingParticipantRoles = {
                     label = "Teilnehmerrollen",
@@ -581,22 +576,6 @@ JobConfigLocales["sky_dojjob:de"] = {
                     description = "Betrag, der für jedes Fahrzeug eines Spielers erhoben wird.",
                     label = "Steuer pro Fahrzeug",
                 },
-            },
-            trainingFieldDescriptions = {
-                allowSelfEnrollment = "Erlaubt Mitarbeitern, sich selbst für verfügbare Ausbildungstermine anzumelden.",
-                approvalRequired = "Selbstanmeldungen bleiben offen, bis ein berechtigter Ausbilder sie freigibt.",
-                defaultCapacity = "Standardanzahl der Plätze beim Erstellen eines neuen Ausbildungstermins.",
-                enabled = "Macht die Ausbildungs-App für diesen Job verfügbar.",
-                requireOnDuty = "Mitarbeiter müssen im Dienst sein, bevor sie die Ausbildungs-App öffnen oder verwenden können.",
-                upcomingDays = "Anzahl der zukünftigen Tage, die im Zeitplan der Ausbildungs-App angezeigt werden.",
-            },
-            trainingFields = {
-                allowSelfEnrollment = "Selbstanmeldung erlauben",
-                approvalRequired = "Anmeldefreigabe erforderlich",
-                defaultCapacity = "Standardkapazität",
-                enabled = "Ausbildung aktivieren",
-                requireOnDuty = "Dienst erforderlich",
-                upcomingDays = "Vorschauzeitraum (Tage)",
             },
         },
     },

@@ -4,16 +4,28 @@ if not IsDuplicityVersion() then return end
 local RESOURCE = "tgg-banking"
 local ensured_accounts = {}
 
-local function ensure_account(name)
-    if ensured_accounts[name] then return end
-
-    local result = exports[RESOURCE]:CreateBusinessAccount(name, 0)
-    if result.success then
-        ensured_accounts[name] = true
-        return
+local function parse_balance(name, value)
+    -- TGG can return a decimal string such as "0.00".
+    local balance = tonumber(value)
+    if balance and balance > -math.huge and balance < math.huge then
+        return balance
     end
+    error(("[banking/tgg] Invalid provider account balance for '%s': %s"):format(name, tostring(value)), 2)
+end
 
-    Sky.Debug("warn", ("[banking/tgg] CreateBusinessAccount('%s') failed: %s"):format(name, result.error or result.message or "unknown error"))
+local function create_account(name, label)
+    local result = exports[RESOURCE]:CreateBusinessAccount(name, 0, label)
+    if result.success then return true end
+
+    Sky.Debug("warn", "[banking/tgg] CreateBusinessAccount('%s') failed: %s",
+        name, result.error or result.message or "unknown error")
+    return false
+end
+
+local function ensure_account(name)
+    if not ensured_accounts[name] and create_account(name) then
+        ensured_accounts[name] = true
+    end
 end
 
 Sky.FW.SharedAccountCreationSupported = true
@@ -27,31 +39,26 @@ Sky.FW.SharedAccountProvisioner = {
         end
 
         local account = exports[RESOURCE]:GetSocietyAccount(name)
-        local balance = account and account.balance
-        if balance == nil or balance == false then
+        if not account then
             result.status = "missing"
-        elseif type(balance) == "number" and balance > -math.huge and balance < math.huge then
-            result.status, result.persisted, result.loaded = "existing", true, true
-            result.id = account.id or name
-        else
-            error("Invalid provider account balance for '" .. result.accountName .. "': " .. tostring(balance))
+            return result
         end
+
+        parse_balance(name, account.balance)
+        result.status, result.persisted, result.loaded = "existing", true, true
+        result.id = account.id or name
         return result
     end,
-    create = function(name, label)
-        local result = exports[RESOURCE]:CreateBusinessAccount(name, 0, label)
-        return result.success
-    end
+    create = create_account
 }
 
 function Sky.FW.GetSharedAccountBalance(name, options)
     name = name:gsub("^society_", "")
-    if not (options and options.strict) then ensure_account(name) end
+    local strict = options and options.strict
+    if not strict then ensure_account(name) end
     local balance = exports[RESOURCE]:GetSocietyAccountMoney(name)
-    if options and options.strict and type(balance) ~= "number" then
-        error("[banking/tgg] Society balance unavailable: " .. name)
-    end
-    return balance or 0
+    if not strict and (balance == nil or balance == false) then return 0 end
+    return parse_balance(name, balance)
 end
 
 function Sky.FW.AddSharedAccountBalance(name, amount, options)

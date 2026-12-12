@@ -18,8 +18,7 @@ JobConfigLocales["sky_jobcreator:hu"] = {
                 sky_jobscreator_gangs = { title = "Bandakészítő", subtitle = "Natív bandák és rangjaik kezelése." },
             },
             extensions = {
-                billingSettings = { label = "Számlázás", description = "A munkakör új számlákat állíthat ki. A meglévő számlák továbbra is elérhetők." },
-                billingPrices = { label = "Számlakatalógus", description = "A munkakör számláinak indokai és árai.", itemLabel = "Számlatétel" },
+                billingPrices = {   itemLabel = "Számlatétel" },
             },
             billingFields = {
                 enabled = "Számlák kiállítása", reason = "Indok azonosítója", label = "Megjelenített név", amount = "Összeg",
@@ -35,7 +34,7 @@ JobConfigLocales["sky_jobcreator:hu"] = {
                 },
                 creatorDefaultDuty = {
                     label = "Kezdés szolgálatban",
-                    description = "Az új QBCore/Qbox-munkák kezdeti szolgálati állapota.",
+                    description = "Az új QBCore/Qbox-munkák alapbeállítása: a játékosok a munka hozzárendelésekor szolgálatba lépnek. Bejelentkezéskor csak akkor érvényes, ha a ForceJobDefaultDutyAtLogin engedélyezve van. A szolgálaton kívüli külön munka önállóan állítható be.",
                 },
                 creatorOffDutyPay = {
                     label = "Fizetés szolgálaton kívül",

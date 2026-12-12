@@ -104,11 +104,9 @@ JobConfigLocales["sky_dojjob:se"] = {
                 courtroom = "Förhörsrum",
                 registries = "Register",
                 courthouses = "Domstolar",
-                general = "Allmän",
                 legalCodes = "Rättslig kod",
                 offences = "Fin katalog",
                 recordsAccess = "Tillgång till ärendeakt",
-                tablet = "Surfplatta",
                 taxes = "Skatter",
             },
             settings = {
@@ -132,6 +130,10 @@ JobConfigLocales["sky_dojjob:se"] = {
                 dojCourtroomGavel = {
                     label = "Domare gavel",
                     description = "Gavelmodell, handfäste, animering, ljud- och strejkmönster. Ändringar gäller även utan omstart.",
+                },
+                dojHearingSelfCheckInCloseMinutes = {
+                    label = "Tidsgräns för egen incheckning",
+                    description = "Minuter efter planerad start. Med 0 är incheckningen öppen tills förhandlingen avslutas.",
                 },
                 dojHearingParticipantRoles = {
                     label = "Deltagares roller",
@@ -286,7 +288,7 @@ JobConfigLocales["sky_dojjob:se"] = {
                     label = "Krav på plikt",
                 },
                 dojTaxCurrency = {
-                    description = "Sky Base currency used only when the payment method is direct.",
+                    description = "Valuta från Sky Base som bara används vid direktbetalning.",
                     label = "Direktvaluta",
                 },
                 dojTaxHouseAmount = {
@@ -425,13 +427,6 @@ JobConfigLocales["sky_dojjob:se"] = {
                     label = "Domstolar",
                 },
             },
-            extensions = {
-                invalidSelection = "Ogiltigt val: {value}",
-                trainingSettings = {
-                    description = "Konfigurera utbildningsåtkomst, inskrivning, godkännanden och kursplanering för detta jobb.",
-                    label = "Träningsinställningar",
-                },
-            },
             locations = {
                 stationPosition = "Plats / kartmarkör",
                 stationPositionHint = "Huvudpunkt för denna jobbplats. Om kartmarkören är aktiverad under Jobb → Blips, visas den här.",
@@ -552,22 +547,6 @@ JobConfigLocales["sky_dojjob:se"] = {
                 x = "X",
                 y = "Y",
                 z = "Z",
-            },
-            trainingFieldDescriptions = {
-                allowSelfEnrollment = "Tillåter anställda att anmäla sig till tillgängliga träningspass.",
-                approvalRequired = "Håller självregistreringar i väntan tills en auktoriserad instruktör godkänner dem.",
-                defaultCapacity = "Standard antal platser som används när en ny träningspass skapas.",
-                enabled = "Gör träningsappen tillgänglig för detta jobb.",
-                requireOnDuty = "Kräver att anställda är i tjänst innan de öppnar eller använder Training App.",
-                upcomingDays = "Antal framtida dagar som visas i utbildningsprogrammets schema.",
-            },
-            trainingFields = {
-                allowSelfEnrollment = "Tillåt självregistrering",
-                approvalRequired = "Kräver inskrivningsgodkännande",
-                defaultCapacity = "Standardkapacitet",
-                enabled = "Möjlig utbildning",
-                requireOnDuty = "Krav på plikt",
-                upcomingDays = "Kommande period (dagar)",
             },
         },
     },

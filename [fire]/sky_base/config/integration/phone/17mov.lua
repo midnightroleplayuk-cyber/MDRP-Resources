@@ -1,5 +1,10 @@
 if Sky.Config.phone ~= "17mov" then return end
 
+if IsDuplicityVersion() then
+    Sky.PhoneDirectory.Resource = "17mov_Phone"
+    Sky.PhoneDirectory.Lookup = Sky.PhoneDirectory.LookupOnline
+end
+
 local RESOURCE = "17mov_Phone"
 
 function Sky.Functions.GetPhoneTrackingCapabilities()

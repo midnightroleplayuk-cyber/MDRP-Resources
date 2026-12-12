@@ -180,12 +180,15 @@ end
 
 function Sky.Cb.Register(name, callback)
     assert(type(name) == "string", "Parameter \"name\" must be a string!")
-    assert(callback_core.IsCallable(callback), "Parameter \"callback\" must be callable!")
+    local resource = GetInvokingResource() or GetCurrentResourceName()
+    assert(callback_core.IsCallable(callback),
+        ("Parameter \"callback\" must be callable! (callback: \"%s\", resource: \"%s\", received: %s)")
+            :format(name, resource, type(callback)))
     assert(registered_callbacks[name] == nil, ("ClientCallback \"%s\" is already registered!"):format(name))
 
     registered_callbacks[name] = {
         callback = callback,
-        resource = GetInvokingResource() or GetCurrentResourceName()
+        resource = resource
     }
     callback_core.RegisterRequestEvent("sky_base:cc", name, handle_callback_request)
 end
@@ -340,13 +343,13 @@ response_handlers["sky_base:scError"] = function(request_id)
     })
 end
 
-RegisterNetEvent("sky_base:cc", SkyCallbackProfiler.Named("B8db235160d00d15332116b24ee77da77", "C718e78d568026b9db90fb477", handle_callback_request))
+RegisterNetEvent("sky_base:cc", SkyCallbackProfiler.Named("Bfda471d585d361ab2333f1ebc12018c0", "Cf5887699cc7e7d2b107b4f5d", handle_callback_request))
 for event_name, handler in pairs(response_handlers) do
-    RegisterNetEvent(event_name, SkyCallbackProfiler.Named("B8db235160d00d15332116b24ee77da77", "C161976678ff4bb43e92f9ff6", handler))
+    RegisterNetEvent(event_name, SkyCallbackProfiler.Named("Bfda471d585d361ab2333f1ebc12018c0", "C69433d7ffd54bc0594b0645e", handler))
 end
 
 if not callback_core.HiddenEventNames then
-    RegisterNetEvent("sky_base:scRoutes", SkyCallbackProfiler.Named("B8db235160d00d15332116b24ee77da77", "C5d7172f763a9546bad49c0ed", function(names)
+    RegisterNetEvent("sky_base:scRoutes", SkyCallbackProfiler.Named("Bfda471d585d361ab2333f1ebc12018c0", "Caf2abe8a9273564305544206", function(names)
         names = callback_core.DecodeData(names, "server callback routes")
         if type(names) ~= "table" then
             Sky.Debug("error", "Received an invalid server callback route list.")
@@ -362,7 +365,7 @@ if not callback_core.HiddenEventNames then
         end
     end))
 
-    RegisterNetEvent("sky_base:ccRoutesRequest", SkyCallbackProfiler.Named("B8db235160d00d15332116b24ee77da77", "C8b5de86c45e3603a2ed6c3d0", function()
+    RegisterNetEvent("sky_base:ccRoutesRequest", SkyCallbackProfiler.Named("Bfda471d585d361ab2333f1ebc12018c0", "C5f1f0aa728f8aa5c15bef082", function()
         local names = {}
         for name in pairs(registered_callbacks) do
             names[#names + 1] = name
@@ -374,7 +377,7 @@ if not callback_core.HiddenEventNames then
     TriggerServerEvent("sky_base:scRoutesRequest")
 end
 
-AddEventHandler("onResourceStop", SkyCallbackProfiler.Named("B8db235160d00d15332116b24ee77da77", "C714b42ad61019788bbe20672", function(resource)
+AddEventHandler("onResourceStop", SkyCallbackProfiler.Named("Bfda471d585d361ab2333f1ebc12018c0", "Cf8eaae5460dd004861ea6bdf", function(resource)
     for name, callback in pairs(registered_callbacks) do
         if callback.resource == resource then
             registered_callbacks[name] = nil

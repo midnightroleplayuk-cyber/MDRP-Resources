@@ -18,8 +18,7 @@ JobConfigLocales["sky_jobcreator:it"] = {
                 sky_jobscreator_gangs = { title = "Creatore di gang", subtitle = "Gestisci gang native e relativi gradi." },
             },
             extensions = {
-                billingSettings = { label = "Fatturazione", description = "Consenti a questo lavoro di emettere nuove fatture. Le fatture esistenti restano disponibili." },
-                billingPrices = { label = "Catalogo fatture", description = "Motivi e prezzi delle fatture di questo lavoro.", itemLabel = "Voce della fattura" },
+                billingPrices = {   itemLabel = "Voce della fattura" },
             },
             billingFields = {
                 enabled = "Emetti fatture", reason = "Identificatore del motivo", label = "Nome visualizzato", amount = "Importo",
@@ -35,7 +34,7 @@ JobConfigLocales["sky_jobcreator:it"] = {
                 },
                 creatorDefaultDuty = {
                     label = "Inizia in servizio",
-                    description = "Stato di servizio iniziale dei nuovi lavori QBCore/Qbox.",
+                    description = "Impostazione predefinita per i nuovi lavori QBCore/Qbox: quando viene assegnato il lavoro, i giocatori entrano in servizio. All’accesso si applica solo se ForceJobDefaultDutyAtLogin è attiva. Il lavoro separato fuori servizio si configura in modo indipendente.",
                 },
                 creatorOffDutyPay = {
                     label = "Stipendio fuori servizio",

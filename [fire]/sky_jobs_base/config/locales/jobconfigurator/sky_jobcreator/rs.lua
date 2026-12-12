@@ -18,8 +18,7 @@ JobConfigLocales["sky_jobcreator:rs"] = {
                 sky_jobscreator_gangs = { title = "Стваралац банди", subtitle = "Upravljajte izvornim bandama i njihovim činovima." },
             },
             extensions = {
-                billingSettings = { label = "Računi", description = "Dozvoli ovom poslu izdavanje novih računa. Postojeći računi ostaju dostupni." },
-                billingPrices = { label = "Katalog računa", description = "Razlozi i cene za račune ovog posla.", itemLabel = "Stavka računa" },
+                billingPrices = {   itemLabel = "Stavka računa" },
             },
             billingFields = {
                 enabled = "Izdavanje računa", reason = "Oznaka razloga", label = "Prikazano ime", amount = "Iznos",
@@ -35,7 +34,7 @@ JobConfigLocales["sky_jobcreator:rs"] = {
                 },
                 creatorDefaultDuty = {
                     label = "Početak na dužnosti",
-                    description = "Početno stanje dužnosti za novokreirane QBCore/Qbox poslove.",
+                    description = "Podrazumevano za nove QBCore/Qbox poslove: igrači stupaju na dužnost kada im se dodeli posao. Pri prijavi ovo važi samo ako je uključen ForceJobDefaultDutyAtLogin. Poseban posao van dužnosti podešava se odvojeno.",
                 },
                 creatorOffDutyPay = {
                     label = "Plata van dužnosti",

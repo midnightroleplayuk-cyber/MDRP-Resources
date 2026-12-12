@@ -18,8 +18,7 @@ JobConfigLocales["sky_jobcreator:ar"] = {
                 sky_jobscreator_gangs = { title = "عصابة الخالق", subtitle = "إدارة العصابات الأصلية ورتبها." },
             },
             extensions = {
-                billingSettings = { label = "الفواتير", description = "السماح لهذه الوظيفة بإصدار فواتير جديدة. تظل الفواتير الحالية متاحة." },
-                billingPrices = { label = "كتالوج الفواتير", description = "أسباب وأسعار الفواتير لهذه الوظيفة.", itemLabel = "بند فاتورة" },
+                billingPrices = {   itemLabel = "بند فاتورة" },
             },
             billingFields = {
                 enabled = "إصدار الفواتير", reason = "معرّف السبب", label = "اسم العرض", amount = "المبلغ",
@@ -35,7 +34,7 @@ JobConfigLocales["sky_jobcreator:ar"] = {
                 },
                 creatorDefaultDuty = {
                     label = "البدء أثناء الخدمة",
-                    description = "حالة الخدمة الأولية للوظائف الجديدة في QBCore/Qbox.",
+                    description = "القيمة الافتراضية لوظائف QBCore/Qbox الجديدة: يبدأ اللاعبون في الخدمة عند تعيينهم في الوظيفة. لا تُطبّق عند تسجيل الدخول إلا عند تفعيل ForceJobDefaultDutyAtLogin. تُضبط وظيفة خارج الخدمة المنفصلة بشكل مستقل.",
                 },
                 creatorOffDutyPay = {
                     label = "راتب خارج الخدمة",

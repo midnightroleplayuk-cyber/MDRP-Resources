@@ -246,6 +246,19 @@ function Sky.FW.GetItems()
     return exports["tgiann-inventory"]:GetItemList()
 end
 
+---@description Confirm an item in TGIANN's catalog. Create missing definitions in TGIANN.
+---@param definition table
+---@param _options? table
+---@return boolean
+function Sky.FW.RegisterItem(definition, _options)
+    if type(definition) ~= "table" or type(definition.name) ~= "string" or definition.name == "" then
+        return false
+    end
+
+    local item = exports["tgiann-inventory"]:GetItemList(definition.name)
+    return type(item) == "table" and next(item) ~= nil
+end
+
 ---@description Return the display label for an item name.
 ---@param itemName string
 ---@return string

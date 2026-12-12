@@ -2,6 +2,11 @@ if Sky.Config.phone ~= "npwd" then return end
 
 local RESOURCE = "npwd"
 
+if IsDuplicityVersion() then
+    Sky.PhoneDirectory.Resource = RESOURCE
+    Sky.PhoneDirectory.Lookup = Sky.PhoneDirectory.LookupOnline
+end
+
 -- NPWD's framework bridge owns character load/unload and its active phone cache.
 function Sky.Functions.GetPhoneNumber(source)
     if IsDuplicityVersion() then

@@ -5,7 +5,10 @@ local RESOURCE = "Renewed-Banking"
 local ensured_accounts = {}
 
 local function ensure_account(name)
-    if Sky.ManagedJobs.OwnsAccount(name) then return end
+    if Sky.ManagedJobs.OwnsAccount(name) then
+        local account = exports[RESOURCE]:GetJobAccount(name)
+        return type(account) == "table" and account.id == name and account.creator == nil
+    end
     if ensured_accounts[name] then return end
     if GetResourceState(RESOURCE) ~= "started" then return end
 
@@ -68,21 +71,20 @@ Sky.FW.SharedAccountProvisioner = {
 
 function Sky.FW.GetSharedAccountBalance(name, options)
     name = name:gsub("^society_", "")
-    ensure_account(name)
-    if Sky.ManagedJobs.OwnsAccount(name) and not exports[RESOURCE]:GetJobAccount(name) then
-        error("[banking/renewed] Managed account is not loaded: " .. name)
+    if ensure_account(name) == false then
+        error("[banking/renewed] Managed organization account is missing or unavailable: " .. name)
     end
     return exports[RESOURCE]:getAccountMoney(name) or 0
 end
 
 function Sky.FW.AddSharedAccountBalance(name, amount, options)
     name = name:gsub("^society_", "")
-    ensure_account(name)
+    if ensure_account(name) == false then return false end
     return exports[RESOURCE]:addAccountMoney(name, amount)
 end
 
 function Sky.FW.RemoveSharedAccountBalance(name, amount, options)
     name = name:gsub("^society_", "")
-    ensure_account(name)
+    if ensure_account(name) == false then return false end
     return exports[RESOURCE]:removeAccountMoney(name, amount)
 end

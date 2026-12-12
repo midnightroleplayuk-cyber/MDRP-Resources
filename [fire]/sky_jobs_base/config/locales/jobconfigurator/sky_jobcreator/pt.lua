@@ -18,8 +18,7 @@ JobConfigLocales["sky_jobcreator:pt"] = {
                 sky_jobscreator_gangs = { title = "Criador de gangues", subtitle = "Gerencie gangues nativas e seus cargos." },
             },
             extensions = {
-                billingSettings = { label = "Faturação", description = "Permitir que este trabalho emita novas faturas. As faturas existentes continuam disponíveis." },
-                billingPrices = { label = "Catálogo de faturas", description = "Motivos e preços das faturas deste trabalho.", itemLabel = "Item da fatura" },
+                billingPrices = {   itemLabel = "Item da fatura" },
             },
             billingFields = {
                 enabled = "Emitir faturas", reason = "Identificador do motivo", label = "Nome apresentado", amount = "Valor",
@@ -35,7 +34,7 @@ JobConfigLocales["sky_jobcreator:pt"] = {
                 },
                 creatorDefaultDuty = {
                     label = "Começar em serviço",
-                    description = "Estado de serviço inicial dos novos empregos QBCore/Qbox.",
+                    description = "Padrão para novos empregos do QBCore/Qbox: jogadores entram em serviço ao receber o emprego. No login, isso se aplica somente se ForceJobDefaultDutyAtLogin estiver ativado. O emprego separado para fora de serviço é configurado de forma independente.",
                 },
                 creatorOffDutyPay = {
                     label = "Salário fora de serviço",

@@ -1,5 +1,6 @@
 -- Resource allowlist. Add another Job Configurator resource to enable its printers.
--- Crime resources are intentionally absent from the shipped defaults.
+-- Crime exposes printer settings but keeps each organization's sharedFeatures.printers off by default.
+-- An explicit sky_crimesystem = false entry also disables Crime printers at resource level.
 Config.Printers = {
     enabled = true,
     resources = {

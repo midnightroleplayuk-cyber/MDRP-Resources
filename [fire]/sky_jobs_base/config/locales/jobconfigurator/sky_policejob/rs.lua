@@ -13,142 +13,6 @@ JobConfigLocales["sky_policejob:rs"] = {
                     title = "Policijski poslovi",
                 },
             },
-            dispatchActions = {
-                addChannel = "Додај радио-канал",
-                addKeyword = "Додај кључну реч",
-                addPoi = "Додај тачку интереса",
-                addReporter = "Додај пријавиоца",
-                addStatus = "Додај FMS статус",
-                addVehicle = "Додај виртуелну јединицу",
-                addVehicleType = "Додај врсту јединице",
-                currentLocation = "Користи текућу локацију",
-            },
-            dispatchFieldDescriptions = {
-                autoAlarm = "Одмах додељује поклапање доступних јединица када се направи инцидент.",
-                available = "Jedinice u ovom statusu mogu biti predložene i dodeljene novom incidentu.",
-                averageResponseSpeedKmh = "Израчунава приказану процену доласка са десне линије.",
-                callsign = "Jedinstveni radio signal prikazan kada igraèi zauzimaju ovu virtuelnu jedinicu.",
-                centerEnabled = "Omoguæava èlanovima dežurstva da osnuju dispeèerski centar.",
-                channelId = "Radio-kanal ID za PMA glas, Saltièat i JACA. Бројне идентификације као што је 2500 остају непромењене; ПМА Глас мапира текстуалне идентификације на стабилан број.",
-                channelLabel = "Читаво име канала приказано диспечерима и јединицама.",
-                crewCapacity = "Највећи број особа у јединици. Вредност 0 дозвољава неограничену посаду.",
-                defaultChannel = "Dispeèeri se pridružuju ovom kanalu kada poènu svoju smenu. Jedinice se ruèno pridružuju sa radija. Изаберите ниједну за подразум › ијевану радну групу.",
-                emergencyAppEnabled = "Ovaj posao èini odabranim za javnu službu u aplikaciji za hitne sluèajeve.",
-                enabled = "Tako je ovaj posao dostupan za Dispeèer App i incidente sa unakrsnim poslovima.",
-                icon = "Изаберите икону приказану у овој категорији јединице у диспечерском аппу.",
-                incidentAssessmentEnabled = "Показује медицинску и опасну процену питања у пуном уносу инцидената.",
-                jobs = "Dodatna radna imena koja primaju incidente koristeæi ovu kljuènu reè.",
-                joinLocked = "Спречава придруживање додатних особа након што је јединица попуњена.",
-                minimumCrew = "Најмањи број особа у јединицама изабраним за овај план одзива.",
-                noUnitFallback = "Без центра или особља јединице, шаље небо обавештење свим члановима на дужности.",
-                poiId = "Стабилна техничка ознака на коју профили центра упућују и после промене назива места.",
-                radius = "Maksimalna udaljenost u metrima na kojoj se može èuti saopštenje stanice.",
-                readyStatusCode = "FMS статус који се поставља када ресурс постане спреман за слање.",
-                requirements = "Broj parova, na primer PATROL: 2, CRIME: 1.",
-                resourceType = "Разврстава оперативни ресурс за филтере и координацију диспечерског центра.",
-                respondingStatusCode = "FMS статус који се поставља када ресурс одговори на интервенцију.",
-                shortLabel = "Необавезна кратка ознака на шест тастера меморије радио-канала.",
-                stationId = "Повезује јединицу са станицом подешеном у профилу диспечерског центра.",
-                statusCode = "Numeric FMS status prikazan na ruènom radiju.",
-                statusLabel = "Što znaèi status FMS-a za dispeèere i jedinice.",
-                unitId = "Стабилна техничка ознака која чува јединицу и после промене позивног знака.",
-                vehicleType = "Mora da se podudara sa kodom tipa vozila koji je podešen u prethodnoj podsekciji.",
-                vehicleTypeCode = "Kratki kod za reagovanje, na primer PATROL, CRIME, EMS, ili Spasenje.",
-                vehicleTypeLabel = "Poznato ime ove jedinice.",
-            },
-            dispatchFields = {
-                address = "Адреса",
-                autoAlarm = "Аутоматски аларм",
-                available = "Доступан за диспечерName",
-                averageResponseSpeedKmh = "Процењена брзина одзива (km / h)",
-                callsign = "Позив",
-                category = "Категорија",
-                centerEnabled = "Укључи центар за диспечере",
-                channelId = "ИД канала",
-                code = "Šifra",
-                crewCapacity = "Капацитет посаде",
-                defaultChannel = "Подразум › ијевани радио канал",
-                emergencyAppEnabled = "Прикажи у хитној апликацији",
-                enabled = "Укључи диспечер",
-                icon = "Икона",
-                incidentAssessmentEnabled = "Укључи хитну процену",
-                jobs = "Мета послова (зарез раздвојен)",
-                joinLocked = "Закључај придруживање посади",
-                keywordCode = "Шифра кључне речи",
-                label = "Ознака",
-                minimumCrew = "Најмањи број посаде",
-                name = "Име",
-                noUnitFallback = "Obavestite osoblje na dužnosti bez jedinica",
-                noneChannel = "Ниједна група подразумевана",
-                note = "Напомена",
-                phone = "Telefon",
-                poiId = "Стабилни ID тачке интереса",
-                radius = "Радијум најаве",
-                readyStatusCode = "Код статуса спремности",
-                requirements = "Тражене јединице (на пример патрол: 2, злочин: 1)",
-                resourceType = "Врста ресурса",
-                respondingStatusCode = "Код статуса одзива",
-                shortLabel = "Ознака радио-меморије",
-                stationId = "ID станице",
-                type = "Тип",
-                unitId = "Стабилни ID јединице",
-                vehicleType = "Тип одзивне јединице",
-                radioButton = "Дугме",
-                radioButtonAction = "Радња дугмади",
-                radioButtonStatus = "FMS стање",
-            },
-            dispatchIconOptions = {
-                crime = "Jedinica za kriminal",
-                emergency = "Jedinica za hitne sluèajeve",
-                ems = "ЕМС јединица",
-                fire = "Ватрена јединица",
-                heavy = "Тешка јединица",
-                k9 = "К ‑ 9 јединица",
-                medical = "Medicinska jedinica",
-                patrol = "Patrola",
-                rescue = "Spasilaèka jedinica",
-                service = "Службена јединица",
-                supervisor = "Supervizor",
-                tactical = "Тактичка јединица",
-            },
-            dispatchNavigation = {
-                active = "Dispeèer aktivan",
-                description = "Подесите унос за хитне случајеве, радио, јединице, планове одговора, локације и податке новинара за овај посао.",
-                inactive = "Centrala onesposobljena",
-                steps = {
-                    accessText = "Укључите диспечера и одлучите да ли овај посао може да запошљава центар за диспечере.",
-                    accessTitle = "Приступ и хитан унос",
-                    fleetText = "Подешавање канала, ФМС статус кодове, типове возила, и знаке позива.",
-                    fleetTitle = "Radio i flota",
-                    responseText = "Završite sa kljuènim reèima, zahtevima za odgovorima, i POI.",
-                    responseTitle = "Планови одговора",
-                },
-                summary = {
-                    channels = "Радио канали",
-                    plans = "Планови одговора",
-                    reporters = "Познати пријавиоци",
-                    statuses = "Доступни ФМС",
-                    units = "Виртуелне јединице",
-                },
-                title = "Dispeèer",
-                warnings = {
-                    channels = "Не постоје експлицитни радио канали; канал за спадање групе ће бити коришћен.",
-                    defaultChannel = "Изабрани подразумевани канал више не постоји.",
-                    disabled = "Dispeèer je onemoguæen za ovaj posao.",
-                    statuses = "Bar jedan FMS status mora biti dostupan da bi jedinice bile alarmirane.",
-                },
-            },
-            extensionDescriptions = {
-                dispatchChannels = "Definiši radio kanale kojima se mogu pridružiti jedinice i dispeèerski centri.",
-                dispatchKeywords = "Definiše kljuène reèi, potrebne troškove vozila, posao uèesnika, i moguænost automatskog alarma.",
-                dispatchPois = "Stanice i zajednièke lokacije za incidente i objave postaja.",
-                dispatchReporters = "Управља именима пријавилаца, бројевима за повратни позив и белешкама диспечера за овај посао.",
-                dispatchStatusCodes = "Подешавање ФМС етикета стања и који статус се рачуна као доступан за нове инциденте.",
-                dispatchVehicleTypes = "Definiše kategorije jedinica koje koriste planovi za reagovanje, kao što su Patrola, Jedinica za kriminal, EMS, ili Spasioci.",
-                dispatchVehicles = "Definiše virtuelna vozila za dostavu koja mogu da se prebace sa bilo kog mesta, a da im ne treba vozilo za razmnožavanje.",
-                dispatchRadioButtons = "Поставља централно дефинисану радњу за свако дугме физичке функције.",
-                dispatchRadioFmsKeys = "Додељује FMS стање физичким кључевима бројева. Тастери извршавају само FMS измене.",
-            },
             extensions = {
                 caseNumbering = {
                     label = "Brojevi predmeta",
@@ -160,26 +24,6 @@ JobConfigLocales["sky_policejob:rs"] = {
                         },
                     },
                 },
-                dispatchReporters = "Познати пријавиоци",
-                invalidSelection = "Nevažeći izbor: {value}",
-                trainingSettings = {
-                    description = "Подеси приступ тренингу, упис, дозволе, и планирање курса за овај посао.",
-                    label = "Поставке тренинга",
-                },
-                dispatchChannels = "Радио канали",
-                dispatchKeywords = "Кључне речи и планови одговора",
-                dispatchPois = "Диспечерски ПУИ",
-                dispatchSettings = {
-                    description = "Подешавање приступа диспечеру, хитног прихватања и подразумеваног радио канала.",
-                    label = "Поставке диспечера",
-                },
-                dispatchStatusCodes = "Кодови стања",
-                dispatchVehicleTypes = "Распореди типове возила",
-                dispatchVehicles = "Пошаљи податке флоте",
-                emptyDescription = "Користите дугме за додавање изнад да направите први унос.",
-                emptyTitle = "Ništa nije konfigurisano",
-                dispatchRadioButtons = "Радио функција дугмад",
-                dispatchRadioFmsKeys = "FMS додељење тастера",
             },
             features = {
                 billing = {
@@ -231,49 +75,22 @@ JobConfigLocales["sky_policejob:rs"] = {
                     label = "Radar vozila",
                 },
             },
-            messages = {
-                dispatchEmergencyRequiresDispatch = "За приказ овог посла у апликацији за хитне позиве диспечерски систем мора бити укључен. Укључите га или искључите приказ у апликацији за хитне позиве у подешавањима диспечерског система.",
-                dispatchJobNotCovered = "Ниједан активни диспечерски центар не покрива посао „{job}“. У sky_jobs_base/config/config.lua додајте „{job}“ у coveredJobs одговарајућег профила Config.Dispatch.centers, па поново покрените sky_jobs_base. Ресетовање подешавања не мења ову доделу.",
-                invalidDispatchChannels = "ID-ови радио-канала морају бити јединствени и сваки канал мора имати важећу ознаку.",
-                invalidDispatchDefaultChannel = "Подразумевани радио-канал не постоји. У подешавањима диспечерског система изаберите постојећи канал или „Ниједан“.",
-                invalidDispatchKeywords = "Планови одзива морају имати јединствене кодове и важеће захтеве ВРСТА:БРОЈ.",
-                invalidDispatchPois = "ID-ови, називи и координате тачака интереса морају бити важећи и јединствени.",
-                invalidDispatchRadioButtons = "Проверите функцијске тастере радија: сваки подржани тастер користите само једном и изаберите радњу из његове листе.",
-                invalidDispatchRadioFmsKeys = "Проверите FMS тастере радија: сваки тастер (0-9, * или #) користите само једном и доделите постојећи статусни код или га оставите без доделе.",
-                invalidDispatchReadyStatus = "У подешавањима диспечерског система изаберите код спремности који је у листи статусних кодова означен као доступан.",
-                invalidDispatchReporters = "Подаци познатих пријавилаца премашују дозвољени број уноса или дужину поља.",
-                invalidDispatchRespondingStatus = "У подешавањима диспечерског система изаберите код изласка на интервенцију који је у листи статусних кодова означен као недоступан.",
-                invalidDispatchSettings = "Изаберите постојећи доступни статус спремности, недоступни статус одзива и важећи подразумевани канал.",
-                invalidDispatchStatusCodes = "FMS кодови морају бити јединствени и најмање један статус мора бити доступан.",
-                invalidDispatchVehicleTypes = "Кодови врста јединица за одзив морају бити јединствени и потпуни.",
-                invalidDispatchVehicles = "ID-ови и позивни знаци јединица морају бити јединствени, а све врсте и станице морају постојати.",
-            },
             settingFields = {
                 gangMinimumGrade = "Minimalni čin",
-                gang = "Banda",
-                component = "Komponenta",
-                description = "Opis",
                 fineAmount = "Iznos kazne",
-                itemName = "Naziv predmeta",
                 length = "Dužina",
-                max = "Maks",
                 maxOverKmh = "Maks prekoračenje",
-                min = "мин.",
                 minOverKmh = "Min prekoračenje",
-                model = "Model rekvizita",
                 propModel = "Model rekvizita",
-                reason = "Razlog",
                 vehicleClass = "Klasa",
             },
             settingGroups = {
-                access = {
-                    label = "Pristup",
-                },
+                pepperSpray = { label = "Biber-sprej" },
                 animation = {
                     label = "Animacija",
                 },
                 ankleMonitor = {
-                    label = "Monitor za gležanj",
+                    label = "Elektronska nanogica",
                 },
                 ankleMonitorAccess = {
                     label = "Pristup monitoru za gležanj",
@@ -317,17 +134,11 @@ JobConfigLocales["sky_policejob:rs"] = {
                 clampWeld = {
                     label = "Zavarivanje blokade",
                 },
-                cleanup = {
-                    label = "Čišćenje",
-                },
                 collection = {
                     label = "Prikupljanje",
                 },
                 controls = {
                     label = "Kontrole",
-                },
-                creator = {
-                    label = "Kreator",
                 },
                 crimeSceneTape = {
                     label = "Traka za mesto zločina",
@@ -350,12 +161,6 @@ JobConfigLocales["sky_policejob:rs"] = {
                 delivery = {
                     label = "Dostava",
                 },
-                detection = {
-                    label = "Detekcija",
-                },
-                dispatch = {
-                    label = "Dispečing",
-                },
                 escape = {
                     label = "Bekstvo",
                 },
@@ -367,9 +172,6 @@ JobConfigLocales["sky_policejob:rs"] = {
                 },
                 fastLock = {
                     label = "Automatsko brzo zaključavanje",
-                },
-                general = {
-                    label = "Opšte",
                 },
                 gpsTracker = {
                     label = "GPS tragač",
@@ -455,10 +257,6 @@ JobConfigLocales["sky_policejob:rs"] = {
                 jailOutfitMale = {
                     label = "Muška odeća",
                 },
-                keybinds = {
-                    description = "Podrazumevana FiveM prečica, npr. E, F6 ili MOUSE_BUTTON:MOUSE_RIGHT. Prazno znači da nema podrazumevanog tastera. Igrači menjaju svoje prečice u FiveM podešavanjima; sačuvane prečice ostaju nepromenjene.",
-                    label = "Prečice",
-                },
                 keybindsHandcuff = {
                     label = "Prečica za lisice",
                 },
@@ -519,20 +317,11 @@ JobConfigLocales["sky_policejob:rs"] = {
                 playerSearchAnimation = {
                     label = "Animacija pretresa igrača",
                 },
-                props = {
-                    label = "Predmeti rekvizita",
-                },
                 reasons = {
                     label = "Razlozi",
                 },
-                release = {
-                    label = "Preuzimanje vozila",
-                },
                 restore = {
                     label = "Vraćanje",
-                },
-                rules = {
-                    label = "Pravila",
                 },
                 scan = {
                     label = "Skeniranje",
@@ -591,9 +380,6 @@ JobConfigLocales["sky_policejob:rs"] = {
                 theme = {
                     label = "Tema",
                 },
-                timing = {
-                    label = "Vremenska podešavanja",
-                },
                 warningUi = {
                     label = "Interfejs upozorenja",
                 },
@@ -636,7 +422,6 @@ JobConfigLocales["sky_policejob:rs"] = {
             },
             settingSections = {
                 radarGun = "Radarski pištolj",
-                billing = "Fakturisanje",
                 cctv = "CCTV",
                 dispatch = "Dispečing",
                 equipment = "Oprema",
@@ -650,32 +435,73 @@ JobConfigLocales["sky_policejob:rs"] = {
                 speedCamera = "Kamera za brzinu",
                 spikeStrips = "Trake sa šiljcima",
                 stations = "Stanice",
-                tablet = "Aplikacije tableta",
                 tracking = "Praćenje",
-                fakePlates = "Лажне регистарске таблице",
-                general = "Генерал",
             },
             settingSubsections = {
                 app = "Aplikacija kamere za brzinu",
                 apps = "Aplikacije",
                 billing = "Fakturisanje",
                 canteen = "Zatvorska kantina",
-                dispatch = "Dispečing",
                 durability = "Izdržljivost",
                 electrical = "Zatvorska elektrika",
-                general = "Opšte",
                 handcuffs = "Lisice i vezice",
                 inmates = "Zatvorenici",
                 jobs = "Zatvorski poslovi",
-                keybinds = "Prečice",
                 motionDetection = "Detekcija pokreta",
                 mugshot = "Fotografija za dosije",
                 placement = "Postavljanje",
                 repair = "Popravka",
                 timing = "Vremenska podešavanja",
-                visuals = "Vizuelni prikaz",
             },
             settings = {
+                pepperSprayEnabled = { label = "Omogući biber-sprej" },
+                pepperSprayWeaponName = { label = "Naziv oružja" },
+                pepperSprayDefaultAmmo = { label = "Podrazumevana napunjenost" },
+                pepperSprayMaxAmmo = { label = "Maksimalna napunjenost" },
+                pepperSprayEyeDropsEnabled = { label = "Omogući protivotrov u kapima za oči" },
+                pepperSprayEyeDropsItem = { label = "Predmet kapi za oči" },
+                pepperSprayDetectionControl = { label = "Kontrola prskanja" },
+                pepperSprayEffectDurationMs = { label = "Trajanje efekta (ms)" },
+                pepperSprayMainTimecycle = { label = "Glavni timecycle" },
+                pepperSprayExtraTimecycle = { label = "Dodatni timecycle" },
+                pepperSprayMaximumDistance = { label = "Maksimalna udaljenost" },
+                pepperSprayMaximumAngle = { label = "Maksimalni ugao" },
+                pepperSpraySprayCanMaleAnimDict = { label = "Rečnik animacije spreja (muški)" },
+                pepperSpraySprayCanMaleAnimName = { label = "Naziv animacije spreja (muški)" },
+                pepperSpraySprayCanMaleAnimFlag = { label = "Zastavica animacije spreja (muški)" },
+                pepperSpraySprayCanFemaleAnimDict = { label = "Rečnik animacije spreja (ženski)" },
+                pepperSpraySprayCanFemaleAnimName = { label = "Naziv animacije spreja (ženski)" },
+                pepperSpraySprayCanFemaleAnimFlag = { label = "Zastavica animacije spreja (ženski)" },
+                pepperSprayStowMaleAnimDict = { label = "Rečnik animacije odlaganja (muški)" },
+                pepperSprayStowMaleAnimName = { label = "Naziv animacije odlaganja (muški)" },
+                pepperSprayStowMaleAnimFlag = { label = "Zastavica animacije odlaganja (muški)" },
+                pepperSprayStowFemaleAnimDict = { label = "Rečnik animacije odlaganja (ženski)" },
+                pepperSprayStowFemaleAnimName = { label = "Naziv animacije odlaganja (ženski)" },
+                pepperSprayStowFemaleAnimFlag = { label = "Zastavica animacije odlaganja (ženski)" },
+                pepperSprayStowDurationMs = { label = "Trajanje animacije odlaganja (ms)" },
+                pepperSprayVisualModel = { label = "Vidljivi model objekta" },
+                pepperSprayPosterTagBone = { label = "Kost šake" },
+                pepperSprayCalibratedPropOffsetX = { label = "Kalibrisani pomak objekta X" },
+                pepperSprayCalibratedPropOffsetY = { label = "Kalibrisani pomak objekta Y" },
+                pepperSprayCalibratedPropOffsetZ = { label = "Kalibrisani pomak objekta Z" },
+                pepperSprayCalibratedPropRotationX = { label = "Kalibrisana rotacija objekta X" },
+                pepperSprayCalibratedPropRotationY = { label = "Kalibrisana rotacija objekta Y" },
+                pepperSprayCalibratedPropRotationZ = { label = "Kalibrisana rotacija objekta Z" },
+                pepperSprayEmitterAsset = { label = "Resurs čestica" },
+                pepperSprayEmitterName = { label = "Naziv čestice" },
+                pepperSprayEmitterScale = { label = "Razmera čestica" },
+                pepperSprayScaledNozzleOffsetX = { label = "Pomak mlaznice X" },
+                pepperSprayScaledNozzleOffsetY = { label = "Pomak mlaznice Y" },
+                pepperSprayScaledNozzleOffsetZ = { label = "Pomak mlaznice Z" },
+                pepperSprayLinearNozzleRotationX = { label = "Linearna rotacija mlaznice X" },
+                pepperSprayLinearNozzleRotationY = { label = "Linearna rotacija mlaznice Y" },
+                pepperSprayLinearNozzleRotationZ = { label = "Linearna rotacija mlaznice Z" },
+                pepperSpraySoundEnabled = { label = "Omogući zvuk prskanja" },
+                pepperSpraySoundName = { label = "Naziv zvuka prskanja" },
+                pepperSpraySoundSet = { label = "Skup zvukova prskanja" },
+                pepperSprayJobRestriction = { label = "Ograniči po poslu" },
+                pepperSprayAllowedJobs = { label = "Dozvoljeni poslovi", itemLabel = "Posao" },
+                pepperSprayAffectNpcs = { label = "Utiče na NPC likove" },
                 radarGunClearKey = { label = "Radar pištolj: Obriši merenje" },
                 radarGunToggleUiKey = { label = "Radar pištolj: Promeni prikaz" },
                 radarGunNoTargetHoldMs = { label = "Vreme zadržavanja mete (ms)" },
@@ -713,9 +539,13 @@ JobConfigLocales["sky_policejob:rs"] = {
                     description = "Milisekunde utrošene na stavljanje monitora za gležanj.",
                     label = "Trajanje stavljanja",
                 },
-                ankleMonitorAnimScenario = {
-                    description = "Scenario koji se pušta prilikom stavljanja monitora za gležanj.",
-                    label = "Scenario stavljanja",
+                ankleMonitorAnimDict = {
+                    description = "Rečnik animacija za stavljanje ili skidanje elektronske nanogice.",
+                    label = "Rečnik animacija",
+                },
+                ankleMonitorAnimName = {
+                    description = "Klip iz rečnika animacija koji se pušta pri stavljanju ili skidanju nanogice.",
+                    label = "Klip animacije",
                 },
                 ankleMonitorAttachBone = {
                     description = "Kost peda koja se koristi za pričvršćivanje rekvizita monitora za gležanj.",
@@ -731,7 +561,7 @@ JobConfigLocales["sky_policejob:rs"] = {
                 },
                 ankleMonitorEnabled = {
                     description = "Omogućite postavljanje monitora za gležanj.",
-                    label = "Monitor za gležanj",
+                    label = "Elektronska nanogica",
                 },
                 ankleMonitorItem = {
                     description = "Predmet iz inventara koji se koristi za postavljanje monitora za gležanj.",
@@ -817,51 +647,9 @@ JobConfigLocales["sky_policejob:rs"] = {
                     description = "Veličina koraka koja se koristi za konture zone monitora za gležanj.",
                     label = "Korak konture",
                 },
-                billingAccount = {
-                    description = "Rezervni račun koji se koristi kada posao nema konfigurisan račun organizacije.",
-                    label = "Rezervni račun organizacije",
-                },
-                billingCloseOnSuccess = {
-                    description = "Zatvorite interfejs fakturisanja nakon što je račun izdat.",
-                    label = "Zatvori nakon uspeha",
-                },
-                billingCurrency = {
-                    description = "Ključ valute koji se koristi za fakturisanje. Ostavite prazno da biste koristili podrazumevanu valutu.",
-                    label = "Valuta",
-                },
                 billingCustomReasons = {
                     description = "Dozvolite prilagođene razloge fakturisanja umesto samo unapred definisanih.",
                     label = "Prilagođeni razlozi",
-                },
-                billingDepositToSociety = {
-                    description = "Uplatite prihod od fakturisanja na račun organizacije posla.",
-                    label = "Uplati na račun organizacije",
-                },
-                billingMaxReasonLength = {
-                    description = "Maksimalan broj karaktera za prilagođene razloge fakturisanja.",
-                    label = "Dužina razloga",
-                },
-                billingMode = {
-                    description = "Izaberite da li se policijski računi naplaćuju odmah, zahtevaju potvrdu građanina, ili koriste sistem fakturisanja frejmvorka.",
-                    label = "Način fakturisanja",
-                    options = {
-                        consent = "Plati ili odbij",
-                        framework = "Račun frejmvorka",
-                        instant = "Trenutna naplata",
-                    },
-                },
-                billingRange = {
-                    description = "Maksimalna udaljenost mete za izdavanje policijskih računa.",
-                    label = "Domet fakturisanja",
-                },
-                billingReasonPresets = {
-                    description = "Unapred definisani razlozi fakturisanja prikazani u interfejsu fakturisanja.",
-                    itemLabel = "Razlog",
-                    label = "Unapred definisani razlozi",
-                },
-                billingRefreshSeconds = {
-                    description = "Interval osvežavanja mete dok je interfejs fakturisanja otvoren.",
-                    label = "Sekunde osvežavanja",
                 },
                 billingShowRecipientName = {
                     description = "Prikažite ime građanina u pregledima kazni i na računima.",
@@ -1237,6 +1025,16 @@ JobConfigLocales["sky_policejob:rs"] = {
                 dispatchShotsFiredRequireDuty = {
                     description = "Obaveštavajte samo igrače koji su trenutno na dužnosti.",
                     label = "Pucnjava zahteva dežurstvo",
+                },
+                dispatchShotsFiredRestrictToAreas = {
+                    label = "Prijavljuj pucnje samo u označenim oblastima",
+                    description = "Pucnji mogu da pokrenu dojavu unutar označenih oblasti. Kada je lista prazna, pucnji se ne prijavljuju.",
+                },
+                dispatchShotsFiredAreas = {
+                    label = "Oblasti za dojave",
+                    itemLabel = "Oblast za dojave",
+                    description = "Označi oblasti na mapi i sačuvaj podešavanja da bi se primenile.",
+                    invalidPolygon = "Nacrtaj granicu koja zatvara površinu.",
                 },
                 dispatchShotsFiredSendDispatch = {
                     description = "Kreirajte unos u dispečingu kada se detektuje pucnjava.",
@@ -1806,6 +1604,30 @@ JobConfigLocales["sky_policejob:rs"] = {
                     description = "Komponenta ruku ženske zatvorske odeće.",
                     label = "Ruke",
                 },
+                jailOutfitFemaleBags1 = {
+                    description = "Izvorni indeks modela zatvorske odeće: Torba.",
+                    label = "Torba 1",
+                },
+                jailOutfitFemaleBags2 = {
+                    description = "Izvorni indeks teksture zatvorske odeće: Torba.",
+                    label = "Torba 2",
+                },
+                jailOutfitFemaleBproof1 = {
+                    description = "Izvorni indeks modela zatvorske odeće: Prsluk.",
+                    label = "Prsluk 1",
+                },
+                jailOutfitFemaleBproof2 = {
+                    description = "Izvorni indeks teksture zatvorske odeće: Prsluk.",
+                    label = "Prsluk 2",
+                },
+                jailOutfitFemaleBracelets1 = {
+                    description = "Izvorni indeks modela zatvorske odeće: Narukvica. Vrednost -1 uklanja predmet.",
+                    label = "Narukvica 1",
+                },
+                jailOutfitFemaleBracelets2 = {
+                    description = "Izvorni indeks teksture zatvorske odeće: Narukvica.",
+                    label = "Narukvica 2",
+                },
                 jailOutfitFemaleChain1 = {
                     description = "Model lančića ženske zatvorske odeće.",
                     label = "Lančić 1",
@@ -1822,6 +1644,14 @@ JobConfigLocales["sky_policejob:rs"] = {
                     description = "Tekstura nalepnica ženske zatvorske odeće.",
                     label = "Nalepnice 2",
                 },
+                jailOutfitFemaleEars1 = {
+                    description = "Izvorni indeks modela zatvorske odeće: Nakit za uši. Vrednost -1 uklanja predmet.",
+                    label = "Nakit za uši 1",
+                },
+                jailOutfitFemaleEars2 = {
+                    description = "Izvorni indeks teksture zatvorske odeće: Nakit za uši.",
+                    label = "Nakit za uši 2",
+                },
                 jailOutfitFemaleGlasses1 = {
                     description = "Model naočara ženske zatvorske odeće (-1 uklanja naočare).",
                     label = "Naočare 1",
@@ -1837,6 +1667,14 @@ JobConfigLocales["sky_policejob:rs"] = {
                 jailOutfitFemaleHelmet2 = {
                     description = "Tekstura šlema ženske zatvorske odeće.",
                     label = "Šlem 2",
+                },
+                jailOutfitFemaleMask1 = {
+                    description = "Izvorni indeks modela zatvorske odeće: Maska.",
+                    label = "Maska 1",
+                },
+                jailOutfitFemaleMask2 = {
+                    description = "Izvorni indeks teksture zatvorske odeće: Maska.",
+                    label = "Maska 2",
                 },
                 jailOutfitFemalePants1 = {
                     description = "Model pantalona ženske zatvorske odeće.",
@@ -1870,9 +1708,41 @@ JobConfigLocales["sky_policejob:rs"] = {
                     description = "Tekstura majice ženske zatvorske odeće.",
                     label = "Majica 2",
                 },
+                jailOutfitFemaleWatches1 = {
+                    description = "Izvorni indeks modela zatvorske odeće: Sat. Vrednost -1 uklanja predmet.",
+                    label = "Sat 1",
+                },
+                jailOutfitFemaleWatches2 = {
+                    description = "Izvorni indeks teksture zatvorske odeće: Sat.",
+                    label = "Sat 2",
+                },
                 jailOutfitMaleArms = {
                     description = "Komponenta ruku muške zatvorske odeće.",
                     label = "Ruke",
+                },
+                jailOutfitMaleBags1 = {
+                    description = "Izvorni indeks modela zatvorske odeće: Torba.",
+                    label = "Torba 1",
+                },
+                jailOutfitMaleBags2 = {
+                    description = "Izvorni indeks teksture zatvorske odeće: Torba.",
+                    label = "Torba 2",
+                },
+                jailOutfitMaleBproof1 = {
+                    description = "Izvorni indeks modela zatvorske odeće: Prsluk.",
+                    label = "Prsluk 1",
+                },
+                jailOutfitMaleBproof2 = {
+                    description = "Izvorni indeks teksture zatvorske odeće: Prsluk.",
+                    label = "Prsluk 2",
+                },
+                jailOutfitMaleBracelets1 = {
+                    description = "Izvorni indeks modela zatvorske odeće: Narukvica. Vrednost -1 uklanja predmet.",
+                    label = "Narukvica 1",
+                },
+                jailOutfitMaleBracelets2 = {
+                    description = "Izvorni indeks teksture zatvorske odeće: Narukvica.",
+                    label = "Narukvica 2",
                 },
                 jailOutfitMaleChain1 = {
                     description = "Model lančića muške zatvorske odeće.",
@@ -1890,6 +1760,14 @@ JobConfigLocales["sky_policejob:rs"] = {
                     description = "Tekstura nalepnica muške zatvorske odeće.",
                     label = "Nalepnice 2",
                 },
+                jailOutfitMaleEars1 = {
+                    description = "Izvorni indeks modela zatvorske odeće: Nakit za uši. Vrednost -1 uklanja predmet.",
+                    label = "Nakit za uši 1",
+                },
+                jailOutfitMaleEars2 = {
+                    description = "Izvorni indeks teksture zatvorske odeće: Nakit za uši.",
+                    label = "Nakit za uši 2",
+                },
                 jailOutfitMaleGlasses1 = {
                     description = "Model naočara muške zatvorske odeće (-1 uklanja naočare).",
                     label = "Naočare 1",
@@ -1905,6 +1783,14 @@ JobConfigLocales["sky_policejob:rs"] = {
                 jailOutfitMaleHelmet2 = {
                     description = "Tekstura šlema muške zatvorske odeće.",
                     label = "Šlem 2",
+                },
+                jailOutfitMaleMask1 = {
+                    description = "Izvorni indeks modela zatvorske odeće: Maska.",
+                    label = "Maska 1",
+                },
+                jailOutfitMaleMask2 = {
+                    description = "Izvorni indeks teksture zatvorske odeće: Maska.",
+                    label = "Maska 2",
                 },
                 jailOutfitMalePants1 = {
                     description = "Model pantalona muške zatvorske odeće.",
@@ -1937,6 +1823,14 @@ JobConfigLocales["sky_policejob:rs"] = {
                 jailOutfitMaleTshirt2 = {
                     description = "Tekstura majice muške zatvorske odeće.",
                     label = "Majica 2",
+                },
+                jailOutfitMaleWatches1 = {
+                    description = "Izvorni indeks modela zatvorske odeće: Sat. Vrednost -1 uklanja predmet.",
+                    label = "Sat 1",
+                },
+                jailOutfitMaleWatches2 = {
+                    description = "Izvorni indeks teksture zatvorske odeće: Sat.",
+                    label = "Sat 2",
                 },
                 jailRequireJailTerminal = {
                     description = "Dozvoli policajcima slanje u zatvor samo blizu terminala izabranog zatvora.",
@@ -2169,30 +2063,6 @@ JobConfigLocales["sky_policejob:rs"] = {
                 policePrimaryColor = {
                     description = "Подразумевана боја за групу полицијских послова.",
                     label = "Primarna boja",
-                },
-                propPlacementConsumeItem = {
-                    description = "Uklonite jedan predmet iz inventara kada se rekvizit postavi iz inventara.",
-                    label = "Potroši predmet rekvizita",
-                },
-                propPlacementEnabled = {
-                    description = "Dozvolite postavljanje konfigurisanih policijskih rekvizita iz predmeta ili vozila.",
-                    label = "Postavljanje rekvizita",
-                },
-                propPlacementItemNames = {
-                    description = "Mapirajte modele rekvizita na nazive predmeta iz inventara za postavljanje rekvizita putem predmeta.",
-                    label = "Nazivi predmeta rekvizita",
-                },
-                propPlacementRequireOnDuty = {
-                    description = "Samo dežurni policajci mogu postaviti konfigurisane rekvizite.",
-                    label = "Rekviziti zahtevaju dežurstvo",
-                },
-                propPlacementReturnItem = {
-                    description = "Vratite potrošeni predmet kada se postavljeni rekvizit ukloni.",
-                    label = "Vrati predmet rekvizita",
-                },
-                propPlacementVehicleAccess = {
-                    description = "Dozvolite da vozila posla omoguće svoju konfigurisanu opremu rekvizita.",
-                    label = "Pristup rekvizitima vozila",
                 },
                 radialEnabled = {
                     description = "Omogućite policijske radijalne radnje.",
@@ -2865,6 +2735,10 @@ JobConfigLocales["sky_policejob:rs"] = {
                     description = "Prikažite aplikaciju za društveno koristan rad.",
                     label = "Društveno koristan rad",
                 },
+                tabletFleetImpounds = {
+                    description = "Prikazuje zaplenjena vozila Sky flota u aplikaciji Vozila policajcima na dužnosti.",
+                    label = "Zaplenjena vozila flote",
+                },
                 tabletVehicles = {
                     description = "Prikažite aplikaciju registra vozila.",
                     label = "Vozila",
@@ -3210,10 +3084,6 @@ JobConfigLocales["sky_policejob:rs"] = {
                     description = "Обнови првобитну професију затвореника после ослобађања, искључи да буду незапослени.",
                     label = "Обнови изворну професију",
                 },
-                primaryColor = {
-                    description = "Подразумевана боја за групу полицијских послова.",
-                    label = "Примарна боја",
-                },
                 speedCamAdvancedAllowFakePlateApproval = {
                     description = "Дозволите ревизорима да наплаћују регистрованом власнику чак и када је заробљена плоча означена као лажна или клонирана.",
                     label = "Дозволи осумњиченим лажним плочама",
@@ -3291,22 +3161,6 @@ JobConfigLocales["sky_policejob:rs"] = {
                     description = "Наредба за повратак подразум› ијеваног радарског распореда. Унесите име наредбе без ручке.",
                     label = "Ресетуј наредбу распореда радара",
                 },
-            },
-            trainingFieldDescriptions = {
-                allowSelfEnrollment = "Dozvoljava zaposlenima da se upišu na slobodne treninge.",
-                approvalRequired = "Održava upise dok ih ovlašæeni instruktor ne odobri.",
-                defaultCapacity = "Подразум › ијевани број места се користи када се формира нова тренинг сесија.",
-                enabled = "Tako je aplikacija za obuku dostupna ovom poslu.",
-                requireOnDuty = "Zahteva da zaposleni budu na dužnosti pre otvaranja ili korišćenja aplikacije za obuku.",
-                upcomingDays = "Broj dana u buduænosti prikazan u rasporedu obuke.",
-            },
-            trainingFields = {
-                allowSelfEnrollment = "Дозволи самоуписивање",
-                approvalRequired = "Захтев за одобрење уношења",
-                defaultCapacity = "Подразум › ијевани капацитет",
-                enabled = "Укључи обуку",
-                requireOnDuty = "Захтевам дужност",
-                upcomingDays = "Долазни период (дани)",
             },
             warnings = {
                 cuffsConsumeRequiresItem = "Trošenje lisica nema efekta dok je zahtev za predmet lisica isključen.",

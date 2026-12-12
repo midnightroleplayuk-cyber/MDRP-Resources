@@ -9,6 +9,15 @@ local global_vehicle_target
 local model_targets = {}
 local global_option_target
 
+AddEventHandler("onClientResourceStop", function(resource)
+    if resource ~= RESOURCE then return end
+    local_entity_targets = {}
+    global_player_target = nil
+    global_vehicle_target = nil
+    model_targets = {}
+    global_option_target = nil
+end)
+
 local function map_options(options)
     local mapped = {}
 

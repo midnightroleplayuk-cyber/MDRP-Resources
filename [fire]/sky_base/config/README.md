@@ -28,7 +28,19 @@ Multi-action instructional help remains in `functions.lua`. Only normal TextUI i
 
 Supported options and programmatic cancellation vary by provider; ATY v2 and FRKN do not document a cancellation export. See [Progress integrations](../../docs/progress-integrations.md) before switching an existing installation.
 
+## rcore Garage
+
+Install [rcore_garage](https://documentation.rcore.cz/paid-resources/rcore_garage) for ESX or QBCore, including its database setup, and start it before `sky_base`. Keep `Config.garage = "auto"` or select `"rcore"` explicitly in `config/config.lua`. Restart `sky_base` and its dependent Sky resources after changing the provider.
+
+Sky registers awarded vehicles as stored private vehicles and preserves their properties when changing a plate. Cars, boats, helicopters and planes use rcore's `car`, `boat`, `heli` and `plane` types. In `config/vehicle_storage.lua`, keep `registrationDefaults.garages.rcore.job` aligned with rcore's `Config.DefaultGarageJob` (`"civ"` by default). Provider selection and registration defaults are plaintext integration settings; they are not managed by `/jobconfig`.
+
+New vehicles have no assigned rcore parking location until they are parked. rcore controls collection and transfer fees through its own configuration. Vehicle keys remain a separate `Config.vehiclekeys` selection. This adapter targets the ESX/QBCore storage in rcore_garage 1.0.0; Qbox and VRP are not supported.
+
 ## Vehicle keys
+
+For [JG Vehicle Keys](https://docs.jgscripts.com/vehicle-keys/installation), follow JG's setup for your inventory and start `jg-vehiclekeys` before `sky_base`. Keep `Config.vehiclekeys = "auto"` or set it to `"jg"` in `config/config.lua`. Disable your previous key resource to avoid competing lock and ignition controls. Restart `sky_base` and the Sky resources that depend on it after switching providers.
+
+Sky uses JG's key rules. Client requests to give a key require a nearby vehicle and, for registered vehicles, ownership or an Advanced Garages share. Server grants can also issue a key for a registered vehicle that is still parked. Removal affects the player's held keys; transferred or stashed copies remain valid.
 
 For `tgiann-hotwire`, set `Config.vehiclekeys = "tgiann"` or keep `"auto"` and start `tgiann-hotwire` before `sky_base`. Restart `sky_base` and its dependent Sky resources after changing the selection. The adapter uses the existing client grant path, trims the plate and checks for an existing key before giving one. Existing keys remain valid.
 

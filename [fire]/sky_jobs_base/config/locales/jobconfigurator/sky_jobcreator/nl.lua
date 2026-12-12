@@ -18,8 +18,7 @@ JobConfigLocales["sky_jobcreator:nl"] = {
                 sky_jobscreator_gangs = { title = "Bendemaker", subtitle = "Beheer native gangs en hun rangen." },
             },
             extensions = {
-                billingSettings = { label = "Facturering", description = "Laat deze baan nieuwe facturen uitschrijven. Bestaande facturen blijven beschikbaar." },
-                billingPrices = { label = "Factuurcatalogus", description = "Redenen en prijzen voor facturen van deze baan.", itemLabel = "Factuurpost" },
+                billingPrices = {   itemLabel = "Factuurpost" },
             },
             billingFields = {
                 enabled = "Facturen uitschrijven", reason = "Redencode", label = "Weergavenaam", amount = "Bedrag",
@@ -35,7 +34,7 @@ JobConfigLocales["sky_jobcreator:nl"] = {
                 },
                 creatorDefaultDuty = {
                     label = "In dienst beginnen",
-                    description = "Eerste dienststatus voor nieuw aangemaakte QBCore/Qbox-banen.",
+                    description = "Standaard voor nieuwe QBCore/Qbox-banen: spelers zijn in dienst zodra ze de baan krijgen. Bij het inloggen geldt dit alleen als ForceJobDefaultDutyAtLogin is ingeschakeld. De aparte baan voor buiten dienst wordt afzonderlijk ingesteld.",
                 },
                 creatorOffDutyPay = {
                     label = "Salaris buiten dienst",

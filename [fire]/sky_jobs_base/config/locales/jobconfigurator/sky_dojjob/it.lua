@@ -27,13 +27,6 @@ JobConfigLocales["sky_dojjob:it"] = {
                     label = "Tribunali",
                 },
             },
-            extensions = {
-                invalidSelection = "Selezione non valida: {value}",
-                trainingSettings = {
-                    description = "Configura l'accesso alla formazione, l'iscrizione, le approvazioni e la pianificazione del corso per questo lavoro.",
-                    label = "Impostazioni di allenamento",
-                },
-            },
             features = {
                 dojHandovers = {
                     label = "Passaggi di consegne",
@@ -308,11 +301,9 @@ JobConfigLocales["sky_dojjob:it"] = {
                 finance = "Finanze",
                 registries = "Registri",
                 courthouses = "Tribunali",
-                general = "Generale",
                 legalCodes = "Codici giuridici",
                 offences = "catalogo delle multe",
                 recordsAccess = "Accesso agli atti",
-                tablet = "tablet",
                 taxes = "Imposte",
                 courtroom = "Aula di tribunale",
             },
@@ -330,6 +321,10 @@ JobConfigLocales["sky_dojjob:it"] = {
                 dojFinanceLimit = { label = "Limite per operazione", description = "Importo massimo per trasferimento o riscossione." },
                 dojFinePaymentMode = { label = "Pagamento delle sanzioni", description = "Pagamento bancario diretto o fattura esterna. Creare una fattura non conferma il pagamento.", options = { bank = "Pagamento bancario", billing = "Fattura" } },
                 dojFineSociety = { label = "Destinatario delle sanzioni", description = "Lavoro il cui conto condiviso riceve le sanzioni imposte." },
+                dojHearingSelfCheckInCloseMinutes = {
+                    label = "Scadenza della conferma di presenza",
+                    description = "Minuti dopo l'inizio previsto. Con 0, la conferma di presenza resta aperta fino al termine dell'udienza.",
+                },
                 dojHearingParticipantRoles = {
                     label = "Ruoli dei partecipanti",
                     description = "Ruoli predefiniti: defendant (imputato), witness (testimone), juror (giurato), judge (giudice). Aggiungi chiavi in minuscolo (massimo 24 caratteri, trattini bassi consentiti). Mantieni judge. I ruoli personalizzati non assegnano permessi di giudice o giuria.",
@@ -523,22 +518,6 @@ JobConfigLocales["sky_dojjob:it"] = {
                     label = "Giudice Martelletto",
                     description = "Modello Gavel, attaccamento a mano, animazione, suono e schemi di sciopero. Le modifiche si applicano anche senza riavviare.",
                 },
-            },
-            trainingFieldDescriptions = {
-                allowSelfEnrollment = "Consente ai dipendenti di iscriversi alle sessioni di formazione disponibili.",
-                approvalRequired = "Mantiene le autoiscrizioni in sospeso finché un istruttore autorizzato non le approva.",
-                defaultCapacity = "Numero predefinito di posti utilizzati quando viene creata una nuova sessione di formazione.",
-                enabled = "Rende disponibile l'app di formazione per questo lavoro.",
-                requireOnDuty = "Richiede ai dipendenti di essere in servizio prima di aprire o utilizzare l'app di formazione.",
-                upcomingDays = "Numero di giorni futuri visualizzati nella pianificazione dell'app Formazione.",
-            },
-            trainingFields = {
-                allowSelfEnrollment = "Consenti l'autoiscrizione",
-                approvalRequired = "Richiedere l'approvazione dell'iscrizione",
-                defaultCapacity = "Capacità predefinita",
-                enabled = "Abilita la formazione",
-                requireOnDuty = "Richiedere dovere",
-                upcomingDays = "Prossimo periodo (giorni)",
             },
             gavel = {
                 enabled = "Abilitato",

@@ -104,11 +104,9 @@ JobConfigLocales["sky_dojjob:cz"] = {
                 courtroom = "Soud",
                 registries = "Registr",
                 courthouses = "Soudy",
-                general = "Generál",
                 legalCodes = "Právní předpisy",
                 offences = "Jemný katalog",
                 recordsAccess = "Přístup do souboru případů",
-                tablet = "Tableta",
                 taxes = "Daně",
             },
             settings = {
@@ -132,6 +130,10 @@ JobConfigLocales["sky_dojjob:cz"] = {
                 dojCourtroomGavel = {
                     label = "Soudce kladko!",
                     description = "Model Gavel, ruční upevnění, animace, zvuk a úder. Změny platí i bez restartu.",
+                },
+                dojHearingSelfCheckInCloseMinutes = {
+                    label = "Lhůta samoobslužné prezence",
+                    description = "Počet minut po plánovaném začátku. Hodnota 0 ponechá prezenci otevřenou až do konce jednání.",
                 },
                 dojHearingParticipantRoles = {
                     label = "Úlohy účastníků",
@@ -286,7 +288,7 @@ JobConfigLocales["sky_dojjob:cz"] = {
                     label = "Vyžadovat povinnost",
                 },
                 dojTaxCurrency = {
-                    description = "Sky Base currency used only when the payment method is direct.",
+                    description = "Měna ze Sky Base používaná pouze při přímé platbě.",
                     label = "Přímá měna",
                 },
                 dojTaxHouseAmount = {
@@ -425,13 +427,6 @@ JobConfigLocales["sky_dojjob:cz"] = {
                     label = "Soudy",
                 },
             },
-            extensions = {
-                invalidSelection = "Neplatná volba: {value}",
-                trainingSettings = {
-                    description = "Nakonfigurujte přístup ke školení, registraci, schválení a plánování kurzu pro tuto úlohu.",
-                    label = "Nastavení tréninku",
-                },
-            },
             locations = {
                 stationPosition = "Lokalita / blip na mapě",
                 stationPositionHint = "Hlavní bod této pracovní lokace. Pokud je blip na mapě povolen v Job → Blips, zobrazí se zde.",
@@ -552,22 +547,6 @@ JobConfigLocales["sky_dojjob:cz"] = {
                 x = "X",
                 y = "Y",
                 z = "Z",
-            },
-            trainingFieldDescriptions = {
-                allowSelfEnrollment = "Umožňuje zaměstnancům přihlásit se na dostupná školení.",
-                approvalRequired = "Ponechává nevyřízené vlastní registrace, dokud je neschválí autorizovaný instruktor.",
-                defaultCapacity = "Výchozí počet sedadel použitých při vytvoření nového tréninku.",
-                enabled = "Zpřístupní aplikaci Training pro tuto úlohu.",
-                requireOnDuty = "Vyžaduje, aby zaměstnanci měli službu před otevřením nebo použitím aplikace Training.",
-                upcomingDays = "Počet budoucích dnů zobrazených v plánu aplikace Training.",
-            },
-            trainingFields = {
-                allowSelfEnrollment = "Povolit samoregistraci",
-                approvalRequired = "Vyžadovat schválení registrace",
-                defaultCapacity = "Výchozí kapacita",
-                enabled = "Povolit školení",
-                requireOnDuty = "Vyžadovat povinnost",
-                upcomingDays = "Nadcházející období (dny)",
             },
         },
     },

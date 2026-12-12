@@ -1,0 +1,1 @@
+import{n as s,i as t}from"./sky-index-DyNX2nBY.js";import{d as a,m as o,j as r,A as i,u as e}from"./sky-recordTemplate-GVzuZHR1.js";const _=a({__name:"VehicleFinesView",setup(l){const n=o();return(c,u)=>(r(),i(t,{scope:"job","vehicle-fines":"",t:e(n).t,request:e(s)},null,8,["t","request"]))}});export{_ as default};

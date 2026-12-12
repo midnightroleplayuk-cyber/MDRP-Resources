@@ -1,5 +1,15 @@
 if Sky.Config.phone ~= "esx" then return end
 
+if IsDuplicityVersion() then
+    Sky.PhoneDirectory.Resource = "gcphone"
+    function Sky.PhoneDirectory.Lookup(identifiers, placeholders)
+        return Sky.Query(([[
+            SELECT `identifier`, `phone_number` FROM `users`
+            WHERE `identifier` IN (%s)
+        ]]):format(placeholders), identifiers)
+    end
+end
+
 function Sky.Functions.ChangeNumber(src, newNumber)
     Sky.DB.SetValue("users", "phone_number", newNumber, "identifier", Sky.FW.GetIdentifier(src))
     TriggerClientEvent("sky_base:notification", src, "Phone", "Your phone number has been changed. Please relog.", "warn", 10000)

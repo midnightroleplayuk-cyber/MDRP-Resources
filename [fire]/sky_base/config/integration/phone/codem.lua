@@ -2,6 +2,17 @@ if Sky.Config.phone ~= "codem" then return end
 
 local RESOURCE = "codem-phone"
 
+if IsDuplicityVersion() then
+    Sky.PhoneDirectory.Resource = RESOURCE
+    function Sky.PhoneDirectory.Lookup(identifiers, placeholders)
+        return Sky.Query(([[
+            SELECT `owner` AS `identifier`, `phone_number`
+            FROM `codem_mphone_data` WHERE `owner` IN (%s)
+            ORDER BY `owner`, `phone_number`
+        ]]):format(placeholders), identifiers)
+    end
+end
+
 -- mPhone 2.5 includes pending company recipients in IsInCall.
 function Sky.Functions.GetPhoneCallCapabilities()
     local enabled = IsDuplicityVersion() and GetResourceState(RESOURCE) == "started"

@@ -32,6 +32,25 @@ native flames, weapon damage, vehicle fires, lighter ignition, or mission fires.
 `weapon` option is imported when no `weapons` list is set. Existing `/jobconfig` overrides take precedence
 over Lua values; `/jobconfigimport sky_firejob` imports local configuration when needed.
 
+## Vehicle rescue tools
+
+Choose how firefighters obtain the glass hammer and hydraulic spreader with
+`Config.VehicleRescue.requireVehicleTools` in `config/config.lua`:
+
+- `true` (default): take one tool from a nearby fire vehicle, carry it visibly, and use it for
+  the matching rescue action. Exchange it for the other tool or return it at the vehicle.
+  No inventory item is required in this mode. Vehicles use the existing `Config.Hose.vehicles` list.
+- `false`: keep the existing inventory behavior. The configured glass hammer or spreader item
+  is required, and the visible tool appears during the rescue action.
+
+`Config.VehicleRescue.toolPickupDistance` sets the distance for taking, exchanging and returning
+tools (default: 4 metres). Rescue minigames and the window-before-door requirement keep their
+existing settings. Cancelling a minigame leaves a carried vehicle tool in your hands.
+
+With `Config.UseJobConfigurator = true`, choose **Take tools from fire vehicles** and
+**Tool pickup distance** in the Vehicle Rescue settings in `/jobconfig`. Saved configurator
+values take precedence over Lua settings; `/jobconfigimport sky_firejob` imports local settings.
+
 ## Vehicle Fires
 
 Vehicle fires are controlled by `Config.VehicleFires` in `config/config.lua`.

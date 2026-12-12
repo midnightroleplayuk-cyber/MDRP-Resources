@@ -113,6 +113,15 @@ Locales["en"] = {
         mapStatus = "Status",
     },
     VehicleRescue = {
+        takeGlassHammer = "Take glass hammer",
+        takeSpreader = "Take hydraulic spreader",
+        returnTool = "Return rescue tool",
+        vehicleToolsDescription = "Take, exchange or return rescue tools at the fire vehicle.",
+        take_glass_hammer = "Take a glass hammer from a fire vehicle first.",
+        take_spreader = "Take a hydraulic spreader from a fire vehicle first.",
+        not_supply_vehicle = "This vehicle has no available rescue tools.",
+        too_far = "Move closer to the vehicle.",
+        exit_vehicle = "Exit the vehicle first.",
         title = "Technical Rescue",
         failed = "Action failed.",
         disabled = "Technical rescue is disabled.",
@@ -2557,7 +2566,7 @@ Locales["en"] = {
             },
         },
         IntlLocale = "en-US",
-        currency = "£",
+        currency = "$",
         waterMonitorHud = {
             title = "Water Monitor",
             brand = "Fire & Rescue",
@@ -2727,6 +2736,7 @@ Locales["en"] = {
     Dividing = {
         title = "Dividing breeching",
         operate = "Operate divider",
+        collect = "Pick up divider",
         supply = "Connect / disconnect supply",
         takeBranch = "Take hose from outlet %d",
         viewHelp = "Move the mouse in a circle to turn a valve · Esc to close",

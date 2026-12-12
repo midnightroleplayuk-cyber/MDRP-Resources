@@ -1,6 +1,93 @@
 JobConfigLocales["sky_crimesystem:hu"] = {
     Nui = {
         workshopConfig = {
+            crimeWorldInteractions = {
+                heist_action = "Rablási műveletek",
+                heist_workstation = "Rablási munkaállomások",
+                heist_buyer = "Zsákmányfelvásárló",
+                laboratory_site = "Laborbejáratok",
+                laboratory_inside = "Labor belső átjárói",
+                laboratory_equipment = "Laborfelszerelések",
+                drug_processing = "Drogfeldolgozó állomások",
+                drug_plant = "Termesztett növények",
+                drug_harvest = "Betakarítási pontok",
+                drug_delivery = "Drogszállítások",
+                drug_contact = "Drogkapcsolatok",
+                drug_street_sale = "Utcai eladások",
+                darknet_drop = "Darknet-rejtekhelyek",
+                darknet_meeting = "Darknet-találkozók",
+                weapon_station = "Fegyverállomások",
+                interrogation = "Kihallgatási pontok",
+            },
+            crimeAlerts = {
+                mode = "Jelzés módja",
+                modeDescription = "A diszpécser eseményt hoz létre. Az értesítés a szolgálatban lévő címzetteknek jelenik meg. A riasztási esélyek és az általános korlátok továbbra is érvényesek.",
+                chooseJob = "Munka kiválasztása",
+                modes = {
+                    off = "Kikapcsolva",
+                    dispatch = "Diszpécser",
+                    notification = "Értesítés",
+                    both = "Mindkettő",
+                },
+                sourceDescriptions = {
+                    drugStreetSale = "Az utcai eladás bejelentést válthat ki az eladás helyén.",
+                    drugComplaint = "A vásárlók utólag bejelenthetnek egy korábbi drogvásárlást.",
+                    drugInformant = "Az informátorként működő vásárló bejelentheti az eladást.",
+                    drugUndercover = "A beépített vásárló riasztást válthat ki egy kapcsolati üzlet során.",
+                    drugProcessing = "Az egyes gyártási lépések kockázatai felfedhetik a gyártás helyét.",
+                    drugHandoff = "A feldolgozónak történő átadás bejelentést válthat ki az átadás helyén.",
+                    drugPocketCraft = "A zsebben készítés bejelentést válthat ki a készítés helyén.",
+                    drugOutdoorGrow = "A gyanús kültéri növényeket már növekedés közben is bejelenthetik.",
+                    drugConsumption = "A drogfogyasztás felkeltheti a nyilvánosság figyelmét és bejelentést válthat ki.",
+                    drugWorkerLeak = "A stresszes vagy hűtlen dolgozók elárulhatják a labor helyét.",
+                    drugRouteDelivery = "Az értékesítési útvonalon történő átadás riasztást válthat ki a szállítás helyén.",
+                    drugRouteFailure = "A sikertelen vagy lejárt szállítás bejelentést válthat ki.",
+                    drugLabAssault = "A labor elleni támadás biztonsági riasztása bejelentheti a labor helyét.",
+                    drugLabRaid = "A rajtaütés alatti hangos riasztás bejelentheti a labor helyét.",
+                    drugMedical = "A vásárlók későbbi egészségügyi problémái értesíthetik az egészségügyi címzetteket.",
+                    atmRobbery = "Az ATM riasztója rablás közben bejelentheti a helyét.",
+                    shopRobbery = "A bolti riasztó bejelentheti a kirabolt üzletet.",
+                    pickpocket = "Az észrevett zsebtolvajlás bejelentést válthat ki a helyszínen.",
+                    heistAlarm = "A rablási riasztás bejelentheti az esemény helyét.",
+                    interrogation = "Az emberrablás vagy kihallgatás beállított riasztása bejelentheti a jelenet helyét.",
+                },
+                title = "Bejelentések és riasztások",
+                general = "Általános korlátozások",
+                drugs = "Drogbejelentések",
+                other = "Rablások és egyéb bejelentések",
+                enabled = "Engedélyezve",
+                dispatch = "Diszpécser",
+                notifications = "Munkahelyi értesítés",
+                jobs = "Címzett munkakörök",
+                enabledDescription = "Bejelentések engedélyezése ennél az eseménynél. A riasztás esélye továbbra is érvényes.",
+                dispatchDescription = "Esemény küldése a beállított diszpécserrendszeren keresztül.",
+                notificationsDescription = "A szolgálatban lévő címzettek értesítése.",
+                jobsDescription = "Válaszd ki a címzett munkaköröket. Az üres lista a funkcióhoz beállított címzetteket használja.",
+                sources = {
+                    drugStreetSale = "Utcai drogértékesítés",
+                    drugComplaint = "Vásárlói panaszok",
+                    drugInformant = "Besúgó vásárlók",
+                    drugUndercover = "Fedett vásárlói kapcsolatok",
+                    drugProcessing = "Gyártási lépések",
+                    drugHandoff = "Átadás feldolgozónak",
+                    drugPocketCraft = "Zsebben végezhető gyártás",
+                    drugOutdoorGrow = "Szabadtéri növények növekedése",
+                    drugConsumption = "Drogfogyasztás",
+                    drugWorkerLeak = "Alkalmazotti bejelentések",
+                    drugRouteDelivery = "Értékesítési útvonalak átadásai",
+                    drugRouteFailure = "Sikertelen vagy lejárt útvonalak",
+                    drugLabAssault = "Laboratóriumi biztonsági riasztások",
+                    drugLabRaid = "Hangos laboratóriumi rajtaütések",
+                    drugMedical = "Droghoz kapcsolódó orvosi bejelentések",
+                    atmRobbery = "ATM-rablások",
+                    shopRobbery = "Boltrablások",
+                    pickpocket = "Zsebtolvajlás",
+                    heistAlarm = "Rablási riasztások",
+                    interrogation = "Emberrablás és kihallgatás",
+                },
+            },
+            camperExitInteraction = "Lakóautó kijárat",
+            camperShopInteraction = "Lakóautó-kereskedés",
             creatorCommand = "Közvetlen parancs",
             roleDefaults = {
                 title = "Szerepkörök",
@@ -71,9 +158,14 @@ JobConfigLocales["sky_crimesystem:hu"] = {
                     entryPluralLabel = "Egyedi területek",
                 },
                 objectsSection = {
-                    label = "Kérdezői tárgyak",
-                    entryLabel = "Objektum",
-                    entryPluralLabel = "Kérdezői tárgyak",
+                    label = "Kihallgatószékek",
+                    entryLabel = "Kihallgatószék",
+                    entryPluralLabel = "Kihallgatószékek",
+                },
+                interrogation = {
+                    label = "Kihallgatószékek",
+                    entryLabel = "Kihallgatószék",
+                    entryPluralLabel = "Kihallgatószékek",
                 },
                 blockedZonesSection = {
                     label = "Letiltott zónák",
@@ -124,6 +216,8 @@ JobConfigLocales["sky_crimesystem:hu"] = {
                 base_zone_invalid_polygon = "Helyezz el legalább három különböző pontot élek keresztezése nélkül, majd ellenőrizd a magasságot (3–200 m) és az útvonalazási dobozt.",
                 base_zone_point_limit = "Egy főbázis-zóna legfeljebb 64 határpontot támogat.",
                 base_zone_required = "Rendezz először egy érvényes főbázis-zónát ehhez a bűnügyi munkához.",
+                crime_interrogation_name_invalid = "Adj meg egy 1–100 karakterből álló nevet.",
+                crime_interrogation_db_write_failed = "Az állomást nem sikerült menteni.",
                 crime_interrogation_invalid_model = "Adj meg egy érvényes objektummodellt.",
                 crime_interrogation_invalid_coords = "Helyezd el az objektumot egy érvényes pozícióba.",
                 crime_interrogation_invalid_zone_points = "Helyezz el legalább három érvényes határpontot.",
@@ -158,7 +252,6 @@ JobConfigLocales["sky_crimesystem:hu"] = {
                     },
                     label = "Főbázis zóna",
                 },
-                invalidSelection = "Érvénytelen kiválasztás: {value}",
             },
             locationDescriptions = {
                 crimeStationPosition = "Ez a munkahely helyszínének főpontja. Ha a Munka → Jelzők alatt engedélyezve van a térképi jelző, akkor itt jelenik meg.",
@@ -446,12 +539,8 @@ JobConfigLocales["sky_crimesystem:hu"] = {
                 centerY = "Központ Y",
                 centerZ = "Központ Z",
                 deliveryMethod = "Átvételi mód",
-                description = "Leírás",
-                enabled = "Engedélyezve",
                 groupKey = "Csoportkulcs",
-                id = "ID",
                 itemLabel = "Áru címkéje",
-                itemName = "Tárolóelem neve",
                 knownScammer = "Ismert csaló",
                 locationName = "Helyszín neve",
                 observerW = "Megfigyelő irányítása",
@@ -494,9 +583,6 @@ JobConfigLocales["sky_crimesystem:hu"] = {
                 unitPrice = "Darabonkénti ár",
                 verified = "Ellenőrzött kereskedő",
                 w = "Irány",
-                x = "X",
-                y = "Y",
-                z = "Z",
                 shopClerkPosition = "Eladó pozíció",
                 shopRegisterPosition = "Pénztár pozíció",
                 shopSafePosition = "Biztonsági doboz pozíció",
@@ -517,7 +603,7 @@ JobConfigLocales["sky_crimesystem:hu"] = {
                 creators = {
                     mainbaseZones = "Válassz frakciót, és állítsd be a bázisának területét.",
                     presetTerritories = "Tekintsd át az előre megadott körzeteket, és válaszd ki az aktívakat.",
-                    objectsSection = "Állandó kihallgatószékek és szerszámkocsik kezelése.",
+                    objectsSection = "Nevezd el az állomásokat, és helyezd el együtt a széket és a szerszámkocsit a gizmo segítségével.",
                     blockedZonesSection = "Jelöld ki azokat a területeket, ahol nem helyezhetők el kihallgatási tárgyak.",
                     toolsSection = "Állítsd be a kihallgatások során elérhető eszközöket.",
                     sessionsSection = "Tekintsd meg a folyamatban lévő kihallgatásokat, és szükség esetén zárd le a munkameneteket.",
@@ -554,6 +640,9 @@ JobConfigLocales["sky_crimesystem:hu"] = {
                     pvpTakeoverMethods = "Állítsa be, hogy mennyi idő alatt törhetik fel az egyes módszerekkel a bejáratot.",
                 },
                 drugs = {
+                    consumptionGeneral = "A(z) „Általános” beállításai a(z) „Drogrendszer” szakaszban.",
+                    consumerDecay = "A(z) „Tolerancia és függőség csökkenése” beállításai a(z) „Drogrendszer” szakaszban.",
+                    consumerEffects = "A(z) „Hatások és kockázatok” beállításai a(z) „Drogrendszer” szakaszban.",
                     creator = "Megnyitja a Sky Crime Drogkészítő menüt és bezárja a Feladat-konfigurátort.",
                     creatorSettings = "A(z) „Létrehozói beállítások” beállításai a(z) „Drogrendszer” szakaszban.",
                     interfaceHud = "A(z) „Felületi pozíciók” beállításai a(z) „Drogrendszer” szakaszban.",
@@ -1142,6 +1231,7 @@ JobConfigLocales["sky_crimesystem:hu"] = {
                 },
             },
             settingSections = {
+                drugTrade = "Drogkereskedelem",
                 weapons = "Fegyverútvonalak",
                 drugs = "Drogrendszer",
                 drugProduction = "Drogtermelés",
@@ -1260,8 +1350,12 @@ JobConfigLocales["sky_crimesystem:hu"] = {
                     description = "Személyes reputáció adományozása.",
                 },
                 reputationPointsPerLevel = {
-                    label = "Pontok szintenként",
-                    description = "Minden szinthez ekkora számú extra pont szükséges.",
+                    label = "Az első szintlépés pontigénye",
+                    description = "Az 1. szintről a 2. szintre lépéshez szükséges pontok.",
+                },
+                reputationLevelGrowthPercent = {
+                    label = "Pontigény növekedése szintenként (%)",
+                    description = "Ennyivel nő a szükséges pontok száma minden további szintlépéskor. 0%-nál nem változik, 20%-nál minden alkalommal egyötöddel nő.",
                 },
                 reputationMinimumJoinPoints = {
                     label = "Belépéshez szükséges minimális reputáció",
@@ -1982,7 +2076,7 @@ JobConfigLocales["sky_crimesystem:hu"] = {
                     label = "NPC elmenekülési esély (%)",
                 },
                 pickpocketInteractionDistance = {
-                    description = "Maximális kliens-távolság; a szerver egy kis szinkronizációs margóval ellenőrzi.",
+                    description = "Legnagyobb távolság méterben egy megfelelő, akadálytalanul látható NPC-hez. Nem kell pontosan célozni; a szerver kis szinkronizációs ráhagyást enged.",
                     label = "Interakciótávolság",
                 },
                 pickpocketItems = {
@@ -2021,8 +2115,8 @@ JobConfigLocales["sky_crimesystem:hu"] = {
                     label = "Kérés hűtési idő",
                 },
                 pickpocketRequireCrimeJob = {
-                    description = "Engedélyezve: az akciót csak a regisztrált Bűnrendszer-munkákhoz adja hozzá. Letiltva: eltávolítja a beépített körkörös akciót, és a szerver exportját igényli.",
-                    label = "Bűnrendszeri munka körkörös használata",
+                    description = "Bekapcsolva: csak a Crime Systemben regisztrált munkák indíthatnak próbálkozást. Kikapcsolva: a körmenü művelete mindenki számára elérhető, a munkanélküli játékosoknak is.",
+                    label = "Bűnözői munka szükséges",
                 },
                 pickpocketRequiredHits = {
                     description = "Alapérték minden minijátékhoz. Értékes pénz fokozatosan növeli; rendkívül ritka tárgyak legalább nyolc találatot igényelnek.",
@@ -2037,7 +2131,7 @@ JobConfigLocales["sky_crimesystem:hu"] = {
                     label = "NPC hűtési idő",
                 },
                 pvpAdminAce = {
-                    description = "ACE objektum, amely globális PvP eseménykezelési hozzáférést biztosít.",
+                    description = "A PvP-események, jutalmak és ismétlődő sablonok létrehozásához és kezeléséhez szükséges ACE-jogosultság.",
                     label = "Adminisztrátor ACE",
                 },
                 pvpArenaReturnSeconds = {
@@ -2112,7 +2206,7 @@ JobConfigLocales["sky_crimesystem:hu"] = {
                     },
                 },
                 pvpLeaderPermission = {
-                    description = "Munkahelyi jogosultság, amely szükséges a frakció események létrehozásához, regisztrálásához, indításához és kezeléséhez.",
+                    description = "A saját frakció csapatának PvP-eseményekre való nevezéséhez és visszaléptetéséhez szükséges munkaköri jogosultság.",
                     label = "Frakcióvezetői jogosultság",
                 },
                 pvpMatchDurationMinutes = {
@@ -2264,7 +2358,7 @@ JobConfigLocales["sky_crimesystem:hu"] = {
                     label = "Pultnyeremény neve",
                 },
                 shopRegisterRewardSort = {
-                    description = "Válaszd ki, hogy a pultok készpénzt vagy a black_money tárgyat fizetnek-e ki.",
+                    description = "Válassz a készpénz és a piszkos pénz között.",
                     label = "Pultnyeremény típusa",
                 },
                 shopRegisters = {
@@ -2289,7 +2383,7 @@ JobConfigLocales["sky_crimesystem:hu"] = {
                     label = "Pultnyeremény neve",
                 },
                 shopSafeRewardSort = {
-                    description = "Válaszd ki, hogy a biztonsági dobozok készpénzt vagy a black_money tárgyat fizetnek-e ki.",
+                    description = "Válassz a készpénz és a piszkos pénz között.",
                     label = "Pultnyeremény kifizetési típusa",
                 },
                 shopThreatGraceSeconds = {
@@ -2395,6 +2489,18 @@ JobConfigLocales["sky_crimesystem:hu"] = {
                     label = "Játékos labor létrehozása",
                     description = "Lehetővé teszi a futási hozzáféréssel rendelkező nem admin játékosok számára, hogy laborokat hozzanak létre a létrehozói definíciókból.",
                 },
+                drugGroundCheckEnabled = {
+                    label = "Kültéri talaj ellenőrzése",
+                    description = "Ellenőrzi az ültetvények és vadnövények megjelenési pontjait, valamint az új kültéri cserepek helyét.",
+                },
+                drugGroundCheckExcludeRoads = {
+                    label = "Utak kizárása",
+                    description = "Letiltja a GTA által útnak felismert helyeket, a burkolatlan utakat is.",
+                },
+                drugGroundCheckMaterials = {
+                    label = "Tiltott felületek",
+                    description = "Minden drogra érvényes. Célozz a talajra a játékban, vagy adj meg egy anyagkódot. A módosítások mentés után lépnek életbe.",
+                },
                 drugRuntimeOutdoorPlanting = {
                     label = "Kinti ültetés",
                     description = "Lehetővé teszi a játékosok számára, hogy saját kinti ültetéseket hozzanak létre konfigurált laborokon kívül.",
@@ -2435,9 +2541,13 @@ JobConfigLocales["sky_crimesystem:hu"] = {
                     label = "Tesztkészlet pontossága",
                     description = "Mekkora rejtett érték-ingadozás lehet egy alap tesztkészletnél.",
                 },
+                drugDecayEnabled = {
+                    label = "Tételek minőségromlása",
+                    description = "A drogtétel minősége akkor romlik, ha a teljes tétel online játékosoknál van.",
+                },
                 drugDecayIntervalMinutes = {
                     label = "Elromlási időköz",
-                    description = "Percek a frissesség és szennyeződés elromlási ellenőrzések között.",
+                    description = "Online játékosoknál töltött percek száma minőségromlási lépésenként.",
                 },
                 drugDefaultPackaging = {
                     label = "Alapértelmezett csomagolás",
@@ -2767,6 +2877,10 @@ JobConfigLocales["sky_crimesystem:hu"] = {
                     label = "Csomag metaadatok kulcsa",
                     description = "A csomagadatokhoz használt metaadatok kulcsa az integrációk számára.",
                 },
+                drugMaxProcessingOrderQuantity = {
+                    label = "Maximális feldolgozási mennyiség",
+                    description = "A kész tárgyak maximális száma egy játékvilágbeli feldolgozási megrendelésben, például 1000. A receptek feldolgozása teljes ciklusokban történik.",
+                },
                 drugDefaultProcessDuration = {
                     label = "Alapvető feldolgozási idő",
                     description = "A feldolgozási idő alapértelmezett értéke másodpercben, ha nincs egyedi időtartam.",
@@ -2956,8 +3070,8 @@ JobConfigLocales["sky_crimesystem:hu"] = {
                     description = "Futtatásidejű beállítás a Dinamikus piac / Irány / Küszöbérték.",
                 },
                 drugAdvancedDynamicMarketEnabled = {
-                    label = "Dinamikus piac / Engedélyezve",
-                    description = "Futtatásidejű beállítás a Dinamikus piac / Engedélyezve.",
+                    label = "Dinamikus árak",
+                    description = "Az árakat a kínálathoz, eladásokhoz, minőséghez és helyi eseményekhez igazítja.",
                 },
                 drugAdvancedDynamicMarketEventChance = {
                     label = "Dinamikus piac / Esemény / Esély",
@@ -3208,8 +3322,8 @@ JobConfigLocales["sky_crimesystem:hu"] = {
                     description = "Dinamikus piac / Maximális intel kor perc futásidejű beállítása.",
                 },
                 drugAdvancedDynamicMarketMaximumPriceMultiplier = {
-                    label = "Dinamikus piac / Maximális árszorzó.",
-                    description = "Dinamikus piac / Maximális árszorzó futásidejű beállítása.",
+                    label = "Legnagyobb árszorzó",
+                    description = "Dinamikus felső korlát: 2 az alapár kétszerese, további szorzók előtt.",
                 },
                 drugAdvancedDynamicMarketMinimumIntelAgeMinutes = {
                     label = "Dinamikus piac / Minimális intel kor perc.",
@@ -3220,8 +3334,8 @@ JobConfigLocales["sky_crimesystem:hu"] = {
                     description = "Dinamikus piac / Minimális mérési ablak / Perc futási beállítása.",
                 },
                 drugAdvancedDynamicMarketMinimumPriceMultiplier = {
-                    label = "Dinamikus piac / Minimális árszorzó",
-                    description = "Dinamikus piac / Minimális árszorzó futási beállítása.",
+                    label = "Legkisebb árszorzó",
+                    description = "Dinamikus alsó korlát: 0,5 az alapár fele, további szorzók előtt.",
                 },
                 drugAdvancedDynamicMarketMinimumUpdateMinutes = {
                     label = "Dinamikus piac / Minimális frissítés / Perc",
@@ -3532,8 +3646,8 @@ JobConfigLocales["sky_crimesystem:hu"] = {
                     description = "Futtárrendszer beállítás: Dinamikus piac / Trend minimális erősség.",
                 },
                 drugAdvancedDynamicMarketUpdateMinutes = {
-                    label = "Dinamikus piac / Frissítés perc",
-                    description = "Futtárrendszer beállítás: Dinamikus piac / Frissítés perc.",
+                    label = "Árciklus (perc)",
+                    description = "Az árszámítások szokásos időköze. Események és piaci műveletek korábbi frissítést indíthatnak.",
                 },
                 drugAdvancedDynamicMarketVolatilityMaximum = {
                     label = "Dinamikus piac / Volatilitás maximum",
@@ -3664,8 +3778,8 @@ JobConfigLocales["sky_crimesystem:hu"] = {
                     description = "Folyamatos beállítás a Fahndungsnyomás és Kockázat / Romlás per ciklus / Labor szinthez.",
                 },
                 drugAdvancedHeatDecayPerTickPlayer = {
-                    label = "Fahndungsnyomás és Kockázat / Romlás per ciklus / Játékos",
-                    description = "Folyamatos beállítás a Fahndungsnyomás és Kockázat / Romlás per ciklus / Játékos szinthez.",
+                    label = "Játékos gyanújának csökkenése",
+                    description = "Időközönként levont gyanúpontok. Az aktív tevékenység új pontokat adhat.",
                 },
                 drugAdvancedHeatDecayPerTickRoute = {
                     label = "Fahndungsnyomás és Kockázat / Romlás per ciklus / Útvonal",
@@ -3676,8 +3790,8 @@ JobConfigLocales["sky_crimesystem:hu"] = {
                     description = "Folyamatos beállítás a Fahndungsnyomás és Kockázat / Romlás per ciklus / Zóna szinthez.",
                 },
                 drugAdvancedHeatEnabled = {
-                    label = "Fahndungsnyomás és Kockázat / Engedélyezve",
-                    description = "Folyamatos beállítás a Fahndungsnyomás és Kockázat / Engedélyezve szinthez.",
+                    label = "Gyanú követése",
+                    description = "A játékosok, laborok, dílerek és útvonalak gyanúját követi. A laborrazzia külön kapcsolója lejjebb található.",
                 },
                 drugAdvancedHeatEnforcementHeatCritical = {
                     label = "Fahndungsnyomás és Kockázat / Végrehajtási nyomás / Kritikus",
@@ -3888,8 +4002,8 @@ JobConfigLocales["sky_crimesystem:hu"] = {
                     description = "Folyamatos beállítás a Fahndungsnyomás és Kockázat / Küszöbértékek / Közepes számára.",
                 },
                 drugAdvancedHeatTickMinutes = {
-                    label = "Fahndungsnyomás és Kockázat / Ciklusidő / Perc",
-                    description = "Folyamatos beállítás a Fahndungsnyomás és Kockázat / Frissítési ciklus / Perc paraméterhez.",
+                    label = "Csökkenési időköz (perc)",
+                    description = "Milyen gyakran csökken a felhalmozott gyanú.",
                 },
                 drugAdvancedHeatWholesaleHeatMultiplier = {
                     label = "Fahndungsnyomás és Kockázat / Nagykereskedelmi Fahndungsnyomás-szorzó",
@@ -4280,12 +4394,12 @@ JobConfigLocales["sky_crimesystem:hu"] = {
                     description = "Futási beállítás a Kapcsolati Hálózat / Kereskedő Szimuláció / Területi Kockázatcsökkentéshez.",
                 },
                 drugAdvancedContactNetworkDealerTickMinutes = {
-                    label = "Kapcsolati Hálózat / Kereskedő Ciklusperc",
-                    description = "Futási beállítás a Kapcsolati Hálózat / Kereskedő Ciklusperchez.",
+                    label = "Eladási időköz (perc)",
+                    description = "Milyen gyakran próbálnak eladni a felbérelt dílerek, és veszítenek hűséget.",
                 },
                 drugAdvancedContactNetworkDealerWage = {
-                    label = "Kapcsolati Hálózat / Kereskedő Bér",
-                    description = "Futási beállítás a Kapcsolati Hálózat / Kereskedő Bérhez.",
+                    label = "Díler kifizetése",
+                    description = "A Díler kifizetése művelet költsége, nem automatikus levonás minden eladási ciklusban.",
                 },
                 drugAdvancedContactNetworkDealerWageDecay = {
                     label = "Kapcsolati Hálózat / Kereskedő Bér Csökkenés",
@@ -4344,8 +4458,8 @@ JobConfigLocales["sky_crimesystem:hu"] = {
                     description = "Futtatás idejű beállítás a Kapcsolati hálózat / Kereslet újraindítása (perc)hez.",
                 },
                 drugAdvancedContactNetworkEnabled = {
-                    label = "Kapcsolati hálózat / Engedélyezve",
-                    description = "Futtatás idejű beállítás a Kapcsolati hálózat / Engedélyezve.",
+                    label = "Kapcsolatok és NPC-dílerek",
+                    description = "Váltogatja a kapcsolatok helyszínét és automatikusan eladat a felbérelt NPC-dílerekkel.",
                 },
                 drugAdvancedContactNetworkExactLocationTrust = {
                     label = "Kapcsolati hálózat / Pontos hely / Bizalom",
@@ -4436,8 +4550,8 @@ JobConfigLocales["sky_crimesystem:hu"] = {
                     description = "Futtatás idején alkalmazott beállítás a Kapcsolati Hálózat / Listázás Időtartama (perc) részére.",
                 },
                 drugAdvancedContactNetworkMaxOwnedDealers = {
-                    label = "Kapcsolati Hálózat / Maximális Tulajdonos Diler",
-                    description = "Futtatás idején alkalmazott beállítás a Kapcsolati Hálózat / Maximális Tulajdonos Diler részére.",
+                    label = "Dílerek játékosonként",
+                    description = "Egy játékos által felbérelhető NPC-dílerek legnagyobb száma.",
                 },
                 drugAdvancedContactNetworkMinimumBuyerDeliveryDistance = {
                     label = "Kapcsolati Hálózat / Minimális Vásárló Szállítási Távolság",
@@ -5444,8 +5558,8 @@ JobConfigLocales["sky_crimesystem:hu"] = {
                     description = "Időjárás beállítása a Vállalati Hálózat / Cselekvés-hűtőidő / Másodperc esetén",
                 },
                 drugAdvancedBusinessNetworkBalanceBaseUnitPrice = {
-                    label = "Vállalati Hálózat / Egyenleg / Alapár / Egységár",
-                    description = "Időjárás beállítása a Vállalati Hálózat / Egyenleg / Alapár / Egységár esetén",
+                    label = "Hálózati egység alapára",
+                    description = "A hálózati eladások és szerződések egységára. A minőség és a feltételek módosítják az eredményt.",
                 },
                 drugAdvancedBusinessNetworkBalanceNetworkHeatPerDealer = {
                     label = "Vállalati Hálózat / Egyenleg / Hálózati nyomás / Értékesítőnként",
@@ -5932,8 +6046,8 @@ JobConfigLocales["sky_crimesystem:hu"] = {
                     description = "Az Üzleti hálózat / Alapértelmezett közlekedés futási beállítása.",
                 },
                 drugAdvancedBusinessNetworkEnabled = {
-                    label = "Üzleti hálózat / Engedélyezve",
-                    description = "Az Üzleti hálózat / Engedélyezve futási beállítása.",
+                    label = "Elosztóhálózat",
+                    description = "Engedélyezi a raktárakat, személyzetet, szállítási szerződéseket és útvonalakat.",
                 },
                 drugAdvancedBusinessNetworkHubsDistributioncenterCapacity = {
                     label = "Üzleti hálózat / Központok / Szállítóközpont / Kapacitás",
@@ -5996,16 +6110,16 @@ JobConfigLocales["sky_crimesystem:hu"] = {
                     description = "Üzleti hálózat / Korlátok / Könyvelési sorok futási idejű beállítása.",
                 },
                 drugAdvancedBusinessNetworkLimitsRoutes = {
-                    label = "Üzleti hálózat / Korlátok / Útvonalak",
-                    description = "Üzleti hálózat / Korlátok / Útvonalak futási idejű beállítása.",
+                    label = "Útvonalak hálózatonként",
+                    description = "Szállítási útvonalak legnagyobb száma hálózatonként.",
                 },
                 drugAdvancedBusinessNetworkLimitsStaff = {
-                    label = "Üzleti hálózat / Korlátok / Személyzet",
-                    description = "Üzleti hálózat / Korlátok / Személyzet futási idejű beállítása.",
+                    label = "Személyzet hálózatonként",
+                    description = "Felbérelt eladók és futárok legnagyobb száma hálózatonként.",
                 },
                 drugAdvancedBusinessNetworkPayoutAccount = {
-                    label = "Üzleti hálózat / Kifizetési fiók",
-                    description = "Üzleti hálózat / Kifizetési fiók futási idejű beállítása.",
+                    label = "Nyereség kifizetési számlája",
+                    description = "A felvett nyereséget fogadó játékosszámla: money, bank vagy black_money.",
                 },
                 drugAdvancedBusinessNetworkRanksItem1Contracts = {
                     label = "Üzleti hálózat / Rangsorok / 1 / Szerződések",
@@ -6929,28 +7043,43 @@ JobConfigLocales["sky_crimesystem:hu"] = {
                 },
             },
             territoryMap = {
-                addPoint = "Pont hozzáadása",
-                clear = "Törlés",
-                create = "Létrehozás",
-                custom = "Egyedi területek",
-                deletePoint = "Pont törlése",
                 eyebrow = "Terület szerkesztő",
-                minimum = "Minimális 3",
-                pointCount = "{count} pont",
-                presets = "Előbeállított kerületek",
-                shown = "Megjelenítés a térképen",
-                street = "Utca",
-                supply = "Ellátás",
-                territories = "Területek",
-                type = "Területtípus",
-                undo = "Visszavonás",
             },
             shopPositionTools = {
                 currentPosition = "Jelenlegi pozíció használata",
                 selectEntity = "Entitás kiválasztása",
                 selectEntityHint = "A lézerrel célozz meg egy pénztárat vagy trezort. Entér: a kijelölt tárgy pozícióját és irányát használja. Backspace: megszakítás.",
             },
+            drugGroundCheck = {
+                code = "Anyagkód",
+                inspect = "Felület ellenőrzése",
+                aim = "Célozz a talajra",
+                capture = "Felület hozzáadása",
+                cancel = "Mégse",
+                backspace = "Backspace",
+                invalid = "Adj meg érvényes GTA ütközésianyag-kódot.",
+                duplicate = "Ez a felület már szerepel a listán.",
+                failed = "A felület ellenőrzése sikertelen.",
+                remove = "{material} eltávolítása",
+                materials = {
+                    ["0x8F9CD58F"] = "Földút",
+                    ["0x8E4D8AFF"] = "Homokos út",
+                    ["0x10DD5498"] = "Aszfalt",
+                    ["0xB26EEFB0"] = "Felfestett aszfalt",
+                    ["0x70726A55"] = "Kátyús aszfalt",
+                    ["0x5C67C62A"] = "Havas aszfalt",
+                    ["0x72C668B6"] = "Vasúti zúzottkő",
+                    ["0x7EDC5571"] = "Kavics",
+                    ["0xD63CCDDB"] = "Talaj",
+                    ["0x4F747B87"] = "Fű",
+                    ["0x46CA81E8"] = "Beton",
+                    ["0x38BBD00C"] = "Kavics",
+                    ["0xB34E900D"] = "Fű",
+                    ["0xE47A3E41"] = "Fű",
+                },
+            },
             drugSettingSubsections = {
+                groundCheck = "Talajellenőrzés",
                 cultivationLevels = "Termesztési szintek",
                 general = "Általános",
                 runtime = "Futtatás idejű hozzáférés",
@@ -6972,6 +7101,27 @@ JobConfigLocales["sky_crimesystem:hu"] = {
                 business = "Üzleti hálózat",
             },
             drugSettingGroups = {
+                groundCheckGeneral = { label = "Kültéri termesztés" },
+                tradeSales = {
+                    label = "Eladás és árak",
+                    description = "Alapárak és eladási szorzók. Az egyes drogok árát a Drug Creatorban állíthatod be.",
+                },
+                tradeDynamics = {
+                    label = "Dinamikus árak",
+                    description = "A kínálat, az eladások és a helyi események befolyásolják az árakat. A korlátok a dinamikus árszorzóra vonatkoznak.",
+                },
+                tradeRisk = {
+                    label = "Gyanú és következmények",
+                    description = "A tevékenység növeli a gyanút. A követés és a laborrazzia külön kapcsolót kap; a szabotázs és más küszöbök a haladó beállításokban vannak.",
+                },
+                tradeContacts = {
+                    label = "Kapcsolatok és dílerek",
+                    description = "Vevők, bizalom és felbérelt NPC-dílerek. Korlátjaik és kifizetéseik függetlenek az elosztóhálózattól.",
+                },
+                tradeDistribution = {
+                    label = "Elosztóhálózat",
+                    description = "Raktárak, személyzet, szerződések és szállítás. Válaszd ki a költségviselőt és a felvett nyereség számláját.",
+                },
                 cultivationGeneral = {
                     label = "Általános",
                 },
@@ -8096,6 +8246,8 @@ JobConfigLocales["sky_crimesystem:hu"] = {
                 rescueSecondsDescription = "A mentőnek szükséges másodpercek száma az áldozat felszabadításához.",
                 rescueItemLabel = "Mentés tárgya",
                 rescueItemDescription = "A mentőnek szükséges tárgy. Hagyd üresen, ha nincs szükség tárgyra.",
+                damageEnabledLabel = "Eszközök sebzése",
+                damageEnabledDescription = "A kihallgatóeszközök csökkenthetik az életerőt. A gyógyítás továbbra is elérhető.",
                 allowInventoryLabel = "Az áldozat megtartja az inventárt",
                 allowInventoryDescription = "A megkötözött áldozat továbbra is megnyithatja az inventárját.",
                 dispatchEnabledLabel = "Rendőrségi figyelmeztetések engedélyezése",
@@ -8142,16 +8294,16 @@ JobConfigLocales["sky_crimesystem:hu"] = {
                 cameraWorkDescription = "A kamera mozgatása valakinek a megkötésekor és az eszközhasználat során.",
                 screenEffectsLabel = "Képernyőeffektek",
                 screenEffectsDescription = "Rázás, felvillanás, elmosódás és szűrők az áldozat képernyőjén.",
-                objectsSection = "Kérdezői tárgyak",
-                objectsEntry = "Objektum",
-                objectsEditLabel = "Kérdezői tárgyak",
-                objectsEditDescription = "Állandó székek és eszközágyak elhelyezése a térképen.",
-                objectsEditButton = "Objektumok szerkesztése",
+                objectsSection = "Kihallgatószékek",
+                objectsEntry = "Kihallgatószék",
+                objectsEditLabel = "Kihallgatószékek",
+                objectsEditDescription = "Nevezd el az állomásokat, és helyezd el együtt a széket és a szerszámkocsit a gizmo segítségével.",
+                objectsEditButton = "Székek szerkesztése",
                 objectsKindLabel = "Objektum típusa",
                 objectsKindChair = "Szék",
                 objectsKindCart = "Eszközszekér",
                 objectsModelLabel = "Prop modell",
-                objectsPositionLabel = "Pozíció",
+                objectsPositionLabel = "A szék és a szerszámkocsi helye",
                 blockedZonesSection = "Letiltott zónák",
                 blockedZonesEntry = "Zóna",
                 blockedZonesEditLabel = "Letiltott zónák",
@@ -8162,11 +8314,10 @@ JobConfigLocales["sky_crimesystem:hu"] = {
                 toolsSection = "Eszközök",
                 toolsEntry = "Eszköz",
                 toolsEditLabel = "Eszközök",
-                toolsEditDescription = "Azok az eszközök hozzáadása vagy beállítása, amelyeket az áldozaton használhatunk.",
+                toolsEditDescription = "Állítsd be az elérhető eszközök sebzését, gyógyítását és haladását.",
                 toolsEditButton = "Eszközök szerkesztése",
-                toolsItemLabel = "Kötelező tárgy",
-                toolsConsumeLabel = "Tárgy elfogyasztása",
-                toolsDamageLabel = "Károsodás használatonként",
+                toolsPresetLabel = "GTA-jelenet",
+                toolsDamageLabel = "Sebzés / gyógyítás használatonként",
                 toolsHealthFloorLabel = "Életminimum",
                 toolsCooldownLabel = "Hűtési idő másodpercben",
                 toolsProgressLabel = "Folyamat használatonként",

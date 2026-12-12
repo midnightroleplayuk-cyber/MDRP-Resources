@@ -18,8 +18,7 @@ JobConfigLocales["sky_jobcreator:fi"] = {
                 sky_jobscreator_gangs = { title = "Jengiluoja", subtitle = "Hallitse alkuperäisiä jengejä ja niiden arvoja." },
             },
             extensions = {
-                billingSettings = { label = "Laskutus", description = "Salli tämän työn lähettää uusia laskuja. Nykyiset laskut säilyvät saatavilla." },
-                billingPrices = { label = "Laskuluettelo", description = "Tämän työn laskuissa käytettävät syyt ja hinnat.", itemLabel = "Laskurivi" },
+                billingPrices = {   itemLabel = "Laskurivi" },
             },
             billingFields = {
                 enabled = "Lähetä laskuja", reason = "Syyn tunniste", label = "Näyttönimi", amount = "Summa",
@@ -35,7 +34,7 @@ JobConfigLocales["sky_jobcreator:fi"] = {
                 },
                 creatorDefaultDuty = {
                     label = "Aloita työvuorossa",
-                    description = "Uusien QBCore/Qbox-töiden alkuperäinen työvuorotila.",
+                    description = "Uusien QBCore/Qbox-töiden oletus: pelaaja on palveluksessa, kun työ annetaan hänelle. Kirjautuessa asetus otetaan käyttöön vain, jos ForceJobDefaultDutyAtLogin on käytössä. Erillinen vapaa-ajan työ määritetään erikseen.",
                 },
                 creatorOffDutyPay = {
                     label = "Palkka työvuoron ulkopuolella",

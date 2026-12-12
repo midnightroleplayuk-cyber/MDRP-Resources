@@ -5,6 +5,23 @@ local RESOURCE = "sky_phone"
 local is_server = IsDuplicityVersion()
 local tracking_platforms = { "twitter", "instagram", "tiktok", "darkchat", "tinder" }
 
+if is_server then
+    Sky.PhoneDirectory.Resource = RESOURCE
+    for _, event_name in ipairs({ "sky_phone:server:phoneNumberChanged", "sky_phone:server:phoneNumberGenerated",
+        "sky_phone:server:factoryReset", "sky_phone:server:apiReady" }) do
+        AddEventHandler(event_name, Sky.PhoneDirectory.Invalidate)
+    end
+    function Sky.PhoneDirectory.Lookup(identifiers, placeholders)
+        -- A SIM's registration owner is independent of whoever currently holds its device.
+        return Sky.Query(([[
+            SELECT `owner_identifier` AS `identifier`, `phone_number`
+            FROM `sky_phone_sims`
+            WHERE `sim_type` = 'registered' AND `owner_identifier` IN (%s)
+            ORDER BY `owner_identifier`, `registered_at` DESC, `created_at` DESC, `id`
+        ]]):format(placeholders), identifiers)
+    end
+end
+
 function Sky.Functions.GetPhoneNumber(source)
     if is_server then
         return exports[RESOURCE]:GetEquippedPhoneNumber(source)

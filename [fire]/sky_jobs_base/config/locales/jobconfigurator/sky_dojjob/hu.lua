@@ -31,13 +31,6 @@ JobConfigLocales["sky_dojjob:hu"] = {
                     label = "Bírósági épületek",
                 },
             },
-            extensions = {
-                invalidSelection = "Érvénytelen kiválasztás: {value}",
-                trainingSettings = {
-                    description = "Konfigurálja az oktatási hozzáférést, regisztrációt, jóváhagyásokat és tanfolyamtervezést ehhez a munkahelyhez.",
-                    label = "Oktatási beállítások",
-                },
-            },
             features = {
                 dojHandovers = {
                     label = "Átadások",
@@ -318,11 +311,9 @@ JobConfigLocales["sky_dojjob:hu"] = {
                 courtroom = "Bírósági terem",
                 registries = "Nyilvántartás",
                 courthouses = "Bírósági épületek",
-                general = "Általános",
                 legalCodes = "Jogszabályok",
                 offences = "Bírságkatalógus",
                 recordsAccess = "Ügyirat-hozzáférés",
-                tablet = "Tabletta",
                 taxes = "Adók",
             },
             gavel = {
@@ -392,6 +383,10 @@ JobConfigLocales["sky_dojjob:hu"] = {
                 dojCourtroomGavel = {
                     label = "Bíró kalapács",
                     description = "Kalapács modell, kézcsatlakozás, animáció, hang és csapásminták. A változtatások újraindítás nélkül is érvényesülnek.",
+                },
+                dojHearingSelfCheckInCloseMinutes = {
+                    label = "Önálló bejelentkezés határideje",
+                    description = "A tervezett kezdés utáni percek száma. A 0 érték a tárgyalás végéig nyitva tartja a bejelentkezést.",
                 },
                 dojHearingParticipantRoles = {
                     label = "Résztvevői szerepek",
@@ -581,22 +576,6 @@ JobConfigLocales["sky_dojjob:hu"] = {
                     description = "Játékos által birtokolt járművekenként felszámított összeg.",
                     label = "Járművenkénti adó",
                 },
-            },
-            trainingFieldDescriptions = {
-                allowSelfEnrollment = "Lehetővé teszi, hogy a munkavállalók önszervezésben jelentkezzenek be a elérhető képzésekre.",
-                approvalRequired = "Az önszervezési jelentkezéseket csak egy jogosult oktató hagyja jóvá.",
-                defaultCapacity = "Alapértelmezett ülőhelyek száma egy új képzés létrehozásakor.",
-                enabled = "Megtehetővé teszi a képzési alkalmazást ehhez a munkához.",
-                requireOnDuty = "A munkavállalóknak szolgálatban kell lenniük a képzési alkalmazás megnyitása vagy használata előtt.",
-                upcomingDays = "A képzési alkalmazás naptárában megjelenő jövőbeli napok száma.",
-            },
-            trainingFields = {
-                allowSelfEnrollment = "Önszervezés engedélyezése",
-                approvalRequired = "Jelentkezési jóváhagyás szükséges",
-                defaultCapacity = "Alapkapacitás",
-                enabled = "Képzés engedélyezése",
-                requireOnDuty = "Szolgálati kötelezettség",
-                upcomingDays = "Jövőbeli időszak (napok)",
             },
         },
     },

@@ -1,5 +1,16 @@
 if Sky.Config.phone ~= "okok" then return end
 
+if IsDuplicityVersion() then
+    Sky.PhoneDirectory.Resource = "okokPhone"
+    function Sky.PhoneDirectory.Lookup(identifiers, placeholders)
+        return Sky.Query(([[
+            SELECT `owner` AS `identifier`, `phone_number`
+            FROM `okokphone_phones` WHERE `owner` IN (%s)
+            ORDER BY `owner`, `phone_number`
+        ]]):format(placeholders), identifiers)
+    end
+end
+
 local RESOURCE = "okokPhone"
 
 function Sky.Functions.GetPhoneTrackingCapabilities()

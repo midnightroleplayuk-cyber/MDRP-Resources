@@ -15,142 +15,6 @@ JobConfigLocales["sky_policejob:hu"] = {
                     title = "Rendőrségi munkakörök",
                 },
             },
-            dispatchActions = {
-                addChannel = "Rádiócsatorna hozzáadása",
-                addKeyword = "Kulcsszó hozzáadása",
-                addPoi = "POI hozzáadása",
-                addReporter = "Jelentő hozzáadása",
-                addStatus = "FMS állapot hozzáadása",
-                addVehicle = "Virtuális egység hozzáadása",
-                addVehicleType = "Egység típus hozzáadása",
-                currentLocation = "Jelenlegi hely használata",
-            },
-            dispatchFieldDescriptions = {
-                autoAlarm = "Egy esemény létrehozásakor azonnal hozzárendeli a megfelelő elérhető egységeket.",
-                available = "Ezen státusszal rendelkező egységek javasolhatók és hozzárendelhetők egy új eseményhez.",
-                averageResponseSpeedKmh = "A megjelenített érkezési becslést a légvonalbeli távolságból számítja ki.",
-                callsign = "Egyedi rádióhívóazonosító, amely akkor jelenik meg, ha játékosok betöltik ezt a virtuális egységet.",
-                centerEnabled = "Lehetővé teszi a jogosult szolgálatban lévő tagok számára, hogy betöltsék a központot.",
-                channelId = "Rádiócsatorna-azonosító a PMA Voice, SaltyChat és YACA számára. Számas azonosítók, például a 2500 változatlanok maradnak; a PMA Voice a szöveges azonosítókat egy stabil számra leképezi.",
-                channelLabel = "Olvasható csatornanév, amely a diszpécsernek és az egységeknek jelenik meg.",
-                crewCapacity = "Ennek az egységnek a személyzete számára elérhető maximális létszám. Korlátlan személyzet esetén használd a 0-át.",
-                defaultChannel = "Meghatározza ennek a válaszfeladatsornak a háttér-csatornáját, ha nincs kifejezetten kiválasztva csatorna. Az egységek továbbra is manuálisan csatlakoznak. A Nincs opció a feladatsor-csoport alapértelmezett beállítását használja.",
-                emergencyAppEnabled = "Megjeleníti ezt a feladatot kiválasztható közszolgáltatásként a Vészhelyzet telefonos alkalmazásban.",
-                enabled = "Elérhetővé teszi ezt a feladatot a Diszpécser alkalmazásban és a feladatokon átívelő eseményeknél.",
-                icon = "Válaszd ki az ikont, amely ennek az egységkategóriának a Diszpécser alkalmazásban jelenik meg.",
-                incidentAssessmentEnabled = "Megjeleníti az orvosi és veszélyfelmérő kérdéseket a teljes eseményfelvétel során.",
-                jobs = "További feladatnevek, amelyek ezt a kulcsszót használva kapnak eseményeket.",
-                joinLocked = "Megakadályozza, hogy további személyzet csatlakozzon, miután ezt az egységet betöltötték.",
-                minimumCrew = "A minimális létszám a választervhez kiválasztott egységek között.",
-                noUnitFallback = "Központ vagy betöltött egység hiányában Sky értesítést küld az összes szolgálatban lévő tagnak.",
-                poiId = "Stabil műszaki azonosító, amelyre a központprofilok akkor is hivatkozhatnak, ha a POI neve megváltozik.",
-                radius = "A maximális távolság méterben, amelyen belül a központ bejelentése hallható.",
-                readyStatusCode = "Az FMS státusz, amely akkor kerül beállításra, ha ez az erőforrás készen áll a riasztásra.",
-                requirements = "A válaszigény TÍPUS:SZÁM párok formájában, például PATROL:2,CRIME:1.",
-                resourceType = "Besorolja az üzemeltetési erőforrást a diszpécser szűrők és koordináció számára.",
-                respondingStatusCode = "Ez az erőforrás eseményre történő válaszadásakor alkalmazott FMS-státusz.",
-                shortLabel = "A hat rádiócsatorna-emlékező gombon megjelenő opcionális rövid címke.",
-                stationId = "Ez az egység hozzárendelése a diszpécserközpont profiljában beállított állomáshoz.",
-                statusCode = "A kézi rádión megjelenő numerikus FMS-státusz.",
-                statusLabel = "Ennek az FMS-státusznak a jelentése a diszpécserek és az egységek számára.",
-                unitId = "Stabil technikai azonosító, amely megőrzi ezt az egységet akkor is, ha a hívójele megváltozik.",
-                vehicleType = "Meg kell egyeznie az előző részben konfigurált járműtípus-kóddal.",
-                vehicleTypeCode = "Rövid egységkód, amelyet a válaszadási követelményekben használnak, például PATROL, CRIME, EMS vagy RESCUE.",
-                vehicleTypeLabel = "Ennek az egységtípusnak az olvasható neve.",
-            },
-            dispatchFields = {
-                address = "Cím",
-                autoAlarm = "Automatikus riasztás",
-                available = "Elérhető a diszpécser számára",
-                averageResponseSpeedKmh = "Becsült válaszadási sebesség (km/h)",
-                callsign = "Kódnév",
-                category = "Kategória",
-                centerEnabled = "Diszpécserközpont engedélyezése",
-                channelId = "Csatornaazonosító",
-                code = "Kód",
-                crewCapacity = "Legénységkapacitás",
-                defaultChannel = "Alapértelmezett rádiócsatorna",
-                emergencyAppEnabled = "Megjelenítés az Emergency alkalmazásban",
-                enabled = "Diszpécser engedélyezése",
-                icon = "Ikon",
-                incidentAssessmentEnabled = "Vészhelyzeti értékelés engedélyezése",
-                jobs = "Célzott foglalkozások (vesszővel elválasztva)",
-                joinLocked = "Legénység csatlakozásának zárolása",
-                keywordCode = "Kulcsszavas kód",
-                label = "Címke",
-                minimumCrew = "Minimum legénység",
-                name = "Név",
-                noUnitFallback = "Értesítsd a szolgálatban lévő, egység nélküli személyzetet",
-                noneChannel = "Nincs / csoport alapértelmezett",
-                note = "Megjegyzés",
-                phone = "Telefon",
-                poiId = "Stabil POI azonosító",
-                radius = "Hirdetési sugár",
-                readyStatusCode = "Készenléti státusz kód",
-                requirements = "Szükséges egységek (például PATROL:2,CRIME:1)",
-                resourceType = "Erőforrás típusa",
-                respondingStatusCode = "Válaszadási státusz kód",
-                shortLabel = "Rádióemlékező címkéje",
-                stationId = "Állomás azonosító",
-                type = "Típus",
-                unitId = "Stabil egység azonosító",
-                vehicleType = "Válaszadó egység típusa",
-                radioButton = "Gomb",
-                radioButtonAction = "Gomb akció",
-                radioButtonStatus = "FMS állapot",
-            },
-            dispatchIconOptions = {
-                crime = "Bűnügyi egység",
-                emergency = "Vészhelyzeti egység",
-                ems = "EMS egység",
-                fire = "Tűzoltó egység",
-                heavy = "Nehéz egység",
-                k9 = "K-9 egység",
-                medical = "Orvosi egység",
-                patrol = "Kiszervezés",
-                rescue = "Mentő egység",
-                service = "Szolgáltatási egység",
-                supervisor = "Főnök egység",
-                tactical = "Taktikai egység",
-            },
-            dispatchNavigation = {
-                active = "Diszpécser aktív",
-                description = "Konfigurálja a vészhelyzeti felvételt, a rádiót, az egységeket, a választerveket, a helyeket és a jelentési adatokat ehhez a munkához.",
-                inactive = "Diszpécser letiltva",
-                steps = {
-                    accessText = "Engedélyezze a Diszpécsert, és vezérelje a nyilvános vészhelyzeti felvételt és a visszalépési viselkedést ehhez a válaszadó munkához.",
-                    accessTitle = "Hozzáférés és vészhelyzeti felvétel",
-                    fleetText = "Konfigurálja a csatornákat, az FMS státuszokat, a járműtípusokat és a hívóneveket.",
-                    fleetTitle = "Rádió és járműflotta",
-                    responseText = "Zárja le kulcsszavakkal, válaszadási követelményekkel és POI-kkal.",
-                    responseTitle = "Reakcióterv",
-                },
-                summary = {
-                    channels = "Rádiócsatornák",
-                    plans = "Reakcióterv",
-                    reporters = "Ismert jelentkezők",
-                    statuses = "Elérhető FMS",
-                    units = "Virtuális egységek",
-                },
-                title = "Ügyelet",
-                warnings = {
-                    channels = "Nincsenek egyértelmű rádiócsatornák; a munkacsoport alapértelmezett csatornája lesz használva.",
-                    defaultChannel = "A kiválasztott alapértelmezett csatorna már nem létezik.",
-                    disabled = "A Dispatch letiltva ehhez a munkához.",
-                    statuses = "Legalább egy FMS státusznak rendelkezésre kell állnia, hogy az egységek riaszthatók legyenek.",
-                },
-            },
-            extensionDescriptions = {
-                dispatchChannels = "Meghatározza a rádiócsatornákat, amelyekre az egységek és a személyzettel ellátott irányítóközpontok csatlakozhatnak.",
-                dispatchKeywords = "Meghatározza a vészhelyzeti kulcsszavakat, a szükséges járműszámot, a részt vevő munkákat és az opcionális automatikus riasztást.",
-                dispatchPois = "Tárolja az állomásokat és a gyakori helyeket incidensformulárokhoz és helyhez kötött állomás-hírekhez.",
-                dispatchReporters = "Kezeli a munkához tartozó hívóneveket, visszahívó számokat és irányítószolgálati jegyzeteket.",
-                dispatchStatusCodes = "Konfigurálja az FMS státuszfeliratokat és meghatározza, mely státuszok számítanak elérhetőnek új incidensekhez.",
-                dispatchVehicleTypes = "Definiálja a beavatkozási tervben használt egységkategóriákat, például Patrólya, Bűnügyi Osztály, EMS vagy Mentés.",
-                dispatchVehicles = "Definiálja a virtuális irányítószolgálati járműveket, amelyeket bárhonnan besorolhatók anélkül, hogy generálni kellene őket.",
-                dispatchRadioButtons = "Meghatározza a központi előírt akciókat minden fizikai funkciógombhoz.",
-                dispatchRadioFmsKeys = "FMS állapotot rendel a fizikai számjegyekhez. A billentyűzet csak FMS-váltásokat végez.",
-            },
             extensions = {
                 caseNumbering = {
                     label = "Ügyszámok",
@@ -162,26 +26,6 @@ JobConfigLocales["sky_policejob:hu"] = {
                         },
                     },
                 },
-                dispatchChannels = "Rádiócsatornák",
-                dispatchKeywords = "Kulcsszavak és beavatkozási tervek",
-                dispatchPois = "Irányítószolgálati POI-k",
-                dispatchReporters = "Ismert jelentkezők",
-                dispatchSettings = {
-                    description = "Konfigurálja az irányítószolgálati hozzáférést, a sürgősségi fogadást és az alapértelmezett rádiócsatornát.",
-                    label = "Irányítószolgálati beállítások",
-                },
-                dispatchStatusCodes = "Státusz kódok",
-                dispatchVehicleTypes = "Irányítószolgálati járműtípusok",
-                dispatchVehicles = "Irányítószolgálati flottadatok",
-                emptyDescription = "Használd a fenti gombot az első bejegyzés létrehozásához.",
-                emptyTitle = "Még nincs konfigurálva",
-                invalidSelection = "Érvénytelen kiválasztás: {value}",
-                trainingSettings = {
-                    description = "Konfigurálja az oktatási hozzáférést, regisztrációt, jóváhagyásokat és tanfolyamtervezést ehhez a munkahelyhez.",
-                    label = "Oktatási beállítások",
-                },
-                dispatchRadioButtons = "Rádió funkciógombok",
-                dispatchRadioFmsKeys = "FMS billentyű-beosztás",
             },
             features = {
                 billing = {
@@ -225,7 +69,7 @@ JobConfigLocales["sky_policejob:hu"] = {
                     label = "Rendőri Tablet",
                 },
                 tracking = {
-                    description = "GPS-nyomkövetők és bokafigyelők engedélyezése.",
+                    description = "GPS-nyomkövetők és elektronikus lábperecek engedélyezése.",
                     label = "Követés",
                 },
                 vehicleRadar = {
@@ -233,61 +77,34 @@ JobConfigLocales["sky_policejob:hu"] = {
                     label = "Jármű-radar",
                 },
             },
-            messages = {
-                dispatchEmergencyRequiresDispatch = "Ez a munkahely csak akkor jelenik meg az Sürgősségi App-ban, ha az Irányítószolgálat engedélyezve van. Engedélyezd az Irányítószolgálatot, vagy kapcsold ki az „Mutatás az Sürgősségi App-ban” opciót az Irányítószolgálati beállításokban.",
-                dispatchJobNotCovered = "Nincs engedélyezett diszpécserközpont, amely lefedné a(z) \"{job}\" munkát. A sky_jobs_base/config/config.lua fájlban add hozzá a(z) \"{job}\" értéket a coveredJobs listához a megfelelő Config.Dispatch.centers profilban, majd indítsd újra a sky_jobs_base nevű szoftver erőforrást. A beállítások alaphelyzetbe állítása nem módosítja ezt a hozzárendelést.",
-                invalidDispatchChannels = "A rádiócsatorna-azonosítók egyediaknak kell lenniük, és minden csatornának érvényes feliratnak kell lennie.",
-                invalidDispatchDefaultChannel = "Az alapértelmezett rádiócsatorna nem létezik. Válassz ki egy meglévő csatornát vagy a „Nincs”-t az Irányítószolgálati beállításokban.",
-                invalidDispatchKeywords = "A beavatkozási terveknek egyedi kódokat és érvényes TÍPUS:SZÁM követelményeket kell tartalmazniuk.",
-                invalidDispatchPois = "A POI-azonosítók, nevek és koordináták érvényesek és egyediaknak kell lenniük.",
-                invalidDispatchRadioButtons = "Ellenőrizd a rádió funkciógombokat: minden támogatott gombot csak egyszer használj, és válassz ki egy műveletet a listájából.",
-                invalidDispatchRadioFmsKeys = "Ellenőrizd a rádió FMS billentyűket: minden billentyűt (0-9, * vagy #) csak egyszer használj, és rendelj hozzá egy meglévő státusz kódhoz, vagy hagyd üresen.",
-                invalidDispatchReadyStatus = "Válassz ki egy készenléti státusz kódot az Irányítószolgálati beállításokban, amely a Státusz kódok alatt elérhetőnek van jelölve.",
-                invalidDispatchReporters = "Az ismert jelentők adatai túllépik az engedélyezett bejegyzések számát vagy a mezőhosszakat.",
-                invalidDispatchRespondingStatus = "Az Irányítószolgálati beállításokban válassz ki egy olyan válaszoló státusz-kódot, amelyet a Státusz kódok alatt elérhetetlennek jelöltek.",
-                invalidDispatchSettings = "Válassz egy meglévő elérhető készenléti státuszt, egy elérhetetlen válaszoló státuszt és egy érvényes alapértelmezett csatornát.",
-                invalidDispatchStatusCodes = "Az FMS-kódoknak egyedieknek kell lenniük, és legalább egy státusznak elérhetőnek kell lennie.",
-                invalidDispatchVehicleTypes = "Az egységtípus kódjainak egyedieknek és teljesnek kell lenniük.",
-                invalidDispatchVehicles = "Az egység-azonosítók és a hívójelneveknek egyedieknek kell lenniük, továbbá minden egységtípusra és állomásra vonatkozó hivatkozásnak meg kell lennie.",
-            },
             settingFields = {
                 gangMinimumGrade = "Minimális rang",
-                gang = "Banda",
-                component = "Komponens",
-                description = "Leírás",
                 fineAmount = "Bírság összege",
-                itemName = "Tárgy neve",
                 length = "Hossz",
-                max = "Max.",
                 maxOverKmh = "Max. túllépés",
-                min = "Min.",
                 minOverKmh = "Min. túllépés",
-                model = "Prop modell",
                 propModel = "Prop modell",
-                reason = "Indok",
                 vehicleClass = "Osztály",
             },
             settingGroups = {
-                access = {
-                    label = "Hozzáférés",
-                },
+                pepperSpray = { label = "Paprikaspray" },
                 animation = {
                     label = "Animáció",
                 },
                 ankleMonitor = {
-                    label = "Bokafigyelő",
+                    label = "Elektronikus lábperec",
                 },
                 ankleMonitorAccess = {
-                    label = "Bokafigyelő hozzáférés",
+                    label = "Elektronikus lábperec hozzáférés",
                 },
                 ankleMonitorPlacement = {
-                    label = "Bokafigyelő felhelyezése",
+                    label = "Elektronikus lábperec felhelyezése",
                 },
                 ankleMonitorZone = {
-                    label = "Bokafigyelő zóna",
+                    label = "Elektronikus lábperec zóna",
                 },
                 ankleMonitorZoneVisual = {
-                    label = "Bokafigyelő zóna vizuális megjelenítése",
+                    label = "Elektronikus lábperec zóna vizuális megjelenítése",
                 },
                 assignment = {
                     label = "Rendezés",
@@ -328,17 +145,11 @@ JobConfigLocales["sky_policejob:hu"] = {
                 clampWeld = {
                     label = "Radkoral hegesztése",
                 },
-                cleanup = {
-                    label = "Takarítás",
-                },
                 collection = {
                     label = "Gyűjtés",
                 },
                 controls = {
                     label = "Vezérlés",
-                },
-                creator = {
-                    label = "Készítő",
                 },
                 crimeSceneTape = {
                     label = "Bűnügyi szalag",
@@ -361,12 +172,6 @@ JobConfigLocales["sky_policejob:hu"] = {
                 delivery = {
                     label = "Kézbesítés",
                 },
-                detection = {
-                    label = "Érzékelés",
-                },
-                dispatch = {
-                    label = "Ügyelet",
-                },
                 display = {
                     label = "Kijelző",
                 },
@@ -381,9 +186,6 @@ JobConfigLocales["sky_policejob:hu"] = {
                 },
                 fastLock = {
                     label = "Autó gyorszár",
-                },
-                general = {
-                    label = "Általános",
                 },
                 gpsTracker = {
                     label = "GPS nyomonkövető",
@@ -472,10 +274,6 @@ JobConfigLocales["sky_policejob:hu"] = {
                 jailOutfitMale = {
                     label = "Férfi ruha",
                 },
-                keybinds = {
-                    description = "Alapértelmezett FiveM billentyűkombináció, például E, F6 vagy MOUSE_BUTTON:MOUSE_RIGHT. Üres azt jelenti, hogy nincs alapértelmezett gomb. A játékosok a FiveM beállításaiban módosíthatják a saját billentyűzeteiket; a mentett játékos billentyűzetei megmaradnak.",
-                    label = "Billentyűzések",
-                },
                 keybindsHandcuff = {
                     label = "Bilincs gomb",
                 },
@@ -536,23 +334,14 @@ JobConfigLocales["sky_policejob:hu"] = {
                 playerSearchAnimation = {
                     label = "Játékos átkutatás animációja",
                 },
-                props = {
-                    label = "Prop tárgyak",
-                },
                 reasons = {
                     label = "Indoklás",
-                },
-                release = {
-                    label = "Kiadás",
                 },
                 reports = {
                     label = "Jelentések",
                 },
                 restore = {
                     label = "Visszaállítás",
-                },
-                rules = {
-                    label = "Szabályzat",
                 },
                 scan = {
                     label = "Szkennelés",
@@ -617,9 +406,6 @@ JobConfigLocales["sky_policejob:hu"] = {
                 theme = {
                     label = "Téma",
                 },
-                timing = {
-                    label = "Időzítés",
-                },
                 vin = {
                     label = "VIN ellenőrzés",
                 },
@@ -638,13 +424,10 @@ JobConfigLocales["sky_policejob:hu"] = {
             },
             settingSections = {
                 radarGun = "Radar",
-                billing = "Számlázás",
                 cctv = "CCTV",
                 dispatch = "Ügyelet",
                 equipment = "Felszerelés",
                 evidence = "Bizonyítékok",
-                fakePlates = "Hamis rendszámok",
-                general = "Általános",
                 impound = "Rendőri elkobzási telek",
                 jail = "Börtön",
                 radar = "Jármű-radar",
@@ -654,7 +437,6 @@ JobConfigLocales["sky_policejob:hu"] = {
                 speedCamera = "Sebességmérő kamera",
                 spikeStrips = "Szöges sávok",
                 stations = "Központok",
-                tablet = "Tablet alkalmazások",
                 tracking = "Követés",
             },
             settingSubsections = {
@@ -662,22 +444,66 @@ JobConfigLocales["sky_policejob:hu"] = {
                 apps = "Alkalmazások",
                 billing = "Számlázás",
                 canteen = "Börtön kantina",
-                dispatch = "Ügyelet",
                 durability = "Állóképesség",
                 electrical = "Börtön elektromos",
-                general = "Általános",
                 handcuffs = "Bilincsek és plasztik bilincsek",
                 inmates = "Börtön foglyai",
                 jobs = "Börtön munkák",
-                keybinds = "Billentyűzések",
                 motionDetection = "Mozgásérzékelés",
                 mugshot = "Fotózás",
                 placement = "Elhelyezés",
                 repair = "Javítás",
                 timing = "Időzítés",
-                visuals = "Megjelenés",
             },
             settings = {
+                pepperSprayEnabled = { label = "Paprikaspray engedélyezése" },
+                pepperSprayWeaponName = { label = "Fegyver neve" },
+                pepperSprayDefaultAmmo = { label = "Alapértelmezett töltet" },
+                pepperSprayMaxAmmo = { label = "Maximális töltet" },
+                pepperSprayEyeDropsEnabled = { label = "Szemcseppes ellenszer engedélyezése" },
+                pepperSprayEyeDropsItem = { label = "Szemcsepp tárgya" },
+                pepperSprayDetectionControl = { label = "Fújás vezérlőgombja" },
+                pepperSprayEffectDurationMs = { label = "Hatás időtartama (ms)" },
+                pepperSprayMainTimecycle = { label = "Fő képi effektus" },
+                pepperSprayExtraTimecycle = { label = "Kiegészítő képi effektus" },
+                pepperSprayMaximumDistance = { label = "Maximális távolság" },
+                pepperSprayMaximumAngle = { label = "Maximális szög" },
+                pepperSpraySprayCanMaleAnimDict = { label = "Férfi fújási animáció szótára" },
+                pepperSpraySprayCanMaleAnimName = { label = "Férfi fújási animáció neve" },
+                pepperSpraySprayCanMaleAnimFlag = { label = "Férfi fújási animáció jelzője" },
+                pepperSpraySprayCanFemaleAnimDict = { label = "Női fújási animáció szótára" },
+                pepperSpraySprayCanFemaleAnimName = { label = "Női fújási animáció neve" },
+                pepperSpraySprayCanFemaleAnimFlag = { label = "Női fújási animáció jelzője" },
+                pepperSprayStowMaleAnimDict = { label = "Férfi elrakási animáció szótára" },
+                pepperSprayStowMaleAnimName = { label = "Férfi elrakási animáció neve" },
+                pepperSprayStowMaleAnimFlag = { label = "Férfi elrakási animáció jelzője" },
+                pepperSprayStowFemaleAnimDict = { label = "Női elrakási animáció szótára" },
+                pepperSprayStowFemaleAnimName = { label = "Női elrakási animáció neve" },
+                pepperSprayStowFemaleAnimFlag = { label = "Női elrakási animáció jelzője" },
+                pepperSprayStowDurationMs = { label = "Elrakási animáció időtartama (ms)" },
+                pepperSprayVisualModel = { label = "Látható tárgy modellje" },
+                pepperSprayPosterTagBone = { label = "Kéz csontja" },
+                pepperSprayCalibratedPropOffsetX = { label = "Kalibrált tárgy X eltolása" },
+                pepperSprayCalibratedPropOffsetY = { label = "Kalibrált tárgy Y eltolása" },
+                pepperSprayCalibratedPropOffsetZ = { label = "Kalibrált tárgy Z eltolása" },
+                pepperSprayCalibratedPropRotationX = { label = "Kalibrált tárgy X forgatása" },
+                pepperSprayCalibratedPropRotationY = { label = "Kalibrált tárgy Y forgatása" },
+                pepperSprayCalibratedPropRotationZ = { label = "Kalibrált tárgy Z forgatása" },
+                pepperSprayEmitterAsset = { label = "Részecske-erőforrás" },
+                pepperSprayEmitterName = { label = "Részecske neve" },
+                pepperSprayEmitterScale = { label = "Részecske mérete" },
+                pepperSprayScaledNozzleOffsetX = { label = "Fúvóka X eltolása" },
+                pepperSprayScaledNozzleOffsetY = { label = "Fúvóka Y eltolása" },
+                pepperSprayScaledNozzleOffsetZ = { label = "Fúvóka Z eltolása" },
+                pepperSprayLinearNozzleRotationX = { label = "Lineáris fúvóka X forgatása" },
+                pepperSprayLinearNozzleRotationY = { label = "Lineáris fúvóka Y forgatása" },
+                pepperSprayLinearNozzleRotationZ = { label = "Lineáris fúvóka Z forgatása" },
+                pepperSpraySoundEnabled = { label = "Fújási hang engedélyezése" },
+                pepperSpraySoundName = { label = "Fújási hang neve" },
+                pepperSpraySoundSet = { label = "Fújási hangkészlet" },
+                pepperSprayJobRestriction = { label = "Korlátozás munkakör alapján" },
+                pepperSprayAllowedJobs = { label = "Engedélyezett munkakörök", itemLabel = "Munkakör" },
+                pepperSprayAffectNpcs = { label = "Hatás az NPC-kre" },
                 radarGunClearKey = { label = "Radar: Mérési érték törlése" },
                 radarGunToggleUiKey = { label = "Radar: Felület váltása" },
                 radarGunNoTargetHoldMs = { label = "Célpont megtartási ideje (ms)" },
@@ -699,35 +525,39 @@ JobConfigLocales["sky_policejob:hu"] = {
                     description = "A polgári nyilvántartásokat csoportosítja a Fájlkezelőben. A DOJ-dokumentumok csak akkor jelennek meg, ha a DOJ fut.",
                 },
                 ankleMonitorAnimDurationMs = {
-                    description = "A bokafigura felhelyezéséhez szükséges milliszekundum.",
+                    description = "Az elektronikus lábperec felhelyezéséhez szükséges milliszekundum.",
                     label = "Felhelyezés időtartama",
                 },
-                ankleMonitorAnimScenario = {
-                    description = "A bokafigura felhelyezése közben lejátszott szcenárió.",
-                    label = "Felhelyezési szcenárió",
+                ankleMonitorAnimDict = {
+                    description = "A nyomkövető bokapánt felhelyezéséhez vagy eltávolításához használt animációs szótár.",
+                    label = "Animációs szótár",
+                },
+                ankleMonitorAnimName = {
+                    description = "A bokapánt felhelyezésekor vagy eltávolításakor lejátszott klip az animációs szótárból.",
+                    label = "Animációs klip",
                 },
                 ankleMonitorAttachBone = {
-                    description = "A bokafigura propjának rögzítéséhez használt ped csont.",
+                    description = "Az elektronikus lábperec propjának rögzítéséhez használt ped csont.",
                     label = "Rögzítő csont",
                 },
                 ankleMonitorConsumeOnPlace = {
-                    description = "A bokafigura eltávolítása a felhelyezés után.",
-                    label = "Bokafigura elhasználása",
+                    description = "Az elektronikus lábperec eltávolítása a felhelyezés után.",
+                    label = "Elektronikus lábperec elhasználása",
                 },
                 ankleMonitorCutItem = {
                     description = "A bokafigurák eltávolítására szolgáló inventár tárgy.",
                     label = "Vágó tárgy",
                 },
                 ankleMonitorEnabled = {
-                    description = "A bokafigura felhelyezésének engedélyezése.",
-                    label = "Bokafigura",
+                    description = "Az elektronikus lábperec felhelyezésének engedélyezése.",
+                    label = "Elektronikus lábperec",
                 },
                 ankleMonitorItem = {
                     description = "A bokafigurák felhelyezésére szolgáló inventár tárgy.",
-                    label = "Bokafigura tárgy",
+                    label = "Elektronikus lábperec tárgy",
                 },
                 ankleMonitorMapUpdateIntervalMs = {
-                    description = "A bokafigura térképfrissítések közötti időköz.",
+                    description = "Az elektronikus lábperec térképfrissítések közötti időköz.",
                     label = "Térképfrissítési időköz",
                 },
                 ankleMonitorPersistOnDisconnect = {
@@ -735,11 +565,11 @@ JobConfigLocales["sky_policejob:hu"] = {
                     label = "Megőrzés lekapcsolás után",
                 },
                 ankleMonitorPlaceDistance = {
-                    description = "A bokafigura felhelyezésének maximális távolsága.",
+                    description = "Az elektronikus lábperec felhelyezésének maximális távolsága.",
                     label = "Felhelyezési távolság",
                 },
                 ankleMonitorPropModel = {
-                    description = "A bokafigura vizuális megjelenítéséhez használt prop modell.",
+                    description = "Az elektronikus lábperec vizuális megjelenítéséhez használt prop modell.",
                     label = "Prop modell",
                 },
                 ankleMonitorRequireOnDuty = {
@@ -748,30 +578,30 @@ JobConfigLocales["sky_policejob:hu"] = {
                 },
                 ankleMonitorRequirePoliceJob = {
                     description = "A játékosnak a rendőrségi csoportban kell lennie a bokafigurák használata előtt.",
-                    label = "A bokafigura rendőri munkakört igényel",
+                    label = "Az elektronikus lábperec rendőri munkakört igényel",
                 },
                 ankleMonitorReturnOnRemove = {
-                    description = "A bokafigura visszaadása eltávolításkor.",
-                    label = "Bokafigura visszaadása eltávolításkor",
+                    description = "Az elektronikus lábperec visszaadása eltávolításkor.",
+                    label = "Elektronikus lábperec visszaadása eltávolításkor",
                 },
                 ankleMonitorWarningSeconds = {
                     description = "Figyelmeztetési idő, mielőtt egy nyomkövető sávról való kilépés miatt riasztás érkezik.",
                     label = "Zónafigyelmeztetési másodpercek",
                 },
                 ankleMonitorZoneBeepIntervalMs = {
-                    description = "Időköz a bokafigura zónafigyelmeztető csipogásai között.",
+                    description = "Időköz az elektronikus lábperec zónafigyelmeztető csipogásai között.",
                     label = "Zónacsipogási időköz",
                 },
                 ankleMonitorZoneBeepSound = {
-                    description = "A bokafigura zónafigyelmeztetésekhez használt hang neve.",
+                    description = "Az elektronikus lábperec zónafigyelmeztetésekhez használt hang neve.",
                     label = "Csipogó hang",
                 },
                 ankleMonitorZoneBeepSoundSet = {
-                    description = "A bokafigura zónafigyelmeztetésekhez használt hangkészlet.",
+                    description = "Az elektronikus lábperec zónafigyelmeztetésekhez használt hangkészlet.",
                     label = "Csipogó hangkészlet",
                 },
                 ankleMonitorZoneBlipAlpha = {
-                    description = "A bokafigura zóna blipjeihez használt alfaérték.",
+                    description = "Az elektronikus lábperec zóna blipjeihez használt alfaérték.",
                     label = "Blip alfaérték",
                 },
                 ankleMonitorZoneBlipColorAllowed = {
@@ -783,7 +613,7 @@ JobConfigLocales["sky_policejob:hu"] = {
                     label = "Kizárt blip szín",
                 },
                 ankleMonitorZoneCheckIntervalMs = {
-                    description = "Időköz a bokafigura zónaellenőrzések között.",
+                    description = "Időköz az elektronikus lábperec zónaellenőrzések között.",
                     label = "Zónaellenőrzési időköz",
                 },
                 ankleMonitorZoneDispatchCooldownSeconds = {
@@ -791,66 +621,24 @@ JobConfigLocales["sky_policejob:hu"] = {
                     label = "Zónaszegés-bejelentés hűtőidő",
                 },
                 ankleMonitorZoneEnabled = {
-                    description = "A bokafigura zónaellenőrzések engedélyezése.",
-                    label = "Bokafigura zónák",
+                    description = "Az elektronikus lábperec zónaellenőrzések engedélyezése.",
+                    label = "Elektronikus lábperec zónák",
                 },
                 ankleMonitorZoneLabelSprite = {
-                    description = "Blip-sprite, amelyet a bokafigura zónajelzőkhez használnak.",
+                    description = "Blip-sprite, amelyet az elektronikus lábperec zónajelzőkhez használnak.",
                     label = "Zónajelző sprite",
                 },
                 ankleMonitorZoneOutlineRadius = {
-                    description = "A bokafigura zóna kereteinek meghatározásához használt sugár.",
+                    description = "Az elektronikus lábperec zóna kereteinek meghatározásához használt sugár.",
                     label = "Keret sugara",
                 },
                 ankleMonitorZoneOutlineStep = {
-                    description = "A bokafigura zóna kereteinek meghatározásához használt lépésköz.",
+                    description = "Az elektronikus lábperec zóna kereteinek meghatározásához használt lépésköz.",
                     label = "Keret lépésköze",
-                },
-                billingAccount = {
-                    description = "A társadalmi fiók hiányában használt tartalékfiók.",
-                    label = "Tartalék társadalmi fiók",
-                },
-                billingCloseOnSuccess = {
-                    description = "A számlázási felület bezárása számla kiállítását követően.",
-                    label = "Bezárás sikeresen",
-                },
-                billingCurrency = {
-                    description = "A számlázáshoz használt pénznemkulcs. Hagyd üresen az alapértelmezett pénznem használatához.",
-                    label = "Pénznem",
                 },
                 billingCustomReasons = {
                     description = "Egyedi számlázási okok engedélyezése az előre beállítottak helyett.",
                     label = "Egyedi okok",
-                },
-                billingDepositToSociety = {
-                    description = "A számlázási bevétel befizetése a társadalmi fiókba.",
-                    label = "Átutalás a társasági fiókba",
-                },
-                billingMaxReasonLength = {
-                    description = "Az egyedi számlázási okok maximális karakterhossza.",
-                    label = "Ok hossza",
-                },
-                billingMode = {
-                    description = "Válaszd ki, hogy a rendőrségi számlák azonnal kerülnek-e levonásra, polgári megerősítést igényelnek-e, vagy a keretrendszer számlázási rendszerét használják.",
-                    label = "Számlázási mód",
-                    options = {
-                        consent = "Fizet vagy utasít el",
-                        framework = "Keretrendszeri számla",
-                        instant = "Azonnali levonás",
-                    },
-                },
-                billingRange = {
-                    description = "A rendőrségi számlák kiállításához szükséges maximális céltávolság.",
-                    label = "Számlázási hatótávolság",
-                },
-                billingReasonPresets = {
-                    description = "Előre beállított számlázási okok, amelyeket a számlázási felületen jelenít meg a rendszer.",
-                    itemLabel = "Indok",
-                    label = "Okok előbeállításai",
-                },
-                billingRefreshSeconds = {
-                    description = "A számlázási felület megnyitása közbeni célfrissítési időköz.",
-                    label = "Frissítési másodpercek",
                 },
                 billingShowRecipientName = {
                     description = "A jegyvázlatokon és számlákon a címzett neve megjelenítése.",
@@ -1226,6 +1014,16 @@ JobConfigLocales["sky_policejob:hu"] = {
                 dispatchShotsFiredRequireDuty = {
                     description = "Csak a jelenleg szolgálatban lévő játékosok értesítése.",
                     label = "Lövés igényel szolgálatot",
+                },
+                dispatchShotsFiredRestrictToAreas = {
+                    label = "Lövések jelentése csak a kijelölt területeken",
+                    description = "A lövések a berajzolt területeken válthatnak ki riasztást. Üres lista esetén nincs lövésjelentés.",
+                },
+                dispatchShotsFiredAreas = {
+                    label = "Jelentési területek",
+                    itemLabel = "Jelentési terület",
+                    description = "Rajzold be a területeket a térképen, majd mentsd a beállításokat.",
+                    invalidPolygon = "Rajzolj olyan határvonalat, amely egy területet zár körbe.",
                 },
                 dispatchShotsFiredSendDispatch = {
                     description = "Lövés észlelésekor Dispatch-bejegyzések létrehozása.",
@@ -1896,6 +1694,30 @@ JobConfigLocales["sky_policejob:hu"] = {
                     description = "A női börtöni ruházat kar-komponense.",
                     label = "Karok",
                 },
+                jailOutfitFemaleBags1 = {
+                    description = "A börtönruha natív modellindexe: Táska.",
+                    label = "Táska 1",
+                },
+                jailOutfitFemaleBags2 = {
+                    description = "A börtönruha natív textúraindexe: Táska.",
+                    label = "Táska 2",
+                },
+                jailOutfitFemaleBproof1 = {
+                    description = "A börtönruha natív modellindexe: Mellény.",
+                    label = "Mellény 1",
+                },
+                jailOutfitFemaleBproof2 = {
+                    description = "A börtönruha natív textúraindexe: Mellény.",
+                    label = "Mellény 2",
+                },
+                jailOutfitFemaleBracelets1 = {
+                    description = "A börtönruha natív modellindexe: Karkötő. A -1 eltávolítja a tárgyat.",
+                    label = "Karkötő 1",
+                },
+                jailOutfitFemaleBracelets2 = {
+                    description = "A börtönruha natív textúraindexe: Karkötő.",
+                    label = "Karkötő 2",
+                },
                 jailOutfitFemaleChain1 = {
                     description = "Női börtönruha lánc drawable.",
                     label = "Lánc 1",
@@ -1912,6 +1734,14 @@ JobConfigLocales["sky_policejob:hu"] = {
                     description = "A női börtöni ruházat decal textúrája.",
                     label = "Decal 2",
                 },
+                jailOutfitFemaleEars1 = {
+                    description = "A börtönruha natív modellindexe: Fülékszer. A -1 eltávolítja a tárgyat.",
+                    label = "Fülékszer 1",
+                },
+                jailOutfitFemaleEars2 = {
+                    description = "A börtönruha natív textúraindexe: Fülékszer.",
+                    label = "Fülékszer 2",
+                },
                 jailOutfitFemaleGlasses1 = {
                     description = "Női börtönruha szemüveg drawable (a -1 eltávolítja a szemüveget).",
                     label = "Szemüveg 1",
@@ -1927,6 +1757,14 @@ JobConfigLocales["sky_policejob:hu"] = {
                 jailOutfitFemaleHelmet2 = {
                     description = "A női börtöni ruházat sisak textúrája.",
                     label = "Fejvédő 2",
+                },
+                jailOutfitFemaleMask1 = {
+                    description = "A börtönruha natív modellindexe: Maszk.",
+                    label = "Maszk 1",
+                },
+                jailOutfitFemaleMask2 = {
+                    description = "A börtönruha natív textúraindexe: Maszk.",
+                    label = "Maszk 2",
                 },
                 jailOutfitFemalePants1 = {
                     description = "Női börtönruha nadrág drawable.",
@@ -1960,9 +1798,41 @@ JobConfigLocales["sky_policejob:hu"] = {
                     description = "Póló textúra a női börtönruhához.",
                     label = "Póló 2",
                 },
+                jailOutfitFemaleWatches1 = {
+                    description = "A börtönruha natív modellindexe: Karóra. A -1 eltávolítja a tárgyat.",
+                    label = "Karóra 1",
+                },
+                jailOutfitFemaleWatches2 = {
+                    description = "A börtönruha natív textúraindexe: Karóra.",
+                    label = "Karóra 2",
+                },
                 jailOutfitMaleArms = {
                     description = "Férfi börtönruha kar alkatrésze.",
                     label = "Karok",
+                },
+                jailOutfitMaleBags1 = {
+                    description = "A börtönruha natív modellindexe: Táska.",
+                    label = "Táska 1",
+                },
+                jailOutfitMaleBags2 = {
+                    description = "A börtönruha natív textúraindexe: Táska.",
+                    label = "Táska 2",
+                },
+                jailOutfitMaleBproof1 = {
+                    description = "A börtönruha natív modellindexe: Mellény.",
+                    label = "Mellény 1",
+                },
+                jailOutfitMaleBproof2 = {
+                    description = "A börtönruha natív textúraindexe: Mellény.",
+                    label = "Mellény 2",
+                },
+                jailOutfitMaleBracelets1 = {
+                    description = "A börtönruha natív modellindexe: Karkötő. A -1 eltávolítja a tárgyat.",
+                    label = "Karkötő 1",
+                },
+                jailOutfitMaleBracelets2 = {
+                    description = "A börtönruha natív textúraindexe: Karkötő.",
+                    label = "Karkötő 2",
                 },
                 jailOutfitMaleChain1 = {
                     description = "Lánc drawable a férfi börtönruhához.",
@@ -1980,6 +1850,14 @@ JobConfigLocales["sky_policejob:hu"] = {
                     description = "Decal textúra a férfi börtönruhához.",
                     label = "Decal 2",
                 },
+                jailOutfitMaleEars1 = {
+                    description = "A börtönruha natív modellindexe: Fülékszer. A -1 eltávolítja a tárgyat.",
+                    label = "Fülékszer 1",
+                },
+                jailOutfitMaleEars2 = {
+                    description = "A börtönruha natív textúraindexe: Fülékszer.",
+                    label = "Fülékszer 2",
+                },
                 jailOutfitMaleGlasses1 = {
                     description = "Szemüveg drawable a férfi börtönruhához (-1 eltávolítja a szemüveget).",
                     label = "Szemüveg 1",
@@ -1995,6 +1873,14 @@ JobConfigLocales["sky_policejob:hu"] = {
                 jailOutfitMaleHelmet2 = {
                     description = "Védősisak textúra a férfi börtönruhához.",
                     label = "Fejvédő 2",
+                },
+                jailOutfitMaleMask1 = {
+                    description = "A börtönruha natív modellindexe: Maszk.",
+                    label = "Maszk 1",
+                },
+                jailOutfitMaleMask2 = {
+                    description = "A börtönruha natív textúraindexe: Maszk.",
+                    label = "Maszk 2",
                 },
                 jailOutfitMalePants1 = {
                     description = "Nadrág drawable a férfi börtönruhához.",
@@ -2027,6 +1913,14 @@ JobConfigLocales["sky_policejob:hu"] = {
                 jailOutfitMaleTshirt2 = {
                     description = "Póló textúra a férfi börtönruhához.",
                     label = "Póló 2",
+                },
+                jailOutfitMaleWatches1 = {
+                    description = "A börtönruha natív modellindexe: Karóra. A -1 eltávolítja a tárgyat.",
+                    label = "Karóra 1",
+                },
+                jailOutfitMaleWatches2 = {
+                    description = "A börtönruha natív textúraindexe: Karóra.",
+                    label = "Karóra 2",
                 },
                 jailRemoveJobOnJail = {
                     description = "A börtönbe zárt fogvatartott munkanélkülivé tétele.",
@@ -2267,34 +2161,6 @@ JobConfigLocales["sky_policejob:hu"] = {
                 policePrimaryColor = {
                     description = "A rendőri munkacsoport alapértelmezett színe.",
                     label = "Elsődleges szín",
-                },
-                primaryColor = {
-                    description = "A rendőri munkacsoport alapértelmezett színe.",
-                    label = "Elsődleges szín",
-                },
-                propPlacementConsumeItem = {
-                    description = "Egy tárgyak eltávolítása az inventárból, amikor egy tárgyat elhelyeznek az inventárból.",
-                    label = "Tárgy elhasználása",
-                },
-                propPlacementEnabled = {
-                    description = "Engedélyezi a konfigurált rendőri tárgyak elhelyezését tárgyakból vagy járművekből.",
-                    label = "Tárgy-elhelyezés",
-                },
-                propPlacementItemNames = {
-                    description = "Prop modellek hozzárendelése inventáriumi tárgynevekhez a tárgy-alapú prop elhelyezéshez.",
-                    label = "Tárgy-nevek",
-                },
-                propPlacementRequireOnDuty = {
-                    description = "Csak szolgálatban lévő rendőrök helyezhetnek el konfigurált propokat.",
-                    label = "Propokhoz szolgálat szükséges",
-                },
-                propPlacementReturnItem = {
-                    description = "A tárgy visszaadása, amikor egy elhelyezett tárgyat eltávolítják.",
-                    label = "Prop tárgy visszaadása",
-                },
-                propPlacementVehicleAccess = {
-                    description = "Engedélyezi a munkahelyi járművek konfigurált prop felszerelésének megjelenítését.",
-                    label = "Jármű prop hozzáférés",
                 },
                 radialEnabled = {
                     description = "Rendőri radiál akciók engedélyezése.",
@@ -3005,6 +2871,10 @@ JobConfigLocales["sky_policejob:hu"] = {
                     description = "A haladó sebességkamerás átnézési alkalmazás megjelenítése, ha a haladó mód engedélyezve van.",
                     label = "Sebességkamerás átnézés",
                 },
+                tabletFleetImpounds = {
+                    description = "Megjeleníti a lefoglalt Sky-flottajárműveket a Járművek alkalmazásban a szolgálatban lévő rendőrök számára.",
+                    label = "Lefoglalt flottajárművek",
+                },
                 tabletVehicles = {
                     description = "A járművek nyilvántartása alkalmazás megjelenítése.",
                     label = "Járművek",
@@ -3298,22 +3168,6 @@ JobConfigLocales["sky_policejob:hu"] = {
                     description = "Egy ziptie tárgy visszaadása, amikor a ziptie-ek eltávolításra kerülnek.",
                     label = "Zipties visszaadása",
                 },
-            },
-            trainingFieldDescriptions = {
-                allowSelfEnrollment = "Lehetővé teszi, hogy a munkavállalók önszervezésben jelentkezzenek be a elérhető képzésekre.",
-                approvalRequired = "Az önszervezési jelentkezéseket csak egy jogosult oktató hagyja jóvá.",
-                defaultCapacity = "Alapértelmezett ülőhelyek száma egy új képzés létrehozásakor.",
-                enabled = "Megtehetővé teszi a képzési alkalmazást ehhez a munkához.",
-                requireOnDuty = "A munkavállalóknak szolgálatban kell lenniük a képzési alkalmazás megnyitása vagy használata előtt.",
-                upcomingDays = "A képzési alkalmazás naptárában megjelenő jövőbeli napok száma.",
-            },
-            trainingFields = {
-                allowSelfEnrollment = "Önszervezés engedélyezése",
-                approvalRequired = "Jelentkezési jóváhagyás szükséges",
-                defaultCapacity = "Alapkapacitás",
-                enabled = "Képzés engedélyezése",
-                requireOnDuty = "Szolgálati kötelezettség",
-                upcomingDays = "Jövőbeli időszak (napok)",
             },
             warnings = {
                 cuffsConsumeRequiresItem = "A bilincsek fogyasztása nem hat, ha a bilincs tárgy követelménye letiltva van.",

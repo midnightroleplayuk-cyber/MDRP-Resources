@@ -104,11 +104,9 @@ JobConfigLocales["sky_dojjob:cn"] = {
                 courtroom = "审判室",
                 registries = "登记册",
                 courthouses = "法院法院",
-                general = "一般的",
                 legalCodes = "法典法典法典",
                 offences = "精细目录目录",
                 recordsAccess = "案件档案查阅",
-                tablet = "平板电脑",
                 taxes = "纳税税",
             },
             settings = {
@@ -132,6 +130,10 @@ JobConfigLocales["sky_dojjob:cn"] = {
                 dojCourtroomGavel = {
                     label = "谢尔法官",
                     description = "音效模型、 手挂、 动画、 音响和罢工模式。 变化也可以在不重新开始的情况下应用 。",
+                },
+                dojHearingSelfCheckInCloseMinutes = {
+                    label = "自助签到截止时间",
+                    description = "预定开始时间后的分钟数。设为 0 时，签到保持开放，直到庭审结束。",
                 },
                 dojHearingParticipantRoles = {
                     label = "参与者作用",
@@ -286,7 +288,7 @@ JobConfigLocales["sky_dojjob:cn"] = {
                     label = "需要值班",
                 },
                 dojTaxCurrency = {
-                    description = "Sky Base currency used only when the payment method is direct.",
+                    description = "仅在使用直接扣款时采用的 Sky Base 货币。",
                     label = "直接货币直接货币",
                 },
                 dojTaxHouseAmount = {
@@ -425,13 +427,6 @@ JobConfigLocales["sky_dojjob:cn"] = {
                     label = "法院法院",
                 },
             },
-            extensions = {
-                invalidSelection = "无效选项：{value}",
-                trainingSettings = {
-                    description = "为此作业配置培训访问、注册、批准和课程规划。",
-                    label = "训练设置",
-                },
-            },
             locations = {
                 stationPosition = "位置 / 地图标记",
                 stationPositionHint = "此工作地点的中心点。如果“工作 → 地图标记”下已启用地图标记，则会在此显示。",
@@ -552,22 +547,6 @@ JobConfigLocales["sky_dojjob:cn"] = {
                 x = "X",
                 y = "Y",
                 z = "Z",
-            },
-            trainingFieldDescriptions = {
-                allowSelfEnrollment = "允许员工自行报名参加可用的培训课程。",
-                approvalRequired = "使自行注册保持待定状态，直到授权讲师批准为止。",
-                defaultCapacity = "创建新培训课程时使用的默认座位数。",
-                enabled = "使培训应用程序可用于此作业。",
-                requireOnDuty = "要求员工在打开或使用培训应用程序之前先到岗。",
-                upcomingDays = "培训应用程序时间表中显示的未来天数。",
-            },
-            trainingFields = {
-                allowSelfEnrollment = "允许自行注册",
-                approvalRequired = "需要注册批准",
-                defaultCapacity = "默认容量",
-                enabled = "启用训练",
-                requireOnDuty = "需要值班",
-                upcomingDays = "即将到来的时期（天）",
             },
         },
     },

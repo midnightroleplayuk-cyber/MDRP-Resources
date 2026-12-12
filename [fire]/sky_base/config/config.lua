@@ -1,8 +1,8 @@
 Config = {
     -- Global settings for all scripts
     -- Dont forget to uncomment the imports in fxmanifest.lua if you are using vrp!
-    framework = "qbox", -- auto, esx, qb, qbox, vrp, custom - can be customized in config/framework
-    garage = "auto", -- auto, custom, esx, qb, qbox, msk, codem, quasar, okok, jg, cd, bp, my, vms, op, hex, ws, ak47, rx, zyke_garages, ds-servercreator - can be customized in config/integration/garage
+    framework = "auto", -- auto, esx, qb, qbox, vrp, custom - can be customized in config/framework
+    garage = "auto", -- auto, custom, esx, qb, qbox, msk, codem, rcore, quasar, okok, jg, cd, bp, my, vms, op, hex, ws, ak47, rx, zyke_garages, ds-servercreator - can be customized in config/integration/garage
     -- Progress adapters live in config/integration/progress.
     -- Additional progress providers: codem-supreme-hud, aty_uikitv2, 17mov_Hud, ZSX_UIV2, risk-notify, lation_ui, prism_uipack, frkn-uikit, msk_core.
     progressbar = "auto", -- auto, custom, esx, ox, qb, mythic, hex, jaksam, wasabi, or an additional provider above.
@@ -31,13 +31,13 @@ Config = {
         transmitStartVolume = 18, -- PMA Voice click-on volume, 1-100
         transmitEndVolume = 8, -- PMA Voice click-off volume, 1-100
     },
-    license = "auto", -- standalone, auto, custom, esx, qb, qbox, cs, ak47, codem, quasar, papa, bit, vms, stg-walletv2 - can be customized in config/integration/license
+    license = "auto", -- standalone, auto, custom, esx, qb, qbox, cs, ak47, codem, quasar (v1/v2), papa, bit, vms, stg-walletv2, ws_license (ESX) - see config/integration/license
     billing = "sky", -- Sky Billing in sky_jobs_base (default). External: auto, custom, apex, retro (no creation API), lore, hex, esx, codem, codemv2, okok, jacksam, quasar, vms, rxbilling, wasabi, corem, fd, groot, tgg, vivum, synz, companymanager, nass_billing.
-    vehiclekeys = "auto", -- auto, none (no external key system), custom, qb, vehicles_keys, mrnewb, mk, quasar, wasabi, msk, brutal, kiminaze, ak47, jota, tgiann - can be customized in config/integration/vehiclekeys
+    vehiclekeys = "auto", -- auto, none (no external key system), custom, jg, qb, vehicles_keys, mrnewb, mk, quasar, wasabi, msk, brutal, kiminaze, ak47, jota, tgiann - can be customized in config/integration/vehiclekeys
     fuel = "auto", -- auto, custom, msk, lc, cdn, ox, qb, legacy, rcore, hex, myFuel, okokGasStation, qs-fuelstation, stg-van, xfuel, native - can be customized in config/integration/fuel
     weather = "auto", -- auto, native, esx_weather, Renewed-Weathersync, weathersync, qb-weathersync, cd_easytime, custom; adapters in config/integration/weather
     medical = "auto", -- auto, none, visn_are, custom; external injury-buffer reset after the owning resource revives a player.
-    inventory = "ox", -- auto, custom, esx, qb, qb-inv, qbox, vrp, ox, qs, ps, codem, codemv2, tgiann, jaksam, ak47, one, core, origen, jpr, hex - can be customized in config/integration/inventory
+    inventory = "auto", -- auto, custom, esx, qb, qb-inv, qbox, vrp, ox, qs, ps, codem, codemv2, tgiann, jaksam, ak47, one, core, origen, jpr, hex - can be customized in config/integration/inventory
     -- Society banking is independent of the billing provider. Select the owner of the society funds:
     -- "esx": ESX shared accounts via esx_addonaccount (e.g. okok uses UseAddonAccount = true
     --        or SocietyResource = "esx_addonaccount").
@@ -46,7 +46,7 @@ Config = {
     -- The job's society account must already exist in the selected provider.
     -- billing = "okok" selects okokBilling; it does not require banking = "okok".
     -- "auto" detects running resources, not okok's private account mode. Select banking explicitly for these setups.
-    banking = "apex", -- auto, custom, sky, apex, oxlyn, retro, devmosaic, crm, codem, codem-supreme-banking, qs, okok, bablo, fd, rx, tgg, kartik, esx, qb, renewed, pc, wasabi, groot, ak47, jaksam, hex, synz - can be customized in config/integration/banking
+    banking = "auto", -- auto, custom, sky, apex, ars, oxlyn, retro, devmosaic, crm, codem, codem-supreme-banking, qs, okok, bablo, fd, rx, tgg, kartik, esx, qb, renewed, pc, wasabi, groot, ak47, jaksam, hex, synz - can be customized in config/integration/banking
     useSkyBankingFallback = false, -- Uses sky_base's own DB-backed job accounts when the selected banking resource fails. Set banking = "sky" to force it.
     useMph = false, -- use mph or kmh for speed
     debug = false, -- legacy master switch: true enables every log level
@@ -84,7 +84,7 @@ Config = {
         green = 255,
         blue = 255,
     },
-    target = "ox", -- none (marker + help notification), custom, ox, qb, tgiann, vivum, auto - can be customized in config/integration/target. "auto" picks a started target resource and replaces the normal marker interaction, only opt-in.
+    target = "none", -- none (marker + help notification), custom, ox, qb, tgiann, vivum, g-interact, lation_interact, auto - can be customized in config/integration/target. "auto" picks a started target resource and replaces the normal marker interaction, only opt-in.
     showMarkersWithTarget = true, -- keep drawing configured interaction markers when target is enabled
     useStreamerMode = false, -- enable streamer mode
     maxPing = 5000, -- max ping allowed for events

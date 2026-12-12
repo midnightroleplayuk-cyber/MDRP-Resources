@@ -15,142 +15,6 @@ JobConfigLocales["sky_policejob:en"] = {
                     title = "Police Jobs",
                 },
             },
-            dispatchActions = {
-                addChannel = "Add radio channel",
-                addKeyword = "Add keyword",
-                addPoi = "Add POI",
-                addReporter = "Add reporter",
-                addStatus = "Add FMS status",
-                addVehicle = "Add virtual unit",
-                addVehicleType = "Add unit type",
-                currentLocation = "Use current location",
-            },
-            dispatchFieldDescriptions = {
-                autoAlarm = "Immediately assigns matching available units when an incident is created.",
-                available = "Units in this status may be suggested and assigned to a new incident.",
-                averageResponseSpeedKmh = "Calculates the displayed arrival estimate from straight-line distance.",
-                callsign = "Unique radio callsign shown when players staff this virtual unit.",
-                centerEnabled = "Allows authorized on-duty members to staff a dispatch center.",
-                channelId = "Radio-channel ID for PMA Voice, SaltyChat, and YACA. Numeric IDs such as 2500 remain unchanged; PMA Voice maps text IDs to a stable number.",
-                channelLabel = "Readable channel name shown to dispatchers and units.",
-                crewCapacity = "Maximum number of personnel who may staff this unit. Use 0 for unlimited crew.",
-                defaultChannel = "Defines this response job's fallback channel when no explicit channel is selected. Units still join manually. Select None to use the job-group default.",
-                emergencyAppEnabled = "Makes this job selectable as a public service in the Emergency phone app.",
-                enabled = "Makes this job available to the Dispatch App and cross-job incidents.",
-                icon = "Select the icon shown for this unit category in the Dispatch App.",
-                incidentAssessmentEnabled = "Shows medical and danger assessment questions in the full incident intake.",
-                jobs = "Additional job names that receive incidents using this keyword.",
-                joinLocked = "Prevents additional personnel from joining after this unit has been staffed.",
-                minimumCrew = "Minimum number of personnel across the units selected for this response plan.",
-                noUnitFallback = "Without a center or staffed unit, sends a Sky notification to all on-duty members.",
-                poiId = "Stable technical identifier that central station profiles may reference even when the POI name changes.",
-                radius = "Maximum distance in meters at which the station announcement can be heard.",
-                readyStatusCode = "FMS status applied when this resource becomes ready for dispatch.",
-                requirements = "Response demand as TYPE:COUNT pairs, for example PATROL:2,CRIME:1.",
-                resourceType = "Classifies the operational resource for dispatcher filters and coordination.",
-                respondingStatusCode = "FMS status applied when this resource responds to an incident.",
-                shortLabel = "Optional compact label shown on the six radio channel-memory buttons.",
-                stationId = "Associates this unit with a station configured in the dispatch center profile.",
-                statusCode = "Numeric FMS status shown on the handheld radio.",
-                statusLabel = "Meaning of this FMS status for dispatchers and units.",
-                unitId = "Stable technical identifier used to preserve this unit even if its callsign changes.",
-                vehicleType = "Must match a vehicle-type code configured in the previous subsection.",
-                vehicleTypeCode = "Short unit code used in response requirements, for example PATROL, CRIME, EMS, or RESCUE.",
-                vehicleTypeLabel = "Readable name of this unit category.",
-            },
-            dispatchFields = {
-                address = "Address",
-                autoAlarm = "Automatic alarm",
-                available = "Available for dispatch",
-                averageResponseSpeedKmh = "Estimated response speed (km/h)",
-                callsign = "Callsign",
-                category = "Category",
-                centerEnabled = "Enable dispatch center",
-                channelId = "Channel ID",
-                code = "Code",
-                crewCapacity = "Crew capacity",
-                defaultChannel = "Default radio channel",
-                emergencyAppEnabled = "Show in Emergency App",
-                enabled = "Enable dispatch",
-                icon = "Icon",
-                incidentAssessmentEnabled = "Enable emergency assessment",
-                jobs = "Target jobs (comma separated)",
-                joinLocked = "Lock crew joining",
-                keywordCode = "Keyword code",
-                label = "Label",
-                minimumCrew = "Minimum crew",
-                name = "Name",
-                noUnitFallback = "Notify on-duty staff without units",
-                noneChannel = "None / group default",
-                note = "Note",
-                phone = "Phone",
-                poiId = "Stable POI ID",
-                radius = "Announcement radius",
-                readyStatusCode = "Ready status code",
-                requirements = "Required units (for example PATROL:2,CRIME:1)",
-                resourceType = "Resource type",
-                respondingStatusCode = "Responding status code",
-                shortLabel = "Radio memory label",
-                stationId = "Station ID",
-                type = "Type",
-                unitId = "Stable unit ID",
-                vehicleType = "Response unit type",
-                radioButton = "Button",
-                radioButtonAction = "Button Action",
-                radioButtonStatus = "FMS Status",
-            },
-            dispatchIconOptions = {
-                crime = "Crime Unit",
-                emergency = "Emergency Unit",
-                ems = "EMS Unit",
-                fire = "Fire Unit",
-                heavy = "Heavy Unit",
-                k9 = "K-9 Unit",
-                medical = "Medical Unit",
-                patrol = "Patrol",
-                rescue = "Rescue Unit",
-                service = "Service Unit",
-                supervisor = "Supervisor",
-                tactical = "Tactical Unit",
-            },
-            dispatchNavigation = {
-                active = "Dispatch active",
-                description = "Configure emergency intake, radio, units, response plans, locations, and reporter data for this job.",
-                inactive = "Dispatch disabled",
-                steps = {
-                    accessText = "Enable Dispatch and control public emergency intake and fallback behavior for this response job.",
-                    accessTitle = "Access and emergency intake",
-                    fleetText = "Configure channels, FMS status codes, vehicle types, and callsigns.",
-                    fleetTitle = "Radio and fleet",
-                    responseText = "Finish with keywords, response requirements, and POIs.",
-                    responseTitle = "Response plans",
-                },
-                summary = {
-                    channels = "Radio channels",
-                    plans = "Response plans",
-                    reporters = "Known reporters",
-                    statuses = "Available FMS",
-                    units = "Virtual units",
-                },
-                title = "Dispatch",
-                warnings = {
-                    channels = "No explicit radio channels exist; the job-group fallback channel will be used.",
-                    defaultChannel = "The selected default channel no longer exists.",
-                    disabled = "Dispatch is disabled for this job.",
-                    statuses = "At least one FMS status must be available so units can be alarmed.",
-                },
-            },
-            extensionDescriptions = {
-                dispatchChannels = "Defines the radio channels that units and staffed dispatch centers can join.",
-                dispatchKeywords = "Defines incident keywords, required vehicle counts, participating jobs, and optional automatic alarming.",
-                dispatchPois = "Stores stations and common locations for incident forms and position-based station announcements.",
-                dispatchReporters = "Maintains job-owned caller names, callback numbers, and dispatch notes.",
-                dispatchStatusCodes = "Configures FMS status labels and which statuses count as available for new incidents.",
-                dispatchVehicleTypes = "Defines the unit categories used by response plans, such as Patrol, Crime Unit, EMS, or Rescue.",
-                dispatchVehicles = "Defines virtual dispatch vehicles that can be staffed from anywhere without requiring a spawned vehicle.",
-                dispatchRadioButtons = "Sets the centrally predefined action for each physical function button.",
-                dispatchRadioFmsKeys = "Assigns FMS status to the physical number keys. The keypad only performs FMS changes.",
-            },
             extensions = {
                 caseNumbering = {
                     label = "Case numbers",
@@ -162,26 +26,6 @@ JobConfigLocales["sky_policejob:en"] = {
                         },
                     },
                 },
-                dispatchChannels = "Radio channels",
-                dispatchKeywords = "Keywords and response plans",
-                dispatchPois = "Dispatch POIs",
-                dispatchReporters = "Known reporters",
-                dispatchSettings = {
-                    description = "Configure dispatch access, emergency intake, and the default radio channel.",
-                    label = "Dispatch settings",
-                },
-                dispatchStatusCodes = "Status codes",
-                dispatchVehicleTypes = "Dispatch vehicle types",
-                dispatchVehicles = "Dispatch fleet data",
-                emptyDescription = "Use the add button above to create the first entry.",
-                emptyTitle = "Nothing configured yet",
-                invalidSelection = "Invalid selection: {value}",
-                trainingSettings = {
-                    description = "Configure training access, enrollment, approvals, and course planning for this job.",
-                    label = "Training settings",
-                },
-                dispatchRadioButtons = "Radio Function Buttons",
-                dispatchRadioFmsKeys = "FMS Key Assignment",
             },
             features = {
                 billing = {
@@ -233,44 +77,17 @@ JobConfigLocales["sky_policejob:en"] = {
                     label = "Vehicle Radar",
                 },
             },
-            messages = {
-                dispatchEmergencyRequiresDispatch = "Showing this job in the Emergency App requires Dispatch to be enabled. Enable Dispatch or turn off \"Show in Emergency App\" in Dispatch settings.",
-                dispatchJobNotCovered = "No enabled dispatch center covers job \"{job}\". In sky_jobs_base/config/config.lua, add \"{job}\" to coveredJobs in the appropriate Config.Dispatch.centers profile, then restart sky_jobs_base. Resetting settings does not change this assignment.",
-                invalidDispatchChannels = "Radio channel IDs must be unique and every channel needs a valid label.",
-                invalidDispatchDefaultChannel = "The default radio channel does not exist. In Dispatch settings, select an existing channel or \"None\".",
-                invalidDispatchKeywords = "Response plans must have unique codes and valid TYPE:COUNT requirements.",
-                invalidDispatchPois = "POI IDs, names, and coordinates must be valid and unique.",
-                invalidDispatchRadioButtons = "Check Radio function buttons: use each supported button only once and select an action from its list.",
-                invalidDispatchRadioFmsKeys = "Check Radio FMS keys: use each key (0-9, * or #) only once and assign an existing status code or leave it unassigned.",
-                invalidDispatchReadyStatus = "In Dispatch settings, select a ready status code that is marked as available under Status codes.",
-                invalidDispatchReporters = "Known reporter data exceeds the allowed entries or field lengths.",
-                invalidDispatchRespondingStatus = "In Dispatch settings, select a responding status code that is marked as unavailable under Status codes.",
-                invalidDispatchSettings = "Select an existing available ready status, a non-available responding status, and a valid default channel.",
-                invalidDispatchStatusCodes = "FMS codes must be unique and at least one status must be available.",
-                invalidDispatchVehicleTypes = "Response-unit type codes must be unique and complete.",
-                invalidDispatchVehicles = "Unit IDs and callsigns must be unique and all unit type and station references must exist.",
-            },
             settingFields = {
                 gangMinimumGrade = "Minimum rank",
-                gang = "Gang",
-                component = "Component",
-                description = "Description",
                 fineAmount = "Fine amount",
-                itemName = "Item name",
                 length = "Length",
-                max = "Max",
                 maxOverKmh = "Max over",
-                min = "Min",
                 minOverKmh = "Min over",
-                model = "Prop model",
                 propModel = "Prop model",
-                reason = "Reason",
                 vehicleClass = "Class",
             },
             settingGroups = {
-                access = {
-                    label = "Access",
-                },
+                pepperSpray = { label = "Pepper Spray" },
                 animation = {
                     label = "Animation",
                 },
@@ -328,17 +145,11 @@ JobConfigLocales["sky_policejob:en"] = {
                 clampWeld = {
                     label = "Clamp Welding",
                 },
-                cleanup = {
-                    label = "Cleanup",
-                },
                 collection = {
                     label = "Collection",
                 },
                 controls = {
                     label = "Controls",
-                },
-                creator = {
-                    label = "Creator",
                 },
                 crimeSceneTape = {
                     label = "Crime Scene Tape",
@@ -361,12 +172,6 @@ JobConfigLocales["sky_policejob:en"] = {
                 delivery = {
                     label = "Delivery",
                 },
-                detection = {
-                    label = "Detection",
-                },
-                dispatch = {
-                    label = "Dispatch",
-                },
                 display = {
                     label = "Display",
                 },
@@ -381,9 +186,6 @@ JobConfigLocales["sky_policejob:en"] = {
                 },
                 fastLock = {
                     label = "Auto Fast Lock",
-                },
-                general = {
-                    label = "General",
                 },
                 gpsTracker = {
                     label = "GPS Tracker",
@@ -472,10 +274,6 @@ JobConfigLocales["sky_policejob:en"] = {
                 jailOutfitMale = {
                     label = "Male Outfit",
                 },
-                keybinds = {
-                    description = "Default FiveM binding, e.g. E, F6 or MOUSE_BUTTON:MOUSE_RIGHT. Empty means no default key. Players can change their own bindings in FiveM settings; saved player bindings are preserved.",
-                    label = "Keybinds",
-                },
                 keybindsHandcuff = {
                     label = "Handcuff Keybind",
                 },
@@ -536,23 +334,14 @@ JobConfigLocales["sky_policejob:en"] = {
                 playerSearchAnimation = {
                     label = "Player Search Animation",
                 },
-                props = {
-                    label = "Prop Items",
-                },
                 reasons = {
                     label = "Reasons",
-                },
-                release = {
-                    label = "Release",
                 },
                 reports = {
                     label = "Reports",
                 },
                 restore = {
                     label = "Restore",
-                },
-                rules = {
-                    label = "Rules",
                 },
                 scan = {
                     label = "Scan",
@@ -617,9 +406,6 @@ JobConfigLocales["sky_policejob:en"] = {
                 theme = {
                     label = "Theme",
                 },
-                timing = {
-                    label = "Timing",
-                },
                 vin = {
                     label = "VIN Check",
                 },
@@ -638,13 +424,10 @@ JobConfigLocales["sky_policejob:en"] = {
             },
             settingSections = {
                 radarGun = "Radar Gun",
-                billing = "Billing",
                 cctv = "CCTV",
                 dispatch = "Dispatch",
                 equipment = "Equipment",
                 evidence = "Evidence",
-                fakePlates = "Fake Plates",
-                general = "General",
                 impound = "Impound",
                 jail = "Jail",
                 radar = "Vehicle Radar",
@@ -654,7 +437,6 @@ JobConfigLocales["sky_policejob:en"] = {
                 speedCamera = "Speed Camera",
                 spikeStrips = "Spike Strips",
                 stations = "Stations",
-                tablet = "Tablet Apps",
                 tracking = "Tracking",
             },
             settingSubsections = {
@@ -662,22 +444,66 @@ JobConfigLocales["sky_policejob:en"] = {
                 apps = "Apps",
                 billing = "Billing",
                 canteen = "Jail Canteen",
-                dispatch = "Dispatch",
                 durability = "Durability",
                 electrical = "Jail Electrical",
-                general = "General",
                 handcuffs = "Cuffs & Zipties",
                 inmates = "Jail Inmates",
                 jobs = "Jail Jobs",
-                keybinds = "Keybinds",
                 motionDetection = "Motion Detection",
                 mugshot = "Mugshot",
                 placement = "Placement",
                 repair = "Repair",
                 timing = "Timing",
-                visuals = "Visuals",
             },
             settings = {
+                pepperSprayEnabled = { label = "Pepper spray enabled" },
+                pepperSprayWeaponName = { label = "Weapon name" },
+                pepperSprayDefaultAmmo = { label = "Default fill" },
+                pepperSprayMaxAmmo = { label = "Maximum fill" },
+                pepperSprayEyeDropsEnabled = { label = "Eye drops antidote enabled" },
+                pepperSprayEyeDropsItem = { label = "Eye drops item" },
+                pepperSprayDetectionControl = { label = "Spray control" },
+                pepperSprayEffectDurationMs = { label = "Effect duration (ms)" },
+                pepperSprayMainTimecycle = { label = "Main timecycle" },
+                pepperSprayExtraTimecycle = { label = "Extra timecycle" },
+                pepperSprayMaximumDistance = { label = "Maximum distance" },
+                pepperSprayMaximumAngle = { label = "Maximum angle" },
+                pepperSpraySprayCanMaleAnimDict = { label = "Male spray-can animation dictionary" },
+                pepperSpraySprayCanMaleAnimName = { label = "Male spray-can animation name" },
+                pepperSpraySprayCanMaleAnimFlag = { label = "Male spray-can animation flag" },
+                pepperSpraySprayCanFemaleAnimDict = { label = "Female spray-can animation dictionary" },
+                pepperSpraySprayCanFemaleAnimName = { label = "Female spray-can animation name" },
+                pepperSpraySprayCanFemaleAnimFlag = { label = "Female spray-can animation flag" },
+                pepperSprayStowMaleAnimDict = { label = "Male stow animation dictionary" },
+                pepperSprayStowMaleAnimName = { label = "Male stow animation name" },
+                pepperSprayStowMaleAnimFlag = { label = "Male stow animation flag" },
+                pepperSprayStowFemaleAnimDict = { label = "Female stow animation dictionary" },
+                pepperSprayStowFemaleAnimName = { label = "Female stow animation name" },
+                pepperSprayStowFemaleAnimFlag = { label = "Female stow animation flag" },
+                pepperSprayStowDurationMs = { label = "Stow animation duration (ms)" },
+                pepperSprayVisualModel = { label = "Visible prop model" },
+                pepperSprayPosterTagBone = { label = "Hand bone" },
+                pepperSprayCalibratedPropOffsetX = { label = "Calibrated prop offset X" },
+                pepperSprayCalibratedPropOffsetY = { label = "Calibrated prop offset Y" },
+                pepperSprayCalibratedPropOffsetZ = { label = "Calibrated prop offset Z" },
+                pepperSprayCalibratedPropRotationX = { label = "Calibrated prop rotation X" },
+                pepperSprayCalibratedPropRotationY = { label = "Calibrated prop rotation Y" },
+                pepperSprayCalibratedPropRotationZ = { label = "Calibrated prop rotation Z" },
+                pepperSprayEmitterAsset = { label = "Particle asset" },
+                pepperSprayEmitterName = { label = "Particle name" },
+                pepperSprayEmitterScale = { label = "Particle scale" },
+                pepperSprayScaledNozzleOffsetX = { label = "Nozzle offset X" },
+                pepperSprayScaledNozzleOffsetY = { label = "Nozzle offset Y" },
+                pepperSprayScaledNozzleOffsetZ = { label = "Nozzle offset Z" },
+                pepperSprayLinearNozzleRotationX = { label = "Linear nozzle rotation X" },
+                pepperSprayLinearNozzleRotationY = { label = "Linear nozzle rotation Y" },
+                pepperSprayLinearNozzleRotationZ = { label = "Linear nozzle rotation Z" },
+                pepperSpraySoundEnabled = { label = "Spray sound enabled" },
+                pepperSpraySoundName = { label = "Spray sound name" },
+                pepperSpraySoundSet = { label = "Spray sound set" },
+                pepperSprayJobRestriction = { label = "Restrict by job" },
+                pepperSprayAllowedJobs = { label = "Allowed jobs", itemLabel = "Job" },
+                pepperSprayAffectNpcs = { label = "Affect NPCs" },
                 radarGunClearKey = { label = "Radar gun: Clear reading" },
                 radarGunToggleUiKey = { label = "Radar gun: Toggle interface" },
                 radarGunNoTargetHoldMs = { label = "Target hold time (ms)" },
@@ -702,9 +528,13 @@ JobConfigLocales["sky_policejob:en"] = {
                     description = "Milliseconds spent applying an ankle monitor.",
                     label = "Apply duration",
                 },
-                ankleMonitorAnimScenario = {
-                    description = "Scenario played while applying an ankle monitor.",
-                    label = "Apply scenario",
+                ankleMonitorAnimDict = {
+                    description = "Animation dictionary used to apply or remove an ankle monitor.",
+                    label = "Animation dictionary",
+                },
+                ankleMonitorAnimName = {
+                    description = "Clip played from the animation dictionary when applying or removing an ankle monitor.",
+                    label = "Animation clip",
                 },
                 ankleMonitorAttachBone = {
                     description = "Ped bone used to attach the ankle monitor prop.",
@@ -806,51 +636,9 @@ JobConfigLocales["sky_policejob:en"] = {
                     description = "Step size used for ankle monitor zone outlines.",
                     label = "Outline step",
                 },
-                billingAccount = {
-                    description = "Fallback account used when a job has no configured society account.",
-                    label = "Fallback society account",
-                },
-                billingCloseOnSuccess = {
-                    description = "Close the billing UI after a bill was issued.",
-                    label = "Close after success",
-                },
-                billingCurrency = {
-                    description = "Currency key used for billing. Leave empty to use the default currency.",
-                    label = "Currency",
-                },
                 billingCustomReasons = {
                     description = "Allow custom billing reasons instead of only presets.",
                     label = "Custom reasons",
-                },
-                billingDepositToSociety = {
-                    description = "Deposit billing revenue into the job society account.",
-                    label = "Deposit to society",
-                },
-                billingMaxReasonLength = {
-                    description = "Maximum number of characters for custom billing reasons.",
-                    label = "Reason length",
-                },
-                billingMode = {
-                    description = "Choose whether police bills charge instantly, require citizen confirmation, or use the framework billing system.",
-                    label = "Billing mode",
-                    options = {
-                        consent = "Pay or decline",
-                        framework = "Framework bill",
-                        instant = "Instant charge",
-                    },
-                },
-                billingRange = {
-                    description = "Maximum target distance for issuing police bills.",
-                    label = "Billing range",
-                },
-                billingReasonPresets = {
-                    description = "Preset billing reasons shown in the billing UI.",
-                    itemLabel = "Reason",
-                    label = "Reason presets",
-                },
-                billingRefreshSeconds = {
-                    description = "Target refresh interval while the billing UI is open.",
-                    label = "Refresh seconds",
                 },
                 billingShowRecipientName = {
                     description = "Show the citizen's name on ticket previews and receipts.",
@@ -1226,6 +1014,16 @@ JobConfigLocales["sky_policejob:en"] = {
                 dispatchShotsFiredRequireDuty = {
                     description = "Only notify players that are currently on duty.",
                     label = "Shots fired require duty",
+                },
+                dispatchShotsFiredRestrictToAreas = {
+                    label = "Only report shots inside reporting areas",
+                    description = "Shots can trigger an alert inside the areas you draw. With an empty list, no shots are reported.",
+                },
+                dispatchShotsFiredAreas = {
+                    label = "Reporting areas",
+                    itemLabel = "Reporting area",
+                    description = "Draw areas on the map and save your settings to apply them.",
+                    invalidPolygon = "Draw a boundary that encloses an area.",
                 },
                 dispatchShotsFiredSendDispatch = {
                     description = "Create dispatch entries when shots fired are detected.",
@@ -1896,6 +1694,30 @@ JobConfigLocales["sky_policejob:en"] = {
                     description = "Female jail outfit arms component.",
                     label = "Arms",
                 },
+                jailOutfitFemaleBags1 = {
+                    description = "Native drawable index for the jail outfit: Bag.",
+                    label = "Bag 1",
+                },
+                jailOutfitFemaleBags2 = {
+                    description = "Native texture index for the jail outfit: Bag.",
+                    label = "Bag 2",
+                },
+                jailOutfitFemaleBproof1 = {
+                    description = "Native drawable index for the jail outfit: Vest.",
+                    label = "Vest 1",
+                },
+                jailOutfitFemaleBproof2 = {
+                    description = "Native texture index for the jail outfit: Vest.",
+                    label = "Vest 2",
+                },
+                jailOutfitFemaleBracelets1 = {
+                    description = "Native drawable index for the jail outfit: Bracelet. -1 removes the item.",
+                    label = "Bracelet 1",
+                },
+                jailOutfitFemaleBracelets2 = {
+                    description = "Native texture index for the jail outfit: Bracelet.",
+                    label = "Bracelet 2",
+                },
                 jailOutfitFemaleChain1 = {
                     description = "Female jail outfit chain drawable.",
                     label = "Chain 1",
@@ -1912,6 +1734,14 @@ JobConfigLocales["sky_policejob:en"] = {
                     description = "Female jail outfit decals texture.",
                     label = "Decals 2",
                 },
+                jailOutfitFemaleEars1 = {
+                    description = "Native drawable index for the jail outfit: Ear accessory. -1 removes the item.",
+                    label = "Ear accessory 1",
+                },
+                jailOutfitFemaleEars2 = {
+                    description = "Native texture index for the jail outfit: Ear accessory.",
+                    label = "Ear accessory 2",
+                },
                 jailOutfitFemaleGlasses1 = {
                     description = "Female jail outfit glasses drawable (-1 removes glasses).",
                     label = "Glasses 1",
@@ -1927,6 +1757,14 @@ JobConfigLocales["sky_policejob:en"] = {
                 jailOutfitFemaleHelmet2 = {
                     description = "Female jail outfit helmet texture.",
                     label = "Helmet 2",
+                },
+                jailOutfitFemaleMask1 = {
+                    description = "Native drawable index for the jail outfit: Mask.",
+                    label = "Mask 1",
+                },
+                jailOutfitFemaleMask2 = {
+                    description = "Native texture index for the jail outfit: Mask.",
+                    label = "Mask 2",
                 },
                 jailOutfitFemalePants1 = {
                     description = "Female jail outfit pants drawable.",
@@ -1960,9 +1798,41 @@ JobConfigLocales["sky_policejob:en"] = {
                     description = "Female jail outfit T-shirt texture.",
                     label = "T-Shirt 2",
                 },
+                jailOutfitFemaleWatches1 = {
+                    description = "Native drawable index for the jail outfit: Watch. -1 removes the item.",
+                    label = "Watch 1",
+                },
+                jailOutfitFemaleWatches2 = {
+                    description = "Native texture index for the jail outfit: Watch.",
+                    label = "Watch 2",
+                },
                 jailOutfitMaleArms = {
                     description = "Male jail outfit arms component.",
                     label = "Arms",
+                },
+                jailOutfitMaleBags1 = {
+                    description = "Native drawable index for the jail outfit: Bag.",
+                    label = "Bag 1",
+                },
+                jailOutfitMaleBags2 = {
+                    description = "Native texture index for the jail outfit: Bag.",
+                    label = "Bag 2",
+                },
+                jailOutfitMaleBproof1 = {
+                    description = "Native drawable index for the jail outfit: Vest.",
+                    label = "Vest 1",
+                },
+                jailOutfitMaleBproof2 = {
+                    description = "Native texture index for the jail outfit: Vest.",
+                    label = "Vest 2",
+                },
+                jailOutfitMaleBracelets1 = {
+                    description = "Native drawable index for the jail outfit: Bracelet. -1 removes the item.",
+                    label = "Bracelet 1",
+                },
+                jailOutfitMaleBracelets2 = {
+                    description = "Native texture index for the jail outfit: Bracelet.",
+                    label = "Bracelet 2",
                 },
                 jailOutfitMaleChain1 = {
                     description = "Male jail outfit chain drawable.",
@@ -1980,6 +1850,14 @@ JobConfigLocales["sky_policejob:en"] = {
                     description = "Male jail outfit decals texture.",
                     label = "Decals 2",
                 },
+                jailOutfitMaleEars1 = {
+                    description = "Native drawable index for the jail outfit: Ear accessory. -1 removes the item.",
+                    label = "Ear accessory 1",
+                },
+                jailOutfitMaleEars2 = {
+                    description = "Native texture index for the jail outfit: Ear accessory.",
+                    label = "Ear accessory 2",
+                },
                 jailOutfitMaleGlasses1 = {
                     description = "Male jail outfit glasses drawable (-1 removes glasses).",
                     label = "Glasses 1",
@@ -1995,6 +1873,14 @@ JobConfigLocales["sky_policejob:en"] = {
                 jailOutfitMaleHelmet2 = {
                     description = "Male jail outfit helmet texture.",
                     label = "Helmet 2",
+                },
+                jailOutfitMaleMask1 = {
+                    description = "Native drawable index for the jail outfit: Mask.",
+                    label = "Mask 1",
+                },
+                jailOutfitMaleMask2 = {
+                    description = "Native texture index for the jail outfit: Mask.",
+                    label = "Mask 2",
                 },
                 jailOutfitMalePants1 = {
                     description = "Male jail outfit pants drawable.",
@@ -2027,6 +1913,14 @@ JobConfigLocales["sky_policejob:en"] = {
                 jailOutfitMaleTshirt2 = {
                     description = "Male jail outfit T-shirt texture.",
                     label = "T-Shirt 2",
+                },
+                jailOutfitMaleWatches1 = {
+                    description = "Native drawable index for the jail outfit: Watch. -1 removes the item.",
+                    label = "Watch 1",
+                },
+                jailOutfitMaleWatches2 = {
+                    description = "Native texture index for the jail outfit: Watch.",
+                    label = "Watch 2",
                 },
                 jailRemoveJobOnJail = {
                     description = "Set the prisoner to unemployed when they are jailed.",
@@ -2267,34 +2161,6 @@ JobConfigLocales["sky_policejob:en"] = {
                 policePrimaryColor = {
                     description = "Default color for the police job group.",
                     label = "Primary color",
-                },
-                primaryColor = {
-                    description = "Default color for the police job group.",
-                    label = "Primary color",
-                },
-                propPlacementConsumeItem = {
-                    description = "Remove one inventory item when a prop is placed from inventory.",
-                    label = "Consume prop item",
-                },
-                propPlacementEnabled = {
-                    description = "Allow configured police props to be placed from items or vehicles.",
-                    label = "Prop placement",
-                },
-                propPlacementItemNames = {
-                    description = "Map prop models to inventory item names for item-based prop placement.",
-                    label = "Prop item names",
-                },
-                propPlacementRequireOnDuty = {
-                    description = "Only on-duty officers can place configured props.",
-                    label = "Props require duty",
-                },
-                propPlacementReturnItem = {
-                    description = "Give the consumed item back when a placed prop is removed.",
-                    label = "Return prop item",
-                },
-                propPlacementVehicleAccess = {
-                    description = "Allow job vehicles to expose their configured prop loadout.",
-                    label = "Vehicle prop access",
                 },
                 radialEnabled = {
                     description = "Enable police radial actions.",
@@ -3005,6 +2871,10 @@ JobConfigLocales["sky_policejob:en"] = {
                     description = "Show the advanced speed camera review app when advanced mode is enabled.",
                     label = "Speed camera reviews",
                 },
+                tabletFleetImpounds = {
+                    description = "Show impounded Sky fleet vehicles in the Vehicles app for on-duty police.",
+                    label = "Impounded fleet vehicles",
+                },
                 tabletVehicles = {
                     description = "Show the vehicles registry app.",
                     label = "Vehicles",
@@ -3298,22 +3168,6 @@ JobConfigLocales["sky_policejob:en"] = {
                     description = "Return a ziptie item when zipties are removed.",
                     label = "Return zipties",
                 },
-            },
-            trainingFieldDescriptions = {
-                allowSelfEnrollment = "Allows employees to enroll themselves in available training sessions.",
-                approvalRequired = "Keeps self-enrollments pending until an authorized instructor approves them.",
-                defaultCapacity = "Default number of seats used when a new training session is created.",
-                enabled = "Makes the Training App available to this job.",
-                requireOnDuty = "Requires employees to be on duty before opening or using the Training App.",
-                upcomingDays = "Number of future days shown in the Training App schedule.",
-            },
-            trainingFields = {
-                allowSelfEnrollment = "Allow self-enrollment",
-                approvalRequired = "Require enrollment approval",
-                defaultCapacity = "Default capacity",
-                enabled = "Enable training",
-                requireOnDuty = "Require duty",
-                upcomingDays = "Upcoming period (days)",
             },
             warnings = {
                 cuffsConsumeRequiresItem = "Consume cuffs has no effect while cuff item requirement is disabled.",

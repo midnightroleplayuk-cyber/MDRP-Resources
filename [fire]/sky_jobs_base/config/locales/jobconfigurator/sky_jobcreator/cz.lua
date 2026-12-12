@@ -18,8 +18,7 @@ JobConfigLocales["sky_jobcreator:cz"] = {
                 sky_jobscreator_gangs = { title = "Gang Stvořitel", subtitle = "Spravujte nativní gangy a jejich hodnosti." },
             },
             extensions = {
-                billingSettings = { label = "Faktury", description = "Povolit této práci vystavovat nové faktury. Stávající faktury zůstávají dostupné." },
-                billingPrices = { label = "Katalog faktur", description = "Důvody a ceny pro faktury této práce.", itemLabel = "Položka faktury" },
+                billingPrices = {   itemLabel = "Položka faktury" },
             },
             billingFields = {
                 enabled = "Vystavovat faktury", reason = "Identifikátor důvodu", label = "Zobrazovaný název", amount = "Částka",
@@ -35,7 +34,7 @@ JobConfigLocales["sky_jobcreator:cz"] = {
                 },
                 creatorDefaultDuty = {
                     label = "Začínat ve službě",
-                    description = "Počáteční stav služby pro nově vytvořené práce QBCore/Qbox.",
+                    description = "Výchozí nastavení pro nová povolání v QBCore/Qbox: hráči nastoupí do služby při přiřazení povolání. Při přihlášení se nastavení použije pouze s aktivní volbou ForceJobDefaultDutyAtLogin. Samostatné povolání mimo službu se nastavuje nezávisle.",
                 },
                 creatorOffDutyPay = {
                     label = "Plat mimo službu",

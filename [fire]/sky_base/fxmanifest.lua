@@ -4,9 +4,9 @@ lua54 'yes'
 
 author 'Sky-Systems'
 description 'Base resource for all Sky-Systems Scripts'
-version "1.50.0"
+version "1.57.0"
 
--- sky-profiler-build: B8db235160d00d15332116b24ee77da77
+-- sky-profiler-build: Bfda471d585d361ab2333f1ebc12018c0
 -- Sky Profiler: optional performance diagnostics for Sky support.
 -- Default: disabled. Adds anonymous IDs to manually recorded FiveM profiles.
 -- No automatic recordings or uploads. Private source mapping stays with Sky.
@@ -52,6 +52,7 @@ server_scripts {
     'config/integration/inventory/native/*.lua',
     'config/integration/inventory/*.lua',
     'source/server/inventory/defaults.lua',
+    'config/integration/inventory/expiry/*.lua',
     'config/integration/inventory/ox/usable.lua', -- Wrap the complete framework bridge after defaults.
     'source/server/inventory/usable.lua', -- Track the final provider callback's owning resource.
     'source/server/inventory/cache.lua',
@@ -61,8 +62,10 @@ server_scripts {
     'config/integration/vehiclekeys/server/_init.lua',
     'config/integration/vehiclekeys/server/qb.lua',
     'config/integration/vehiclekeys/server/vehicles_keys.lua',
+    'config/integration/vehiclekeys/jg.lua',
     'config/vehicle_storage.lua',
     'config/integration/garage/*.lua',
+    'source/server/phone_directory.lua',
     'config/integration/phone/*.lua',
     'config/integration/tablet/*.lua',
     'config/integration/voice/_init.lua',
@@ -84,10 +87,13 @@ server_scripts {
     'config/integration/license/standalone.lua',
     'config/integration/license/stg-walletv2.lua',
     'config/integration/license/vms.lua',
+    'config/integration/license/ws_license.lua',
     'config/integration/license/main.lua', -- Normalize the selected adapter after all direct FW bindings.
     'source/server/main.lua',
     'source/server/vendor/community_hub_sha2.lua',
     'source/server/modules/*.lua',
+    'source/server/citizen_numbers.lua',
+    'config/integration/voice/_restrictions.lua',
     'source/server/creator_log_settings.lua',
     'source/server/framework/shared_definitions.lua',
     'source/server/framework/creator_catalog.lua',
@@ -128,6 +134,7 @@ client_scripts {
     'config/integration/inventory/codemv2.lua',
     'config/framework/*.lua',
     'source/client/framework_state.lua',
+    'config/integration/voice/_restrictions.lua',
     'config/integration/inventory/client/holster.lua',
     'config/integration/housing/_init.lua',
     'config/integration/housing/custom.lua',
@@ -140,13 +147,8 @@ client_scripts {
     'config/integration/target/*.lua',
     'config/integration/vehiclekeys/*.lua',
     'config/integration/fuel/*.lua',
-    'config/integration/weather/native.lua',
-    'config/integration/weather/esx_weather.lua',
-    'config/integration/weather/renewed.lua',
-    'config/integration/weather/weathersync.lua',
-    'config/integration/weather/qb-weathersync.lua',
-    'config/integration/weather/cd_easytime.lua',
-    'config/integration/weather/custom.lua',
+    'config/integration/weather/helpers/native.lua',
+    'config/integration/weather/*.lua',
     'source/client/weather.lua',
     'config/integration/medical/none.lua',
     'config/integration/medical/visn_are.lua',

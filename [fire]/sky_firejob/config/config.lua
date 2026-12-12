@@ -384,7 +384,7 @@ Config.Hose = {
         maxRpm = 3150,
         tankFillLitersPerSecond = 40.0
     },
-    performanceMode = "enhanced",
+    performanceMode = "performance",
     propsEnabled = true,
     segmentProp = "sky_hose_segment",
     radius = 0.045,
@@ -405,7 +405,7 @@ Config.Hose = {
         headingOffset = 90.0
     },
     pumpTargetDistance = 2.0,
-    pumpTargetSize = 5.35,
+    pumpTargetSize = 0.35,
     groundActionAnimation = {
         enabled = true,
         dict = "pickup_object",
@@ -627,50 +627,28 @@ Config.Hose = {
     }
 }
 
-do
-    local firetruk = Config.Hose.vehicles[1]
-    local fleet = {
-        -- model,        label,              water, foam (0 = no foam tank)
-        { "brutefire",   "Brute Pump",        20000, 200 },
-        { "mtlfire",     "MTL Appliance",     2000, 200 },
-        { "fmlwater",    "Water Carrier",     9000, 0 },
-        { "speedfiune",  "Speedo Fire Unit",  600,  60 },
-        { "spirit2fire", "Spirit Officer Car", 200, 20 },
-        { "straferfire", "Strafer Officer Car", 200, 20 },
-    }
-    for _, v in ipairs(fleet) do
-        local entry = {}
-        for k, val in pairs(firetruk) do entry[k] = val end
-        entry.model, entry.label = v[1], v[2]
-        entry.waterTankSize = v[3]
-        entry.foamTankEnabled = v[4] > 0
-        entry.foamTankSize = v[4]
-        Config.Hose.vehicles[#Config.Hose.vehicles + 1] = entry
-    end
-end
-
 Config.Jobs = {
     {
-        name = "firefighter",
+        name = "fire",
         color = Config.PrimaryColor,
-        societyAccount = "society_firefighter",
+        societyAccount = "society_fire",
         offDutyJob = {
             enabled = false,
             job = "off_firefighter"
         },
         shop = {
-            { name = "oil_absorbent", label = "Oil Absorbent", price = 0 },
-            { name = "broom", label = "Broom", price = 0 },
-            { name = "foam_canister", label = "Foam Canister", price = 0 },
-            { name = "fire_extinguisher_mount_kit", label = "Fire Extinguisher Mount Kit", price = 0 },
-            { name = "rescue_cushion", label = "Rescue Cushion", price = 0 },
-            { name = "water_monitor", label = "Water Monitor", price = 0 },
-            { name = "fire_heli_bucket", label = "Helicopter Bucket", price = 0 },
-            { name = "lighter", label = "Lighter", price = 0 },
-            { name = "fire_air_bottle", label = "SCBA Air Bottle", price = 0 },
-            { name = "fire_protective_mask", label = "Wildfire Protective Mask", price = 0 },
-            { name = "glas_hammer", label = "Glass Hammer", price = 0 },
-            { name = "hydrualic_spreader", label = "Hydraulic Spreader", price = 0 }
+            { name = "oil_absorbent", label = "Oil Absorbent", price = 35 },
+            { name = "broom", label = "Broom", price = 25 },
+            { name = "foam_canister", label = "Foam Canister", price = 85 },
+            { name = "fire_extinguisher_mount_kit", label = "Fire Extinguisher Mount Kit", price = 250 },
+            { name = "rescue_cushion", label = "Rescue Cushion", price = 250 },
+            { name = "water_monitor", label = "Water Monitor", price = 750 },
+            { name = "fire_heli_bucket", label = "Helicopter Bucket", price = 1500 },
+            { name = "lighter", label = "Lighter", price = 15 },
+            { name = "fire_air_bottle", label = "SCBA Air Bottle", price = 500 },
+            { name = "fire_protective_mask", label = "Wildfire Protective Mask", price = 175 },
+            { name = "glas_hammer", label = "Glass Hammer", price = 350 },
+            { name = "hydrualic_spreader", label = "Hydraulic Spreader", price = 750 }
         },
         props = {
             { model = "prop_roadcone02a", label = "Traffic Cone" },
@@ -685,13 +663,7 @@ Config.Jobs = {
                 price = 75000,
                 trunkCapacity = 80,
                 garageType = "vehicle",
-            },
-            { name = "Brute Pump", model = "brutefire", price = 75000, trunkCapacity = 80, garageType = "vehicle" },
-            { name = "MTL Appliance", model = "mtlfire", price = 75000, trunkCapacity = 80, garageType = "vehicle" },
-            { name = "Water Carrier", model = "fmlwater", price = 60000, trunkCapacity = 40, garageType = "vehicle" },
-            { name = "Speedo Fire Unit", model = "speedfiune", price = 40000, trunkCapacity = 60, garageType = "vehicle" },
-            { name = "Spirit Officer Car", model = "spirit2fire", price = 30000, trunkCapacity = 30, garageType = "vehicle" },
-            { name = "Strafer Officer Car", model = "straferfire", price = 30000, trunkCapacity = 30, garageType = "vehicle" },
+            }
         }
     }
 }
@@ -844,6 +816,10 @@ Config.PropIgnition = {
 Config.VehicleRescue = {
     enabled = true,
     requireOnDuty = true,
+    -- true: take and carry tools from vehicles configured in Hose.vehicles.
+    -- false: use the configured inventory items as before.
+    requireVehicleTools = true,
+    toolPickupDistance = 4.0,
     allowMissionCreatorVehicles = true,
     allowWorldVehicles = true,
     worldVehicleRequiresDamage = true,
@@ -897,7 +873,7 @@ Config.VehicleRescue = {
         }
     },
     playerEntrapment = {
-        enabled = false,
+        enabled = true,
         allowOffDuty = true,
         hudEnabled = true,
         doorOverviewEnabled = true,
@@ -918,12 +894,12 @@ Config.VehicleRescue = {
     scenarioDefaults = {
         rescueEnabled = true,
         usableGlass = { frontLeft = true, frontRight = true, rearLeft = true, rearRight = true },
-        usableDoors = { frontLeft = true, frontRight = true, rearLeft = true, rearRight = true },
+        usableDoors = { frontLeft = true, frontRight = true, rearLeft = true, rearRight = true }
     }
 }
 
 Config.TrappedPatientRescue = {
-    enabled = false,
+    enabled = true,
     requireOnDuty = true,
     requireGlass = true,
     requireDoor = true,
@@ -1043,9 +1019,9 @@ Config.TreeIncident = {
                 radius = 2.25,
                 cleanupRadius = 150.0,
                 marker = { type = 1, height = 1.0, r = 120, g = 200, b = 80, a = 110 }
-            },
-        },
-    },
+            }
+        }
+    }
 }
 
 Config.FireSystem = {
@@ -1053,11 +1029,11 @@ Config.FireSystem = {
     -- With UseJobConfigurator enabled, manage these under /jobconfig > Fire > Weapon fires.
     molotovIgnition = {
         enabled = false, -- Enable after configuring the fire department and extinguishing equipment.
-        weapons = { "WEAPON_MOLOTOV" }, -- Weapon names allowed to create Sky fires; {} allows none.
+        weapons = { "WEAPON_MOLOTOV" } -- Weapon names allowed to create Sky fires; {} allows none.
     },
     dispatch = {
         enabled = true,
-        jobs = {},
+        jobs = {}
     },
     render = {
         -- Visual distance in meters. Smoke may remain visible farther away than flames.
@@ -1111,8 +1087,8 @@ Config.FireSystem = {
                 enabled = true,
                 volume = 0.65,
                 range = 10.0
-            },
-        },
+            }
+        }
     },
     ignition = {
         startScale = 0.2, -- Default initial flame size in /skyfiremenu, relative to its full profile size.
@@ -1165,14 +1141,14 @@ Config.FireSystem = {
                     enabled = true,
                     fillRateBarPerSecond = 10.0,
                     stationRange = 5.0
-                },
+                }
             },
             protectiveMask = {
                 enabled = true,
                 smokeExposureMultiplier = 0.15,
                 toxicSmokeExposureMultiplier = 0.85,
                 maskOverlay = {
-                    enabled = true,
+                    enabled = false,
                     forceFirstPerson = false
                 },
                 item = {
@@ -1180,23 +1156,23 @@ Config.FireSystem = {
                     name = "fire_protective_mask"
                 },
                 requiredComponents = {
-                    { component = 1, gearKey = "mask", label = "wildfire protective mask", drawable = 261, texture = 0 }
+                    { component = 1, gearKey = "mask", label = "wildfire protective mask", drawable = 46, texture = 0 }
                 },
                 femaleRequiredComponents = {
                     { component = 1, gearKey = "mask", label = "wildfire protective mask", drawable = 46, texture = 0 }
-                },
+                }
             },
-            --requiredComponents = {
-            --    { component = 1, gearKey = "mask", label = "breathing mask", drawable = 261, texture = 0 },
-            --    { component = 5, gearKey = "undershirt", label = "air tank", drawable = 48, texture = 0 },
-            --    { component = 7, gearKey = "other", label = "breathing harness", drawable = 45, texture = 0 }
+            requiredComponents = {
+                { component = 1, gearKey = "mask", label = "breathing mask", drawable = 0, texture = 0 },
+                { component = 5, gearKey = "other", label = "air tank", drawable = 48, texture = 0 },
+                { component = 7, gearKey = "other", label = "breathing harness", drawable = 45, texture = 0 }
             },
             femaleRequiredComponents = {
                 { component = 1, gearKey = "mask", label = "breathing mask", drawable = 0, texture = 0 },
                 { component = 5, gearKey = "other", label = "air tank", drawable = 48, texture = 0 },
                 { component = 7, gearKey = "other", label = "breathing harness", drawable = 32, texture = 0 }
-            },
-
+            }
+        },
         heat = {
             damageMultiplier = 0.35,
             burnDurationMultiplier = 0.45,
@@ -1224,8 +1200,8 @@ Config.FireSystem = {
             },
             femaleRequiredProps = {
                 { prop = 0, gearKey = "helmet", label = "firefighter helmet", drawable = 44, texture = 0 }
-            },
-        },
+            }
+        }
     },
     npcReactions = {
         enabled = true,

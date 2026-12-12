@@ -18,8 +18,7 @@ JobConfigLocales["sky_jobcreator:sl"] = {
                 sky_jobscreator_gangs = { title = "Ustvarjalec tolp", subtitle = "Upravljajte izvorne tolpe in njihove čine." },
             },
             extensions = {
-                billingSettings = { label = "Računi", description = "Dovoli temu poklicu izdajo novih računov. Obstoječi računi ostanejo dostopni." },
-                billingPrices = { label = "Katalog računov", description = "Razlogi in cene za račune tega poklica.", itemLabel = "Postavka računa" },
+                billingPrices = {   itemLabel = "Postavka računa" },
             },
             billingFields = {
                 enabled = "Izdajanje računov", reason = "Oznaka razloga", label = "Prikazno ime", amount = "Znesek",
@@ -35,7 +34,7 @@ JobConfigLocales["sky_jobcreator:sl"] = {
                 },
                 creatorDefaultDuty = {
                     label = "Začni na dolžnosti",
-                    description = "Začetno stanje dolžnosti novih služb QBCore/Qbox.",
+                    description = "Privzeta nastavitev za nove službe QBCore/Qbox: igralci nastopijo službo ob dodelitvi. Pri prijavi nastavitev velja le, če je omogočen ForceJobDefaultDutyAtLogin. Ločena služba za čas zunaj službe se nastavi neodvisno.",
                 },
                 creatorOffDutyPay = {
                     label = "Plača zunaj dolžnosti",

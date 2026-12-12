@@ -1,5 +1,16 @@
 if Sky.Config.phone ~= "qb" then return end
 
+if IsDuplicityVersion() then
+    Sky.PhoneDirectory.Resource = "qb-phone"
+    function Sky.PhoneDirectory.Lookup(identifiers, placeholders)
+        return Sky.Query(([[
+            SELECT `citizenid` AS `identifier`,
+                NULLIF(JSON_UNQUOTE(JSON_EXTRACT(`charinfo`, '$.phone')), 'null') AS `phone_number`
+            FROM `players` WHERE `citizenid` IN (%s)
+        ]]):format(placeholders), identifiers)
+    end
+end
+
 function Sky.Functions.ChangeNumber(src, newNumber)
     if Sky.Config.framework == "qbox" then
         if not exports.qbx_core:GetPlayer(src) then return false, "player_unavailable" end

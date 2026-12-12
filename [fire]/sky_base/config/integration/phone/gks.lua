@@ -2,6 +2,15 @@ if Sky.Config.phone ~= "gks" then return end
 
 local RESOURCE = "gksphone"
 
+if IsDuplicityVersion() then
+    Sky.PhoneDirectory.Resource = RESOURCE
+    Sky.PhoneDirectory.Lookup = Sky.PhoneDirectory.LookupOnline
+
+    function Sky.Functions.GetPhoneNumber(source)
+        return exports[RESOURCE]:GetPhoneBySource(source)
+    end
+end
+
 -- GKS V2 documents connection state through its local server lifecycle.
 local service_calls = {}
 
@@ -172,19 +181,29 @@ end
 
 function Sky.Functions.SendPhoneAppNotification(data, source)
     data = data or {}
+    local server = IsDuplicityVersion()
+    local notify, legacy
+    if not server then
+        -- CFX resolves the export on lookup, before any notification is sent.
+        local available
+        available, notify = pcall(function() return exports[RESOURCE].Notification end)
+        legacy = not available
+        if legacy then notify = exports[RESOURCE].SendNotification end
+    end
 
     local notification = {
         title = data.title or data.appTitle or data.app or data.identifier or "App",
         message = data.content or data.message or data.text or "",
-        icon = data.icon,
         duration = math.max(1000, math.floor(tonumber(data.duration) or 5000)),
-        type = data.type or "info",
+        type = not legacy and (data.type or "success") or nil,
         buttonactive = data.buttonactive == true,
         button = data.button
     }
+    notification[legacy and "img" or "icon"] = data.icon
+        or (legacy and "/html/static/img/icons/messages.png" or "/html/img/icons/messages.png")
 
-    if not IsDuplicityVersion() then
-        return exports[RESOURCE]:Notification(notification)
+    if not server then
+        return notify(exports[RESOURCE], notification)
     end
 
     local target = tonumber(source or data.source or data.src)

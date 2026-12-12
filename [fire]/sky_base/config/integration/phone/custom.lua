@@ -1,6 +1,16 @@
 -- Set Config.phone = "custom" to enable this shared phone template.
 if Sky.Config.phone ~= "custom" then return end
 
+if IsDuplicityVersion() then
+    -- Implement a read-only batch lookup using your phone's verified ownership schema.
+    -- Return ordered { identifier = "character-id", phone_number = "0012345" } rows.
+    -- The first nonempty row per requested identifier wins. Bind identifiers as values;
+    -- placeholders is the matching comma-separated '?' list, never user SQL.
+    function Sky.PhoneDirectory.Lookup(identifiers, placeholders)
+        return {}, "unsupported_phone"
+    end
+end
+
 function Sky.Functions.ChangeNumber(source, new_number)
     error("Custom phone integration: ChangeNumber is not implemented")
 end

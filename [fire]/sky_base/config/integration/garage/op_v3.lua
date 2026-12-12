@@ -136,7 +136,7 @@ function Sky.Functions.GiveVehicle(source, model)
         return false
     end
 
-    TriggerClientEvent("sky_base:client:giveVehicleKeys", source, plate, model)
+    Sky.VehicleKeys.GiveOwned(source, plate, model)
     return true
 end
 

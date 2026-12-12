@@ -9,142 +9,6 @@ JobConfigLocales["sky_policejob:nl"] = {
                     title = "Politiebanen",
                 },
             },
-            dispatchActions = {
-                addChannel = "Radiokanaal toevoegen",
-                addKeyword = "Steekwoord toevoegen",
-                addPoi = "POI toevoegen",
-                addReporter = "Melder toevoegen",
-                addStatus = "FMS-status toevoegen",
-                addVehicle = "Virtuele eenheid toevoegen",
-                addVehicleType = "Eenheidstype toevoegen",
-                currentLocation = "Gebruik huidige locatie",
-            },
-            dispatchFieldDescriptions = {
-                autoAlarm = "Wijst onmiddellijk overeenkomende beschikbare eenheden toe wanneer er een incident wordt gecreëerd.",
-                available = "Eenheden met deze status kunnen worden voorgesteld en toegewezen aan een nieuw incident.",
-                averageResponseSpeedKmh = "Berekent de weergegeven aankomstschatting op basis van een rechte lijnafstand.",
-                callsign = "Unieke radioroepnaam die wordt weergegeven wanneer spelers deze virtuele eenheid bemannen.",
-                centerEnabled = "Hiermee kunnen geautoriseerde dienstdoende leden een meldkamer bemannen.",
-                channelId = "Radiokanaal-ID voor PMA Voice, SaltyChat en YACA. Numerieke ID's zoals 2500 blijven ongewijzigd; PMA Voice wijst tekst-ID's toe aan een stabiel getal.",
-                channelLabel = "Leesbare kanaalnaam getoond aan coördinatoren en eenheden.",
-                crewCapacity = "Maximaal aantal personen dat deze eenheid kan bemannen. Gebruik 0 voor onbeperkte bemanning.",
-                defaultChannel = "Dispatchers sluiten zich aan bij dit kanaal wanneer ze aan hun dienst beginnen. Eenheden worden handmatig lid via het tabblad Radio. Selecteer Geen om de standaard voor de taakgroep te gebruiken.",
-                emergencyAppEnabled = "Maakt deze taak selecteerbaar als een openbare dienst in de Noodtelefoon-app.",
-                enabled = "Maakt deze taak beschikbaar voor de Dispatch-app en cross-job-incidenten.",
-                icon = "Selecteer het pictogram dat voor deze toestelcategorie wordt weergegeven in de Dispatch-app.",
-                incidentAssessmentEnabled = "Toont medische en gevarenbeoordelingsvragen in de volledige incidentintake.",
-                jobs = "Extra functienamen die incidenten ontvangen met dit trefwoord.",
-                joinLocked = "Voorkomt dat extra personen zich aansluiten nadat de eenheid is bemand.",
-                minimumCrew = "Minimaal aantal personen in de voor dit inzetvoorstel geselecteerde eenheden.",
-                noUnitFallback = "Stuurt, zonder centrum of bemande eenheid, een Sky-melding naar alle dienstdoende leden.",
-                poiId = "Vaste technische identificatie waarnaar meldkamerprofielen ook na een naamswijziging kunnen verwijzen.",
-                radius = "Maximale afstand in meters waarop de stationsmededeling kan worden gehoord.",
-                readyStatusCode = "FMS-status die wordt ingesteld zodra deze resource inzetgereed is.",
-                requirements = "Antwoordvraag als TYPE:COUNT-paren, bijvoorbeeld PATROL:2,CRIME:1.",
-                resourceType = "Classificeert de operationele resource voor filters en coördinatie in de meldkamer.",
-                respondingStatusCode = "FMS-status die wordt ingesteld zodra deze resource naar een incident uitrukt.",
-                shortLabel = "Optioneel kort label op de zes geheugenknoppen voor radiokanalen.",
-                stationId = "Koppelt deze eenheid aan een standplaats uit het meldkamerprofiel.",
-                statusCode = "Numerieke FMS-status weergegeven op de handradio.",
-                statusLabel = "Betekenis van deze FMS-status voor coördinatoren en eenheden.",
-                unitId = "Vaste technische identificatie waarmee de eenheid behouden blijft als de roepnaam verandert.",
-                vehicleType = "Moet overeenkomen met een voertuigtypecode die in de vorige subsectie is geconfigureerd.",
-                vehicleTypeCode = "Korte eenheidscode die wordt gebruikt in responsvereisten, bijvoorbeeld PATROL, CRIME, EMS of RESCUE.",
-                vehicleTypeLabel = "Leesbare naam van deze toestelcategorie.",
-            },
-            dispatchFields = {
-                address = "Adres",
-                autoAlarm = "Automatisch alarm",
-                available = "Beschikbaar voor verzending",
-                averageResponseSpeedKmh = "Geschatte reactiesnelheid (km/u)",
-                callsign = "Roepnaam",
-                category = "Categorie",
-                centerEnabled = "Schakel centrale in",
-                channelId = "Kanaal-ID",
-                code = "Rubriek",
-                crewCapacity = "Bemanningscapaciteit",
-                defaultChannel = "Standaardradiokanaal",
-                emergencyAppEnabled = "Weergeven in noodapp",
-                enabled = "Verzending inschakelen",
-                icon = "Icoon",
-                incidentAssessmentEnabled = "Noodbeoordeling inschakelen",
-                jobs = "Doeltaken (door komma's gescheiden)",
-                joinLocked = "Bemanningstoegang vergrendelen",
-                keywordCode = "Trefwoordcode",
-                label = "Etiket",
-                minimumCrew = "Minimale bemanning",
-                name = "Naam",
-                noUnitFallback = "Waarschuw het dienstdoende personeel zonder eenheden",
-                noneChannel = "Geen/groep standaard",
-                note = "Opmerking",
-                phone = "Telefoon",
-                poiId = "Vaste POI-ID",
-                radius = "Aankondigingsradius",
-                readyStatusCode = "Code voor gereedstatus",
-                requirements = "Vereiste eenheden (bijvoorbeeld PATROL:2,CRIME:1)",
-                resourceType = "Resourcetype",
-                respondingStatusCode = "Code voor uitrukstatus",
-                shortLabel = "Label van radiogeheugen",
-                stationId = "Standplaats-ID",
-                type = "Typen",
-                unitId = "Vaste eenheids-ID",
-                vehicleType = "Type responseenheid",
-                radioButton = "Knop",
-                radioButtonAction = "Knopactie",
-                radioButtonStatus = "FMS Status",
-            },
-            dispatchIconOptions = {
-                crime = "Misdaadeenheid",
-                emergency = "Noodeenheid",
-                ems = "EMS-eenheid",
-                fire = "Brandeenheid",
-                heavy = "Zware eenheid",
-                k9 = "K-9-eenheid",
-                medical = "Medische eenheid",
-                patrol = "Patrouille",
-                rescue = "Reddingseenheid",
-                service = "Service-eenheid",
-                supervisor = "Toezichthouder",
-                tactical = "Tactische eenheid",
-            },
-            dispatchNavigation = {
-                active = "Verzending actief",
-                description = "Configureer noodintake, radio, eenheden, responsplannen, locaties en verslaggevergegevens voor deze taak.",
-                inactive = "Verzending uitgeschakeld",
-                steps = {
-                    accessText = "Schakel verzending in en bepaal of deze taak een verzendingscentrum kan bemannen.",
-                    accessTitle = "Toegang en spoedopname",
-                    fleetText = "Configureer kanalen, FMS-statuscodes, voertuigtypen en roepnamen.",
-                    fleetTitle = "Radio en vloot",
-                    responseText = "Eindig met trefwoorden, responsvereisten en POI's.",
-                    responseTitle = "Reactieplannen",
-                },
-                summary = {
-                    channels = "Radiokanalen",
-                    plans = "Reactieplannen",
-                    reporters = "Bekende melders",
-                    statuses = "Beschikbare FMS",
-                    units = "Virtuele eenheden",
-                },
-                title = "Verzending",
-                warnings = {
-                    channels = "Er bestaan geen expliciete radiokanalen; het terugvalkanaal voor de taakgroep zal worden gebruikt.",
-                    defaultChannel = "Het geselecteerde standaardkanaal bestaat niet meer.",
-                    disabled = "Verzending is uitgeschakeld voor deze taak.",
-                    statuses = "Er moet ten minste één FMS-status beschikbaar zijn, zodat eenheden kunnen worden gealarmeerd.",
-                },
-            },
-            extensionDescriptions = {
-                dispatchChannels = "Definieert de radiokanalen waar eenheden en bemande meldkamers zich bij kunnen aansluiten.",
-                dispatchKeywords = "Definieert trefwoorden voor incidenten, vereiste voertuigtellingen, deelnemende taken en optionele automatische alarmering.",
-                dispatchPois = "Slaat stations en algemene locaties op voor incidentformulieren en positiegebaseerde stationsaankondigingen.",
-                dispatchReporters = "Beheert meldersnamen, terugbelnummers en meldkamernotities voor deze functie.",
-                dispatchStatusCodes = "Configureert FMS-statuslabels en welke statussen gelden als beschikbaar voor nieuwe incidenten.",
-                dispatchVehicleTypes = "Definieert de eenheidscategorieën die worden gebruikt door responsplannen, zoals Patrouille, Crime Unit, EMS of Rescue.",
-                dispatchVehicles = "Definieert virtuele expeditievoertuigen die overal kunnen worden bemand zonder dat een voortgebracht voertuig nodig is.",
-                dispatchRadioButtons = "Stelt de centraal vooraf gedefinieerde actie in voor elke fysieke functieknop.",
-                dispatchRadioFmsKeys = "Geeft FMS status aan de fysieke nummertoetsen. Het toetsenbord voert alleen FMS wijzigingen uit.",
-            },
             extensions = {
                 caseNumbering = {
                     label = "Dossiernummers",
@@ -156,26 +20,6 @@ JobConfigLocales["sky_policejob:nl"] = {
                         },
                     },
                 },
-                dispatchReporters = "Bekende melders",
-                invalidSelection = "Ongeldige selectie: {value}",
-                trainingSettings = {
-                    description = "Configureer trainingstoegang, inschrijving, goedkeuringen en cursusplanning voor deze taak.",
-                    label = "Trainingsinstellingen",
-                },
-                dispatchChannels = "Radiokanalen",
-                dispatchKeywords = "Trefwoorden en responsplannen",
-                dispatchPois = "Centrale POI's",
-                dispatchSettings = {
-                    description = "Configureren verzending toegang, noodinlaat, en het standaard radiokanaal.",
-                    label = "Instellingen voor verzending",
-                },
-                dispatchStatusCodes = "Statuscodes",
-                dispatchVehicleTypes = "Type verzendingsvoertuig",
-                dispatchVehicles = "Verzendingsvlootgegevens",
-                emptyDescription = "Gebruik de knop Toevoegen hierboven om het eerste item aan te maken.",
-                emptyTitle = "Nog niets geconfigureerd",
-                dispatchRadioButtons = "Radiofunctieknoppen",
-                dispatchRadioFmsKeys = "FMS Sleutelopdracht",
             },
             features = {
                 billing = {
@@ -227,49 +71,22 @@ JobConfigLocales["sky_policejob:nl"] = {
                     label = "Voertuigradar",
                 },
             },
-            messages = {
-                dispatchEmergencyRequiresDispatch = "Om deze job in de noodoproep-app te tonen, moet Dispatch ingeschakeld zijn. Schakel Dispatch in of zet de weergave in de noodoproep-app uit bij de Dispatch-instellingen.",
-                dispatchJobNotCovered = "Geen actieve meldkamer dekt de job ‘{job}’. Voeg ‘{job}’ in sky_jobs_base/config/config.lua toe aan coveredJobs in het juiste profiel onder Config.Dispatch.centers en herstart sky_jobs_base. Het terugzetten van instellingen verandert deze toewijzing niet.",
-                invalidDispatchChannels = "Radiokanaal-ID's moeten uniek zijn en elk kanaal heeft een geldig label nodig.",
-                invalidDispatchDefaultChannel = "Het standaardradiokanaal bestaat niet. Kies bij de Dispatch-instellingen een bestaand kanaal of ‘Geen’.",
-                invalidDispatchKeywords = "Inzetvoorstellen moeten unieke codes en geldige TYPE:AANTAL-vereisten hebben.",
-                invalidDispatchPois = "POI-ID's, namen en coördinaten moeten geldig en uniek zijn.",
-                invalidDispatchRadioButtons = "Controleer de functieknoppen van de radio: gebruik elke ondersteunde knop maar één keer en kies een actie uit de bijbehorende lijst.",
-                invalidDispatchRadioFmsKeys = "Controleer de FMS-toetsen van de radio: gebruik elke toets (0-9, * of #) maar één keer en wijs een bestaande statuscode toe of laat de toets zonder toewijzing.",
-                invalidDispatchReadyStatus = "Kies bij de Dispatch-instellingen een gereedstatus die bij Statuscodes als beschikbaar is gemarkeerd.",
-                invalidDispatchReporters = "De gegevens van bekende melders overschrijden het toegestane aantal of de veldlengtes.",
-                invalidDispatchRespondingStatus = "Kies bij de Dispatch-instellingen een uitrukstatus die bij Statuscodes als niet beschikbaar is gemarkeerd.",
-                invalidDispatchSettings = "Kies een bestaande beschikbare gereedstatus, een niet-beschikbare uitrukstatus en een geldig standaardkanaal.",
-                invalidDispatchStatusCodes = "FMS-codes moeten uniek zijn en minstens één status moet beschikbaar zijn.",
-                invalidDispatchVehicleTypes = "Codes voor inzettypen moeten uniek en volledig zijn.",
-                invalidDispatchVehicles = "Eenheids-ID's en roepnamen moeten uniek zijn en alle type- en standplaatsverwijzingen moeten bestaan.",
-            },
             settingFields = {
                 gangMinimumGrade = "Minimumrang",
-                gang = "Bende",
-                component = "Onderdeel",
-                description = "Omschrijving",
                 fineAmount = "Boetebedrag",
-                itemName = "Itemnaam",
                 length = "Lengte",
-                max = "Max.",
                 maxOverKmh = "Max overschrijding",
-                min = "Min",
                 minOverKmh = "Min overschrijding",
-                model = "Voorwerpmodel",
                 propModel = "Voorwerpmodel",
-                reason = "Reden",
                 vehicleClass = "Klasse",
             },
             settingGroups = {
-                access = {
-                    label = "Toegang",
-                },
+                pepperSpray = { label = "Pepperspray" },
                 animation = {
                     label = "Animatie",
                 },
                 ankleMonitor = {
-                    label = "Enkelmonitor",
+                    label = "Enkelband",
                 },
                 ankleMonitorAccess = {
                     label = "Enkelmonitor toegang",
@@ -313,17 +130,11 @@ JobConfigLocales["sky_policejob:nl"] = {
                 clampWeld = {
                     label = "Klem lassen",
                 },
-                cleanup = {
-                    label = "Opschonen",
-                },
                 collection = {
                     label = "Verzameling",
                 },
                 controls = {
                     label = "Bedieningen",
-                },
-                creator = {
-                    label = "Maker",
                 },
                 crimeSceneTape = {
                     label = "Plaats-delictlint",
@@ -346,12 +157,6 @@ JobConfigLocales["sky_policejob:nl"] = {
                 delivery = {
                     label = "Aflevering",
                 },
-                detection = {
-                    label = "Detectie",
-                },
-                dispatch = {
-                    label = "Verzenden",
-                },
                 escape = {
                     label = "Ontsnappen",
                 },
@@ -363,9 +168,6 @@ JobConfigLocales["sky_policejob:nl"] = {
                 },
                 fastLock = {
                     label = "Automatische snelvergrendeling",
-                },
-                general = {
-                    label = "Algemeen",
                 },
                 gpsTracker = {
                     label = "GPS-tracker",
@@ -451,10 +253,6 @@ JobConfigLocales["sky_policejob:nl"] = {
                 jailOutfitMale = {
                     label = "Mannenoutfit",
                 },
-                keybinds = {
-                    description = "Standaardtoets voor FiveM, bijvoorbeeld E, F6 of MOUSE_BUTTON:MOUSE_RIGHT. Leeg betekent geen standaardtoets. Spelers kunnen hun toetsen wijzigen in de FiveM-instellingen; opgeslagen persoonlijke toewijzingen blijven behouden.",
-                    label = "Toetsen",
-                },
                 keybindsHandcuff = {
                     label = "Boei-sneltoets",
                 },
@@ -515,20 +313,11 @@ JobConfigLocales["sky_policejob:nl"] = {
                 playerSearchAnimation = {
                     label = "Fouilleeranimatie",
                 },
-                props = {
-                    label = "Voorwerp-items",
-                },
                 reasons = {
                     label = "Redenen",
                 },
-                release = {
-                    label = "Vrijgave",
-                },
                 restore = {
                     label = "Herstellen",
-                },
-                rules = {
-                    label = "Regels",
                 },
                 scan = {
                     label = "Scannen",
@@ -587,9 +376,6 @@ JobConfigLocales["sky_policejob:nl"] = {
                 theme = {
                     label = "Thema",
                 },
-                timing = {
-                    label = "Tijden",
-                },
                 warningUi = {
                     label = "Waarschuwingsscherm",
                 },
@@ -632,7 +418,6 @@ JobConfigLocales["sky_policejob:nl"] = {
             },
             settingSections = {
                 radarGun = "Radarpistool",
-                billing = "Facturatie",
                 cctv = "CCTV",
                 dispatch = "Verzenden",
                 equipment = "Uitrusting",
@@ -646,32 +431,73 @@ JobConfigLocales["sky_policejob:nl"] = {
                 speedCamera = "Snelheidscamera",
                 spikeStrips = "Spijkermatten",
                 stations = "Zenders",
-                tablet = "Tablet-apps",
                 tracking = "Volgsystemen",
-                fakePlates = "Valse platen",
-                general = "Algemeen",
             },
             settingSubsections = {
                 app = "Snelheidscamera-app",
                 apps = "Apps",
                 billing = "Facturatie",
                 canteen = "Gevangeniskantine",
-                dispatch = "Verzenden",
                 durability = "Duurzaamheid",
                 electrical = "Gevangenis-elektriciteitskast",
-                general = "Algemeen",
                 handcuffs = "Handboeien en kabelbinders",
                 inmates = "Gevangenen",
                 jobs = "Gevangenistaken",
-                keybinds = "Toetsen",
                 motionDetection = "Bewegingsdetectie",
                 mugshot = "Boekingsfoto",
                 placement = "Plaatsing",
                 repair = "Reparatie",
                 timing = "Tijden",
-                visuals = "Visuele weergave",
             },
             settings = {
+                pepperSprayEnabled = { label = "Pepperspray inschakelen" },
+                pepperSprayWeaponName = { label = "Wapennaam" },
+                pepperSprayDefaultAmmo = { label = "Standaardvulling" },
+                pepperSprayMaxAmmo = { label = "Maximale vulling" },
+                pepperSprayEyeDropsEnabled = { label = "Oogdruppeltegengif inschakelen" },
+                pepperSprayEyeDropsItem = { label = "Oogdruppelitem" },
+                pepperSprayDetectionControl = { label = "Sproeibediening" },
+                pepperSprayEffectDurationMs = { label = "Effectduur (ms)" },
+                pepperSprayMainTimecycle = { label = "Hoofd-timecycle" },
+                pepperSprayExtraTimecycle = { label = "Extra timecycle" },
+                pepperSprayMaximumDistance = { label = "Maximale afstand" },
+                pepperSprayMaximumAngle = { label = "Maximale hoek" },
+                pepperSpraySprayCanMaleAnimDict = { label = "Animatiewoordenboek spuitbus (man)" },
+                pepperSpraySprayCanMaleAnimName = { label = "Animatienaam spuitbus (man)" },
+                pepperSpraySprayCanMaleAnimFlag = { label = "Animatievlag spuitbus (man)" },
+                pepperSpraySprayCanFemaleAnimDict = { label = "Animatiewoordenboek spuitbus (vrouw)" },
+                pepperSpraySprayCanFemaleAnimName = { label = "Animatienaam spuitbus (vrouw)" },
+                pepperSpraySprayCanFemaleAnimFlag = { label = "Animatievlag spuitbus (vrouw)" },
+                pepperSprayStowMaleAnimDict = { label = "Animatiewoordenboek opbergen (man)" },
+                pepperSprayStowMaleAnimName = { label = "Animatienaam opbergen (man)" },
+                pepperSprayStowMaleAnimFlag = { label = "Animatievlag opbergen (man)" },
+                pepperSprayStowFemaleAnimDict = { label = "Animatiewoordenboek opbergen (vrouw)" },
+                pepperSprayStowFemaleAnimName = { label = "Animatienaam opbergen (vrouw)" },
+                pepperSprayStowFemaleAnimFlag = { label = "Animatievlag opbergen (vrouw)" },
+                pepperSprayStowDurationMs = { label = "Duur opberganimatie (ms)" },
+                pepperSprayVisualModel = { label = "Zichtbaar propmodel" },
+                pepperSprayPosterTagBone = { label = "Handbot" },
+                pepperSprayCalibratedPropOffsetX = { label = "Gekalibreerde prop-offset X" },
+                pepperSprayCalibratedPropOffsetY = { label = "Gekalibreerde prop-offset Y" },
+                pepperSprayCalibratedPropOffsetZ = { label = "Gekalibreerde prop-offset Z" },
+                pepperSprayCalibratedPropRotationX = { label = "Gekalibreerde prop-rotatie X" },
+                pepperSprayCalibratedPropRotationY = { label = "Gekalibreerde prop-rotatie Y" },
+                pepperSprayCalibratedPropRotationZ = { label = "Gekalibreerde prop-rotatie Z" },
+                pepperSprayEmitterAsset = { label = "Partikelasset" },
+                pepperSprayEmitterName = { label = "Partikelnaam" },
+                pepperSprayEmitterScale = { label = "Partikelschaal" },
+                pepperSprayScaledNozzleOffsetX = { label = "Spuitmond-offset X" },
+                pepperSprayScaledNozzleOffsetY = { label = "Spuitmond-offset Y" },
+                pepperSprayScaledNozzleOffsetZ = { label = "Spuitmond-offset Z" },
+                pepperSprayLinearNozzleRotationX = { label = "Lineaire spuitmondrotatie X" },
+                pepperSprayLinearNozzleRotationY = { label = "Lineaire spuitmondrotatie Y" },
+                pepperSprayLinearNozzleRotationZ = { label = "Lineaire spuitmondrotatie Z" },
+                pepperSpraySoundEnabled = { label = "Spuitgeluid inschakelen" },
+                pepperSpraySoundName = { label = "Naam spuitgeluid" },
+                pepperSpraySoundSet = { label = "Spuitgeluidenset" },
+                pepperSprayJobRestriction = { label = "Beperken op baan" },
+                pepperSprayAllowedJobs = { label = "Toegestane banen", itemLabel = "Baan" },
+                pepperSprayAffectNpcs = { label = "NPC's beïnvloeden" },
                 radarGunClearKey = { label = "Radarpistool: Meting wissen" },
                 radarGunToggleUiKey = { label = "Radarpistool: Interface wisselen" },
                 radarGunNoTargetHoldMs = { label = "Vasthoudtijd doelwit (ms)" },
@@ -709,9 +535,13 @@ JobConfigLocales["sky_policejob:nl"] = {
                     description = "Aantal milliseconden dat wordt besteed aan het bevestigen van een enkelmonitor.",
                     label = "Toepassingsduur",
                 },
-                ankleMonitorAnimScenario = {
-                    description = "Scenario dat wordt afgespeeld tijdens het bevestigen van een enkelmonitor.",
-                    label = "Toepassingsscenario",
+                ankleMonitorAnimDict = {
+                    description = "Animatiewoordenboek voor het omdoen of verwijderen van de enkelband.",
+                    label = "Animatiewoordenboek",
+                },
+                ankleMonitorAnimName = {
+                    description = "Clip uit het animatiewoordenboek die wordt afgespeeld bij het omdoen of verwijderen van de enkelband.",
+                    label = "Animatieclip",
                 },
                 ankleMonitorAttachBone = {
                     description = "Ped-bot dat wordt gebruikt om het enkelmonitor-voorwerp te bevestigen.",
@@ -727,7 +557,7 @@ JobConfigLocales["sky_policejob:nl"] = {
                 },
                 ankleMonitorEnabled = {
                     description = "Schakel het bevestigen van enkelmonitors in.",
-                    label = "Enkelmonitor",
+                    label = "Enkelband",
                 },
                 ankleMonitorItem = {
                     description = "Inventarisitem dat wordt gebruikt om enkelmonitors te bevestigen.",
@@ -813,51 +643,9 @@ JobConfigLocales["sky_policejob:nl"] = {
                     description = "Stapgrootte die wordt gebruikt voor omlijningen van de enkelmonitorzone.",
                     label = "Omlijningsstap",
                 },
-                billingAccount = {
-                    description = "Reserverekening die wordt gebruikt wanneer een job geen geconfigureerde bedrijfsrekening heeft.",
-                    label = "Reserve bedrijfsrekening",
-                },
-                billingCloseOnSuccess = {
-                    description = "Sluit de facturatie-interface nadat een factuur is uitgeschreven.",
-                    label = "Sluiten na succes",
-                },
-                billingCurrency = {
-                    description = "Valutasleutel die voor facturering wordt gebruikt. Laat leeg om de standaardvaluta te gebruiken.",
-                    label = "Valuta",
-                },
                 billingCustomReasons = {
                     description = "Sta aangepaste factureringsredenen toe in plaats van alleen voorinstellingen.",
                     label = "Aangepaste redenen",
-                },
-                billingDepositToSociety = {
-                    description = "Stort factureringsinkomsten in de bedrijfsrekening van de job.",
-                    label = "Storten in bedrijfskas",
-                },
-                billingMaxReasonLength = {
-                    description = "Maximumaantal tekens voor aangepaste factureringsredenen.",
-                    label = "Lengte van reden",
-                },
-                billingMode = {
-                    description = "Kies of politiefacturen direct worden geïnd, bevestiging van de burger vereisen, of het frameworkfactureringssysteem gebruiken.",
-                    label = "Factureringsmodus",
-                    options = {
-                        consent = "Betalen of weigeren",
-                        framework = "Frameworkfactuur",
-                        instant = "Direct innen",
-                    },
-                },
-                billingRange = {
-                    description = "Maximale doelafstand voor het uitschrijven van politiefacturen.",
-                    label = "Factureerafstand",
-                },
-                billingReasonPresets = {
-                    description = "Voorgedefinieerde factureringsredenen die in de facturatie-interface worden getoond.",
-                    itemLabel = "Reden",
-                    label = "Voorinstellingen redenen",
-                },
-                billingRefreshSeconds = {
-                    description = "Doel-vernieuwingsinterval terwijl de facturatie-interface geopend is.",
-                    label = "Vernieuwingsinterval (seconden)",
                 },
                 billingShowRecipientName = {
                     description = "Toon de naam van de burger op boetevoorbeelden en betalingsbewijzen.",
@@ -1233,6 +1021,16 @@ JobConfigLocales["sky_policejob:nl"] = {
                 dispatchShotsFiredRequireDuty = {
                     description = "Meld alleen aan spelers die momenteel in dienst zijn.",
                     label = "Schoten gelost vereist dienst",
+                },
+                dispatchShotsFiredRestrictToAreas = {
+                    label = "Schoten alleen in meldgebieden melden",
+                    description = "Schoten kunnen binnen de getekende gebieden een melding veroorzaken. Bij een lege lijst worden er geen schoten gemeld.",
+                },
+                dispatchShotsFiredAreas = {
+                    label = "Meldgebieden",
+                    itemLabel = "Meldgebied",
+                    description = "Teken de gebieden op de kaart en sla de instellingen op om ze toe te passen.",
+                    invalidPolygon = "Teken een grens die een gebied omsluit.",
                 },
                 dispatchShotsFiredSendDispatch = {
                     description = "Maak dispatchmeldingen aan wanneer schoten gelost worden gedetecteerd.",
@@ -1802,6 +1600,30 @@ JobConfigLocales["sky_policejob:nl"] = {
                     description = "Armencomponent van de vrouwen-gevangenisoutfit.",
                     label = "Armen",
                 },
+                jailOutfitFemaleBags1 = {
+                    description = "Native modelindex voor de gevangeniskleding: Tas.",
+                    label = "Tas 1",
+                },
+                jailOutfitFemaleBags2 = {
+                    description = "Native textuurindex voor de gevangeniskleding: Tas.",
+                    label = "Tas 2",
+                },
+                jailOutfitFemaleBproof1 = {
+                    description = "Native modelindex voor de gevangeniskleding: Vest.",
+                    label = "Vest 1",
+                },
+                jailOutfitFemaleBproof2 = {
+                    description = "Native textuurindex voor de gevangeniskleding: Vest.",
+                    label = "Vest 2",
+                },
+                jailOutfitFemaleBracelets1 = {
+                    description = "Native modelindex voor de gevangeniskleding: Armband. -1 verwijdert het voorwerp.",
+                    label = "Armband 1",
+                },
+                jailOutfitFemaleBracelets2 = {
+                    description = "Native textuurindex voor de gevangeniskleding: Armband.",
+                    label = "Armband 2",
+                },
                 jailOutfitFemaleChain1 = {
                     description = "Drawable van de ketting van de vrouwen-gevangenisoutfit.",
                     label = "Ketting 1",
@@ -1818,6 +1640,14 @@ JobConfigLocales["sky_policejob:nl"] = {
                     description = "Textuur van de stickers van de vrouwen-gevangenisoutfit.",
                     label = "Stickers 2",
                 },
+                jailOutfitFemaleEars1 = {
+                    description = "Native modelindex voor de gevangeniskleding: Oorsieraad. -1 verwijdert het voorwerp.",
+                    label = "Oorsieraad 1",
+                },
+                jailOutfitFemaleEars2 = {
+                    description = "Native textuurindex voor de gevangeniskleding: Oorsieraad.",
+                    label = "Oorsieraad 2",
+                },
                 jailOutfitFemaleGlasses1 = {
                     description = "Drawable van de bril van de vrouwen-gevangenisoutfit (-1 verwijdert de bril).",
                     label = "Bril 1",
@@ -1833,6 +1663,14 @@ JobConfigLocales["sky_policejob:nl"] = {
                 jailOutfitFemaleHelmet2 = {
                     description = "Textuur van de helm van de vrouwen-gevangenisoutfit.",
                     label = "Helm 2",
+                },
+                jailOutfitFemaleMask1 = {
+                    description = "Native modelindex voor de gevangeniskleding: Masker.",
+                    label = "Masker 1",
+                },
+                jailOutfitFemaleMask2 = {
+                    description = "Native textuurindex voor de gevangeniskleding: Masker.",
+                    label = "Masker 2",
                 },
                 jailOutfitFemalePants1 = {
                     description = "Drawable van de broek van de vrouwen-gevangenisoutfit.",
@@ -1866,9 +1704,41 @@ JobConfigLocales["sky_policejob:nl"] = {
                     description = "Textuur van het T-shirt van de vrouwen-gevangenisoutfit.",
                     label = "T-shirt 2",
                 },
+                jailOutfitFemaleWatches1 = {
+                    description = "Native modelindex voor de gevangeniskleding: Horloge. -1 verwijdert het voorwerp.",
+                    label = "Horloge 1",
+                },
+                jailOutfitFemaleWatches2 = {
+                    description = "Native textuurindex voor de gevangeniskleding: Horloge.",
+                    label = "Horloge 2",
+                },
                 jailOutfitMaleArms = {
                     description = "Armencomponent van de mannen-gevangenisoutfit.",
                     label = "Armen",
+                },
+                jailOutfitMaleBags1 = {
+                    description = "Native modelindex voor de gevangeniskleding: Tas.",
+                    label = "Tas 1",
+                },
+                jailOutfitMaleBags2 = {
+                    description = "Native textuurindex voor de gevangeniskleding: Tas.",
+                    label = "Tas 2",
+                },
+                jailOutfitMaleBproof1 = {
+                    description = "Native modelindex voor de gevangeniskleding: Vest.",
+                    label = "Vest 1",
+                },
+                jailOutfitMaleBproof2 = {
+                    description = "Native textuurindex voor de gevangeniskleding: Vest.",
+                    label = "Vest 2",
+                },
+                jailOutfitMaleBracelets1 = {
+                    description = "Native modelindex voor de gevangeniskleding: Armband. -1 verwijdert het voorwerp.",
+                    label = "Armband 1",
+                },
+                jailOutfitMaleBracelets2 = {
+                    description = "Native textuurindex voor de gevangeniskleding: Armband.",
+                    label = "Armband 2",
                 },
                 jailOutfitMaleChain1 = {
                     description = "Drawable van de ketting van de mannen-gevangenisoutfit.",
@@ -1886,6 +1756,14 @@ JobConfigLocales["sky_policejob:nl"] = {
                     description = "Textuur van de stickers van de mannen-gevangenisoutfit.",
                     label = "Stickers 2",
                 },
+                jailOutfitMaleEars1 = {
+                    description = "Native modelindex voor de gevangeniskleding: Oorsieraad. -1 verwijdert het voorwerp.",
+                    label = "Oorsieraad 1",
+                },
+                jailOutfitMaleEars2 = {
+                    description = "Native textuurindex voor de gevangeniskleding: Oorsieraad.",
+                    label = "Oorsieraad 2",
+                },
                 jailOutfitMaleGlasses1 = {
                     description = "Drawable van de bril van de mannen-gevangenisoutfit (-1 verwijdert de bril).",
                     label = "Bril 1",
@@ -1901,6 +1779,14 @@ JobConfigLocales["sky_policejob:nl"] = {
                 jailOutfitMaleHelmet2 = {
                     description = "Textuur van de helm van de mannen-gevangenisoutfit.",
                     label = "Helm 2",
+                },
+                jailOutfitMaleMask1 = {
+                    description = "Native modelindex voor de gevangeniskleding: Masker.",
+                    label = "Masker 1",
+                },
+                jailOutfitMaleMask2 = {
+                    description = "Native textuurindex voor de gevangeniskleding: Masker.",
+                    label = "Masker 2",
                 },
                 jailOutfitMalePants1 = {
                     description = "Drawable van de broek van de mannen-gevangenisoutfit.",
@@ -1933,6 +1819,14 @@ JobConfigLocales["sky_policejob:nl"] = {
                 jailOutfitMaleTshirt2 = {
                     description = "Textuur van het T-shirt van de mannen-gevangenisoutfit.",
                     label = "T-shirt 2",
+                },
+                jailOutfitMaleWatches1 = {
+                    description = "Native modelindex voor de gevangeniskleding: Horloge. -1 verwijdert het voorwerp.",
+                    label = "Horloge 1",
+                },
+                jailOutfitMaleWatches2 = {
+                    description = "Native textuurindex voor de gevangeniskleding: Horloge.",
+                    label = "Horloge 2",
                 },
                 jailRequireJailTerminal = {
                     description = "Sta celstraffen door agenten alleen toe bij een terminal van de geselecteerde gevangenis.",
@@ -2165,30 +2059,6 @@ JobConfigLocales["sky_policejob:nl"] = {
                 policePrimaryColor = {
                     description = "Standaardkleur voor de politiewerkgroep.",
                     label = "Primaire kleur",
-                },
-                propPlacementConsumeItem = {
-                    description = "Verwijder één inventarisitem wanneer een voorwerp vanuit de inventaris wordt geplaatst.",
-                    label = "Voorwerpitem verbruiken",
-                },
-                propPlacementEnabled = {
-                    description = "Sta toe dat geconfigureerde politievoorwerpen worden geplaatst vanuit items of voertuigen.",
-                    label = "Voorwerpplaatsing",
-                },
-                propPlacementItemNames = {
-                    description = "Koppel voorwerpmodellen aan inventarisitemnamen voor itemgebaseerde voorwerpplaatsing.",
-                    label = "Voorwerpitem-namen",
-                },
-                propPlacementRequireOnDuty = {
-                    description = "Alleen agenten die in dienst zijn kunnen geconfigureerde voorwerpen plaatsen.",
-                    label = "Voorwerpen vereisen dienst",
-                },
-                propPlacementReturnItem = {
-                    description = "Geef het verbruikte item terug wanneer een geplaatst voorwerp wordt verwijderd.",
-                    label = "Voorwerpitem retourneren",
-                },
-                propPlacementVehicleAccess = {
-                    description = "Sta toe dat jobvoertuigen hun geconfigureerde voorwerploadout beschikbaar stellen.",
-                    label = "Voertuigvoorwerptoegang",
                 },
                 radialEnabled = {
                     description = "Schakel radiale politieacties in.",
@@ -2861,6 +2731,10 @@ JobConfigLocales["sky_policejob:nl"] = {
                     description = "Toon de sociaal-werk-app.",
                     label = "Sociaal werk",
                 },
+                tabletFleetImpounds = {
+                    description = "Toont in beslag genomen voertuigen van Sky-wagenparken in de Voertuigen-app voor politieagenten in dienst.",
+                    label = "In beslag genomen wagenparkvoertuigen",
+                },
                 tabletVehicles = {
                     description = "Toon de voertuigregister-app.",
                     label = "Voertuigen",
@@ -3206,10 +3080,6 @@ JobConfigLocales["sky_policejob:nl"] = {
                     description = "Het oorspronkelijke beroep van de gevangene herstellen na de vrijlating.",
                     label = "Origineel beroep herstellen",
                 },
-                primaryColor = {
-                    description = "Standaardkleur voor de politiewerkgroep.",
-                    label = "Primaire kleur",
-                },
                 speedCamAdvancedAllowFakePlateApproval = {
                     description = "Laat beoordelaars om de geregistreerde eigenaar te factureren, zelfs wanneer de gevangen plaat wordt gemarkeerd als nep of gekloond.",
                     label = "Vermoedelijke valse platen toestaan",
@@ -3287,22 +3157,6 @@ JobConfigLocales["sky_policejob:nl"] = {
                     description = "Opdracht gebruikt om de standaard radarindeling te herstellen. Voer de opdrachtnaam in zonder een slash.",
                     label = "Radarindelingsopdracht resetten",
                 },
-            },
-            trainingFieldDescriptions = {
-                allowSelfEnrollment = "Hiermee kunnen werknemers zichzelf inschrijven voor beschikbare trainingssessies.",
-                approvalRequired = "Houdt zelfinschrijvingen in behandeling totdat een geautoriseerde instructeur deze goedkeurt.",
-                defaultCapacity = "Standaardaantal stoelen dat wordt gebruikt wanneer een nieuwe trainingssessie wordt gemaakt.",
-                enabled = "Maakt de trainingsapp beschikbaar voor deze taak.",
-                requireOnDuty = "Vereist dat werknemers dienst hebben voordat ze de Trainingsapp openen of gebruiken.",
-                upcomingDays = "Aantal toekomstige dagen weergegeven in het Training App-schema.",
-            },
-            trainingFields = {
-                allowSelfEnrollment = "Zelfinschrijving toestaan",
-                approvalRequired = "Goedkeuring van inschrijving vereisen",
-                defaultCapacity = "Standaardcapaciteit",
-                enabled = "Schakel training in",
-                requireOnDuty = "Vereist plicht",
-                upcomingDays = "Komende periode (dagen)",
             },
             locationDescriptions = {
                 jail_public_blip = "De positie wordt automatisch overgenomen van het spawnpunt van de gevangenis, of van de eerste gevangenisterminal als er geen spawnpunt is ingesteld.",

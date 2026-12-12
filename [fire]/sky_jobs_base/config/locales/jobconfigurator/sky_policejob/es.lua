@@ -9,142 +9,6 @@ JobConfigLocales["sky_policejob:es"] = {
                     title = "Trabajos Policiales",
                 },
             },
-            dispatchActions = {
-                addChannel = "Añadir canal de radio",
-                addKeyword = "Añadir palabra clave",
-                addPoi = "Añadir punto de interés",
-                addReporter = "Añadir alertante",
-                addStatus = "Añadir estado FMS",
-                addVehicle = "Añadir unidad virtual",
-                addVehicleType = "Añadir tipo de unidad",
-                currentLocation = "Usar ubicación actual",
-            },
-            dispatchFieldDescriptions = {
-                autoAlarm = "Asigna inmediatamente unidades disponibles coincidentes cuando se crea un incidente.",
-                available = "Las unidades en este estado pueden ser sugeridas y asignadas a un nuevo incidente.",
-                averageResponseSpeedKmh = "Calcula la estimación de llegada mostrada a partir de la distancia en línea recta.",
-                callsign = "Indicativo de radio único que se muestra cuando los jugadores trabajan en esta unidad virtual.",
-                centerEnabled = "Permite que los miembros autorizados en servicio proporcionen personal a un centro de despacho.",
-                channelId = "ID de canal de radio para PMA Voice, SaltyChat y YACA. Los identificadores numéricos como 2500 permanecen sin cambios; PMA Voice asigna identificaciones de texto a un número estable.",
-                channelLabel = "Nombre de canal legible que se muestra a los despachadores y unidades.",
-                crewCapacity = "Número máximo de personas que pueden ocupar la unidad. Usa 0 para una dotación ilimitada.",
-                defaultChannel = "Los despachadores se unen a este canal al iniciar su turno. Las unidades se unen manualmente desde la pestaña Radio. Seleccione Ninguno para utilizar el valor predeterminado del grupo de trabajos.",
-                emergencyAppEnabled = "Hace que este trabajo sea seleccionable como servicio público en la aplicación del teléfono de emergencia.",
-                enabled = "Hace que este trabajo esté disponible para la aplicación Dispatch y para incidentes entre trabajos.",
-                icon = "Seleccione el ícono que se muestra para esta categoría de unidad en la aplicación Dispatch.",
-                incidentAssessmentEnabled = "Muestra preguntas médicas y de evaluación de peligros en la entrada completa del incidente.",
-                jobs = "Nombres de trabajos adicionales que reciben incidentes utilizando esta palabra clave.",
-                joinLocked = "Impide que se incorporen más personas una vez ocupada la unidad.",
-                minimumCrew = "Número mínimo de personas en las unidades seleccionadas para este plan de respuesta.",
-                noUnitFallback = "Sin un centro o unidad con personal, envía una notificación Sky a todos los miembros en servicio.",
-                poiId = "Identificador técnico estable que los perfiles de central pueden conservar aunque cambie el nombre del lugar.",
-                radius = "Distancia máxima en metros a la que se puede escuchar el anuncio de la emisora.",
-                readyStatusCode = "Estado FMS aplicado cuando el recurso queda disponible para despacho.",
-                requirements = "Demanda de respuesta como TYPE:COUNT pares, por ejemplo PATROL:2,CRIME:1.",
-                resourceType = "Clasifica el recurso operativo para los filtros y la coordinación de la central.",
-                respondingStatusCode = "Estado FMS aplicado cuando el recurso responde a un incidente.",
-                shortLabel = "Etiqueta corta opcional mostrada en las seis memorias de canales de radio.",
-                stationId = "Asocia la unidad con una estación configurada en el perfil de la central.",
-                statusCode = "Estado numérico de FMS que se muestra en la radio portátil.",
-                statusLabel = "Significado de este estado de FMS para despachadores y unidades.",
-                unitId = "Identificador técnico estable que conserva la unidad aunque cambie su indicativo.",
-                vehicleType = "Debe coincidir con un código de tipo de vehículo configurado en la subsección anterior.",
-                vehicleTypeCode = "Código de unidad corto utilizado en requisitos de respuesta, por ejemplo PATRULLA, CRIMEN, EMS o RESCATE.",
-                vehicleTypeLabel = "Nombre legible de esta categoría de unidad.",
-            },
-            dispatchFields = {
-                address = "Dirección",
-                autoAlarm = "Alarma automática",
-                available = "Disponible para envío",
-                averageResponseSpeedKmh = "Velocidad de respuesta estimada (km/h)",
-                callsign = "Indicativo de llamada",
-                category = "Categoría",
-                centerEnabled = "Habilitar centro de despacho",
-                channelId = "ID de canal",
-                code = "Código",
-                crewCapacity = "Capacidad de dotación",
-                defaultChannel = "Canal de radio predeterminado",
-                emergencyAppEnabled = "Mostrar en la aplicación de emergencia",
-                enabled = "Habilitar despacho",
-                icon = "Icono",
-                incidentAssessmentEnabled = "Habilitar evaluación de emergencia",
-                jobs = "Trabajos de destino (separados por comas)",
-                joinLocked = "Bloquear incorporación a la dotación",
-                keywordCode = "Código de palabra clave",
-                label = "Etiqueta",
-                minimumCrew = "Dotación mínima",
-                name = "Nombre",
-                noUnitFallback = "Notificar al personal de servicio sin unidades",
-                noneChannel = "Ninguno/grupo predeterminado",
-                note = "Nota",
-                phone = "Teléfono",
-                poiId = "ID estable del punto de interés",
-                radius = "Radio de anuncio",
-                readyStatusCode = "Código de estado disponible",
-                requirements = "Unidades requeridas (por ejemplo PATRULLA:2,CRIMEN:1)",
-                resourceType = "Tipo de recurso",
-                respondingStatusCode = "Código de estado en respuesta",
-                shortLabel = "Etiqueta de memoria de radio",
-                stationId = "ID de estación",
-                type = "Tipo",
-                unitId = "ID estable de unidad",
-                vehicleType = "Tipo de unidad de respuesta",
-                radioButton = "Botón",
-                radioButtonAction = "Acción del botón",
-                radioButtonStatus = "Situación FMS",
-            },
-            dispatchIconOptions = {
-                crime = "Unidad contra el Crimen",
-                emergency = "Unidad de Emergencia",
-                ems = "Unidad EMS",
-                fire = "Unidad de Bomberos",
-                heavy = "Unidad Pesada",
-                k9 = "Unidad K-9",
-                medical = "Unidad Médica",
-                patrol = "Patrulla",
-                rescue = "Unidad de Rescate",
-                service = "Unidad de Servicio",
-                supervisor = "Supervisora",
-                tactical = "Unidad Táctica",
-            },
-            dispatchNavigation = {
-                active = "Despacho activo",
-                description = "Configure la entrada de emergencia, radio, unidades, planes de respuesta, ubicaciones y datos de reporteros para este trabajo.",
-                inactive = "Despacho deshabilitado",
-                steps = {
-                    accessText = "Habilite el despacho y decida si este trabajo puede dotar de personal a un centro de despacho.",
-                    accessTitle = "Acceso y admisión de emergencia",
-                    fleetText = "Configura canales, códigos de estado FMS, tipos de vehículos e indicativos.",
-                    fleetTitle = "Radio y flota",
-                    responseText = "Termine con palabras clave, requisitos de respuesta y puntos de interés.",
-                    responseTitle = "Planes de respuesta",
-                },
-                summary = {
-                    channels = "Canales de radio",
-                    plans = "Planes de respuesta",
-                    reporters = "Alertantes conocidos",
-                    statuses = "FMS disponible",
-                    units = "Unidades virtuales",
-                },
-                title = "Despacho",
-                warnings = {
-                    channels = "No existen canales de radio explícitos; Se utilizará el canal de reserva del grupo de trabajos.",
-                    defaultChannel = "El canal predeterminado seleccionado ya no existe.",
-                    disabled = "El envío está deshabilitado para este trabajo.",
-                    statuses = "Al menos un estado de FMS debe estar disponible para que las unidades puedan recibir alarmas.",
-                },
-            },
-            extensionDescriptions = {
-                dispatchChannels = "Define los canales de radio a los que pueden unirse las unidades y los centros de despacho con personal.",
-                dispatchKeywords = "Define palabras clave de incidentes, recuentos de vehículos requeridos, trabajos participantes y alarmas automáticas opcionales.",
-                dispatchPois = "Almacena estaciones y ubicaciones comunes para formularios de incidentes y anuncios de estaciones basados ​​en la posición.",
-                dispatchReporters = "Gestiona nombres de alertantes, teléfonos de devolución de llamada y notas de despacho propias del trabajo.",
-                dispatchStatusCodes = "Configura las etiquetas de estado de FMS y qué estados cuentan como disponibles para nuevos incidentes.",
-                dispatchVehicleTypes = "Define las categorías de unidades utilizadas por los planes de respuesta, como Patrulla, Unidad contra el crimen, EMS o Rescate.",
-                dispatchVehicles = "Define vehículos de despacho virtuales que pueden contar con personal desde cualquier lugar sin necesidad de un vehículo generado.",
-                dispatchRadioButtons = "Establece la acción predefinida centralmente para cada botón de función física.",
-                dispatchRadioFmsKeys = "Asigna el estado FMS a las teclas de número físico. El teclado sólo realiza FMS cambios.",
-            },
             extensions = {
                 caseNumbering = {
                     label = "Números de expediente",
@@ -156,26 +20,6 @@ JobConfigLocales["sky_policejob:es"] = {
                         },
                     },
                 },
-                dispatchReporters = "Alertantes conocidos",
-                invalidSelection = "Selección no válida: {value}",
-                trainingSettings = {
-                    description = "Configure el acceso a la capacitación, la inscripción, las aprobaciones y la planificación de cursos para este trabajo.",
-                    label = "Configuración de entrenamiento",
-                },
-                dispatchChannels = "Canales de radio",
-                dispatchKeywords = "Palabras clave y planes de respuesta",
-                dispatchPois = "Enviar POIs",
-                dispatchSettings = {
-                    description = "Configure el acceso de despacho, la entrada de emergencia y el canal de radio predeterminado.",
-                    label = "Ajustes de envío",
-                },
-                dispatchStatusCodes = "Códigos de estado",
-                dispatchVehicleTypes = "Tipos de vehículos de despacho",
-                dispatchVehicles = "Expedición de datos de flota",
-                emptyDescription = "Utilice el botón Agregar de arriba para crear la primera entrada.",
-                emptyTitle = "Aún no hay nada configurado",
-                dispatchRadioButtons = "Botones de función de radio",
-                dispatchRadioFmsKeys = "FMS Asignación de claves",
             },
             features = {
                 billing = {
@@ -227,49 +71,22 @@ JobConfigLocales["sky_policejob:es"] = {
                     label = "Radar del Vehículo",
                 },
             },
-            messages = {
-                dispatchEmergencyRequiresDispatch = "Para mostrar este trabajo en la aplicación de emergencias, el despacho debe estar activado. Actívalo o desactiva «Mostrar en la aplicación de emergencias» en los ajustes de despacho.",
-                dispatchJobNotCovered = "Ningún centro de despacho activo cubre el trabajo «{job}». En sky_jobs_base/config/config.lua, añade «{job}» a coveredJobs en el perfil correspondiente de Config.Dispatch.centers y reinicia sky_jobs_base. Restablecer los ajustes no modifica esta asignación.",
-                invalidDispatchChannels = "Los ID de canal deben ser únicos y cada canal necesita una etiqueta válida.",
-                invalidDispatchDefaultChannel = "El canal de radio predeterminado no existe. En los ajustes de despacho, selecciona un canal existente o «Ninguno».",
-                invalidDispatchKeywords = "Los planes de respuesta deben tener códigos únicos y requisitos TIPO:CANTIDAD válidos.",
-                invalidDispatchPois = "Los ID, nombres y coordenadas de los puntos de interés deben ser válidos y únicos.",
-                invalidDispatchRadioButtons = "Revisa los botones de función de la radio: usa cada botón admitido una sola vez y selecciona una acción de su lista.",
-                invalidDispatchRadioFmsKeys = "Revisa las teclas FMS de la radio: usa cada tecla (0-9, * o #) una sola vez y asigna un código de estado existente o déjala sin asignar.",
-                invalidDispatchReadyStatus = "En los ajustes de despacho, selecciona un código de disponibilidad marcado como disponible en la lista de códigos de estado.",
-                invalidDispatchReporters = "Los datos de alertantes conocidos superan el número de entradas o la longitud permitidos.",
-                invalidDispatchRespondingStatus = "En los ajustes de despacho, selecciona un código de salida a un incidente marcado como no disponible en la lista de códigos de estado.",
-                invalidDispatchSettings = "Selecciona un estado disponible existente, un estado de respuesta no disponible y un canal predeterminado válido.",
-                invalidDispatchStatusCodes = "Los códigos FMS deben ser únicos y al menos un estado debe estar disponible.",
-                invalidDispatchVehicleTypes = "Los códigos de tipo de unidad deben ser únicos y estar completos.",
-                invalidDispatchVehicles = "Los ID e indicativos de unidad deben ser únicos y todas las referencias de tipo y estación deben existir.",
-            },
             settingFields = {
                 gangMinimumGrade = "Rango mínimo",
-                gang = "Banda",
-                component = "Componente",
-                description = "Descripción",
                 fineAmount = "Monto de la multa",
-                itemName = "Nombre del objeto",
                 length = "Longitud",
-                max = "Máx",
                 maxOverKmh = "Exceso máximo",
-                min = "Mín",
                 minOverKmh = "Exceso mínimo",
-                model = "Modelo del prop",
                 propModel = "Modelo del prop",
-                reason = "Motivo",
                 vehicleClass = "Clase",
             },
             settingGroups = {
-                access = {
-                    label = "Acceso",
-                },
+                pepperSpray = { label = "Aerosol de pimienta" },
                 animation = {
                     label = "Animación",
                 },
                 ankleMonitor = {
-                    label = "Monitor de Tobillo",
+                    label = "Tobillera electrónica",
                 },
                 ankleMonitorAccess = {
                     label = "Acceso al Monitor de Tobillo",
@@ -313,17 +130,11 @@ JobConfigLocales["sky_policejob:es"] = {
                 clampWeld = {
                     label = "Soldadura del Cepo",
                 },
-                cleanup = {
-                    label = "Limpieza",
-                },
                 collection = {
                     label = "Recolección",
                 },
                 controls = {
                     label = "Controles",
-                },
-                creator = {
-                    label = "Creador",
                 },
                 crimeSceneTape = {
                     label = "Cinta de escena del crimen",
@@ -346,12 +157,6 @@ JobConfigLocales["sky_policejob:es"] = {
                 delivery = {
                     label = "Entrega",
                 },
-                detection = {
-                    label = "Detección",
-                },
-                dispatch = {
-                    label = "Despacho",
-                },
                 escape = {
                     label = "Escapar",
                 },
@@ -363,9 +168,6 @@ JobConfigLocales["sky_policejob:es"] = {
                 },
                 fastLock = {
                     label = "Bloqueo Rápido Automático",
-                },
-                general = {
-                    label = "Generales",
                 },
                 gpsTracker = {
                     label = "Rastreador GPS",
@@ -451,10 +253,6 @@ JobConfigLocales["sky_policejob:es"] = {
                 jailOutfitMale = {
                     label = "Vestuario Masculino",
                 },
-                keybinds = {
-                    description = "Asignación predeterminada de FiveM, p. ej. E, F6 o MOUSE_BUTTON:MOUSE_RIGHT. Vacío significa sin tecla predeterminada. Los jugadores pueden cambiar sus teclas en los ajustes de FiveM; se conservan las asignaciones guardadas.",
-                    label = "Teclas",
-                },
                 keybindsHandcuff = {
                     label = "Atajo de Esposas",
                 },
@@ -515,20 +313,11 @@ JobConfigLocales["sky_policejob:es"] = {
                 playerSearchAnimation = {
                     label = "Animación de Búsqueda de Jugadores",
                 },
-                props = {
-                    label = "Props",
-                },
                 reasons = {
                     label = "Motivos",
                 },
-                release = {
-                    label = "Liberación",
-                },
                 restore = {
                     label = "Restauración",
-                },
-                rules = {
-                    label = "Reglas",
                 },
                 scan = {
                     label = "Escaneo",
@@ -587,9 +376,6 @@ JobConfigLocales["sky_policejob:es"] = {
                 theme = {
                     label = "Tema",
                 },
-                timing = {
-                    label = "Tiempos",
-                },
                 warningUi = {
                     label = "Interfaz de Advertencia",
                 },
@@ -606,7 +392,7 @@ JobConfigLocales["sky_policejob:es"] = {
                     label = "Detección de movimiento",
                 },
                 cctvMotionDispatch = {
-                    label = "Envío de detección de movimiento",
+                    label = "Avisos por detección de movimiento",
                 },
                 cctvMotionTiming = {
                     label = "Motion Detection Timeing",
@@ -632,7 +418,6 @@ JobConfigLocales["sky_policejob:es"] = {
             },
             settingSections = {
                 radarGun = "Pistola de radar",
-                billing = "Facturación",
                 cctv = "CCTV",
                 dispatch = "Despacho",
                 equipment = "Equipo",
@@ -646,32 +431,73 @@ JobConfigLocales["sky_policejob:es"] = {
                 speedCamera = "Cámara de Velocidad",
                 spikeStrips = "Bandas de Pinchos",
                 stations = "Estaciones",
-                tablet = "Aplicaciones de la Tableta",
                 tracking = "Seguimiento",
-                fakePlates = "Placas falsas",
-                general = "Generales",
             },
             settingSubsections = {
                 app = "Aplicación de Cámara de Velocidad",
                 apps = "Aplicaciones",
                 billing = "Facturación",
                 canteen = "Cantina de la Cárcel",
-                dispatch = "Despacho",
                 durability = "Durabilidad",
                 electrical = "Panel Eléctrico de la Cárcel",
-                general = "Generales",
                 handcuffs = "Esposas y bridas",
                 inmates = "Reclusos",
                 jobs = "Trabajos en la Cárcel",
-                keybinds = "Teclas",
                 motionDetection = "Detección de movimiento",
                 mugshot = "Foto de Ingreso",
                 placement = "Colocación",
                 repair = "Reparación",
                 timing = "Tiempos",
-                visuals = "Visuales",
             },
             settings = {
+                pepperSprayEnabled = { label = "Activar aerosol de pimienta" },
+                pepperSprayWeaponName = { label = "Nombre del arma" },
+                pepperSprayDefaultAmmo = { label = "Carga predeterminada" },
+                pepperSprayMaxAmmo = { label = "Carga máxima" },
+                pepperSprayEyeDropsEnabled = { label = "Activar antídoto de colirio" },
+                pepperSprayEyeDropsItem = { label = "Objeto de colirio" },
+                pepperSprayDetectionControl = { label = "Control de pulverización" },
+                pepperSprayEffectDurationMs = { label = "Duración del efecto (ms)" },
+                pepperSprayMainTimecycle = { label = "Timecycle principal" },
+                pepperSprayExtraTimecycle = { label = "Timecycle adicional" },
+                pepperSprayMaximumDistance = { label = "Distancia máxima" },
+                pepperSprayMaximumAngle = { label = "Ángulo máximo" },
+                pepperSpraySprayCanMaleAnimDict = { label = "Diccionario de animación del aerosol (hombre)" },
+                pepperSpraySprayCanMaleAnimName = { label = "Nombre de animación del aerosol (hombre)" },
+                pepperSpraySprayCanMaleAnimFlag = { label = "Indicador de animación del aerosol (hombre)" },
+                pepperSpraySprayCanFemaleAnimDict = { label = "Diccionario de animación del aerosol (mujer)" },
+                pepperSpraySprayCanFemaleAnimName = { label = "Nombre de animación del aerosol (mujer)" },
+                pepperSpraySprayCanFemaleAnimFlag = { label = "Indicador de animación del aerosol (mujer)" },
+                pepperSprayStowMaleAnimDict = { label = "Diccionario de animación de guardado (hombre)" },
+                pepperSprayStowMaleAnimName = { label = "Nombre de animación de guardado (hombre)" },
+                pepperSprayStowMaleAnimFlag = { label = "Indicador de animación de guardado (hombre)" },
+                pepperSprayStowFemaleAnimDict = { label = "Diccionario de animación de guardado (mujer)" },
+                pepperSprayStowFemaleAnimName = { label = "Nombre de animación de guardado (mujer)" },
+                pepperSprayStowFemaleAnimFlag = { label = "Indicador de animación de guardado (mujer)" },
+                pepperSprayStowDurationMs = { label = "Duración de la animación de guardado (ms)" },
+                pepperSprayVisualModel = { label = "Modelo de objeto visible" },
+                pepperSprayPosterTagBone = { label = "Hueso de la mano" },
+                pepperSprayCalibratedPropOffsetX = { label = "Desplazamiento calibrado del objeto X" },
+                pepperSprayCalibratedPropOffsetY = { label = "Desplazamiento calibrado del objeto Y" },
+                pepperSprayCalibratedPropOffsetZ = { label = "Desplazamiento calibrado del objeto Z" },
+                pepperSprayCalibratedPropRotationX = { label = "Rotación calibrada del objeto X" },
+                pepperSprayCalibratedPropRotationY = { label = "Rotación calibrada del objeto Y" },
+                pepperSprayCalibratedPropRotationZ = { label = "Rotación calibrada del objeto Z" },
+                pepperSprayEmitterAsset = { label = "Recurso de partículas" },
+                pepperSprayEmitterName = { label = "Nombre de partícula" },
+                pepperSprayEmitterScale = { label = "Escala de partículas" },
+                pepperSprayScaledNozzleOffsetX = { label = "Desplazamiento de boquilla X" },
+                pepperSprayScaledNozzleOffsetY = { label = "Desplazamiento de boquilla Y" },
+                pepperSprayScaledNozzleOffsetZ = { label = "Desplazamiento de boquilla Z" },
+                pepperSprayLinearNozzleRotationX = { label = "Rotación lineal de boquilla X" },
+                pepperSprayLinearNozzleRotationY = { label = "Rotación lineal de boquilla Y" },
+                pepperSprayLinearNozzleRotationZ = { label = "Rotación lineal de boquilla Z" },
+                pepperSpraySoundEnabled = { label = "Activar sonido de pulverización" },
+                pepperSpraySoundName = { label = "Nombre del sonido de pulverización" },
+                pepperSpraySoundSet = { label = "Conjunto de sonidos de pulverización" },
+                pepperSprayJobRestriction = { label = "Restringir por trabajo" },
+                pepperSprayAllowedJobs = { label = "Trabajos permitidos", itemLabel = "Trabajo" },
+                pepperSprayAffectNpcs = { label = "Afectar a los NPC" },
                 radarGunClearKey = { label = "Pistola radar: Borrar lectura" },
                 radarGunToggleUiKey = { label = "Pistola radar: Alternar interfaz" },
                 radarGunNoTargetHoldMs = { label = "Tiempo de retención del objetivo (ms)" },
@@ -709,9 +535,13 @@ JobConfigLocales["sky_policejob:es"] = {
                     description = "Milisegundos empleados en aplicar un monitor de tobillo.",
                     label = "Duración de aplicación",
                 },
-                ankleMonitorAnimScenario = {
-                    description = "Escenario reproducido al aplicar un monitor de tobillo.",
-                    label = "Escenario de aplicación",
+                ankleMonitorAnimDict = {
+                    description = "Diccionario de animaciones utilizado al colocar o quitar la tobillera electrónica.",
+                    label = "Diccionario de animaciones",
+                },
+                ankleMonitorAnimName = {
+                    description = "Clip del diccionario que se reproduce al colocar o quitar la tobillera.",
+                    label = "Clip de animación",
                 },
                 ankleMonitorAttachBone = {
                     description = "Hueso del ped usado para anclar el prop del monitor de tobillo.",
@@ -727,7 +557,7 @@ JobConfigLocales["sky_policejob:es"] = {
                 },
                 ankleMonitorEnabled = {
                     description = "Habilitar la colocación de monitores de tobillo.",
-                    label = "Monitor de tobillo",
+                    label = "Tobillera electrónica",
                 },
                 ankleMonitorItem = {
                     description = "Objeto de inventario usado para colocar monitores de tobillo.",
@@ -813,51 +643,9 @@ JobConfigLocales["sky_policejob:es"] = {
                     description = "Tamaño de paso usado para los contornos de zona del monitor de tobillo.",
                     label = "Paso del contorno",
                 },
-                billingAccount = {
-                    description = "Cuenta alternativa usada cuando un trabajo no tiene una cuenta de sociedad configurada.",
-                    label = "Cuenta de sociedad alternativa",
-                },
-                billingCloseOnSuccess = {
-                    description = "Cerrar la interfaz de facturación después de emitir una factura.",
-                    label = "Cerrar tras éxito",
-                },
-                billingCurrency = {
-                    description = "Clave de moneda usada para la facturación. Dejar vacío para usar la moneda predeterminada.",
-                    label = "Moneda",
-                },
                 billingCustomReasons = {
                     description = "Permitir motivos de facturación personalizados en lugar de solo los predefinidos.",
                     label = "Motivos personalizados",
-                },
-                billingDepositToSociety = {
-                    description = "Depositar los ingresos por facturación en la cuenta de sociedad del trabajo.",
-                    label = "Depositar en la sociedad",
-                },
-                billingMaxReasonLength = {
-                    description = "Número máximo de caracteres para los motivos de facturación personalizados.",
-                    label = "Longitud del motivo",
-                },
-                billingMode = {
-                    description = "Elegir si las facturas policiales se cobran al instante, requieren confirmación del ciudadano o usan el sistema de facturación del framework.",
-                    label = "Modo de facturación",
-                    options = {
-                        consent = "Pagar o rechazar",
-                        framework = "Factura del framework",
-                        instant = "Cobro instantáneo",
-                    },
-                },
-                billingRange = {
-                    description = "Distancia máxima al objetivo para emitir facturas policiales.",
-                    label = "Distancia de facturación",
-                },
-                billingReasonPresets = {
-                    description = "Motivos de facturación predefinidos mostrados en la interfaz de facturación.",
-                    itemLabel = "Motivo",
-                    label = "Motivos predefinidos",
-                },
-                billingRefreshSeconds = {
-                    description = "Intervalo de actualización del objetivo mientras la interfaz de facturación está abierta.",
-                    label = "Segundos de actualización",
                 },
                 billingShowRecipientName = {
                     description = "Mostrar el nombre del ciudadano en las vistas previas y los recibos de multas.",
@@ -1233,6 +1021,16 @@ JobConfigLocales["sky_policejob:es"] = {
                 dispatchShotsFiredRequireDuty = {
                     description = "Notificar solo a los jugadores que actualmente están de servicio.",
                     label = "Disparos requieren servicio",
+                },
+                dispatchShotsFiredRestrictToAreas = {
+                    label = "Avisar de disparos solo en las zonas definidas",
+                    description = "Los disparos pueden generar un aviso dentro de las zonas dibujadas. Con la lista vacía no se avisa de ningún disparo.",
+                },
+                dispatchShotsFiredAreas = {
+                    label = "Zonas de aviso",
+                    itemLabel = "Zona de aviso",
+                    description = "Dibuja las zonas en el mapa y guarda los ajustes para aplicarlas.",
+                    invalidPolygon = "Traza un contorno que encierre una superficie.",
                 },
                 dispatchShotsFiredSendDispatch = {
                     description = "Crear entradas de despacho cuando se detecten disparos.",
@@ -1802,6 +1600,30 @@ JobConfigLocales["sky_policejob:es"] = {
                     description = "Componente de brazos del vestuario femenino de la cárcel.",
                     label = "Brazos",
                 },
+                jailOutfitFemaleBags1 = {
+                    description = "Índice nativo del modelo del uniforme de prisión: Bolsa.",
+                    label = "Bolsa 1",
+                },
+                jailOutfitFemaleBags2 = {
+                    description = "Índice nativo de la textura del uniforme de prisión: Bolsa.",
+                    label = "Bolsa 2",
+                },
+                jailOutfitFemaleBproof1 = {
+                    description = "Índice nativo del modelo del uniforme de prisión: Chaleco.",
+                    label = "Chaleco 1",
+                },
+                jailOutfitFemaleBproof2 = {
+                    description = "Índice nativo de la textura del uniforme de prisión: Chaleco.",
+                    label = "Chaleco 2",
+                },
+                jailOutfitFemaleBracelets1 = {
+                    description = "Índice nativo del modelo del uniforme de prisión: Pulsera. -1 elimina el objeto.",
+                    label = "Pulsera 1",
+                },
+                jailOutfitFemaleBracelets2 = {
+                    description = "Índice nativo de la textura del uniforme de prisión: Pulsera.",
+                    label = "Pulsera 2",
+                },
                 jailOutfitFemaleChain1 = {
                     description = "Drawable de la cadena del vestuario femenino de la cárcel.",
                     label = "Cadena 1",
@@ -1818,6 +1640,14 @@ JobConfigLocales["sky_policejob:es"] = {
                     description = "Textura de las calcomanías del vestuario femenino de la cárcel.",
                     label = "Calcomanías 2",
                 },
+                jailOutfitFemaleEars1 = {
+                    description = "Índice nativo del modelo del uniforme de prisión: Accesorio de oreja. -1 elimina el objeto.",
+                    label = "Accesorio de oreja 1",
+                },
+                jailOutfitFemaleEars2 = {
+                    description = "Índice nativo de la textura del uniforme de prisión: Accesorio de oreja.",
+                    label = "Accesorio de oreja 2",
+                },
                 jailOutfitFemaleGlasses1 = {
                     description = "Drawable de las gafas del vestuario femenino de la cárcel (-1 quita las gafas).",
                     label = "Gafas 1",
@@ -1833,6 +1663,14 @@ JobConfigLocales["sky_policejob:es"] = {
                 jailOutfitFemaleHelmet2 = {
                     description = "Textura del casco del vestuario femenino de la cárcel.",
                     label = "Casco 2",
+                },
+                jailOutfitFemaleMask1 = {
+                    description = "Índice nativo del modelo del uniforme de prisión: Máscara.",
+                    label = "Máscara 1",
+                },
+                jailOutfitFemaleMask2 = {
+                    description = "Índice nativo de la textura del uniforme de prisión: Máscara.",
+                    label = "Máscara 2",
                 },
                 jailOutfitFemalePants1 = {
                     description = "Drawable del pantalón del vestuario femenino de la cárcel.",
@@ -1866,9 +1704,41 @@ JobConfigLocales["sky_policejob:es"] = {
                     description = "Textura de la camiseta del vestuario femenino de la cárcel.",
                     label = "Camiseta 2",
                 },
+                jailOutfitFemaleWatches1 = {
+                    description = "Índice nativo del modelo del uniforme de prisión: Reloj. -1 elimina el objeto.",
+                    label = "Reloj 1",
+                },
+                jailOutfitFemaleWatches2 = {
+                    description = "Índice nativo de la textura del uniforme de prisión: Reloj.",
+                    label = "Reloj 2",
+                },
                 jailOutfitMaleArms = {
                     description = "Componente de brazos del vestuario masculino de la cárcel.",
                     label = "Brazos",
+                },
+                jailOutfitMaleBags1 = {
+                    description = "Índice nativo del modelo del uniforme de prisión: Bolsa.",
+                    label = "Bolsa 1",
+                },
+                jailOutfitMaleBags2 = {
+                    description = "Índice nativo de la textura del uniforme de prisión: Bolsa.",
+                    label = "Bolsa 2",
+                },
+                jailOutfitMaleBproof1 = {
+                    description = "Índice nativo del modelo del uniforme de prisión: Chaleco.",
+                    label = "Chaleco 1",
+                },
+                jailOutfitMaleBproof2 = {
+                    description = "Índice nativo de la textura del uniforme de prisión: Chaleco.",
+                    label = "Chaleco 2",
+                },
+                jailOutfitMaleBracelets1 = {
+                    description = "Índice nativo del modelo del uniforme de prisión: Pulsera. -1 elimina el objeto.",
+                    label = "Pulsera 1",
+                },
+                jailOutfitMaleBracelets2 = {
+                    description = "Índice nativo de la textura del uniforme de prisión: Pulsera.",
+                    label = "Pulsera 2",
                 },
                 jailOutfitMaleChain1 = {
                     description = "Drawable de la cadena del vestuario masculino de la cárcel.",
@@ -1886,6 +1756,14 @@ JobConfigLocales["sky_policejob:es"] = {
                     description = "Textura de las calcomanías del vestuario masculino de la cárcel.",
                     label = "Calcomanías 2",
                 },
+                jailOutfitMaleEars1 = {
+                    description = "Índice nativo del modelo del uniforme de prisión: Accesorio de oreja. -1 elimina el objeto.",
+                    label = "Accesorio de oreja 1",
+                },
+                jailOutfitMaleEars2 = {
+                    description = "Índice nativo de la textura del uniforme de prisión: Accesorio de oreja.",
+                    label = "Accesorio de oreja 2",
+                },
                 jailOutfitMaleGlasses1 = {
                     description = "Drawable de las gafas del vestuario masculino de la cárcel (-1 quita las gafas).",
                     label = "Gafas 1",
@@ -1901,6 +1779,14 @@ JobConfigLocales["sky_policejob:es"] = {
                 jailOutfitMaleHelmet2 = {
                     description = "Textura del casco del vestuario masculino de la cárcel.",
                     label = "Casco 2",
+                },
+                jailOutfitMaleMask1 = {
+                    description = "Índice nativo del modelo del uniforme de prisión: Máscara.",
+                    label = "Máscara 1",
+                },
+                jailOutfitMaleMask2 = {
+                    description = "Índice nativo de la textura del uniforme de prisión: Máscara.",
+                    label = "Máscara 2",
                 },
                 jailOutfitMalePants1 = {
                     description = "Drawable del pantalón del vestuario masculino de la cárcel.",
@@ -1933,6 +1819,14 @@ JobConfigLocales["sky_policejob:es"] = {
                 jailOutfitMaleTshirt2 = {
                     description = "Textura de la camiseta del vestuario masculino de la cárcel.",
                     label = "Camiseta 2",
+                },
+                jailOutfitMaleWatches1 = {
+                    description = "Índice nativo del modelo del uniforme de prisión: Reloj. -1 elimina el objeto.",
+                    label = "Reloj 1",
+                },
+                jailOutfitMaleWatches2 = {
+                    description = "Índice nativo de la textura del uniforme de prisión: Reloj.",
+                    label = "Reloj 2",
                 },
                 jailRequireJailTerminal = {
                     description = "Permitir condenas de cárcel de agentes solo cerca de una terminal de la cárcel seleccionada.",
@@ -2165,30 +2059,6 @@ JobConfigLocales["sky_policejob:es"] = {
                 policePrimaryColor = {
                     description = "Color predeterminado para el grupo de trabajos de policía.",
                     label = "Color primario",
-                },
-                propPlacementConsumeItem = {
-                    description = "Quitar un objeto del inventario al colocar un prop.",
-                    label = "Consumir objeto del prop",
-                },
-                propPlacementEnabled = {
-                    description = "Permitir colocar los props policiales configurados desde objetos o vehículos.",
-                    label = "Colocación de props",
-                },
-                propPlacementItemNames = {
-                    description = "Asignar modelos de props a nombres de objetos de inventario para la colocación de props basada en objetos.",
-                    label = "Nombres de objetos de props",
-                },
-                propPlacementRequireOnDuty = {
-                    description = "Solo los agentes de servicio pueden colocar props configurados.",
-                    label = "Props requieren servicio",
-                },
-                propPlacementReturnItem = {
-                    description = "Devolver el objeto consumido cuando se retira un prop colocado.",
-                    label = "Devolver objeto del prop",
-                },
-                propPlacementVehicleAccess = {
-                    description = "Permitir que los vehículos del trabajo expongan su equipamiento de props configurado.",
-                    label = "Acceso a props del vehículo",
                 },
                 radialEnabled = {
                     description = "Habilitar las acciones radiales policiales.",
@@ -2861,6 +2731,10 @@ JobConfigLocales["sky_policejob:es"] = {
                     description = "Mostrar la aplicación de trabajo social.",
                     label = "Trabajo social",
                 },
+                tabletFleetImpounds = {
+                    description = "Muestra los vehículos incautados de las flotas de Sky en la aplicación Vehículos para los policías de servicio.",
+                    label = "Vehículos de flota incautados",
+                },
                 tabletVehicles = {
                     description = "Mostrar la aplicación de registro de vehículos.",
                     label = "Vehículos",
@@ -3206,10 +3080,6 @@ JobConfigLocales["sky_policejob:es"] = {
                     description = "Restaurar la profesión original del prisionero después de la liberación. Incapacidad para mantenerlos desempleados.",
                     label = "Restaurar la profesión original",
                 },
-                primaryColor = {
-                    description = "Color predeterminado para el grupo de trabajos de policía.",
-                    label = "color primario",
-                },
                 speedCamAdvancedAllowFakePlateApproval = {
                     description = "Permitir a los revisores facturar al propietario registrado incluso cuando la placa capturada está marcada como falsa o clonada.",
                     label = "Permitir que se sospechen placas falsas",
@@ -3287,22 +3157,6 @@ JobConfigLocales["sky_policejob:es"] = {
                     description = "Orden usada para restaurar el diseño predeterminado del radar. Introduzca el nombre del comando sin una barra.",
                     label = "Reiniciar el comando de disposición de radar",
                 },
-            },
-            trainingFieldDescriptions = {
-                allowSelfEnrollment = "Permite a los empleados inscribirse en las sesiones de capacitación disponibles.",
-                approvalRequired = "Mantiene pendientes las autoinscripciones hasta que un instructor autorizado las apruebe.",
-                defaultCapacity = "Número predeterminado de asientos utilizados cuando se crea una nueva sesión de capacitación.",
-                enabled = "Hace que la aplicación de capacitación esté disponible para este trabajo.",
-                requireOnDuty = "Requiere que los empleados estén de servicio antes de abrir o utilizar la aplicación de capacitación.",
-                upcomingDays = "Número de días futuros que se muestran en el cronograma de la aplicación de capacitación.",
-            },
-            trainingFields = {
-                allowSelfEnrollment = "Permitir la autoinscripción",
-                approvalRequired = "Requerir aprobación de inscripción",
-                defaultCapacity = "Capacidad predeterminada",
-                enabled = "Habilitar entrenamiento",
-                requireOnDuty = "Requerir deber",
-                upcomingDays = "Próximo período (días)",
             },
             locationDescriptions = {
                 jail_public_blip = "La posición se toma automáticamente del punto de aparición de la prisión o, si no está configurado, del primer terminal de la prisión.",

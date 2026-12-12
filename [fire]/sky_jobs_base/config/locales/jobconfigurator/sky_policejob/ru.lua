@@ -9,142 +9,6 @@ JobConfigLocales["sky_policejob:ru"] = {
                     title = "Полицейские работы",
                 },
             },
-            dispatchActions = {
-                addChannel = "Добавить радиоканал",
-                addKeyword = "Добавить ключевое слово",
-                addPoi = "Добавить точку интереса",
-                addReporter = "Добавить заявителя",
-                addStatus = "Добавить статус FMS",
-                addVehicle = "Добавить виртуальный экипаж",
-                addVehicleType = "Добавить тип экипажа",
-                currentLocation = "Используйте текущее местоположение",
-            },
-            dispatchFieldDescriptions = {
-                autoAlarm = "Немедленно назначает соответствующие доступные единицы при создании инцидента.",
-                available = "Подразделения в этом статусе могут быть предложены и назначены для нового инцидента.",
-                averageResponseSpeedKmh = "Вычисляет отображаемую оценку прибытия с прямого расстояния.",
-                callsign = "Уникальный радиосигнал, показываемый, когда игроки обслуживают этот виртуальный блок.",
-                centerEnabled = "Позволяет уполномоченным дежурным членам укомплектовать диспетчерский центр.",
-                channelId = "Радиоканальный идентификатор для PMA Voice, SaltyChat и YACA. Числовые идентификаторы, такие как 2500, остаются неизменными; PMA Voice отображает текстовые идентификаторы на стабильное число.",
-                channelLabel = "Считываемое название канала, показанное диспетчерам и подразделениям.",
-                crewCapacity = "Максимальное число сотрудников в экипаже. Значение 0 снимает ограничение.",
-                defaultChannel = "Диспетчеры присоединяются к этому каналу, когда начинают смену. Подразделения подключаются вручную со вкладки Радио. Выберите Нет, чтобы использовать дефолт группы работы.",
-                emergencyAppEnabled = "Делает эту работу выбираемой в качестве государственной службы в приложении телефона экстренной помощи.",
-                enabled = "Делает эту работу доступной для приложения Dispatch и инцидентов с перекрестными заданиями.",
-                icon = "Выберите значок, показанный для этой категории блоков в приложении Dispatch.",
-                incidentAssessmentEnabled = "Показывает медицинские вопросы и вопросы оценки опасности при полном потреблении инцидента.",
-                jobs = "Дополнительные имена вакансий, которые получают инциденты с использованием этого ключевого слова.",
-                joinLocked = "Запрещает новым сотрудникам присоединяться после комплектования экипажа.",
-                minimumCrew = "Минимальное число сотрудников в экипажах, выбранных для этого плана реагирования.",
-                noUnitFallback = "Без центра или укомплектованного подразделения Sky отправляет уведомление всем дежурным членам.",
-                poiId = "Постоянный технический идентификатор, доступный профилям диспетчерской после переименования точки.",
-                radius = "Максимальное расстояние в метрах, на котором можно услышать объявление станции.",
-                readyStatusCode = "Статус FMS, устанавливаемый при готовности ресурса к направлению.",
-                requirements = "Требование отклика в виде пар типа: счет, например, PATROL:2, CRIME:1.",
-                resourceType = "Классифицирует оперативный ресурс для фильтров и координации диспетчерской.",
-                respondingStatusCode = "Статус FMS, устанавливаемый при выезде ресурса на происшествие.",
-                shortLabel = "Необязательная короткая метка на шести кнопках памяти радиоканалов.",
-                stationId = "Связывает экипаж со станцией, настроенной в профиле диспетчерской.",
-                statusCode = "Числовой статус FMS, показанный на портативном радио.",
-                statusLabel = "Значение этого статуса ФМС для диспетчеров и подразделений.",
-                unitId = "Постоянный технический идентификатор сохраняет экипаж при изменении позывного.",
-                vehicleType = "Должен соответствовать коду типа транспортного средства, сконфигурированному в предыдущем подразделе.",
-                vehicleTypeCode = "Короткий единичный код, используемый в ответных требованиях, например, PATROL, CRIME, EMS или RESCUE.",
-                vehicleTypeLabel = "Удобочитаемое название данной категории.",
-            },
-            dispatchFields = {
-                address = "Адрес",
-                autoAlarm = "Автоматическая сигнализация",
-                available = "Доступно для отправки",
-                averageResponseSpeedKmh = "Расчетная скорость реагирования (км/ч)",
-                callsign = "Звонок",
-                category = "Категория",
-                centerEnabled = "Включить диспетчерский центр",
-                channelId = "Идентификатор канала",
-                code = "Код",
-                crewCapacity = "Вместимость экипажа",
-                defaultChannel = "Радиоканал по умолчанию",
-                emergencyAppEnabled = "Показать в Emergency App",
-                enabled = "Позволяет отправлять",
-                icon = "Икона",
-                incidentAssessmentEnabled = "Возможность проведения экстренной оценки",
-                jobs = "Целевая работа (комма разделена)",
-                joinLocked = "Запретить присоединение к экипажу",
-                keywordCode = "Ключевой код",
-                label = "Этикетка",
-                minimumCrew = "Минимальный экипаж",
-                name = "Имя",
-                noUnitFallback = "Уведомлять дежурный персонал без подразделений",
-                noneChannel = "Ни один / групповой дефолт",
-                note = "Примечание",
-                phone = "Телефон",
-                poiId = "Постоянный ID точки интереса",
-                radius = "Радиус объявления",
-                readyStatusCode = "Код статуса готовности",
-                requirements = "Необходимые единицы (например, PATROL:2, CRIME:1)",
-                resourceType = "Тип ресурса",
-                respondingStatusCode = "Код статуса выезда",
-                shortLabel = "Метка памяти рации",
-                stationId = "ID станции",
-                type = "Тип",
-                unitId = "Постоянный ID экипажа",
-                vehicleType = "Тип блока реагирования",
-                radioButton = "Кнопка",
-                radioButtonAction = "Кнопка действия",
-                radioButtonStatus = "Статус FMS",
-            },
-            dispatchIconOptions = {
-                crime = "Отдел по борьбе с преступностью",
-                emergency = "Аварийный блок",
-                ems = "Подразделение СЭМ",
-                fire = "Пожарная группа",
-                heavy = "Тяжелая часть",
-                k9 = "Блок К-9",
-                medical = "Медицинский отдел",
-                patrol = "Патруль",
-                rescue = "Спасательная группа",
-                service = "Подразделение обслуживания",
-                supervisor = "Наблюдатель",
-                tactical = "Тактическая единица",
-            },
-            dispatchNavigation = {
-                active = "Активный диспетчер",
-                description = "Настройте аварийный прием, радио, блоки, планы реагирования, местоположения и данные репортеров для этой работы.",
-                inactive = "Диспетчер отключен",
-                steps = {
-                    accessText = "Включите отправку и решите, может ли эта работа укомплектовать диспетчерский центр.",
-                    accessTitle = "Доступ и аварийный прием",
-                    fleetText = "Настройка каналов, кодов состояния FMS, типов транспортных средств и позывных.",
-                    fleetTitle = "Радио и флот",
-                    responseText = "Закончите с ключевыми словами, требованиями к ответу и POI.",
-                    responseTitle = "Планы реагирования",
-                },
-                summary = {
-                    channels = "Радиоканалы",
-                    plans = "Планы реагирования",
-                    reporters = "Известные заявители",
-                    statuses = "Доступны FMS",
-                    units = "Виртуальные единицы",
-                },
-                title = "Отправка",
-                warnings = {
-                    channels = "Никаких явных радиоканалов не существует; будет использоваться резервный канал для рабочих групп.",
-                    defaultChannel = "Выбранный по умолчанию канал больше не существует.",
-                    disabled = "Диспетчер отключен для этой работы.",
-                    statuses = "По крайней мере, один статус FMS должен быть доступен, чтобы устройства могли быть встревожены.",
-                },
-            },
-            extensionDescriptions = {
-                dispatchChannels = "Определяет радиоканалы, к которым могут присоединиться подразделения и укомплектованные диспетчерские центры.",
-                dispatchKeywords = "Определяет ключевые слова инцидента, необходимые подсчеты транспортных средств, участвующие рабочие места и дополнительную автоматическую тревогу.",
-                dispatchPois = "Хранит станции и общие места для форм инцидентов и объявлений станций на основе местоположения.",
-                dispatchReporters = "Управляет именами заявителей, номерами обратного вызова и заметками диспетчерской для этой службы.",
-                dispatchStatusCodes = "Настраивает ярлыки статуса FMS и какие статусы считаются доступными для новых инцидентов.",
-                dispatchVehicleTypes = "Определяет категории подразделений, используемые планами реагирования, такими как патруль, подразделение по борьбе с преступностью, EMS или Спасение.",
-                dispatchVehicles = "Определяет виртуальные диспетчерские транспортные средства, которые могут быть укомплектованы из любого места, не требуя нерестового транспортного средства.",
-                dispatchRadioButtons = "Устанавливает централизованно предопределённое действие для каждой кнопки физической функции.",
-                dispatchRadioFmsKeys = "Присвоить статус FMS физическим числам. Клавиатура выполняет только FMS изменения.",
-            },
             extensions = {
                 caseNumbering = {
                     label = "Номера дел",
@@ -156,26 +20,6 @@ JobConfigLocales["sky_policejob:ru"] = {
                         },
                     },
                 },
-                dispatchReporters = "Известные заявители",
-                invalidSelection = "Недопустимый выбор: {value}",
-                trainingSettings = {
-                    description = "Настройте доступ к обучению, зачисление, утверждения и планирование курса для этой работы.",
-                    label = "Условия обучения",
-                },
-                dispatchChannels = "Радиоканалы",
-                dispatchKeywords = "Ключевые слова и планы действий",
-                dispatchPois = "Диспетчерские ПОИ",
-                dispatchSettings = {
-                    description = "Настроить доступ к диспетчеру, аварийный вход и радиоканал по умолчанию.",
-                    label = "Параметры диспетчерской",
-                },
-                dispatchStatusCodes = "Коды состояния",
-                dispatchVehicleTypes = "Типы диспетчерских транспортных средств",
-                dispatchVehicles = "Данные о диспетчерском парке",
-                emptyDescription = "Используйте кнопку добавления выше, чтобы создать первую запись.",
-                emptyTitle = "Пока ничего не настроено",
-                dispatchRadioButtons = "Кнопки радиосвязи",
-                dispatchRadioFmsKeys = "FMS Назначение ключей",
             },
             features = {
                 billing = {
@@ -227,44 +71,17 @@ JobConfigLocales["sky_policejob:ru"] = {
                     label = "Радар транспорта",
                 },
             },
-            messages = {
-                dispatchEmergencyRequiresDispatch = "Для отображения этой работы в приложении экстренных вызовов должна быть включена диспетчерская система. Включите её или отключите отображение в приложении экстренных вызовов в настройках диспетчерской.",
-                dispatchJobNotCovered = "Ни один активный диспетчерский центр не обслуживает работу «{job}». В sky_jobs_base/config/config.lua добавьте «{job}» в coveredJobs нужного профиля Config.Dispatch.centers, затем перезапустите sky_jobs_base. Сброс настроек не меняет эту привязку.",
-                invalidDispatchChannels = "ID радиоканалов должны быть уникальными, и каждому каналу нужна корректная метка.",
-                invalidDispatchDefaultChannel = "Радиоканал по умолчанию не существует. В настройках диспетчерской выберите существующий канал или «Нет».",
-                invalidDispatchKeywords = "Планы реагирования должны иметь уникальные коды и корректные требования ТИП:КОЛИЧЕСТВО.",
-                invalidDispatchPois = "ID, названия и координаты точек интереса должны быть корректными и уникальными.",
-                invalidDispatchRadioButtons = "Проверьте функциональные кнопки рации: используйте каждую поддерживаемую кнопку только один раз и выберите действие из её списка.",
-                invalidDispatchRadioFmsKeys = "Проверьте клавиши FMS рации: используйте каждую клавишу (0-9, * или #) только один раз и назначьте существующий код статуса либо оставьте её без назначения.",
-                invalidDispatchReadyStatus = "В настройках диспетчерской выберите код готовности, отмеченный как доступный в списке кодов статуса.",
-                invalidDispatchReporters = "Данные известных заявителей превышают допустимое число записей или длину полей.",
-                invalidDispatchRespondingStatus = "В настройках диспетчерской выберите код выезда на вызов, отмеченный как недоступный в списке кодов статуса.",
-                invalidDispatchSettings = "Выберите существующий доступный статус готовности, недоступный статус выезда и допустимый канал по умолчанию.",
-                invalidDispatchStatusCodes = "Коды FMS должны быть уникальными, и хотя бы один статус должен быть доступным.",
-                invalidDispatchVehicleTypes = "Коды типов экипажей реагирования должны быть уникальными и заполненными.",
-                invalidDispatchVehicles = "ID и позывные экипажей должны быть уникальными, а ссылки на типы и станции — существовать.",
-            },
             settingFields = {
                 gangMinimumGrade = "Минимальный ранг",
-                gang = "Банда",
-                component = "Компонент",
-                description = "Описание",
                 fineAmount = "Сумма штрафа",
-                itemName = "Название предмета",
                 length = "Длина",
-                max = "Макс.",
                 maxOverKmh = "Макс. превышение",
-                min = "Мин.",
                 minOverKmh = "Мин. превышение",
-                model = "Модель объекта",
                 propModel = "Модель объекта",
-                reason = "Причина",
                 vehicleClass = "Класс",
             },
             settingGroups = {
-                access = {
-                    label = "Доступ",
-                },
+                pepperSpray = { label = "Перцовый баллончик" },
                 animation = {
                     label = "Анимация",
                 },
@@ -313,17 +130,11 @@ JobConfigLocales["sky_policejob:ru"] = {
                 clampWeld = {
                     label = "Сварка блокиратора",
                 },
-                cleanup = {
-                    label = "Очистка",
-                },
                 collection = {
                     label = "Сбор",
                 },
                 controls = {
                     label = "Управление",
-                },
-                creator = {
-                    label = "Редактор",
                 },
                 crimeSceneTape = {
                     label = "Лента места преступления",
@@ -346,12 +157,6 @@ JobConfigLocales["sky_policejob:ru"] = {
                 delivery = {
                     label = "Доставка",
                 },
-                detection = {
-                    label = "Обнаружение",
-                },
-                dispatch = {
-                    label = "Диспетчеризация",
-                },
                 escape = {
                     label = "Освобождение",
                 },
@@ -363,9 +168,6 @@ JobConfigLocales["sky_policejob:ru"] = {
                 },
                 fastLock = {
                     label = "Автобыстрый захват",
-                },
-                general = {
-                    label = "Общее",
                 },
                 gpsTracker = {
                     label = "GPS-трекер",
@@ -451,10 +253,6 @@ JobConfigLocales["sky_policejob:ru"] = {
                 jailOutfitMale = {
                     label = "Мужская одежда",
                 },
-                keybinds = {
-                    description = "Клавиша FiveM по умолчанию, например E, F6 или MOUSE_BUTTON:MOUSE_RIGHT. Пустое поле означает отсутствие клавиши по умолчанию. Игроки могут менять назначения в настройках FiveM; сохранённые личные назначения сохраняются.",
-                    label = "Клавиши",
-                },
                 keybindsHandcuff = {
                     label = "Клавиша наручников",
                 },
@@ -515,20 +313,11 @@ JobConfigLocales["sky_policejob:ru"] = {
                 playerSearchAnimation = {
                     label = "Анимация обыска",
                 },
-                props = {
-                    label = "Предметы-объекты",
-                },
                 reasons = {
                     label = "Причины",
                 },
-                release = {
-                    label = "Выдача",
-                },
                 restore = {
                     label = "Восстановление",
-                },
-                rules = {
-                    label = "Правила",
                 },
                 scan = {
                     label = "Сканирование",
@@ -587,9 +376,6 @@ JobConfigLocales["sky_policejob:ru"] = {
                 theme = {
                     label = "Тема",
                 },
-                timing = {
-                    label = "Тайминги",
-                },
                 warningUi = {
                     label = "Интерфейс предупреждения",
                 },
@@ -632,7 +418,6 @@ JobConfigLocales["sky_policejob:ru"] = {
             },
             settingSections = {
                 radarGun = "Радар-пистолет",
-                billing = "Счета",
                 cctv = "CCTV",
                 dispatch = "Диспетчеризация",
                 equipment = "Снаряжение",
@@ -646,32 +431,73 @@ JobConfigLocales["sky_policejob:ru"] = {
                 speedCamera = "Камера контроля скорости",
                 spikeStrips = "Шипованные ленты",
                 stations = "Участки",
-                tablet = "Приложения планшета",
                 tracking = "Отслеживание",
-                fakePlates = "Поддельные таблички",
-                general = "Общее",
             },
             settingSubsections = {
                 app = "Приложение камеры контроля скорости",
                 apps = "Приложения",
                 billing = "Счета",
                 canteen = "Тюремная столовая",
-                dispatch = "Диспетчеризация",
                 durability = "Прочность",
                 electrical = "Электрощиток тюрьмы",
-                general = "Общее",
                 handcuffs = "Наручники и стяжки",
                 inmates = "Заключённые",
                 jobs = "Тюремные работы",
-                keybinds = "Клавиши",
                 motionDetection = "Обнаружение движения",
                 mugshot = "Фото задержания",
                 placement = "Размещение",
                 repair = "Ремонт",
                 timing = "Тайминги",
-                visuals = "Визуальные эффекты",
             },
             settings = {
+                pepperSprayEnabled = { label = "Включить перцовый баллончик" },
+                pepperSprayWeaponName = { label = "Название оружия" },
+                pepperSprayDefaultAmmo = { label = "Заполнение по умолчанию" },
+                pepperSprayMaxAmmo = { label = "Максимальное заполнение" },
+                pepperSprayEyeDropsEnabled = { label = "Включить антидот в глазных каплях" },
+                pepperSprayEyeDropsItem = { label = "Предмет глазных капель" },
+                pepperSprayDetectionControl = { label = "Кнопка распыления" },
+                pepperSprayEffectDurationMs = { label = "Длительность эффекта (мс)" },
+                pepperSprayMainTimecycle = { label = "Основной timecycle" },
+                pepperSprayExtraTimecycle = { label = "Дополнительный timecycle" },
+                pepperSprayMaximumDistance = { label = "Максимальная дистанция" },
+                pepperSprayMaximumAngle = { label = "Максимальный угол" },
+                pepperSpraySprayCanMaleAnimDict = { label = "Словарь анимации баллончика (муж.)" },
+                pepperSpraySprayCanMaleAnimName = { label = "Название анимации баллончика (муж.)" },
+                pepperSpraySprayCanMaleAnimFlag = { label = "Флаг анимации баллончика (муж.)" },
+                pepperSpraySprayCanFemaleAnimDict = { label = "Словарь анимации баллончика (жен.)" },
+                pepperSpraySprayCanFemaleAnimName = { label = "Название анимации баллончика (жен.)" },
+                pepperSpraySprayCanFemaleAnimFlag = { label = "Флаг анимации баллончика (жен.)" },
+                pepperSprayStowMaleAnimDict = { label = "Словарь анимации убирания (муж.)" },
+                pepperSprayStowMaleAnimName = { label = "Название анимации убирания (муж.)" },
+                pepperSprayStowMaleAnimFlag = { label = "Флаг анимации убирания (муж.)" },
+                pepperSprayStowFemaleAnimDict = { label = "Словарь анимации убирания (жен.)" },
+                pepperSprayStowFemaleAnimName = { label = "Название анимации убирания (жен.)" },
+                pepperSprayStowFemaleAnimFlag = { label = "Флаг анимации убирания (жен.)" },
+                pepperSprayStowDurationMs = { label = "Длительность анимации убирания (мс)" },
+                pepperSprayVisualModel = { label = "Видимая модель объекта" },
+                pepperSprayPosterTagBone = { label = "Кость кисти" },
+                pepperSprayCalibratedPropOffsetX = { label = "Калиброванное смещение объекта X" },
+                pepperSprayCalibratedPropOffsetY = { label = "Калиброванное смещение объекта Y" },
+                pepperSprayCalibratedPropOffsetZ = { label = "Калиброванное смещение объекта Z" },
+                pepperSprayCalibratedPropRotationX = { label = "Калиброванный поворот объекта X" },
+                pepperSprayCalibratedPropRotationY = { label = "Калиброванный поворот объекта Y" },
+                pepperSprayCalibratedPropRotationZ = { label = "Калиброванный поворот объекта Z" },
+                pepperSprayEmitterAsset = { label = "Ресурс частиц" },
+                pepperSprayEmitterName = { label = "Название частиц" },
+                pepperSprayEmitterScale = { label = "Масштаб частиц" },
+                pepperSprayScaledNozzleOffsetX = { label = "Смещение сопла X" },
+                pepperSprayScaledNozzleOffsetY = { label = "Смещение сопла Y" },
+                pepperSprayScaledNozzleOffsetZ = { label = "Смещение сопла Z" },
+                pepperSprayLinearNozzleRotationX = { label = "Линейный поворот сопла X" },
+                pepperSprayLinearNozzleRotationY = { label = "Линейный поворот сопла Y" },
+                pepperSprayLinearNozzleRotationZ = { label = "Линейный поворот сопла Z" },
+                pepperSpraySoundEnabled = { label = "Включить звук распыления" },
+                pepperSpraySoundName = { label = "Название звука распыления" },
+                pepperSpraySoundSet = { label = "Набор звуков распыления" },
+                pepperSprayJobRestriction = { label = "Ограничить по работе" },
+                pepperSprayAllowedJobs = { label = "Разрешённые работы", itemLabel = "Работа" },
+                pepperSprayAffectNpcs = { label = "Воздействовать на NPC" },
                 radarGunClearKey = { label = "Радар: Сбросить показания" },
                 radarGunToggleUiKey = { label = "Радар: Переключить интерфейс" },
                 radarGunNoTargetHoldMs = { label = "Время удержания цели (мс)" },
@@ -709,9 +535,13 @@ JobConfigLocales["sky_policejob:ru"] = {
                     description = "Миллисекунды, затрачиваемые на установку электронного браслета.",
                     label = "Длительность применения",
                 },
-                ankleMonitorAnimScenario = {
-                    description = "Сценарий, воспроизводимый при установке электронного браслета.",
-                    label = "Сценарий применения",
+                ankleMonitorAnimDict = {
+                    description = "Словарь анимаций для надевания или снятия электронного браслета.",
+                    label = "Словарь анимаций",
+                },
+                ankleMonitorAnimName = {
+                    description = "Клип из словаря анимаций, который проигрывается при надевании или снятии браслета.",
+                    label = "Клип анимации",
                 },
                 ankleMonitorAttachBone = {
                     description = "Кость модели персонажа, используемая для крепления объекта электронного браслета.",
@@ -813,51 +643,9 @@ JobConfigLocales["sky_policejob:ru"] = {
                     description = "Размер шага, используемый для контуров зоны электронного браслета.",
                     label = "Шаг контура",
                 },
-                billingAccount = {
-                    description = "Резервный счёт, используемый, если у работы не настроен счёт организации.",
-                    label = "Резервный счёт организации",
-                },
-                billingCloseOnSuccess = {
-                    description = "Закрывать интерфейс выставления счетов после успешного выставления счёта.",
-                    label = "Закрыть после успеха",
-                },
-                billingCurrency = {
-                    description = "Ключ валюты, используемый для выставления счетов. Оставьте пустым для использования валюты по умолчанию.",
-                    label = "Валюта",
-                },
                 billingCustomReasons = {
                     description = "Разрешить произвольные причины выставления счёта вместо только предустановленных.",
                     label = "Произвольные причины",
-                },
-                billingDepositToSociety = {
-                    description = "Зачислять доход от счетов на счёт организации работы.",
-                    label = "Зачислять в организацию",
-                },
-                billingMaxReasonLength = {
-                    description = "Максимальное количество символов для произвольных причин счёта.",
-                    label = "Длина причины",
-                },
-                billingMode = {
-                    description = "Выберите, будут ли полицейские счета списываться мгновенно, требовать подтверждения гражданина или использовать систему счетов фреймворка.",
-                    label = "Режим выставления счетов",
-                    options = {
-                        consent = "Оплатить или отклонить",
-                        framework = "Счёт фреймворка",
-                        instant = "Мгновенное списание",
-                    },
-                },
-                billingRange = {
-                    description = "Максимальное расстояние до цели для выставления полицейских счетов.",
-                    label = "Дистанция выставления счёта",
-                },
-                billingReasonPresets = {
-                    description = "Предустановленные причины счетов, отображаемые в интерфейсе выставления счетов.",
-                    itemLabel = "Причина",
-                    label = "Предустановленные причины",
-                },
-                billingRefreshSeconds = {
-                    description = "Интервал обновления цели, пока открыт интерфейс выставления счетов.",
-                    label = "Секунды обновления",
                 },
                 billingShowRecipientName = {
                     description = "Показывать имя гражданина в предварительном просмотре штрафа и на квитанции.",
@@ -1233,6 +1021,16 @@ JobConfigLocales["sky_policejob:ru"] = {
                 dispatchShotsFiredRequireDuty = {
                     description = "Уведомлять только игроков, находящихся в данный момент на смене.",
                     label = "Оповещение о стрельбе требует смены",
+                },
+                dispatchShotsFiredRestrictToAreas = {
+                    label = "Сообщать о выстрелах только в заданных зонах",
+                    description = "Выстрелы могут вызвать оповещение внутри отмеченных зон. Если список пуст, сообщения о выстрелах не поступают.",
+                },
+                dispatchShotsFiredAreas = {
+                    label = "Зоны оповещения",
+                    itemLabel = "Зона оповещения",
+                    description = "Обведите зоны на карте и сохраните настройки, чтобы применить изменения.",
+                    invalidPolygon = "Нарисуйте контур, охватывающий область.",
                 },
                 dispatchShotsFiredSendDispatch = {
                     description = "Создавать записи диспетчеризации при обнаружении стрельбы.",
@@ -1802,6 +1600,30 @@ JobConfigLocales["sky_policejob:ru"] = {
                     description = "Компонент рук женской тюремной одежды.",
                     label = "Руки",
                 },
+                jailOutfitFemaleBags1 = {
+                    description = "Индекс модели нативного компонента тюремной одежды: Сумка.",
+                    label = "Сумка 1",
+                },
+                jailOutfitFemaleBags2 = {
+                    description = "Индекс текстуры нативного компонента тюремной одежды: Сумка.",
+                    label = "Сумка 2",
+                },
+                jailOutfitFemaleBproof1 = {
+                    description = "Индекс модели нативного компонента тюремной одежды: Бронежилет.",
+                    label = "Бронежилет 1",
+                },
+                jailOutfitFemaleBproof2 = {
+                    description = "Индекс текстуры нативного компонента тюремной одежды: Бронежилет.",
+                    label = "Бронежилет 2",
+                },
+                jailOutfitFemaleBracelets1 = {
+                    description = "Индекс модели нативного компонента тюремной одежды: Браслет. Значение -1 убирает предмет.",
+                    label = "Браслет 1",
+                },
+                jailOutfitFemaleBracelets2 = {
+                    description = "Индекс текстуры нативного компонента тюремной одежды: Браслет.",
+                    label = "Браслет 2",
+                },
                 jailOutfitFemaleChain1 = {
                     description = "Модель цепочки женской тюремной одежды.",
                     label = "Цепочка 1",
@@ -1818,6 +1640,14 @@ JobConfigLocales["sky_policejob:ru"] = {
                     description = "Текстура декалей женской тюремной одежды.",
                     label = "Декали 2",
                 },
+                jailOutfitFemaleEars1 = {
+                    description = "Индекс модели нативного компонента тюремной одежды: Украшение для ушей. Значение -1 убирает предмет.",
+                    label = "Украшение для ушей 1",
+                },
+                jailOutfitFemaleEars2 = {
+                    description = "Индекс текстуры нативного компонента тюремной одежды: Украшение для ушей.",
+                    label = "Украшение для ушей 2",
+                },
                 jailOutfitFemaleGlasses1 = {
                     description = "Модель очков женской тюремной одежды (-1 убирает очки).",
                     label = "Очки 1",
@@ -1833,6 +1663,14 @@ JobConfigLocales["sky_policejob:ru"] = {
                 jailOutfitFemaleHelmet2 = {
                     description = "Текстура шлема женской тюремной одежды.",
                     label = "Шлем 2",
+                },
+                jailOutfitFemaleMask1 = {
+                    description = "Индекс модели нативного компонента тюремной одежды: Маска.",
+                    label = "Маска 1",
+                },
+                jailOutfitFemaleMask2 = {
+                    description = "Индекс текстуры нативного компонента тюремной одежды: Маска.",
+                    label = "Маска 2",
                 },
                 jailOutfitFemalePants1 = {
                     description = "Модель штанов женской тюремной одежды.",
@@ -1866,9 +1704,41 @@ JobConfigLocales["sky_policejob:ru"] = {
                     description = "Текстура футболки женской тюремной одежды.",
                     label = "Футболка 2",
                 },
+                jailOutfitFemaleWatches1 = {
+                    description = "Индекс модели нативного компонента тюремной одежды: Часы. Значение -1 убирает предмет.",
+                    label = "Часы 1",
+                },
+                jailOutfitFemaleWatches2 = {
+                    description = "Индекс текстуры нативного компонента тюремной одежды: Часы.",
+                    label = "Часы 2",
+                },
                 jailOutfitMaleArms = {
                     description = "Компонент рук мужской тюремной одежды.",
                     label = "Руки",
+                },
+                jailOutfitMaleBags1 = {
+                    description = "Индекс модели нативного компонента тюремной одежды: Сумка.",
+                    label = "Сумка 1",
+                },
+                jailOutfitMaleBags2 = {
+                    description = "Индекс текстуры нативного компонента тюремной одежды: Сумка.",
+                    label = "Сумка 2",
+                },
+                jailOutfitMaleBproof1 = {
+                    description = "Индекс модели нативного компонента тюремной одежды: Бронежилет.",
+                    label = "Бронежилет 1",
+                },
+                jailOutfitMaleBproof2 = {
+                    description = "Индекс текстуры нативного компонента тюремной одежды: Бронежилет.",
+                    label = "Бронежилет 2",
+                },
+                jailOutfitMaleBracelets1 = {
+                    description = "Индекс модели нативного компонента тюремной одежды: Браслет. Значение -1 убирает предмет.",
+                    label = "Браслет 1",
+                },
+                jailOutfitMaleBracelets2 = {
+                    description = "Индекс текстуры нативного компонента тюремной одежды: Браслет.",
+                    label = "Браслет 2",
                 },
                 jailOutfitMaleChain1 = {
                     description = "Модель цепочки мужской тюремной одежды.",
@@ -1886,6 +1756,14 @@ JobConfigLocales["sky_policejob:ru"] = {
                     description = "Текстура декалей мужской тюремной одежды.",
                     label = "Декали 2",
                 },
+                jailOutfitMaleEars1 = {
+                    description = "Индекс модели нативного компонента тюремной одежды: Украшение для ушей. Значение -1 убирает предмет.",
+                    label = "Украшение для ушей 1",
+                },
+                jailOutfitMaleEars2 = {
+                    description = "Индекс текстуры нативного компонента тюремной одежды: Украшение для ушей.",
+                    label = "Украшение для ушей 2",
+                },
                 jailOutfitMaleGlasses1 = {
                     description = "Модель очков мужской тюремной одежды (-1 убирает очки).",
                     label = "Очки 1",
@@ -1901,6 +1779,14 @@ JobConfigLocales["sky_policejob:ru"] = {
                 jailOutfitMaleHelmet2 = {
                     description = "Текстура шлема мужской тюремной одежды.",
                     label = "Шлем 2",
+                },
+                jailOutfitMaleMask1 = {
+                    description = "Индекс модели нативного компонента тюремной одежды: Маска.",
+                    label = "Маска 1",
+                },
+                jailOutfitMaleMask2 = {
+                    description = "Индекс текстуры нативного компонента тюремной одежды: Маска.",
+                    label = "Маска 2",
                 },
                 jailOutfitMalePants1 = {
                     description = "Модель штанов мужской тюремной одежды.",
@@ -1933,6 +1819,14 @@ JobConfigLocales["sky_policejob:ru"] = {
                 jailOutfitMaleTshirt2 = {
                     description = "Текстура футболки мужской тюремной одежды.",
                     label = "Футболка 2",
+                },
+                jailOutfitMaleWatches1 = {
+                    description = "Индекс модели нативного компонента тюремной одежды: Часы. Значение -1 убирает предмет.",
+                    label = "Часы 1",
+                },
+                jailOutfitMaleWatches2 = {
+                    description = "Индекс текстуры нативного компонента тюремной одежды: Часы.",
+                    label = "Часы 2",
                 },
                 jailRequireJailTerminal = {
                     description = "Разрешать офицерам отправлять в тюрьму только рядом с терминалом выбранной тюрьмы.",
@@ -2165,30 +2059,6 @@ JobConfigLocales["sky_policejob:ru"] = {
                 policePrimaryColor = {
                     description = "Цвет по умолчанию для группы полицейских работ.",
                     label = "Основной цвет",
-                },
-                propPlacementConsumeItem = {
-                    description = "Удалять один предмет инвентаря при размещении объекта.",
-                    label = "Расходовать предмет объекта",
-                },
-                propPlacementEnabled = {
-                    description = "Разрешить размещение настроенных полицейских объектов из предметов или транспорта.",
-                    label = "Размещение объектов",
-                },
-                propPlacementItemNames = {
-                    description = "Сопоставление моделей объектов с названиями предметов инвентаря для размещения объектов на основе предметов.",
-                    label = "Названия предметов объектов",
-                },
-                propPlacementRequireOnDuty = {
-                    description = "Только сотрудники на смене могут размещать настроенные объекты.",
-                    label = "Объекты требуют смены",
-                },
-                propPlacementReturnItem = {
-                    description = "Возвращать израсходованный предмет при удалении размещённого объекта.",
-                    label = "Возврат предмета объекта",
-                },
-                propPlacementVehicleAccess = {
-                    description = "Разрешить служебному транспорту предоставлять настроенный комплект объектов.",
-                    label = "Доступ к объектам транспорта",
                 },
                 radialEnabled = {
                     description = "Включить полицейские круговые действия.",
@@ -2861,6 +2731,10 @@ JobConfigLocales["sky_policejob:ru"] = {
                     description = "Показывать приложение общественных работ.",
                     label = "Общественные работы",
                 },
+                tabletFleetImpounds = {
+                    description = "Показывает задержанные автомобили из автопарков Sky в приложении «Автомобили» полицейским на дежурстве.",
+                    label = "Задержанные автомобили автопарка",
+                },
                 tabletVehicles = {
                     description = "Показывать приложение реестра транспорта.",
                     label = "Транспорт",
@@ -3206,10 +3080,6 @@ JobConfigLocales["sky_policejob:ru"] = {
                     description = "Возвращение заключённого к прежней профессии после освобождения не может оставить его безработным.",
                     label = "Восстановить первоначальную профессию",
                 },
-                primaryColor = {
-                    description = "Цвет по умолчанию для группы полицейских работ.",
-                    label = "Основной цвет",
-                },
                 speedCamAdvancedAllowFakePlateApproval = {
                     description = "Позволить рецензерам выставлять счет зарегистрированному владельцу даже в тех случаях, когда табличка, взятая в плен, помечена как поддельная или клонированная.",
                     label = "Разрешите подозревать поддельные таблички",
@@ -3287,22 +3157,6 @@ JobConfigLocales["sky_policejob:ru"] = {
                     description = "Команда, использованная для восстановления планировки радиолокатора по умолчанию. Введите название команды без резки.",
                     label = "Перезапуск системы радиолокационной компоновки",
                 },
-            },
-            trainingFieldDescriptions = {
-                allowSelfEnrollment = "Позволяет сотрудникам зарегистрироваться на доступных учебных занятиях.",
-                approvalRequired = "Держит самозачисления до тех пор, пока уполномоченный инструктор не одобрит их.",
-                defaultCapacity = "Количество мест по умолчанию, используемых при создании новой тренировки.",
-                enabled = "Делает приложение для обучения доступным для этой работы.",
-                requireOnDuty = "Требует, чтобы сотрудники были на дежурстве перед открытием или использованием Учебного приложения.",
-                upcomingDays = "Количество дней, указанных в расписании учебного приложения.",
-            },
-            trainingFields = {
-                allowSelfEnrollment = "Разрешить самостоятельное зачисление",
-                approvalRequired = "Требует одобрения регистрации",
-                defaultCapacity = "Дефолтная способность",
-                enabled = "Обеспечить обучение",
-                requireOnDuty = "Обязанность",
-                upcomingDays = "Предстоящий период (дни)",
             },
             locationDescriptions = {
                 jail_public_blip = "Позиция автоматически берётся из точки появления в тюрьме или, если она не задана, из первого тюремного терминала.",

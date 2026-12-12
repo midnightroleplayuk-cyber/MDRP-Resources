@@ -2,13 +2,32 @@ if IsDuplicityVersion() then return end
 
 Sky.Target = Sky.Target or {}
 
+local target_resources = {
+    ox = "ox_target",
+    qb = "qb-target",
+    tgiann = "tgiann-target",
+    vivum = "vivum-target",
+    ["g-interact"] = "g-interact",
+    lation_interact = "lation_interact",
+}
+
 function Sky.Target.IsEnabled()
-    return Sky.Config.target == "custom"
-        or Sky.Config.target == "ox" and GetResourceState("ox_target") == "started"
-        or Sky.Config.target == "qb" and GetResourceState("qb-target") == "started"
-        or Sky.Config.target == "tgiann" and GetResourceState("tgiann-target") == "started"
-        or Sky.Config.target == "vivum" and GetResourceState("vivum-target") == "started"
+    if Sky.Config.target == "custom" then return true end
+    local resource = target_resources[Sky.Config.target]
+    return resource ~= nil and GetResourceState(resource) == "started"
 end
+
+AddEventHandler("onClientResourceStart", function(resource)
+    if resource == target_resources[Sky.Config.target] then
+        TriggerEvent("sky_base:targetProviderStarted")
+    end
+end)
+
+AddEventHandler("onClientResourceStop", function(resource)
+    if resource == target_resources[Sky.Config.target] then
+        TriggerEvent("sky_base:targetProviderStopped")
+    end
+end)
 
 local function noop() end
 

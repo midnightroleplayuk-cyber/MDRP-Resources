@@ -13,7 +13,7 @@ Sky.FW.SharedAccountProvisioner = {
             return result
         end
         local balance = exports[RESOURCE]:getAccountMoney(account_name)
-        if balance == nil or balance == false then
+        if balance == false then
             result.status = "missing"
         elseif type(balance) == "number" and balance > -math.huge and balance < math.huge then
             result.status, result.persisted, result.loaded = "existing", true, true

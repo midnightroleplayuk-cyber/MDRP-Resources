@@ -117,7 +117,9 @@ function Sky.Voice.SetAnnouncementOverride(scope_id, range, options)
         return false, "invalid_range"
     end
     options = type(options) == "table" and options or {}
-    if options.recipientCheck ~= nil and type(options.recipientCheck) ~= "function" then
+    -- Resource exports deserialize callbacks as callable Cfx function-reference tables.
+    if options.recipientCheck ~= nil and type(options.recipientCheck) ~= "function"
+        and not (type(options.recipientCheck) == "table" and rawget(options.recipientCheck, "__cfx_functionReference") ~= nil) then
         return false, "invalid_recipient_check"
     end
     if proximity_override and (proximity_override.scopeId ~= scope_id or not proximity_override.announcement) then
@@ -253,6 +255,8 @@ function Sky.Voice.SetPlayerProximityOverride(player_source, scope_id, range, op
         return false, "invalid_range"
     end
     local safe_options = type(options) == "table" and options or {}
+    safe_options.scopeId = scope_id
+    safe_options.lockUserControl = safe_options.lockUserControl == true
     local owner_resource = nil
     if type(GetInvokingResource) == "function" then
         local owner_ok, invoking_resource = pcall(GetInvokingResource)
@@ -271,14 +275,22 @@ function Sky.Voice.SetPlayerProximityOverride(player_source, scope_id, range, op
     then
         return false, "override_in_use"
     end
+    if current and current.pending then return false, "override_in_use" end
+    local reservation = {
+        scopeId = scope_id, range = range, provider = Sky.Voice.GetCapabilities().provider,
+        ownerResource = current and current.ownerResource or owner_resource, pending = true
+    }
+    player_proximity_overrides[player_source] = reservation
     local ok, error_code = Sky.Voice._ApplyPlayerProximityOverride(
         player_source,
         range,
         safe_options
     )
     if ok ~= true then
+        if player_proximity_overrides[player_source] == reservation then player_proximity_overrides[player_source] = current end
         return false, error_code or "provider_error"
     end
+    if player_proximity_overrides[player_source] ~= reservation then return false, "invalid_source" end
     player_proximity_overrides[player_source] = {
         scopeId = scope_id,
         range = range,
@@ -307,6 +319,7 @@ function Sky.Voice.ClearPlayerProximityOverride(player_source, scope_id)
     if current.scopeId ~= scope_id then
         return false, "scope_mismatch"
     end
+    if current.pending then return false, "override_in_use" end
     local ok, error_code =
         Sky.Voice._ClearPlayerProximityOverride(player_source, {})
     if ok ~= true then

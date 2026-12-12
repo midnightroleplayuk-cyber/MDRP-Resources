@@ -18,8 +18,7 @@ JobConfigLocales["sky_jobcreator:es"] = {
                 sky_jobscreator_gangs = { title = "Creador de pandillas", subtitle = "Gestiona bandas nativas y sus rangos." },
             },
             extensions = {
-                billingSettings = { label = "Facturación", description = "Permitir que este trabajo emita nuevas facturas. Las facturas existentes siguen disponibles." },
-                billingPrices = { label = "Catálogo de facturas", description = "Motivos y precios para las facturas de este trabajo.", itemLabel = "Concepto de factura" },
+                billingPrices = {   itemLabel = "Concepto de factura" },
             },
             billingFields = {
                 enabled = "Emitir facturas", reason = "Identificador del motivo", label = "Nombre visible", amount = "Importe",
@@ -35,7 +34,7 @@ JobConfigLocales["sky_jobcreator:es"] = {
                 },
                 creatorDefaultDuty = {
                     label = "Empezar de servicio",
-                    description = "Estado de servicio inicial de los nuevos trabajos QBCore/Qbox.",
+                    description = "Valor predeterminado para los nuevos empleos de QBCore/Qbox: los jugadores entran de servicio al recibir el empleo. Al iniciar sesión solo se aplica si ForceJobDefaultDutyAtLogin está activado. El empleo separado para el estado fuera de servicio se configura por separado.",
                 },
                 creatorOffDutyPay = {
                     label = "Pagar fuera de servicio",

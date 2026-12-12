@@ -2,6 +2,13 @@
 -- Inherit the active database character set and collation; retain existing definitions.
 -- Common ESX-shaped definition projection for QBCore/Qbox. These are the existing
 -- native tables on ESX; never replace rows belonging to another creator.
+CREATE TABLE IF NOT EXISTS `sky_base_citizen_numbers` (
+    `id` BIGINT UNSIGNED NOT NULL AUTO_INCREMENT,
+    `identifier` VARBINARY(128) NOT NULL,
+    PRIMARY KEY (`id`),
+    UNIQUE KEY `uniq_citizen_number_identifier` (`identifier`)
+) ENGINE=InnoDB;
+
 CREATE TABLE IF NOT EXISTS `jobs` (
     `name` VARCHAR(50) NOT NULL,
     `label` VARCHAR(100) NULL,

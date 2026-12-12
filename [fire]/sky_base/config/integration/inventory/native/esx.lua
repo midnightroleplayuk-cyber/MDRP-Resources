@@ -6,6 +6,16 @@ if not IsDuplicityVersion() then return end
 
 local helpers = SkyInventoryHelpers
 if Sky.Config.inventory == "esx" then
+    function Sky.FW.GetLoadoutWeaponOptions()
+        local options = {}
+        for _, weapon in pairs(ESX.GetWeaponList()) do
+            if weapon.name ~= "WEAPON_UNARMED" then
+                options[#options + 1] = { value = weapon.name, label = weapon.label, loadoutWeapon = true }
+            end
+        end
+        return options
+    end
+
     function Sky.FW.GetResourceName()
         return "es_extended"
     end

@@ -104,11 +104,9 @@ JobConfigLocales["sky_dojjob:ar"] = {
                 courtroom = "قاعة المحكمة",
                 registries = "السجل",
                 courthouses = "دور المحاكم",
-                general = "عام",
                 legalCodes = "المدونات القانونية",
                 offences = "كتالوج فاين",
                 recordsAccess = "الوصول إلى ملف القضية",
-                tablet = "تابلت",
                 taxes = "الضرائب",
             },
             settings = {
@@ -132,6 +130,10 @@ JobConfigLocales["sky_dojjob:ar"] = {
                 dojCourtroomGavel = {
                     label = "القاضي helel",
                     description = "نموذج Gavel ، مرفق اليد ، الرسوم المتحركة ، أنماط الصوت والإضراب. تنطبق التغييرات أيضًا دون إعادة التشغيل.",
+                },
+                dojHearingSelfCheckInCloseMinutes = {
+                    label = "مهلة تسجيل الحضور الذاتي",
+                    description = "عدد الدقائق بعد موعد البدء المقرر. القيمة 0 تبقي تسجيل الحضور متاحًا حتى انتهاء الجلسة.",
                 },
                 dojHearingParticipantRoles = {
                     label = "أدوار المشاركين",
@@ -163,7 +165,7 @@ JobConfigLocales["sky_dojjob:ar"] = {
                 },
                 dojCourthouseBlipSprite = {
                     description = "خريطة العفريت المستخدمة في المحاكم.",
-                    label = "نمط الأيقونة (Blip sprite)a40074848905d12c107f984aac5d9776",
+                    label = "نمط الأيقونة (Blip sprite)",
                 },
                 dojLegalBookItem = {
                     description = "عنصر المخزون لإصدار رمز قانوني ثابت. الاستخدام الأول يحفظ محتوياته وتاريخه ؛ يتطلب عناصر فردية مع البيانات الوصفية.",
@@ -286,7 +288,7 @@ JobConfigLocales["sky_dojjob:ar"] = {
                     label = "يتطلب واجبًا",
                 },
                 dojTaxCurrency = {
-                    description = "Sky Base currency used only when the payment method is direct.",
+                    description = "العملة المحددة في Sky Base والمستخدمة فقط عند اختيار الدفع المباشر.",
                     label = "العملة المباشرة",
                 },
                 dojTaxHouseAmount = {
@@ -306,7 +308,7 @@ JobConfigLocales["sky_dojjob:ar"] = {
                     label = "إعلام اللاعبين",
                 },
                 dojTaxPaymentMode = {
-                    description = "استخدم رصيد البنك / المال المحدد مباشرة أو قدم فاتورة واحدة من مجتمع قاعدة سكاي لكل لاعب خاضع للضريبة ودورة ضريبية.",
+                    description = "اخصم الضريبة مباشرةً من الرصيد البنكي أو النقدي المحدد، أو أرسل عبر Sky Base فاتورة مؤسسية واحدة لكل لاعب خاضع للضريبة في كل دورة ضريبية.",
                     label = "طريقة الدفع",
                     options = {
                         bills = "Sky Base bills",
@@ -423,13 +425,6 @@ JobConfigLocales["sky_dojjob:ar"] = {
                     entryLabel = "دار المحكمة",
                     entryPluralLabel = "دور المحاكم",
                     label = "دور المحاكم",
-                },
-            },
-            extensions = {
-                invalidSelection = "اختيار غير صالح: {value}",
-                trainingSettings = {
-                    description = "قم بتكوين الوصول إلى التدريب والتسجيل والموافقات وتخطيط الدورة التدريبية لهذه الوظيفة.",
-                    label = "إعدادات التدريب",
                 },
             },
             locations = {
@@ -552,22 +547,6 @@ JobConfigLocales["sky_dojjob:ar"] = {
                 x = "X",
                 y = "Y",
                 z = "Z",
-            },
-            trainingFieldDescriptions = {
-                allowSelfEnrollment = "يسمح للموظفين بتسجيل أنفسهم في الدورات التدريبية المتاحة.",
-                approvalRequired = "يبقي التسجيلات الذاتية معلقة حتى يوافق عليها مدرس معتمد.",
-                defaultCapacity = "العدد الافتراضي للمقاعد المستخدمة عند إنشاء جلسة تدريب جديدة.",
-                enabled = "يجعل تطبيق التدريب متاحًا لهذه الوظيفة.",
-                requireOnDuty = "يتطلب من الموظفين أن يكونوا في الخدمة قبل فتح تطبيق التدريب أو استخدامه.",
-                upcomingDays = "عدد الأيام المستقبلية الموضحة في جدول تطبيق التدريب.",
-            },
-            trainingFields = {
-                allowSelfEnrollment = "السماح بالتسجيل الذاتي",
-                approvalRequired = "يتطلب موافقة التسجيل",
-                defaultCapacity = "السعة الافتراضية",
-                enabled = "تمكين التدريب",
-                requireOnDuty = "يتطلب واجبًا",
-                upcomingDays = "الفترة القادمة (أيام)",
             },
         },
     },

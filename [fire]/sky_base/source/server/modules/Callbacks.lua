@@ -198,21 +198,24 @@ end
 
 function Sky.Cb.Register(name, callback)
     assert(type(name) == "string", "Parameter \"name\" must be a string!")
-    assert(callback_core.IsCallable(callback), "Parameter \"callback\" must be callable!")
+    local resource = GetInvokingResource() or GetCurrentResourceName()
+    assert(callback_core.IsCallable(callback),
+        ("Parameter \"callback\" must be callable! (callback: \"%s\", resource: \"%s\", received: %s)")
+            :format(name, resource, type(callback)))
     assert(registered_callbacks[name] == nil, ("ServerCallback \"%s\" is already registered!"):format(name))
 
     registered_callbacks[name] = {
         callback = callback,
-        resource = GetInvokingResource() or GetCurrentResourceName()
+        resource = resource
     }
     callback_core.RegisterRequestEvent("sky_base:sc", name, handle_callback_request)
 end
 
-exports("RegisterServerCallback", SkyCallbackProfiler.Named("B8db235160d00d15332116b24ee77da77", "Ca28fdf83590508e7f31aa764", function(name, callback)
-    Sky.Cb.Register(name, SkyCallbackProfiler.Wrap("B8db235160d00d15332116b24ee77da77", "C4406641eac4cf55c222f53ea", callback))
+exports("RegisterServerCallback", SkyCallbackProfiler.Named("Bfda471d585d361ab2333f1ebc12018c0", "C478adf35e5b000ae5e4d2990", function(name, callback)
+    Sky.Cb.Register(name, SkyCallbackProfiler.Wrap("Bfda471d585d361ab2333f1ebc12018c0", "C98f662e0b3a0f3df01867c02", callback))
 end))
 
-exports("HasServerCallbackApi", SkyCallbackProfiler.Named("B8db235160d00d15332116b24ee77da77", "C28b489fb854e1cf1dec49bf0", function()
+exports("HasServerCallbackApi", SkyCallbackProfiler.Named("Bfda471d585d361ab2333f1ebc12018c0", "C4bf4338ee20b95a03b44a9d5", function()
     return true
 end))
 
@@ -384,13 +387,13 @@ response_handlers["sky_base:ccError"] = function(request_id, error_message)
     })
 end
 
-RegisterNetEvent("sky_base:sc", SkyCallbackProfiler.Named("B8db235160d00d15332116b24ee77da77", "Cfbf7e01c33e2aedfe3fc40a5", handle_callback_request))
+RegisterNetEvent("sky_base:sc", SkyCallbackProfiler.Named("Bfda471d585d361ab2333f1ebc12018c0", "Ccdd772f3486dac9b3ec729a5", handle_callback_request))
 for event_name, handler in pairs(response_handlers) do
-    RegisterNetEvent(event_name, SkyCallbackProfiler.Named("B8db235160d00d15332116b24ee77da77", "C023f548264252136b246a4a2", handler))
+    RegisterNetEvent(event_name, SkyCallbackProfiler.Named("Bfda471d585d361ab2333f1ebc12018c0", "Ce6c1f188b575bd0b52e6841b", handler))
 end
 
 if not callback_core.HiddenEventNames then
-    RegisterNetEvent("sky_base:scRoutesRequest", SkyCallbackProfiler.Named("B8db235160d00d15332116b24ee77da77", "Cface287b806b9dee56d01687", function()
+    RegisterNetEvent("sky_base:scRoutesRequest", SkyCallbackProfiler.Named("Bfda471d585d361ab2333f1ebc12018c0", "C94e0bef07da1b493fbbe5f4f", function()
         local names = {}
         for name in pairs(registered_callbacks) do
             names[#names + 1] = name
@@ -398,7 +401,7 @@ if not callback_core.HiddenEventNames then
         callback_core.SendClientEvent("sky_base:scRoutes", source, names)
     end))
 
-    RegisterNetEvent("sky_base:ccRoutes", SkyCallbackProfiler.Named("B8db235160d00d15332116b24ee77da77", "C233a14bb09c4762cc1affc33", function(names)
+    RegisterNetEvent("sky_base:ccRoutes", SkyCallbackProfiler.Named("Bfda471d585d361ab2333f1ebc12018c0", "C09744c3c4b8a3191c0c42071", function(names)
         local src = source
         local routes = remote_callbacks[src]
         if routes == nil then
@@ -421,7 +424,7 @@ if not callback_core.HiddenEventNames then
     end))
 end
 
-AddEventHandler("playerDropped", SkyCallbackProfiler.Named("B8db235160d00d15332116b24ee77da77", "C1adb58642a057fc0eae7c58b", function()
+AddEventHandler("playerDropped", SkyCallbackProfiler.Named("Bfda471d585d361ab2333f1ebc12018c0", "C0477cc922ba85a113a5be762", function()
     local player_id = source
     remote_callbacks[player_id] = nil
     requested_callback_routes[player_id] = nil
@@ -434,7 +437,7 @@ AddEventHandler("playerDropped", SkyCallbackProfiler.Named("B8db235160d00d153321
     })
 end))
 
-AddEventHandler("onResourceStop", SkyCallbackProfiler.Named("B8db235160d00d15332116b24ee77da77", "C25da54077413a1b8bfdda943", function(resource)
+AddEventHandler("onResourceStop", SkyCallbackProfiler.Named("Bfda471d585d361ab2333f1ebc12018c0", "C663d53b6a412c17d2383e584", function(resource)
     for name, callback in pairs(registered_callbacks) do
         if callback.resource == resource then
             registered_callbacks[name] = nil

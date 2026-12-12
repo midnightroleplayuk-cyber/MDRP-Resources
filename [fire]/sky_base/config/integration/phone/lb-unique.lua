@@ -89,6 +89,8 @@ function Sky.Functions.IsNumberUsed(phoneNumber)
 end
 
 function Sky.Functions.RegisterCustomPhoneApp(app)
+    if IsDuplicityVersion() then return false, "client_only" end
+    if GetResourceState(RESOURCE) ~= "started" then return false, "phone_unavailable" end
     local payload = {
         identifier = app.identifier,
         name = app.name,
@@ -111,6 +113,7 @@ end
 
 function Sky.Functions.RemoveCustomPhoneApp(identifier)
     if IsDuplicityVersion() then return false, "client_only" end
+    if GetResourceState(RESOURCE) ~= "started" then return false, "phone_unavailable" end
     return exports[RESOURCE]:RemoveCustomApp(identifier)
 end
 

@@ -2,6 +2,23 @@ if Sky.Config.phone ~= "lb" and Sky.Config.phone ~= "lb-unique" then return end
 
 local RESOURCE = "lb-phone"
 
+if IsDuplicityVersion() then
+    Sky.PhoneDirectory.Resource = RESOURCE
+    local owner_column = Sky.Config.phone == "lb-unique" and "owner_id" or "id"
+    function Sky.PhoneDirectory.Lookup(identifiers, placeholders)
+        -- Non-unique id is the character key; unique owner_id is the first setup owner.
+        return Sky.Query(([[
+            SELECT `%s` AS `identifier`, `phone_number`
+            FROM `phone_phones` WHERE `%s` IN (%s)
+            ORDER BY `%s`, `phone_number`
+        ]]):format(owner_column, owner_column, placeholders, owner_column), identifiers)
+    end
+else
+    AddEventHandler("onClientResourceStart", function(resource)
+        if resource == RESOURCE then TriggerEvent("sky_base:phone:appsReset") end
+    end)
+end
+
 -- Both LB inventory modes use the same authoritative server call API.
 function Sky.Functions.GetPhoneCallCapabilities()
     local enabled = IsDuplicityVersion() and GetResourceState(RESOURCE) == "started"
@@ -126,6 +143,8 @@ function Sky.Functions.IsNumberUsed(phoneNumber)
 end
 
 function Sky.Functions.RegisterCustomPhoneApp(app)
+    if IsDuplicityVersion() then return false, "client_only" end
+    if GetResourceState(RESOURCE) ~= "started" then return false, "phone_unavailable" end
     local payload = {
         identifier = app.identifier,
         name = app.name,
@@ -148,6 +167,7 @@ end
 
 function Sky.Functions.RemoveCustomPhoneApp(identifier)
     if IsDuplicityVersion() then return false, "client_only" end
+    if GetResourceState(RESOURCE) ~= "started" then return false, "phone_unavailable" end
     return exports[RESOURCE]:RemoveCustomApp(identifier)
 end
 

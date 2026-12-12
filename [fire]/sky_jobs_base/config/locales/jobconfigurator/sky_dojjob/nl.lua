@@ -104,11 +104,9 @@ JobConfigLocales["sky_dojjob:nl"] = {
                 courtroom = "Rechtzaal",
                 registries = "Register",
                 courthouses = "Rechtbanken",
-                general = "Algemeen",
                 legalCodes = "Juridische codes",
                 offences = "Fijne catalogus",
                 recordsAccess = "Toegang tot dossiers",
-                tablet = "Tablet",
                 taxes = "Belastingen",
             },
             settings = {
@@ -132,6 +130,10 @@ JobConfigLocales["sky_dojjob:nl"] = {
                 dojCourtroomGavel = {
                     label = "Rechter hamer.",
                     description = "Gavelmodel, handbevestiging, animatie, geluid en stakingspatronen. Wijzigingen zijn ook van toepassing zonder herstart.",
+                },
+                dojHearingSelfCheckInCloseMinutes = {
+                    label = "Deadline voor zelf aanmelden",
+                    description = "Minuten na de geplande start. Met 0 blijft aanmelden mogelijk tot de zitting eindigt.",
                 },
                 dojHearingParticipantRoles = {
                     label = "Rol van de deelnemers",
@@ -286,7 +288,7 @@ JobConfigLocales["sky_dojjob:nl"] = {
                     label = "Vereist plicht",
                 },
                 dojTaxCurrency = {
-                    description = "Sky Base currency used only when the payment method is direct.",
+                    description = "Sky Base-valuta die alleen wordt gebruikt bij rechtstreekse betaling.",
                     label = "Directe valuta",
                 },
                 dojTaxHouseAmount = {
@@ -425,13 +427,6 @@ JobConfigLocales["sky_dojjob:nl"] = {
                     label = "Rechtbanken",
                 },
             },
-            extensions = {
-                invalidSelection = "Ongeldige selectie: {value}",
-                trainingSettings = {
-                    description = "Configureer trainingstoegang, inschrijving, goedkeuringen en cursusplanning voor deze taak.",
-                    label = "Trainingsinstellingen",
-                },
-            },
             locations = {
                 stationPosition = "Locatie / map blip",
                 stationPositionHint = "Hoofdpunt van deze joblocatie. Als de map blip is ingeschakeld onder Job → Blips, verschijnt deze hier.",
@@ -552,22 +547,6 @@ JobConfigLocales["sky_dojjob:nl"] = {
                 x = "X",
                 y = "Y",
                 z = "Z",
-            },
-            trainingFieldDescriptions = {
-                allowSelfEnrollment = "Hiermee kunnen werknemers zichzelf inschrijven voor beschikbare trainingssessies.",
-                approvalRequired = "Houdt zelfinschrijvingen in behandeling totdat een geautoriseerde instructeur deze goedkeurt.",
-                defaultCapacity = "Standaardaantal stoelen dat wordt gebruikt wanneer een nieuwe trainingssessie wordt gemaakt.",
-                enabled = "Maakt de trainingsapp beschikbaar voor deze taak.",
-                requireOnDuty = "Vereist dat werknemers dienst hebben voordat ze de Trainingsapp openen of gebruiken.",
-                upcomingDays = "Aantal toekomstige dagen weergegeven in het Training App-schema.",
-            },
-            trainingFields = {
-                allowSelfEnrollment = "Zelfinschrijving toestaan",
-                approvalRequired = "Goedkeuring van inschrijving vereisen",
-                defaultCapacity = "Standaardcapaciteit",
-                enabled = "Schakel training in",
-                requireOnDuty = "Vereist plicht",
-                upcomingDays = "Komende periode (dagen)",
             },
         },
     },

@@ -45,12 +45,18 @@ end
 
 function Sky.FW.AddSharedAccountBalance(name, amount, options)
     local job_name = name:gsub("^society_", "")
+    if not Sky.FW.GetJobs()[job_name] then
+        return false, "unknown_framework_job"
+    end
     local reason = options and options.reason or "sky_base"
     return exports[RESOURCE]:CreditBusiness(job_name, amount, reason)
 end
 
 function Sky.FW.RemoveSharedAccountBalance(name, amount, options)
     local job_name = name:gsub("^society_", "")
+    if not Sky.FW.GetJobs()[job_name] then
+        return false, "unknown_framework_job"
+    end
     local reason = options and options.reason or "sky_base"
     return exports[RESOURCE]:ChargeBusiness(job_name, amount, reason)
 end

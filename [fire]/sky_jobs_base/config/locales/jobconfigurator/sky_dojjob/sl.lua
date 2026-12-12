@@ -104,11 +104,9 @@ JobConfigLocales["sky_dojjob:sl"] = {
                 courtroom = "Sodišče",
                 registries = "Register",
                 courthouses = "Sodišča",
-                general = "Splošno",
                 legalCodes = "Pravni kodeksi",
                 offences = "Fini katalog",
                 recordsAccess = "Dostop do datoteke s primerom",
-                tablet = "Tablica",
                 taxes = "Davki",
             },
             settings = {
@@ -132,6 +130,10 @@ JobConfigLocales["sky_dojjob:sl"] = {
                 dojCourtroomGavel = {
                     label = "Sodnik Hall.",
                     description = "Model, ročna pritrditev, animacija, zvok in udarec vzorci. Spremembe se uporabljajo tudi brez ponovnega zagona.",
+                },
+                dojHearingSelfCheckInCloseMinutes = {
+                    label = "Rok za samostojno prijavo",
+                    description = "Število minut po načrtovanem začetku. Vrednost 0 omogoča prijavo do konca obravnave.",
                 },
                 dojHearingParticipantRoles = {
                     label = "Sodelujoče vloge",
@@ -286,7 +288,7 @@ JobConfigLocales["sky_dojjob:sl"] = {
                     label = "Zahteva dolžnost",
                 },
                 dojTaxCurrency = {
-                    description = "Sky Base currency used only when the payment method is direct.",
+                    description = "Valuta iz Sky Base, ki se uporablja samo pri neposrednem plačilu.",
                     label = "Neposredna valuta",
                 },
                 dojTaxHouseAmount = {
@@ -425,13 +427,6 @@ JobConfigLocales["sky_dojjob:sl"] = {
                     label = "Sodišča",
                 },
             },
-            extensions = {
-                invalidSelection = "Neveljaven izbor: {value}",
-                trainingSettings = {
-                    description = "Nastavite dostop do usposabljanja, vpis, odobritve in načrtovanje tečaja za ta poklic.",
-                    label = "Nastavitve usposabljanja",
-                },
-            },
             locations = {
                 stationPosition = "Lokacija / zemljevid blip",
                 stationPositionHint = "Glavna točka tega poklica lokacije. Če je zemljevid blip omogočen pod poklicem → Blips, se pojavi tukaj.",
@@ -552,22 +547,6 @@ JobConfigLocales["sky_dojjob:sl"] = {
                 x = "X",
                 y = "Y",
                 z = "Z",
-            },
-            trainingFieldDescriptions = {
-                allowSelfEnrollment = "zaposlenim omogoča, da se vključijo v razpoložljive usposabljanja.",
-                approvalRequired = "Obdrži samo-priključek, dokler jih ne odobri pooblaščeni inštruktor.",
-                defaultCapacity = "Privzeto število sedežev, ki se uporabljajo pri oblikovanju novega usposabljanja.",
-                enabled = "Tomu poklicu omogoča aplikacijo usposabljanja.",
-                requireOnDuty = "Zahteva, da so zaposleni na delovnem mestu pred odpiranjem ali uporabo aplikacije za usposabljanje.",
-                upcomingDays = "Število prihodnjih dni, prikazanih v urniku aplikacij za usposabljanje.",
-            },
-            trainingFields = {
-                allowSelfEnrollment = "Dovoli samopriključitev",
-                approvalRequired = "Zahtevati odobritev vpisa",
-                defaultCapacity = "Privzeta zmogljivost",
-                enabled = "Aktiviraj usposabljanje",
-                requireOnDuty = "Zahteva dolžnost",
-                upcomingDays = "Predhodno obdobje (dnevi)",
             },
         },
     },

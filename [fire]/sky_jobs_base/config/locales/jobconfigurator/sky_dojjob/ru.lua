@@ -104,11 +104,9 @@ JobConfigLocales["sky_dojjob:ru"] = {
                 courtroom = "Судебная палата",
                 registries = "Реестр",
                 courthouses = "Судебные здания",
-                general = "Общее",
                 legalCodes = "Правовые кодексы",
                 offences = "Отличный каталог",
                 recordsAccess = "Доступ к материалам дела",
-                tablet = "Таблетка",
                 taxes = "Налоги",
             },
             settings = {
@@ -132,6 +130,10 @@ JobConfigLocales["sky_dojjob:ru"] = {
                 dojCourtroomGavel = {
                     label = "Судья молоток",
                     description = "Модель гейвела, крепление рук, анимация, звук и удар.",
+                },
+                dojHearingSelfCheckInCloseMinutes = {
+                    label = "Срок самостоятельной регистрации",
+                    description = "Количество минут после запланированного начала. При значении 0 регистрация доступна до завершения заседания.",
                 },
                 dojHearingParticipantRoles = {
                     label = "Функции участников",
@@ -286,7 +288,7 @@ JobConfigLocales["sky_dojjob:ru"] = {
                     label = "Обязанность",
                 },
                 dojTaxCurrency = {
-                    description = "Sky Base currency used only when the payment method is direct.",
+                    description = "Валюта Sky Base, которая используется только при прямой оплате.",
                     label = "Прямая валюта",
                 },
                 dojTaxHouseAmount = {
@@ -425,13 +427,6 @@ JobConfigLocales["sky_dojjob:ru"] = {
                     label = "Судебные здания",
                 },
             },
-            extensions = {
-                invalidSelection = "Недопустимый выбор: {value}",
-                trainingSettings = {
-                    description = "Настройте доступ к обучению, зачисление, утверждения и планирование курса для этой работы.",
-                    label = "Условия обучения",
-                },
-            },
             locations = {
                 stationPosition = "Локация / метка на карте",
                 stationPositionHint = "Основная точка этого места работы. Если метка на карте включена в Job → Blips, она отобразится здесь.",
@@ -552,22 +547,6 @@ JobConfigLocales["sky_dojjob:ru"] = {
                 x = "X",
                 y = "Y",
                 z = "Z",
-            },
-            trainingFieldDescriptions = {
-                allowSelfEnrollment = "Позволяет сотрудникам зарегистрироваться на доступных учебных занятиях.",
-                approvalRequired = "Держит самозачисления до тех пор, пока уполномоченный инструктор не одобрит их.",
-                defaultCapacity = "Количество мест по умолчанию, используемых при создании новой тренировки.",
-                enabled = "Делает приложение для обучения доступным для этой работы.",
-                requireOnDuty = "Требует, чтобы сотрудники были на дежурстве перед открытием или использованием Учебного приложения.",
-                upcomingDays = "Количество дней, указанных в расписании учебного приложения.",
-            },
-            trainingFields = {
-                allowSelfEnrollment = "Разрешить самостоятельное зачисление",
-                approvalRequired = "Требует одобрения регистрации",
-                defaultCapacity = "Дефолтная способность",
-                enabled = "Обеспечить обучение",
-                requireOnDuty = "Обязанность",
-                upcomingDays = "Предстоящий период (дни)",
             },
         },
     },

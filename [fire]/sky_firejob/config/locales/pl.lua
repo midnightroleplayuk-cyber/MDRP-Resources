@@ -521,7 +521,7 @@ Locales["pl"] = {
                     name = "Nazwa",
                     description = "Opis",
                     minOnDuty = "Wymagane strażaki",
-                    dispatchRequirements = "Użyj dostępnych jednostek wysyłkowych",
+                    dispatchRequirements = "Użyj dostępnych jednostek ratunkowych",
                     responsePlan = "Plan odpowiedzi",
                     minimumCrewSummary = "Załoga: {count}",
                     noResponsePlans = "Nie skonfigurowano planów reagowania na wysyłkę dla tego zawodu.",
@@ -834,10 +834,10 @@ Locales["pl"] = {
                 keyMove = "Podaj / E",
             },
             errors = {
-                dispatchFailed = "Misja {scenario} Biegnie, ale jego wysyłka nie została stworzona.\n\n{reason}",
+                dispatchFailed = "Misja {scenario} trwa, ale nie udało się utworzyć zgłoszenia.\n\n{reason}",
                 details = {
-                    invalid_dispatch_response_plan = "Zapisany plan odpowiedzi nie jest już dostępny.\n\n1. Otwarcie /misjakreator, edytuj misję i wybierz istniejący plan.\n2Właściciel serwera może zarządzać planami w /jobconfig > Wysyłka.",
-                    dispatch_unavailable = "Wysyłka nie jest dostępna.\n\n1. Poproś właściciela serwera, aby sprawdził, czy baza pracy jest uruchomiona i czy jest włączona dyspozycja.\n2Następnie otwórz redaktora misji.",
+                    invalid_dispatch_response_plan = "Zapisany plan reakcji nie jest już dostępny.\n\n1. Otwórz /missioncreator, edytuj misję i wybierz istniejący plan.\n2. Właściciel serwera może zarządzać planami w /jobconfig > Dyspozytornia.",
+                    dispatch_unavailable = "Dyspozytornia jest niedostępna.\n\n1. Poproś właściciela serwera o sprawdzenie, czy Jobs Base działa i obsługa zgłoszeń jest włączona.\n2. Otwórz ponownie edytor misji.",
                     no_response = "Serwer nie odpowiedział.\n\n1. Powtórz listę misji i sprawdź, czy działanie zakończone przed próbą ponownie.",
                 },
                 load = "Nie można załadować misji.",
@@ -1799,6 +1799,7 @@ Locales["pl"] = {
     Dividing = {
         title = "Rozdzielacz węży",
         operate = "Obsługuj rozdzielacz",
+        collect = "Podnieś rozdzielacz",
         supply = "Podłącz / odłącz zasilanie",
         takeBranch = "Weź wąż z wyjścia %d",
         viewHelp = "Poruszaj myszą po okręgu, aby obrócić zawór · Esc zamyka",
@@ -1945,6 +1946,15 @@ Locales["pl"] = {
         mapStatus = "Stan",
     },
     VehicleRescue = {
+        takeGlassHammer = "Weź młotek do szyb",
+        takeSpreader = "Weź rozpieracz hydrauliczny",
+        returnTool = "Odłóż narzędzie ratownicze",
+        vehicleToolsDescription = "Weź, wymień lub odłóż narzędzia ratownicze przy wozie strażackim.",
+        take_glass_hammer = "Najpierw weź młotek do szyb z wozu strażackiego.",
+        take_spreader = "Najpierw weź rozpieracz hydrauliczny z wozu strażackiego.",
+        not_supply_vehicle = "Ten pojazd nie ma dostępnych narzędzi ratowniczych.",
+        too_far = "Podejdź bliżej pojazdu.",
+        exit_vehicle = "Najpierw wysiądź z pojazdu.",
         title = "Ocalenie techniczne",
         failed = "Działanie nie powiodło się.",
         disabled = "Ocalenie techniczne jest wyłączone.",
@@ -2041,7 +2051,7 @@ Locales["pl"] = {
         rescuePatient = "Pacjent ratujący",
     },
     FireScenarioDispatch = {
-        title = "Wysyłka ognia",
+        title = "Zgłoszenie dla straży pożarnej",
         message = "Misja zgłoszona: {scenario}. Źródła pożaru: {count}. Położenie oznaczone.",
     },
     FireDispatch = {

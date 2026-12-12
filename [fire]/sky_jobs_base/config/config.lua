@@ -20,13 +20,16 @@ Config.Farming = { stations = {} }
 -- Shared invoice storage, payments and society income. Players open /billing;
 -- staff manage society invoices in their tablet File Explorer.
 Config.Billing = {
-    enabled = false,
+    enabled = true,
     command = "billing",
     openKey = "", -- Unbound by default; players can assign it in FiveM key bindings.
     defaultCurrency = "bank",
     depositToSociety = true,
     requireOnDuty = true,
     maxAmount = 1000000, -- Limit for manually issued invoices; job services validate their own prices.
+    -- Viewer job -> additional jobs whose issued and received invoices it can view.
+    -- For mutual visibility configure both directions, e.g. police = { "sheriff" }, sheriff = { "police" }.
+    jobViewJobs = {},
     range = 6.0,
     paymentTermDays = 7, -- Pay Later invoices keep the deadline set when they are issued.
     autoPayOverdue = true, -- Try overdue payments automatically; insufficient funds leave the invoice open.
@@ -158,8 +161,10 @@ Config.PropOffsetTool = {
 -- If no override exists, or the selected group has not registered this job, the
 -- alphabetically first registered group wins: "ambulance" before "fire".
 -- This is independent of resource start order once both groups have registered.
--- This Jobs Base setting stays in config.lua, outside the individual /jobconfig stores.
--- After changing it, restart Jobs Base and its dependent job resources, or the server.
+-- With ingame configuration enabled, edit Jobs Base > Jobs > Primary job groups in
+-- /jobconfig. Saving updates registered jobs immediately. Existing file mappings
+-- are imported once on upgrade; later file changes use /jobconfigimport sky_jobs_base.
+-- With ingame configuration disabled, this file remains the owner; restart after edits.
 Config.PrimaryJobGroups = {
     -- ["firefighter"] = "fire", -- Uncomment and replace "firefighter" with your shared job name.
 }
@@ -183,6 +188,8 @@ Config.MultiJob = {
     maxJobs = 8,
     includeCurrentJob = true,
     switchOffDuty = true,
+    -- Require a placed duty terminal to clock in or out. Job switching selects the new job off duty.
+    requireDutyTerminal = false,
     allowUnregisteredFrameworkJobs = true,
     -- Jobs listed here cannot be removed by the player from the self-service menu.
     -- Admin commands and exports can still remove them.
@@ -303,7 +310,7 @@ Config.Nui = {
         -- "https://cfx-nui-core_inventory/html/img",                    -- core_inventory
         -- "https://cfx-nui-inventory/web/dist/assets/items",            -- inventory
         -- Standard inventories
-        "https://cfx-nui-ox_inventory/web/images",                    -- ox_inventory
+        -- "https://cfx-nui-ox_inventory/web/images",                    -- ox_inventory
         -- "https://cfx-nui-qb-inventory/html/images",                   -- qb-inventory
         -- "https://cfx-nui-esx_addoninventory/web/images",              -- esx_addoninventory
         "https://cdn.sky-systems.net/items",
@@ -318,7 +325,7 @@ Config.Nui = {
         -- "https://cfx-nui-core_inventory/html/img",                    -- core_inventory
         -- "https://cfx-nui-inventory/web/dist/assets/items",            -- inventory
         -- Standard inventories
-        "https://cfx-nui-ox_inventory/web/images",                    -- ox_inventory
+        -- "https://cfx-nui-ox_inventory/web/images",                    -- ox_inventory
         -- "https://cfx-nui-qb-inventory/html/images",                   -- qb-inventory
         -- "https://cfx-nui-esx_addoninventory/web/images",              -- esx_addoninventory
         "https://cdn.sky-systems.net/weapons",
@@ -423,7 +430,7 @@ Config.Tablet = {
         cctv = true,
         camera = true,
         gallery = true,
-        dispatch = { enabled = false, isNew = false }, -- Disabled: Vinewood MDT is the dispatch.
+        dispatch = { enabled = true, isNew = false },
         map = true,
         tracking = true,
         chat = true,
@@ -626,7 +633,7 @@ Config.Dispatch = {
     -- ========================================================================
     radio = {
         -- Display pages and available controls
-        enabled = false, -- Disabled: fire radio not used (Vinewood MDT handles comms).
+        enabled = true,
         incidentDisplay = true,
         assignedUnitsDisplay = true,
         crewDisplay = true,
@@ -683,6 +690,8 @@ Config.Dispatch = {
     -- ========================================================================
     -- Keep profile IDs stable. The array order breaks ties when routing new incidents.
     -- dispatcherJobs may staff a center; coveredJobs are the jobs it may dispatch.
+    -- Automatic incidents prefer full coverage for their primary center.
+    -- Other receiving centers share that incident; only unavailable/uncovered jobs are skipped.
     centers = {
         -- Police Dispatch: Police and Sheriff
         {
@@ -996,7 +1005,8 @@ Config.Dispatch = {
     -- ========================================================================
     -- Emergency phone app and callback handoff
     phone = {
-        enabled = false, -- Disabled: 999 calls would land in Sky dispatch, which nobody watches.
+        enabled = true,
+        defaultApp = true, -- Preinstalled app; app-store behavior depends on the phone provider.
         autoDetectCallerNumber = true,
         allowManualCallbackNumber = true,
         identifier = "sky_dispatch",
@@ -1123,7 +1133,7 @@ Config.Chat = {
 }
 
 Config.DarkChat = {
-    enabled = false,
+    enabled = true,
     allowedGroups = { "crime", "police" },
     policeRequiredResource = "sky_crimesystem",
     usernameMinLength = 3,
@@ -1131,7 +1141,7 @@ Config.DarkChat = {
 }
 
 Config.HeliCam = {
-    enabled = false,
+    enabled = true,
     requireOnDuty = false,
     allowedJobs = { "police", "ambulance" },
     models = { "polmav" },
@@ -1228,6 +1238,8 @@ Config.JobPlayerInteractions = {
             escort = true,
             vehicle = true,
             headBag = true,
+            hostage = true,
+            gag = true,
             search = true,
             identity = true,
             licenses = true,
@@ -1240,6 +1252,8 @@ Config.JobPlayerInteractions = {
             escort = true,
             vehicle = true,
             headBag = true,
+            hostage = true,
+            gag = true,
             search = true,
             identity = true,
             licenses = true,
@@ -1248,7 +1262,7 @@ Config.JobPlayerInteractions = {
 }
 
 Config.PoliceCuffs = {
-    enabled = false,
+    enabled = true,
     requireItem = true,
     item = "handcuffs",
     consumeItem = true,
@@ -1332,7 +1346,39 @@ Config.CivilianUse = {
     escort = true,
     vehicle = true,
     headBag = true,
+    hostage = true,
+    gag = true,
     search = true
+}
+
+Config.Hostage = {
+    enabled = true,
+    commands = { "takehostage", "th" },
+    maxDistance = 3.0,
+    allowKill = true,
+    releaseKey = "G",
+    killKey = "H",
+    allowedWeapons = {
+        "WEAPON_VINTAGEPISTOL", "WEAPON_SNSPISTOL", "WEAPON_PISTOL", "WEAPON_PISTOL_MK2",
+        "WEAPON_CERAMICPISTOL", "WEAPON_COMBATPISTOL", "WEAPON_HEAVYPISTOL", "WEAPON_PISTOL50", "WEAPON_REVOLVER"
+    }
+}
+
+Config.Gag = {
+    enabled = true,
+    item = "gag", -- Required when applying through inventory AND radial.
+    useItem = "both", -- "radial", "inventory", or "both"
+    consumeItem = true,
+    returnOnRemove = true,
+    requireRestrained = true,
+    allowSelfRemove = true,
+    maxDistance = 2.0,
+    mode = "soft", -- "soft" limits proximity; "hard" blocks outgoing voice, including radio/calls.
+    softRange = 1.0, -- Metres, 1.0 to 100.0; the player cannot change this range.
+    pmaMuffled = true, -- Optional muffling when pma native audio is enabled.
+    propModel = "prop_rolled_sock_01",
+    propOffset = { x = -0.02, y = 0.06, z = 0.0 },
+    propRotation = { x = 0.0, y = 90.0, z = 0.0 }
 }
 
 Config.LegRestraints = {
@@ -1403,6 +1449,7 @@ Config.PlayerCarry = {
 
 Config.PlayerSearch = {
     enabled = true,
+    inventoryMode = "sky", -- "sky": search preview and Sky storage; "inventory": open the configured inventory directly (requires search and confiscation access).
     showTargetName = false, -- Show the searched player's name below the inventory title.
     combineWeapons = true, -- Show searched items and weapons together. Set false to use separate tabs.
     range = 2.0,
@@ -1720,6 +1767,19 @@ Config.Interactions = {
             heading = 0.0
         }
     },
+    fridge = {
+        unique = false, -- Multiple fridges at one station open its refrigerated stock.
+        labelKey = "storage.fridge",
+        descriptionKey = "workshopConfig.locations.fridgeHint",
+        duty = true,
+        requiresHeading = true,
+        placementModel = "prop_fridge_03",
+        placementGizmo = true,
+        object = { enabled = true, model = "prop_fridge_03", pitch = 0.0, roll = 0.0, heading = 0.0, offset = vector3(0.0, 0.0, 0.0) },
+        marker = { enabled = true, type = 1, offset = vector3(0.0, 0.0, 0.0) },
+        blip = { enabled = false, name = "Fridge", sprite = 52, color = 3 },
+        npc = { enabled = false, pedHash = "s_m_m_linecook", heading = 0.0 }
+    },
     locker = {
         unique = false,
         duty = true,
@@ -1785,7 +1845,7 @@ Config.Interactions = {
 }
 
 Config.StationBlip = {
-    enabled = false,
+    enabled = true,
     name = "Station",
     useStationName = true,
     useBlipPrefix = true,
@@ -1815,7 +1875,7 @@ Config.Cloakroom = {
     -- illenium: force illenium-appearance outfit menu
     -- custom: force the custom hook below
     -- disabled: disable wardrobe interactions
-    backend = "op-clothing",
+    backend = "auto",
 
     custom = {
         -- Optional resource name. If set, the wardrobe is only available when this resource is started.
@@ -2022,7 +2082,7 @@ Config.Storage = {
 
 -- Shared identity-card presentation. Editable artwork and styles: config/documents/.
 Config.PlayerIdentityCard = {
-    enabled = false, -- Sky identity, license and service document actions/exports.
+    enabled = true, -- Sky identity, license and service document actions/exports.
     serviceEnabled = true, -- Disable only employment service cards while keeping identity/licenses.
     position = "right", -- left, center, right, or custom
     x = 75, -- Card centre as a percentage of screen width; used for custom placement.
@@ -2043,6 +2103,7 @@ Config.PlayerIdentityCard = {
 
 Config.JobRadial = {
     enabled = true, -- Controls Sky's radial UI. Set false for an external radial using getExternalRadialActions / triggerExternalRadialMenuAction, or use ox_target / qb-target. Exports and direct action keybinds remain available. Tablet access through a target system uses the tablet item's usable-item flow.
+    allowedJobs = {}, -- Empty keeps normal action-based access. Set { "police" } to restrict Sky's radial UI to that job/group. Target actions, exports and direct keybinds keep their own access rules.
     key = "g",
     mode = "toggle", -- "hold" (hold key, release to select) or "toggle" (press to open/close)
     logo = "", -- Radial centre logo: HTTPS image URL or path relative to source/html. Empty hides it; "logo.svg" uses the shipped Sky logo.
@@ -2119,7 +2180,9 @@ Config.JobRadial = {
 }
 
 Config.Panic = {
-    enabled = false,
+    enabled = true,
+    -- Jobs in these groups cannot send or receive panic alerts, even when explicitly allowed below.
+    disabledGroups = { "crime" },
     -- Exact job keys allowed to use/see panic. Add custom service jobs explicitly; nil or {} denies access.
     allowedJobs = { "police", "ambulance", "fire" },
     -- Optional per-sender visibility groups. The key is the job that triggers
@@ -2157,6 +2220,8 @@ Config.Panic = {
 
 Config.Ping = {
     enabled = true,
+    -- Jobs in these groups cannot send or receive pings, even when explicitly included in recipient rules.
+    disabledGroups = { "crime" },
     keyMapping = "L", -- FiveM default key; personal bindings remain in the player's settings.
     -- Optional per-sender visibility groups. The key is the job that sends the
     -- ping, the values are the jobs that receive it. If a sender job is not

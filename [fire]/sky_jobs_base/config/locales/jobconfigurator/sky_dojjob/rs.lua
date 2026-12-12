@@ -27,13 +27,6 @@ JobConfigLocales["sky_dojjob:rs"] = {
                     label = "Зграда суда",
                 },
             },
-            extensions = {
-                invalidSelection = "Неважећи избор: {value}",
-                trainingSettings = {
-                    description = "Подеси приступ тренингу, упис, дозволе, и планирање курса за овај посао.",
-                    label = "Поставке тренинга",
-                },
-            },
             features = {
                 dojHandovers = {
                     label = "Predaje",
@@ -309,11 +302,9 @@ JobConfigLocales["sky_dojjob:rs"] = {
                 courtroom = "Sudnica",
                 registries = "Регистри",
                 courthouses = "Зграда суда",
-                general = "Генерал",
                 legalCodes = "Закони",
                 offences = "Каталог новчаних казни",
                 recordsAccess = "Приступ предметима",
-                tablet = "Таблет",
                 taxes = "Порези",
             },
             gavel = {
@@ -360,6 +351,10 @@ JobConfigLocales["sky_dojjob:rs"] = {
                 dojCourtroomGavel = {
                     label = "Sudijski čekić",
                     description = "Model čekića, položaj u šaci, animacija, zvuk i redosled udaraca. Promene važe bez ponovnog pokretanja.",
+                },
+                dojHearingSelfCheckInCloseMinutes = {
+                    label = "Рок за самосталну пријаву присуства",
+                    description = "Број минута након заказаног почетка. Вредност 0 омогућава пријаву до завршетка рочишта.",
                 },
                 dojHearingParticipantRoles = {
                     label = "Улоге учесника",
@@ -550,22 +545,6 @@ JobConfigLocales["sky_dojjob:rs"] = {
                     description = "Износ који се наплаћује за свако возило у власништву играча.",
                     label = "Порез по возилу",
                 },
-            },
-            trainingFieldDescriptions = {
-                allowSelfEnrollment = "Dozvoljava zaposlenima da se upišu na slobodne treninge.",
-                approvalRequired = "Održava upise dok ih ovlašæeni instruktor ne odobri.",
-                defaultCapacity = "Подразум › ијевани број места се користи када се формира нова тренинг сесија.",
-                enabled = "Tako je aplikacija za obuku dostupna ovom poslu.",
-                requireOnDuty = "Zahteva da zaposleni budu na dužnosti pre otvaranja ili korišćenja aplikacije za obuku.",
-                upcomingDays = "Broj dana u buduænosti prikazan u rasporedu obuke.",
-            },
-            trainingFields = {
-                allowSelfEnrollment = "Дозволи самоуписивање",
-                approvalRequired = "Захтев за одобрење уношења",
-                defaultCapacity = "Подразум › ијевани капацитет",
-                enabled = "Укључи обуку",
-                requireOnDuty = "Захтевам дужност",
-                upcomingDays = "Долазни период (дани)",
             },
         },
     },

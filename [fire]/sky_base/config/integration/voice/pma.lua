@@ -1,4 +1,142 @@
 if Sky.Config.voice ~= "pma" then return end
+Sky.Voice._ProviderResource = "pma-voice"
+
+function Sky.Voice._MuffleAvailable()
+    local native_audio = GetConvar("voice_useNativeAudio", "false")
+    return GetResourceState("pma-voice") == "started" and (native_audio == "true" or native_audio == "1")
+end
+
+if IsDuplicityVersion() then
+    function Sky.Voice._ReadPlayerMuted(player_source)
+        if GetResourceState("pma-voice") ~= "started" then return nil, "provider_unavailable" end
+        return not not MumbleIsPlayerMuted(player_source)
+    end
+
+    function Sky.Voice._WritePlayerMuted(player_source, muted)
+        if GetResourceState("pma-voice") ~= "started" then return false, "provider_unavailable" end
+        MumbleSetPlayerMuted(player_source, muted)
+        if (not not MumbleIsPlayerMuted(player_source)) ~= muted then return false, "provider_error" end
+        return true
+    end
+
+    function Sky.Voice._WritePlayerMuffled(player_source, enabled)
+        if enabled and Player(player_source).state.submix then return false, "override_in_use" end
+        Player(player_source).state:set("skyVoiceMuffled", enabled, true)
+        return true
+    end
+
+    function Sky.Voice._ApplyPlayerProximityOverride(player_source, range, options)
+        local call_ok, ok, reason = pcall(Sky.Cb.TriggerWithTimeout, "sky_base:voice:pmaProximity", player_source, 5000, options.scopeId, range, options.lockUserControl ~= false)
+        if not call_ok then return false, "provider_error" end
+        return ok, reason
+    end
+
+    function Sky.Voice._ClearPlayerProximityOverride(player_source, options)
+        if options.playerDropped then return true end
+        if options.resourceStop then
+            TriggerClientEvent("sky_base:voice:pmaClearProximity", player_source)
+            return true
+        end
+        local call_ok, ok, reason = pcall(Sky.Cb.TriggerWithTimeout, "sky_base:voice:pmaProximity", player_source, 5000)
+        if not call_ok then return false, "provider_error" end
+        return ok, reason
+    end
+else
+    function Sky.Voice._StartRestrictionClient()
+        local scope, submix, muffled, radio, calls = nil, nil, {}, {}, {}
+        Sky.Cb.Register("sky_base:voice:pmaProximity", function(scope_id, range, locked)
+            if range == nil then
+                if not scope then return true end
+                local ok, reason = Sky.Voice.ClearProximityOverride(scope)
+                if ok then scope = nil end
+                return ok, reason
+            end
+            local next_scope = "server:" .. scope_id
+            local ok, reason = Sky.Voice.SetProximityOverride(next_scope, range, { lockUserControl = locked })
+            if ok then scope = next_scope end
+            return ok, reason
+        end)
+        RegisterNetEvent("sky_base:voice:pmaClearProximity", function()
+            if scope then Sky.Voice.ClearProximityOverride(scope); scope = nil end
+        end)
+
+        local function register_submix()
+            if submix or not Sky.Voice._MuffleAvailable() then return end
+            -- Sky assigns these IDs directly; pma's version-specific custom registry is not needed.
+            submix = {}
+            for _, route in ipairs({ "proximity", "radio", "call" }) do
+                local name = "SkyMuffled_" .. route
+                local id = CreateAudioSubmix(name)
+                if id == -1 then submix = nil; Sky.Debug("error", "[sky_base][voice] Failed to create muffled submix"); return end
+                SetAudioSubmixEffectRadioFx(id, 0)
+                SetAudioSubmixEffectParamInt(id, 0, joaat("default"), 1)
+                SetAudioSubmixEffectParamFloat(id, 0, joaat("freq_low"), 300.0)
+                SetAudioSubmixEffectParamFloat(id, 0, joaat("freq_hi"), 1200.0)
+                AddAudioSubmixOutput(id, route == "radio" and CreateAudioSubmix("Radio") or route == "call" and CreateAudioSubmix("Call") or 0)
+                submix[route] = id
+            end
+        end
+
+        local function reconcile(player_source)
+            if GetResourceState("pma-voice") ~= "started" then return end
+            local state = Player(player_source).state
+            local local_call = tonumber(LocalPlayer.state.callChannel) or 0
+            local on_call = calls[player_source] or local_call > 0 and local_call == tonumber(state.callChannel)
+            if muffled[player_source] then
+                register_submix()
+                if submix then MumbleSetSubmixForServerId(player_source, submix[on_call and "call" or radio[player_source] and "radio" or "proximity"]) end
+            else
+                -- Let pma restore its current custom/radio/call mix rather than resetting its volume.
+                if state.submix then return end
+                local mix = on_call and "Call" or radio[player_source] and "Radio"
+                MumbleSetSubmixForServerId(player_source, mix and CreateAudioSubmix(mix) or -1)
+            end
+        end
+
+        local function after_route(player_source)
+            if not muffled[player_source] then return end
+            SetTimeout(0, function() reconcile(player_source) end)
+            -- pma schedules its own route reset at 250 ms.
+            SetTimeout(260, function() if muffled[player_source] then reconcile(player_source) end end)
+        end
+
+        AddStateBagChangeHandler("skyVoiceMuffled", nil, function(bag_name, _, value)
+            local id = tonumber(bag_name:match("^player:(%d+)$"))
+            if not id then return end
+            local was_muffled = muffled[id]
+            muffled[id] = value == true or nil
+            if muffled[id] or was_muffled then reconcile(id) end
+        end)
+        RegisterNetEvent("pma-voice:setTalkingOnRadio", function(id, active) radio[id] = active; after_route(id) end)
+        RegisterNetEvent("pma-voice:addPlayerToCall", function(id) calls[id] = true; after_route(id) end)
+        RegisterNetEvent("pma-voice:removePlayerFromCall", function(id)
+            if id == GetPlayerServerId(PlayerId()) then calls = {} else calls[id] = nil end
+            for player_source in pairs(muffled) do after_route(player_source) end
+        end)
+        RegisterNetEvent("pma-voice:syncCallData", function(data)
+            calls = data
+            for id in pairs(muffled) do after_route(id) end
+        end)
+        RegisterNetEvent("onPlayerDropped", function(id)
+            muffled[id], radio[id], calls[id] = nil, nil, nil
+        end)
+        AddEventHandler("onClientResourceStart", function(resource_name)
+            if resource_name ~= "pma-voice" then return end
+            register_submix()
+            for id in pairs(muffled) do reconcile(id) end
+        end)
+        AddEventHandler("onClientResourceStop", function(resource_name)
+            if resource_name == GetCurrentResourceName() then
+                for id in pairs(muffled) do muffled[id] = nil; reconcile(id) end
+            end
+        end)
+        register_submix()
+        for _, player in ipairs(GetActivePlayers()) do
+            local id = GetPlayerServerId(player)
+            if Player(id).state.skyVoiceMuffled then muffled[id] = true; reconcile(id) end
+        end
+    end
+end
 
 local RESOURCE = "pma-voice"
 local volume = 1.0
@@ -286,7 +424,7 @@ function Sky.Voice.GetCapabilities()
         multiChannel = false,
         radioActivity = true,
         proximityOverride = true,
-        playerProximityOverride = false,
+        playerProximityOverride = IsDuplicityVersion(),
         announcementOverride = not IsDuplicityVersion(),
         announcementMode = "pma_pa",
         announcementHandsFree = not IsDuplicityVersion(),

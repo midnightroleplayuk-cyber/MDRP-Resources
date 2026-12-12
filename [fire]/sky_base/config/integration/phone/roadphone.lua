@@ -2,6 +2,20 @@ if Sky.Config.phone ~= "roadphone" then return end
 
 local RESOURCE = "roadphone"
 
+if IsDuplicityVersion() then
+    Sky.PhoneDirectory.Resource = RESOURCE
+    function Sky.PhoneDirectory.Lookup(identifiers)
+        local rows = {}
+        for _, identifier in ipairs(identifiers) do
+            rows[#rows + 1] = {
+                identifier = identifier,
+                phone_number = exports[RESOURCE]:getNumberFromIdentifier(identifier)
+            }
+        end
+        return rows
+    end
+end
+
 function Sky.Functions.GetPhoneTrackingCapabilities()
     return { phoneNumber = true, socialMedia = false }
 end

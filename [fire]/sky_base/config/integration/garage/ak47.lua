@@ -51,7 +51,7 @@ function Sky.Functions.GiveVehicle(source, model)
         })
     end
 
-    TriggerClientEvent("sky_base:client:giveVehicleKeys", source, plate, model)
+    Sky.VehicleKeys.GiveOwned(source, plate, model)
 end
 
 function Sky.Functions.ChangePlate(old_plate, new_plate)

@@ -114,6 +114,15 @@ Locales["it"] = {
         mapStatus = "Stato"
     },
     VehicleRescue = {
+        takeGlassHammer = "Prendi il martello frangivetro",
+        takeSpreader = "Prendi il divaricatore idraulico",
+        returnTool = "Riponi l’attrezzo di soccorso",
+        vehicleToolsDescription = "Prendi, cambia o riponi gli attrezzi di soccorso sul mezzo dei vigili del fuoco.",
+        take_glass_hammer = "Prima prendi un martello frangivetro da un mezzo dei vigili del fuoco.",
+        take_spreader = "Prima prendi un divaricatore idraulico da un mezzo dei vigili del fuoco.",
+        not_supply_vehicle = "Questo veicolo non dispone di attrezzi di soccorso disponibili.",
+        too_far = "Avvicinati al veicolo.",
+        exit_vehicle = "Prima scendi dal veicolo.",
         title = "Soccorso tecnico",
         failed = "Azione fallita.",
         disabled = "Il soccorso tecnico è disabilitato.",
@@ -230,7 +239,7 @@ Locales["it"] = {
         normalExit = "Uscita disponibile"
     },
     FireScenarioDispatch = {
-        title = "Spedizione antincendio",
+        title = "Segnalazione dei vigili del fuoco",
         message = "Missione segnalata: {scenario}. Fonti di incendio: {count}. Posizione contrassegnata."
     },
     FireDispatch = {
@@ -682,7 +691,7 @@ Locales["it"] = {
                 treeSaw = "Segare",
                 treeLogs = "Pezzi di tronco",
                 treeDrop = "Riconsegna",
-                treeDispatch = "Spedizione"
+                treeDispatch = "Centrale operativa"
             },
             settingGroups = {
                 general = { label = "Generale" },
@@ -705,7 +714,7 @@ Locales["it"] = {
                 treeCarryAnimation = { label = "Porta l'animazione", description = "Controlla l'animazione riprodotta mentre si trasporta un pezzo di registro." },
                 treeDropZone = { label = "Area di riconsegna", description = "Controlla la posizione, la dimensione e l'intervallo di pulizia del deposito del registro." },
                 treeDropMarker = { label = "Indicatore di riconsegna", description = "Controlla l'aspetto del contrassegno al momento del rilascio del registro." },
-                treeDispatch = { label = "Spedizione", description = "Controlla se viene inviato un invio e quali lavori lo ricevono." }
+                treeDispatch = { label = "Centrale operativa", description = "Controlla se viene inviato un invio e quali lavori lo ricevono." }
             },
             settings = {
                 fireGearEnabled = { label = "Abilita l'equipaggiamento protettivo", description = "Attiva o disattiva i controlli dell'abbigliamento, dell'SCBA e della protezione dal calore." },
@@ -2309,6 +2318,7 @@ Locales["it"] = {
     Dividing = {
         title = "Divisore manichette",
         operate = "Usa il divisore",
+        collect = "Raccogli il divisore",
         supply = "Collega / scollega alimentazione",
         takeBranch = "Prendi manichetta dall'uscita %d",
         viewHelp = "Muovi il mouse in cerchio per girare la valvola · Esc chiude",

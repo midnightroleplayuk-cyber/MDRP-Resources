@@ -1,0 +1,1 @@
+import{T as e}from"./sky-TabletChatShell-8lr6tYbm.js";import{d as t,j as o,A as a}from"./sky-recordTemplate-GVzuZHR1.js";import"./sky-index-DyNX2nBY.js";import"./sky-GallerySelectModal-BRSncVgE.js";import"./sky-TabletConfirmModal-6ymmFT3V.js";const _=t({__name:"TabletChatView",setup(r){return(m,p)=>(o(),a(e,{mode:"normal"}))}});export{_ as default};

@@ -1799,6 +1799,7 @@ Locales["pt"] = {
     Dividing = {
         title = "Divisor de mangueiras",
         operate = "Operar divisor",
+        collect = "Recolher o divisor",
         supply = "Ligar / desligar alimentação",
         takeBranch = "Pegar mangueira da saída %d",
         viewHelp = "Mova o mouse em círculo para girar a válvula · Esc fecha",
@@ -1945,6 +1946,15 @@ Locales["pt"] = {
         mapStatus = "Estado",
     },
     VehicleRescue = {
+        takeGlassHammer = "Pegar no martelo quebra-vidros",
+        takeSpreader = "Pegar no expansor hidráulico",
+        returnTool = "Guardar a ferramenta de resgate",
+        vehicleToolsDescription = "Retire, troque ou guarde ferramentas de resgate no veículo dos bombeiros.",
+        take_glass_hammer = "Primeiro retire um martelo quebra-vidros de um veículo dos bombeiros.",
+        take_spreader = "Primeiro retire um expansor hidráulico de um veículo dos bombeiros.",
+        not_supply_vehicle = "Este veículo não tem ferramentas de resgate disponíveis.",
+        too_far = "Aproxime-se do veículo.",
+        exit_vehicle = "Saia primeiro do veículo.",
         title = "Resgate técnico",
         failed = "A acção falhou.",
         disabled = "O resgate técnico está desativado.",
@@ -2041,7 +2051,7 @@ Locales["pt"] = {
         rescuePatient = "Paciente de resgate",
     },
     FireScenarioDispatch = {
-        title = "Expedição de incêndio",
+        title = "Alerta para os bombeiros",
         message = "Missão relatada: {scenario}. Fontes de incêndio: {count}. Localização marcada.",
     },
     FireDispatch = {

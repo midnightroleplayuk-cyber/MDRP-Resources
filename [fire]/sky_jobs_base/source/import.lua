@@ -109,7 +109,7 @@ local handlers = {}
 local startup_handler
 
 if not scripts_loaded then
-    startup_handler = AddEventHandler("onClientResourceStart", SkyCallbackProfiler.Named("B8db235160d00d15332116b24ee77da77", "C0fb0a5b6fc8b2da34f8e245f", function(resource)
+    startup_handler = AddEventHandler("onClientResourceStart", SkyCallbackProfiler.Named("Bfda471d585d361ab2333f1ebc12018c0", "C8da74759ca9d0dd01e0451eb", function(resource)
         if resource ~= resource_name then return end
         RemoveEventHandler(startup_handler)
         startup_handler = nil
@@ -120,7 +120,7 @@ end
 
 -- An initializer registered after a yielded file load must still run once.
 function SkyJobsOnStart(callback)
-    CreateThread(SkyCallbackProfiler.Named("B8db235160d00d15332116b24ee77da77", "C5977ada4989ba25a62be0d9b", function()
+    CreateThread(SkyCallbackProfiler.Named("Bfda471d585d361ab2333f1ebc12018c0", "C136791fabd41d345c038d1a6", function()
         if not Citizen.Await(SkyJobsReady) then return end
         callback(resource_name)
     end))
@@ -154,9 +154,9 @@ local function initialize()
     return state
 end
 
-handlers[#handlers + 1] = AddEventHandler("sky_jobs_base:ready:local", SkyCallbackProfiler.Named("B8db235160d00d15332116b24ee77da77", "Cc495888dbf322b013da51182", initialize))
-handlers[#handlers + 1] = AddEventHandler("sky_jobs_base:ready:failed", SkyCallbackProfiler.Named("B8db235160d00d15332116b24ee77da77", "C636b840d279a114633533fb9", initialize))
-handlers[#handlers + 1] = AddEventHandler("onResourceStop", SkyCallbackProfiler.Named("B8db235160d00d15332116b24ee77da77", "C5378e18c2c692381535547dd", function(resource)
+handlers[#handlers + 1] = AddEventHandler("sky_jobs_base:ready:local", SkyCallbackProfiler.Named("Bfda471d585d361ab2333f1ebc12018c0", "Cc9eb66e3e51849e7f694f2a9", initialize))
+handlers[#handlers + 1] = AddEventHandler("sky_jobs_base:ready:failed", SkyCallbackProfiler.Named("Bfda471d585d361ab2333f1ebc12018c0", "Cb95ccb998efe050079de06d1", initialize))
+handlers[#handlers + 1] = AddEventHandler("onResourceStop", SkyCallbackProfiler.Named("Bfda471d585d361ab2333f1ebc12018c0", "C71bce3b8b0bc713f31e885f7", function(resource)
     if resource == "sky_base" or resource == "sky_jobs_base" then
         finish(false, resource .. " stopped before initialization completed")
     end

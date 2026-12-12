@@ -45,8 +45,7 @@ function Sky.FW.RemoveItem(source, item, amount, slot, metadata)
             end
         end
     end
-    local removed = slot and exports["ps-inventory"]:RemoveItem(source, item, amount, slot)
-        or exports["ps-inventory"]:RemoveItem(source, item, amount)
+    local removed = exports["ps-inventory"]:RemoveItem(source, item, amount, slot)
     if removed then
         return amount
     end
@@ -149,6 +148,7 @@ function Sky.FW.GetItemBySlot(source, slot)
         weight = item.weight,
         slot = slot,
         count = item.amount,
+        created = item.created,
         metadata = item.info
     }
 end

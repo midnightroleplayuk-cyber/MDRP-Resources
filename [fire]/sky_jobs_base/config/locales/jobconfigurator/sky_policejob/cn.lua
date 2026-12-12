@@ -9,142 +9,6 @@ JobConfigLocales["sky_policejob:cn"] = {
                     title = "警察职业",
                 },
             },
-            dispatchActions = {
-                addChannel = "添加无线电频道",
-                addKeyword = "添加关键词",
-                addPoi = "添加地点",
-                addReporter = "添加报警人",
-                addStatus = "添加 FMS 状态",
-                addVehicle = "添加虚拟单位",
-                addVehicleType = "添加单位类型",
-                currentLocation = "使用当前位置",
-            },
-            dispatchFieldDescriptions = {
-                autoAlarm = "创建事件后立即分配匹配的可用单位。",
-                available = "处于此状态的单位可能会被建议并分配给新事件。",
-                averageResponseSpeedKmh = "根据直线距离计算显示的预计到达时间。",
-                callsign = "当玩家配置此虚拟单位时，会显示独特的无线电呼号。",
-                centerEnabled = "允许授权值班人员为调度中心配备人员。",
-                channelId = "PMA Voice、SaltyChat 和 YACA 的无线电频道 ID。数字ID如2500保持不变； PMA Voice 将文本 ID 映射到稳定的号码。",
-                channelLabel = "向调度员和单位显示的可读频道名称。",
-                crewCapacity = "可加入此单位的最大人员数；填 0 表示不限制。",
-                defaultChannel = "调度员在开始轮班时加入此频道。从“无线电”选项卡手动加入单位。选择“无”以使用作业组默认值。",
-                emergencyAppEnabled = "使该工作可以在紧急电话应用程序中选择为公共服务。",
-                enabled = "使此作业可用于调度应用程序和跨作业事件。",
-                icon = "选择调度应用程序中该单位类别显示的图标。",
-                incidentAssessmentEnabled = "显示完整事件记录中的医疗和危险评估问题。",
-                jobs = "使用此关键字接收事件的其他作业名称。",
-                joinLocked = "单位有人值守后，禁止其他人员继续加入。",
-                minimumCrew = "此响应方案所选单位必须达到的最低人员数。",
-                noUnitFallback = "在没有中心或人员单位的情况下，向所有值班成员发送 Sky 通知。",
-                poiId = "稳定技术标识；地点重命名后，中心配置仍可引用它。",
-                radius = "可以听到电台广播的最大距离（以米为单位）。",
-                readyStatusCode = "资源进入可调度状态时应用的 FMS 状态。",
-                requirements = "响应需求为 TYPE:COUNT 对，例如 PATROL:2,CRIME:1。",
-                resourceType = "为调度筛选和协同标记此作战资源的类别。",
-                respondingStatusCode = "资源响应警情时应用的 FMS 状态。",
-                shortLabel = "显示在六个无线电频道存储键上的可选短标签。",
-                stationId = "将此单位关联到调度中心配置中的站点。",
-                statusCode = "手持无线电上显示数字 FMS 状态。",
-                statusLabel = "此 FMS 状态对于调度员和单位的含义。",
-                unitId = "即使无线电呼号改变，也用于保留该单位的稳定技术标识。",
-                vehicleType = "必须与上一小节中配置的车辆类型代码匹配。",
-                vehicleTypeCode = "响应要求中使用的短单位代码，例如 PATROL、CRIME、EMS 或 RESCUE。",
-                vehicleTypeLabel = "该单位类别的可读名称。",
-            },
-            dispatchFields = {
-                address = "地址",
-                autoAlarm = "自动报警",
-                available = "可供发货",
-                averageResponseSpeedKmh = "预计响应速度（公里/小时）",
-                callsign = "呼号",
-                category = "类别",
-                centerEnabled = "启用调度中心",
-                channelId = "频道 ID",
-                code = "代码",
-                crewCapacity = "乘员容量",
-                defaultChannel = "默认广播频道",
-                emergencyAppEnabled = "在紧急应用程序中显示",
-                enabled = "启用调度",
-                icon = "图标",
-                incidentAssessmentEnabled = "启用紧急评估",
-                jobs = "目标职位（逗号分隔）",
-                joinLocked = "锁定乘员加入",
-                keywordCode = "关键字代码",
-                label = "标签",
-                minimumCrew = "最低乘员数",
-                name = "姓名",
-                noUnitFallback = "通知无单位值班人员",
-                noneChannel = "无/组默认",
-                note = "注意",
-                phone = "电话",
-                poiId = "稳定 POI ID",
-                radius = "公告半径",
-                readyStatusCode = "就绪状态代码",
-                requirements = "所需单位（例如巡逻：2，犯罪：1）",
-                resourceType = "资源类型",
-                respondingStatusCode = "出动状态代码",
-                shortLabel = "电台存储标签",
-                stationId = "站点 ID",
-                type = "类型",
-                unitId = "稳定单位 ID",
-                vehicleType = "响应单元类型",
-                radioButton = "按钮按钮键",
-                radioButtonAction = "按钮动作",
-                radioButtonStatus = "FMS 状况状况状况状况",
-            },
-            dispatchIconOptions = {
-                crime = "犯罪科",
-                emergency = "应急小组",
-                ems = "EMS 单位",
-                fire = "消防队",
-                heavy = "重型单位",
-                k9 = "K-9 单位",
-                medical = "医疗单位",
-                patrol = "巡逻",
-                rescue = "救援队",
-                service = "服务单位",
-                supervisor = "主管",
-                tactical = "战术部队",
-            },
-            dispatchNavigation = {
-                active = "调度活动",
-                description = "为此作业配置紧急入口、无线电、单位、响应计划、位置和报告者数据。",
-                inactive = "调度已禁用",
-                steps = {
-                    accessText = "启用调度并决定该作业是否可以配备调度中心。",
-                    accessTitle = "通道和紧急接收",
-                    fleetText = "配置频道、FMS 状态代码、车辆类型和呼号。",
-                    fleetTitle = "无线电和车队",
-                    responseText = "填写关键字、回复要求和兴趣点。",
-                    responseTitle = "应对计划",
-                },
-                summary = {
-                    channels = "广播频道",
-                    plans = "应对计划",
-                    reporters = "已知报警人",
-                    statuses = "可用的 FMS",
-                    units = "虚拟单位",
-                },
-                title = "调度",
-                warnings = {
-                    channels = "不存在显式无线电信道；将使用作业组后备通道。",
-                    defaultChannel = "所选的默认频道不再存在。",
-                    disabled = "此作业已禁用调度。",
-                    statuses = "必须至少有一种 FMS 状态可用，以便可以向设备发出警报。",
-                },
-            },
-            extensionDescriptions = {
-                dispatchChannels = "定义单位和人员调度中心可以加入的无线电频道。",
-                dispatchKeywords = "定义事件关键字、所需车辆数量、参与作业和可选的自动警报。",
-                dispatchPois = "存储事件表格和基于位置的电台公告的电台和公共位置。",
-                dispatchReporters = "管理该职业的报警人姓名、回拨号码和调度备注。",
-                dispatchStatusCodes = "配置 FMS 状态标签以及哪些状态算作可用于新事件。",
-                dispatchVehicleTypes = "定义响应计划使用的单位类别，例如巡逻、犯罪单位、EMS 或救援。",
-                dispatchVehicles = "定义虚拟调度车辆，可以在任何地方配备人员，而不需要生成车辆。",
-                dispatchRadioButtons = "设置每个物理函数按钮的中央预定义动作。",
-                dispatchRadioFmsKeys = "指派 FMS 键盘仅运行 FMS 变化。",
-            },
             extensions = {
                 caseNumbering = {
                     label = "案件编号",
@@ -156,26 +20,6 @@ JobConfigLocales["sky_policejob:cn"] = {
                         },
                     },
                 },
-                dispatchReporters = "已知报警人",
-                invalidSelection = "无效选项：{value}",
-                trainingSettings = {
-                    description = "为此作业配置培训访问、注册、批准和课程规划。",
-                    label = "训练设置",
-                },
-                dispatchChannels = "广播频道",
-                dispatchKeywords = "关键词和应急计划",
-                dispatchPois = "派送聚物",
-                dispatchSettings = {
-                    description = "配置调度访问、紧急接收和默认的无线电频道。",
-                    label = "调度设置",
-                },
-                dispatchStatusCodes = "身份代码",
-                dispatchVehicleTypes = "调度车型型",
-                dispatchVehicles = "调度车队数据",
-                emptyDescription = "使用上面的添加按钮创建第一个条目。",
-                emptyTitle = "尚未配置",
-                dispatchRadioButtons = "无线电函数按钮",
-                dispatchRadioFmsKeys = "FMS 密钥指定",
             },
             features = {
                 billing = {
@@ -227,44 +71,17 @@ JobConfigLocales["sky_policejob:cn"] = {
                     label = "车载雷达",
                 },
             },
-            messages = {
-                dispatchEmergencyRequiresDispatch = "要在紧急呼叫应用中显示此职业，必须先启用调度功能。请在调度设置中启用调度，或关闭“在紧急呼叫应用中显示”。",
-                dispatchJobNotCovered = "没有启用的调度中心负责职业“{job}”。请在 sky_jobs_base/config/config.lua 中，将“{job}”加入相应 Config.Dispatch.centers 配置的 coveredJobs 列表，然后重启 sky_jobs_base。重置设置不会改变此分配。",
-                invalidDispatchChannels = "无线电频道 ID 必须唯一，并且每个频道都需要有效名称。",
-                invalidDispatchDefaultChannel = "默认无线电频道不存在。请在调度设置中选择已有频道或“无”。",
-                invalidDispatchKeywords = "响应方案代码必须唯一，并使用有效的 类型:数量 要求。",
-                invalidDispatchPois = "地点 ID、名称和坐标必须有效且唯一。",
-                invalidDispatchRadioButtons = "请检查无线电功能按钮：每个受支持的按钮只能出现一次，并从其列表中选择操作。",
-                invalidDispatchRadioFmsKeys = "请检查无线电 FMS 按键：每个按键（0-9、* 或 #）只能出现一次，并且必须分配已有的状态代码，或保持未分配。",
-                invalidDispatchReadyStatus = "请在调度设置中选择一个在状态代码列表中标记为可用的就绪状态代码。",
-                invalidDispatchReporters = "已知报警人数据超过允许的条目数或字段长度。",
-                invalidDispatchRespondingStatus = "请在调度设置中选择一个在状态代码列表中标记为不可用的出动状态代码。",
-                invalidDispatchSettings = "请选择已存在且可用的就绪状态、不可用的出动状态以及有效的默认频道。",
-                invalidDispatchStatusCodes = "FMS 代码必须唯一，并且至少一个状态必须可用。",
-                invalidDispatchVehicleTypes = "响应单位类型代码必须唯一且填写完整。",
-                invalidDispatchVehicles = "单位 ID 和呼号必须唯一，所有单位类型及站点引用必须存在。",
-            },
             settingFields = {
                 gangMinimumGrade = "最低等级",
-                gang = "帮派",
-                component = "组件",
-                description = "描述",
                 fineAmount = "罚款金额",
-                itemName = "物品名称",
                 length = "长度",
-                max = "最大",
                 maxOverKmh = "最大超速",
-                min = "最小",
                 minOverKmh = "最小超速",
-                model = "道具模型",
                 propModel = "道具模型",
-                reason = "事由",
                 vehicleClass = "类别",
             },
             settingGroups = {
-                access = {
-                    label = "权限",
-                },
+                pepperSpray = { label = "胡椒喷雾" },
                 animation = {
                     label = "动画",
                 },
@@ -313,17 +130,11 @@ JobConfigLocales["sky_policejob:cn"] = {
                 clampWeld = {
                     label = "夹具焊除",
                 },
-                cleanup = {
-                    label = "清理",
-                },
                 collection = {
                     label = "采集",
                 },
                 controls = {
                     label = "控制",
-                },
-                creator = {
-                    label = "创建器",
                 },
                 crimeSceneTape = {
                     label = "犯罪现场警戒带",
@@ -346,12 +157,6 @@ JobConfigLocales["sky_policejob:cn"] = {
                 delivery = {
                     label = "送达",
                 },
-                detection = {
-                    label = "检测",
-                },
-                dispatch = {
-                    label = "调度",
-                },
                 escape = {
                     label = "挣脱",
                 },
@@ -363,9 +168,6 @@ JobConfigLocales["sky_policejob:cn"] = {
                 },
                 fastLock = {
                     label = "自动快速锁定",
-                },
-                general = {
-                    label = "通用",
                 },
                 gpsTracker = {
                     label = "GPS 追踪器",
@@ -451,10 +253,6 @@ JobConfigLocales["sky_policejob:cn"] = {
                 jailOutfitMale = {
                     label = "男性服装",
                 },
-                keybinds = {
-                    description = "FiveM 默认按键，例如 E、F6 或 MOUSE_BUTTON:MOUSE_RIGHT。留空表示不设置默认按键。玩家可在 FiveM 设置中自行修改，已保存的个人按键设置会被保留。",
-                    label = "按键设置",
-                },
                 keybindsHandcuff = {
                     label = "上铐按键",
                 },
@@ -515,20 +313,11 @@ JobConfigLocales["sky_policejob:cn"] = {
                 playerSearchAnimation = {
                     label = "搜身动画",
                 },
-                props = {
-                    label = "道具物品",
-                },
                 reasons = {
                     label = "事由",
                 },
-                release = {
-                    label = "取车",
-                },
                 restore = {
                     label = "恢复",
-                },
-                rules = {
-                    label = "规则",
                 },
                 scan = {
                     label = "扫描",
@@ -587,9 +376,6 @@ JobConfigLocales["sky_policejob:cn"] = {
                 theme = {
                     label = "主题",
                 },
-                timing = {
-                    label = "时间设置",
-                },
                 warningUi = {
                     label = "警告界面",
                 },
@@ -632,7 +418,6 @@ JobConfigLocales["sky_policejob:cn"] = {
             },
             settingSections = {
                 radarGun = "手持测速雷达",
-                billing = "账单",
                 cctv = "CCTV",
                 dispatch = "调度",
                 equipment = "装备",
@@ -646,32 +431,73 @@ JobConfigLocales["sky_policejob:cn"] = {
                 speedCamera = "测速摄像头",
                 spikeStrips = "阻车钉",
                 stations = "警局",
-                tablet = "平板应用",
                 tracking = "追踪",
-                fakePlates = "假白白板",
-                general = "一般的",
             },
             settingSubsections = {
                 app = "测速摄像头应用",
                 apps = "应用",
                 billing = "账单",
                 canteen = "监狱小卖部",
-                dispatch = "调度",
                 durability = "耐久度",
                 electrical = "监狱配电",
-                general = "通用",
                 handcuffs = "手铐和扎带",
                 inmates = "囚犯",
                 jobs = "监狱工作",
-                keybinds = "按键设置",
                 motionDetection = "运动检测",
                 mugshot = "入案照片",
                 placement = "放置",
                 repair = "维修",
                 timing = "时间设置",
-                visuals = "视觉效果",
             },
             settings = {
+                pepperSprayEnabled = { label = "启用胡椒喷雾" },
+                pepperSprayWeaponName = { label = "武器名称" },
+                pepperSprayDefaultAmmo = { label = "默认容量" },
+                pepperSprayMaxAmmo = { label = "最大容量" },
+                pepperSprayEyeDropsEnabled = { label = "启用眼药水解毒" },
+                pepperSprayEyeDropsItem = { label = "眼药水物品" },
+                pepperSprayDetectionControl = { label = "喷射控制键" },
+                pepperSprayEffectDurationMs = { label = "效果持续时间（毫秒）" },
+                pepperSprayMainTimecycle = { label = "主时间循环" },
+                pepperSprayExtraTimecycle = { label = "附加时间循环" },
+                pepperSprayMaximumDistance = { label = "最大距离" },
+                pepperSprayMaximumAngle = { label = "最大角度" },
+                pepperSpraySprayCanMaleAnimDict = { label = "男性喷雾罐动画字典" },
+                pepperSpraySprayCanMaleAnimName = { label = "男性喷雾罐动画名称" },
+                pepperSpraySprayCanMaleAnimFlag = { label = "男性喷雾罐动画标志" },
+                pepperSpraySprayCanFemaleAnimDict = { label = "女性喷雾罐动画字典" },
+                pepperSpraySprayCanFemaleAnimName = { label = "女性喷雾罐动画名称" },
+                pepperSpraySprayCanFemaleAnimFlag = { label = "女性喷雾罐动画标志" },
+                pepperSprayStowMaleAnimDict = { label = "男性收纳动画字典" },
+                pepperSprayStowMaleAnimName = { label = "男性收纳动画名称" },
+                pepperSprayStowMaleAnimFlag = { label = "男性收纳动画标志" },
+                pepperSprayStowFemaleAnimDict = { label = "女性收纳动画字典" },
+                pepperSprayStowFemaleAnimName = { label = "女性收纳动画名称" },
+                pepperSprayStowFemaleAnimFlag = { label = "女性收纳动画标志" },
+                pepperSprayStowDurationMs = { label = "收纳动画时长（毫秒）" },
+                pepperSprayVisualModel = { label = "可见道具模型" },
+                pepperSprayPosterTagBone = { label = "手部骨骼" },
+                pepperSprayCalibratedPropOffsetX = { label = "校准道具偏移 X" },
+                pepperSprayCalibratedPropOffsetY = { label = "校准道具偏移 Y" },
+                pepperSprayCalibratedPropOffsetZ = { label = "校准道具偏移 Z" },
+                pepperSprayCalibratedPropRotationX = { label = "校准道具旋转 X" },
+                pepperSprayCalibratedPropRotationY = { label = "校准道具旋转 Y" },
+                pepperSprayCalibratedPropRotationZ = { label = "校准道具旋转 Z" },
+                pepperSprayEmitterAsset = { label = "粒子资源" },
+                pepperSprayEmitterName = { label = "粒子名称" },
+                pepperSprayEmitterScale = { label = "粒子缩放" },
+                pepperSprayScaledNozzleOffsetX = { label = "喷嘴偏移 X" },
+                pepperSprayScaledNozzleOffsetY = { label = "喷嘴偏移 Y" },
+                pepperSprayScaledNozzleOffsetZ = { label = "喷嘴偏移 Z" },
+                pepperSprayLinearNozzleRotationX = { label = "喷嘴线性旋转 X" },
+                pepperSprayLinearNozzleRotationY = { label = "喷嘴线性旋转 Y" },
+                pepperSprayLinearNozzleRotationZ = { label = "喷嘴线性旋转 Z" },
+                pepperSpraySoundEnabled = { label = "启用喷雾声音" },
+                pepperSpraySoundName = { label = "喷雾声音名称" },
+                pepperSpraySoundSet = { label = "喷雾声音集" },
+                pepperSprayJobRestriction = { label = "按职业限制" },
+                pepperSprayAllowedJobs = { label = "允许的职业", itemLabel = "职业" },
+                pepperSprayAffectNpcs = { label = "影响 NPC" },
                 radarGunClearKey = { label = "雷达测速枪：清除读数" },
                 radarGunToggleUiKey = { label = "雷达测速枪：切换界面" },
                 radarGunNoTargetHoldMs = { label = "目标保留时间（毫秒）" },
@@ -709,9 +535,13 @@ JobConfigLocales["sky_policejob:cn"] = {
                     description = "佩戴电子脚环所需的毫秒数。",
                     label = "使用时长",
                 },
-                ankleMonitorAnimScenario = {
-                    description = "佩戴电子脚环时播放的场景动画。",
-                    label = "使用场景动画",
+                ankleMonitorAnimDict = {
+                    description = "安装或移除电子脚环时使用的动画字典。",
+                    label = "动画字典",
+                },
+                ankleMonitorAnimName = {
+                    description = "安装或移除电子脚环时从动画字典播放的片段。",
+                    label = "动画片段",
                 },
                 ankleMonitorAttachBone = {
                     description = "附加电子脚环道具使用的 Ped 骨骼。",
@@ -813,51 +643,9 @@ JobConfigLocales["sky_policejob:cn"] = {
                     description = "电子脚环区域轮廓使用的步长。",
                     label = "轮廓步长",
                 },
-                billingAccount = {
-                    description = "职业未配置公司账户时使用的备用账户。",
-                    label = "备用公司账户",
-                },
-                billingCloseOnSuccess = {
-                    description = "账单开具成功后关闭开单界面。",
-                    label = "成功后关闭",
-                },
-                billingCurrency = {
-                    description = "开单使用的货币键。留空则使用默认货币。",
-                    label = "货币",
-                },
                 billingCustomReasons = {
                     description = "允许自定义开单事由，而不仅限于预设。",
                     label = "自定义事由",
-                },
-                billingDepositToSociety = {
-                    description = "将开单收入存入职业公司账户。",
-                    label = "存入公账",
-                },
-                billingMaxReasonLength = {
-                    description = "自定义开单事由的最大字符数。",
-                    label = "事由长度",
-                },
-                billingMode = {
-                    description = "选择警方账单是立即扣款、需要市民确认，还是使用框架账单系统。",
-                    label = "开单模式",
-                    options = {
-                        consent = "支付或拒绝",
-                        framework = "框架账单",
-                        instant = "立即扣款",
-                    },
-                },
-                billingRange = {
-                    description = "开具警方账单的最大目标距离。",
-                    label = "开单距离",
-                },
-                billingReasonPresets = {
-                    description = "开单界面中显示的预设开单事由。",
-                    itemLabel = "事由",
-                    label = "预设事由",
-                },
-                billingRefreshSeconds = {
-                    description = "开单界面打开时的目标刷新间隔。",
-                    label = "刷新秒数",
                 },
                 billingShowRecipientName = {
                     description = "在罚单预览和收据上显示市民姓名。",
@@ -1233,6 +1021,16 @@ JobConfigLocales["sky_policejob:cn"] = {
                 dispatchShotsFiredRequireDuty = {
                     description = "仅通知当前处于值班状态的玩家。",
                     label = "枪击需值班",
+                },
+                dispatchShotsFiredRestrictToAreas = {
+                    label = "仅报告报警区域内的枪声",
+                    description = "只有在划定区域内开枪才可能触发警报。列表为空时不会报告枪声。",
+                },
+                dispatchShotsFiredAreas = {
+                    label = "报警区域",
+                    itemLabel = "报警区域",
+                    description = "在地图上绘制区域边界，然后保存设置以使其生效。",
+                    invalidPolygon = "请绘制能够围成区域的边界。",
                 },
                 dispatchShotsFiredSendDispatch = {
                     description = "检测到枪击时创建调度条目。",
@@ -1802,6 +1600,30 @@ JobConfigLocales["sky_policejob:cn"] = {
                     description = "女性监狱服装手臂组件。",
                     label = "手臂",
                 },
+                jailOutfitFemaleBags1 = {
+                    description = "监狱服装的原生模型索引：背包。",
+                    label = "背包 1",
+                },
+                jailOutfitFemaleBags2 = {
+                    description = "监狱服装的原生纹理索引：背包。",
+                    label = "背包 2",
+                },
+                jailOutfitFemaleBproof1 = {
+                    description = "监狱服装的原生模型索引：防弹衣。",
+                    label = "防弹衣 1",
+                },
+                jailOutfitFemaleBproof2 = {
+                    description = "监狱服装的原生纹理索引：防弹衣。",
+                    label = "防弹衣 2",
+                },
+                jailOutfitFemaleBracelets1 = {
+                    description = "监狱服装的原生模型索引：手链。 -1 表示移除此物品。",
+                    label = "手链 1",
+                },
+                jailOutfitFemaleBracelets2 = {
+                    description = "监狱服装的原生纹理索引：手链。",
+                    label = "手链 2",
+                },
                 jailOutfitFemaleChain1 = {
                     description = "女性监狱服装项链样式（drawable）。",
                     label = "项链 1",
@@ -1818,6 +1640,14 @@ JobConfigLocales["sky_policejob:cn"] = {
                     description = "女性监狱服装贴饰纹理。",
                     label = "贴饰 2",
                 },
+                jailOutfitFemaleEars1 = {
+                    description = "监狱服装的原生模型索引：耳饰。 -1 表示移除此物品。",
+                    label = "耳饰 1",
+                },
+                jailOutfitFemaleEars2 = {
+                    description = "监狱服装的原生纹理索引：耳饰。",
+                    label = "耳饰 2",
+                },
                 jailOutfitFemaleGlasses1 = {
                     description = "女性监狱服装眼镜样式（drawable，-1 移除眼镜）。",
                     label = "眼镜 1",
@@ -1833,6 +1663,14 @@ JobConfigLocales["sky_policejob:cn"] = {
                 jailOutfitFemaleHelmet2 = {
                     description = "女性监狱服装头盔纹理。",
                     label = "头盔 2",
+                },
+                jailOutfitFemaleMask1 = {
+                    description = "监狱服装的原生模型索引：面具。",
+                    label = "面具 1",
+                },
+                jailOutfitFemaleMask2 = {
+                    description = "监狱服装的原生纹理索引：面具。",
+                    label = "面具 2",
                 },
                 jailOutfitFemalePants1 = {
                     description = "女性监狱服装裤子样式（drawable）。",
@@ -1866,9 +1704,41 @@ JobConfigLocales["sky_policejob:cn"] = {
                     description = "女性监狱服装 T恤纹理。",
                     label = "T恤 2",
                 },
+                jailOutfitFemaleWatches1 = {
+                    description = "监狱服装的原生模型索引：手表。 -1 表示移除此物品。",
+                    label = "手表 1",
+                },
+                jailOutfitFemaleWatches2 = {
+                    description = "监狱服装的原生纹理索引：手表。",
+                    label = "手表 2",
+                },
                 jailOutfitMaleArms = {
                     description = "男性监狱服装手臂组件。",
                     label = "手臂",
+                },
+                jailOutfitMaleBags1 = {
+                    description = "监狱服装的原生模型索引：背包。",
+                    label = "背包 1",
+                },
+                jailOutfitMaleBags2 = {
+                    description = "监狱服装的原生纹理索引：背包。",
+                    label = "背包 2",
+                },
+                jailOutfitMaleBproof1 = {
+                    description = "监狱服装的原生模型索引：防弹衣。",
+                    label = "防弹衣 1",
+                },
+                jailOutfitMaleBproof2 = {
+                    description = "监狱服装的原生纹理索引：防弹衣。",
+                    label = "防弹衣 2",
+                },
+                jailOutfitMaleBracelets1 = {
+                    description = "监狱服装的原生模型索引：手链。 -1 表示移除此物品。",
+                    label = "手链 1",
+                },
+                jailOutfitMaleBracelets2 = {
+                    description = "监狱服装的原生纹理索引：手链。",
+                    label = "手链 2",
                 },
                 jailOutfitMaleChain1 = {
                     description = "男性监狱服装项链样式（drawable）。",
@@ -1886,6 +1756,14 @@ JobConfigLocales["sky_policejob:cn"] = {
                     description = "男性监狱服装贴饰纹理。",
                     label = "贴饰 2",
                 },
+                jailOutfitMaleEars1 = {
+                    description = "监狱服装的原生模型索引：耳饰。 -1 表示移除此物品。",
+                    label = "耳饰 1",
+                },
+                jailOutfitMaleEars2 = {
+                    description = "监狱服装的原生纹理索引：耳饰。",
+                    label = "耳饰 2",
+                },
                 jailOutfitMaleGlasses1 = {
                     description = "男性监狱服装眼镜样式（drawable，-1 移除眼镜）。",
                     label = "眼镜 1",
@@ -1901,6 +1779,14 @@ JobConfigLocales["sky_policejob:cn"] = {
                 jailOutfitMaleHelmet2 = {
                     description = "男性监狱服装头盔纹理。",
                     label = "头盔 2",
+                },
+                jailOutfitMaleMask1 = {
+                    description = "监狱服装的原生模型索引：面具。",
+                    label = "面具 1",
+                },
+                jailOutfitMaleMask2 = {
+                    description = "监狱服装的原生纹理索引：面具。",
+                    label = "面具 2",
                 },
                 jailOutfitMalePants1 = {
                     description = "男性监狱服装裤子样式（drawable）。",
@@ -1933,6 +1819,14 @@ JobConfigLocales["sky_policejob:cn"] = {
                 jailOutfitMaleTshirt2 = {
                     description = "男性监狱服装 T恤纹理。",
                     label = "T恤 2",
+                },
+                jailOutfitMaleWatches1 = {
+                    description = "监狱服装的原生模型索引：手表。 -1 表示移除此物品。",
+                    label = "手表 1",
+                },
+                jailOutfitMaleWatches2 = {
+                    description = "监狱服装的原生纹理索引：手表。",
+                    label = "手表 2",
                 },
                 jailRequireJailTerminal = {
                     description = "仅允许警员在所选监狱终端附近执行监禁。",
@@ -2165,30 +2059,6 @@ JobConfigLocales["sky_policejob:cn"] = {
                 policePrimaryColor = {
                     description = "警察职业组的默认颜色。",
                     label = "主颜色",
-                },
-                propPlacementConsumeItem = {
-                    description = "从背包放置道具时移除一个对应物品。",
-                    label = "消耗道具物品",
-                },
-                propPlacementEnabled = {
-                    description = "允许通过物品或车辆放置已配置的警用道具。",
-                    label = "道具放置",
-                },
-                propPlacementItemNames = {
-                    description = "将道具模型映射到背包物品名称，用于基于物品的道具放置。",
-                    label = "道具物品名称",
-                },
-                propPlacementRequireOnDuty = {
-                    description = "仅值班警员可以放置已配置的道具。",
-                    label = "道具需值班",
-                },
-                propPlacementReturnItem = {
-                    description = "移除已放置的道具时返还被消耗的物品。",
-                    label = "返还道具物品",
-                },
-                propPlacementVehicleAccess = {
-                    description = "允许职业车辆提供其配置的道具装备。",
-                    label = "车辆道具存取",
                 },
                 radialEnabled = {
                     description = "启用警用轮盘操作。",
@@ -2857,6 +2727,10 @@ JobConfigLocales["sky_policejob:cn"] = {
                     description = "显示社会工作应用。",
                     label = "社会工作",
                 },
+                tabletFleetImpounds = {
+                    description = "在车辆应用中向执勤警员显示被扣押的 Sky 车队车辆。",
+                    label = "扣押的车队车辆",
+                },
                 tabletVehicles = {
                     description = "显示车辆档案应用。",
                     label = "车辆",
@@ -3202,10 +3076,6 @@ JobConfigLocales["sky_policejob:cn"] = {
                     description = "释放后恢复犯人原来的职业 禁止他们失业",
                     label = "恢复原有职业",
                 },
-                primaryColor = {
-                    description = "警察职业组的默认颜色。",
-                    label = "原色",
-                },
                 speedCamAdvancedAllowFakePlateApproval = {
                     description = "允许审查员向注册车主开账单,即使被捕获的车牌被标为假牌或克隆。",
                     label = "允许可疑假牌",
@@ -3287,22 +3157,6 @@ JobConfigLocales["sky_policejob:cn"] = {
                     description = "用于恢复默认雷达布局的命令。输入命令名称时不使用斜线。",
                     label = "重设雷达布局命令",
                 },
-            },
-            trainingFieldDescriptions = {
-                allowSelfEnrollment = "允许员工自行报名参加可用的培训课程。",
-                approvalRequired = "使自行注册保持待定状态，直到授权讲师批准为止。",
-                defaultCapacity = "创建新培训课程时使用的默认座位数。",
-                enabled = "使培训应用程序可用于此作业。",
-                requireOnDuty = "要求员工在打开或使用培训应用程序之前先到岗。",
-                upcomingDays = "培训应用程序时间表中显示的未来天数。",
-            },
-            trainingFields = {
-                allowSelfEnrollment = "允许自行注册",
-                approvalRequired = "需要注册批准",
-                defaultCapacity = "默认容量",
-                enabled = "启用训练",
-                requireOnDuty = "需要值班",
-                upcomingDays = "即将到来的时期（天）",
             },
             locationDescriptions = {
                 jail_public_blip = "位置自动取自监狱出生点；未设置时使用第一个监狱终端。",

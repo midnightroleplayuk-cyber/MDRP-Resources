@@ -275,6 +275,28 @@ function Sky.FW.GetResourceName()
     return "ox_inventory"
 end
 
+---@description Returns weapons owned by the active ox inventory, not the framework loadout.
+---@param source number
+---@return table
+function Sky.FW.GetWeapons(source)
+    local weapons = {}
+    for _, item in ipairs(Sky.FW.GetInventoryItems(source)) do
+        if item.amount > 0 and item.name:lower():find("^weapon_") then
+            local metadata = item.metadata or {}
+            weapons[#weapons + 1] = {
+                name = item.name,
+                label = item.label,
+                amount = item.amount,
+                ammo = metadata.ammo,
+                components = metadata.components,
+                tintIndex = metadata.tint,
+                metadata = item.metadata
+            }
+        end
+    end
+    return weapons
+end
+
 ---@description Returns true when the player can carry the given weapon.
 ---@param source number
 ---@param weaponName string
@@ -372,6 +394,15 @@ function Sky.FW.OpenPlayerInventory(source, target)
         return false
     end
     exports.ox_inventory:forceOpenInventory(source, "player", target)
+    return true
+end
+
+---@description Requests a regular player search, retaining ox_inventory access and proximity checks.
+---@param source number
+---@param target number
+---@return boolean requested
+function Sky.FW.SearchPlayerInventory(source, target)
+    TriggerClientEvent("ox_inventory:openInventory", source, "player", target)
     return true
 end
 

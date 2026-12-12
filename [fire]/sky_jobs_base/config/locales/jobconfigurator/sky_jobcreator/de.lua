@@ -18,8 +18,7 @@ JobConfigLocales["sky_jobcreator:de"] = {
                 sky_jobscreator_gangs = { title = "Schöpfer der Gangs", subtitle = "Native Gangs und deren Ränge verwalten." },
             },
             extensions = {
-                billingSettings = { label = "Rechnungen", description = "Diesem Job neue Rechnungen erlauben. Bestehende Rechnungen bleiben verfügbar." },
-                billingPrices = { label = "Rechnungskatalog", description = "Gründe und Preise für Rechnungen dieses Jobs.", itemLabel = "Rechnungsposten" },
+                billingPrices = {   itemLabel = "Rechnungsposten" },
             },
             billingFields = {
                 enabled = "Rechnungen ausstellen", reason = "Grund-Kennung", label = "Anzeigename", amount = "Betrag",

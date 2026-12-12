@@ -9,142 +9,6 @@ JobConfigLocales["sky_policejob:se"] = {
                     title = "Polisjobb",
                 },
             },
-            dispatchActions = {
-                addChannel = "Lägg till radiokanal",
-                addKeyword = "Lägg till nyckelord",
-                addPoi = "Lägg till intressepunkt",
-                addReporter = "Lägg till anmälare",
-                addStatus = "Lägg till FMS-status",
-                addVehicle = "Lägg till virtuell enhet",
-                addVehicleType = "Lägg till enhetstyp",
-                currentLocation = "Använd aktuell plats",
-            },
-            dispatchFieldDescriptions = {
-                autoAlarm = "Omedelbart tilldelas matchande tillgängliga enheter när en incident skapas.",
-                available = "Enheter i denna status kan föreslås och tilldelas en ny incident.",
-                averageResponseSpeedKmh = "Beräknar den visade ankomstuppskattningen från rakt avstånd.",
-                callsign = "Unikt radiosamtal visas när spelare bemannar denna virtuella enhet.",
-                centerEnabled = "Tillåter auktoriserade tjänstemän att bemanna ett avsändningscenter.",
-                channelId = "Radiokanal ID för PMA Voice, SaltyChat och YACA. Numeriska ID som 2500 förblir oförändrade; PMA Voice kartlägger text-ID till ett stabilt nummer.",
-                channelLabel = "Läsbart kanalnamn som visas för avsändare och enheter.",
-                crewCapacity = "Högsta antalet personer som får bemanna enheten. Använd 0 för obegränsad besättning.",
-                defaultChannel = "Dispatchers går med i den här kanalen när de startar sitt skift. Enheter går manuellt från Radio-fliken. Välj Ingen att använda arbetsgruppsstandarden.",
-                emergencyAppEnabled = "Gör det här jobbet valbart som en offentlig tjänst i nödtelefonappen.",
-                enabled = "Gör detta jobb tillgängligt för Dispatch App och cross-job incidenter.",
-                icon = "Välj ikonen som visas för denna enhetskategori i Dispatch App.",
-                incidentAssessmentEnabled = "Visar frågor om medicinsk och farlig bedömning i hela incidentintaget.",
-                jobs = "Ytterligare jobbnamn som får incidenter med hjälp av detta sökord.",
-                joinLocked = "Hindrar fler personer från att ansluta när enheten redan är bemannad.",
-                minimumCrew = "Minsta antal personer i enheterna som väljs för denna insatsplan.",
-                noUnitFallback = "Utan en central eller bemannad enhet skickar en Sky-meddelande till alla medlemmar på avdelningen.",
-                poiId = "Beständig teknisk identifierare som centralprofiler kan använda även efter att platsen bytt namn.",
-                radius = "Maximalt avstånd i meter där stationsmeddelandet kan höras.",
-                readyStatusCode = "FMS-status som används när resursen blir tillgänglig för utlarmning.",
-                requirements = "Svarskrav som TYPE:COUNT-par, till exempel PATROL:2,CRIME:1.",
-                resourceType = "Klassificerar den operativa resursen för ledningscentralens filter och samordning.",
-                respondingStatusCode = "FMS-status som används när resursen svarar på en händelse.",
-                shortLabel = "Valfri kort etikett på radions sex minnesknappar för kanaler.",
-                stationId = "Kopplar enheten till en station i ledningscentralens profil.",
-                statusCode = "Numerisk FMS-status visas på den handhållna radion.",
-                statusLabel = "Betydelse av denna FMS-status för avsändare och enheter.",
-                unitId = "Beständig teknisk identifierare som bevarar enheten även om anropssignalen ändras.",
-                vehicleType = "Måste matcha en fordonstyp kod konfigurerad i föregående underavsnitt.",
-                vehicleTypeCode = "Kort enhetskod som används i svarskrav, till exempel PATROL, CRIME, EMS eller RESCUE.",
-                vehicleTypeLabel = "Läsbart namn på denna enhetskategori.",
-            },
-            dispatchFields = {
-                address = "Adress",
-                autoAlarm = "Automatiskt larm",
-                available = "Tillgänglig för Dispatch",
-                averageResponseSpeedKmh = "Uppskattad responshastighet (km/h)",
-                callsign = "Anropssignal",
-                category = "Kategori",
-                centerEnabled = "Aktivera Dispatch Center",
-                channelId = "Kanal ID",
-                code = "Kodkod",
-                crewCapacity = "Besättningskapacitet",
-                defaultChannel = "Standard radiokanal",
-                emergencyAppEnabled = "Visa i nödapp",
-                enabled = "Enable Dispatch",
-                icon = "Ikon",
-                incidentAssessmentEnabled = "Aktivera nödbedömning",
-                jobs = "Måljobb (komma separerade)",
-                joinLocked = "Lås anslutning till besättningen",
-                keywordCode = "Keyword-kod",
-                label = "Etikett",
-                minimumCrew = "Minsta besättning",
-                name = "Namnnamn",
-                noUnitFallback = "Meddela personal utan enheter",
-                noneChannel = "Ingen / grupp standard",
-                note = "Notera",
-                phone = "Telefon",
-                poiId = "Beständigt POI-ID",
-                radius = "Tillkännagivande radie",
-                readyStatusCode = "Kod för beredskapsstatus",
-                requirements = "Krävda enheter (till exempel PATROL:2,CRIME:1)",
-                resourceType = "Resurstyp",
-                respondingStatusCode = "Kod för utryckningsstatus",
-                shortLabel = "Etikett för radiominne",
-                stationId = "Stations-ID",
-                type = "Typ",
-                unitId = "Beständigt enhets-ID",
-                vehicleType = "Svar enhet typ",
-                radioButton = "Knapp",
-                radioButtonAction = "Knappåtgärd",
-                radioButtonStatus = "FMS-status",
-            },
-            dispatchIconOptions = {
-                crime = "Brottsenhet",
-                emergency = "Nödenhet",
-                ems = "EMS Enhet",
-                fire = "Brandenhet",
-                heavy = "Tung enhet",
-                k9 = "K-9 enhet",
-                medical = "Medicinsk enhet",
-                patrol = "patrullering",
-                rescue = "Räddningsenhet",
-                service = "Serviceenhet",
-                supervisor = "Tillsynsman",
-                tactical = "Taktisk enhet",
-            },
-            dispatchNavigation = {
-                active = "Dispatch aktiv",
-                description = "Konfigurera nödintag, radio, enheter, svarsplaner, platser och reporterdata för detta jobb.",
-                inactive = "Dispatch Disabled",
-                steps = {
-                    accessText = "Aktivera avsändning och avgöra om detta jobb kan bemanna ett avsändningscenter.",
-                    accessTitle = "Tillgång och nödintag",
-                    fleetText = "Konfigurera kanaler, FMS statuskoder, fordonstyper och callsigns.",
-                    fleetTitle = "Radio och flotta",
-                    responseText = "Avsluta med sökord, svarskrav och POI.",
-                    responseTitle = "Response planer",
-                },
-                summary = {
-                    channels = "Radiokanaler",
-                    plans = "Response planer",
-                    reporters = "Kända anmälare",
-                    statuses = "Tillgänglig FMS",
-                    units = "Virtuella enheter",
-                },
-                title = "Larmcentral",
-                warnings = {
-                    channels = "Inga explicita radiokanaler finns; arbetsgruppens nedgångskanal kommer att användas.",
-                    defaultChannel = "Den valda standardkanalen finns inte längre.",
-                    disabled = "Dispatch är inaktiverad för detta jobb.",
-                    statuses = "Minst en FMS-status måste vara tillgänglig så att enheter kan vara alarmerade.",
-                },
-            },
-            extensionDescriptions = {
-                dispatchChannels = "Definierar de radiokanaler som enheter och bemannade sändningscentra kan ansluta sig.",
-                dispatchKeywords = "Definierar incident sökord, obligatoriska fordonsräkningar, deltagande jobb och valfri automatisk alarmering.",
-                dispatchPois = "Butiksstationer och gemensamma platser för incidentformulär och positionsbaserade stationsmeddelanden.",
-                dispatchReporters = "Hanterar anmälares namn, återuppringningsnummer och ledningsanteckningar för jobbet.",
-                dispatchStatusCodes = "Konfigurerar FMS-statusetiketter och vilka statuser som gäller för nya incidenter.",
-                dispatchVehicleTypes = "Definierar enhetskategorier som används av svarsplaner, t.ex. Patrol, Crime Unit, EMS eller Rescue.",
-                dispatchVehicles = "Definierar virtuella sändningsfordon som kan bemannas från var som helst utan att kräva ett gyllene fordon.",
-                dispatchRadioButtons = "Ställer in den centralt fördefinierade åtgärden för varje fysisk funktionsknapp.",
-                dispatchRadioFmsKeys = "Tilldela FMS status till de fysiska talknapparna. Knappsatsen utför bara FMS ändringar.",
-            },
             extensions = {
                 caseNumbering = {
                     label = "Ärendenummer",
@@ -156,26 +20,6 @@ JobConfigLocales["sky_policejob:se"] = {
                         },
                     },
                 },
-                dispatchReporters = "Kända anmälare",
-                invalidSelection = "Ogiltigt val: {value}",
-                trainingSettings = {
-                    description = "Konfigurera utbildningsåtkomst, inskrivning, godkännanden och kursplanering för detta jobb.",
-                    label = "Träningsinställningar",
-                },
-                dispatchChannels = "Radiokanaler",
-                dispatchKeywords = "Nyckelord och svarsplaner",
-                dispatchPois = "Avsändnings-/avsändningsstationer",
-                dispatchSettings = {
-                    description = "Konfigurera sändningsåtkomst, nödintag och standardradiokanal.",
-                    label = "Avsändningsinställningar",
-                },
-                dispatchStatusCodes = "Statuskoder",
-                dispatchVehicleTypes = "Typer av avsändningsfordon",
-                dispatchVehicles = "Uppgifter om sändningsflottan",
-                emptyDescription = "Använd tilläggsknappen ovan för att skapa den första posten.",
-                emptyTitle = "Ingenting konfigurerat ännu",
-                dispatchRadioButtons = "Knappar för radiofunktion",
-                dispatchRadioFmsKeys = "FMS Nyckeluppdrag",
             },
             features = {
                 billing = {
@@ -227,44 +71,17 @@ JobConfigLocales["sky_policejob:se"] = {
                     label = "Fordonsradar",
                 },
             },
-            messages = {
-                dispatchEmergencyRequiresDispatch = "För att visa jobbet i nödsamtalsappen måste larmfunktionen vara aktiverad. Aktivera den eller stäng av visningen i nödsamtalsappen under larminställningarna.",
-                dispatchJobNotCovered = "Ingen aktiv larmcentral täcker jobbet ”{job}”. Lägg till ”{job}” i coveredJobs i rätt profil under Config.Dispatch.centers i sky_jobs_base/config/config.lua och starta om sky_jobs_base. Att återställa inställningarna ändrar inte denna tilldelning.",
-                invalidDispatchChannels = "Radiokanalernas ID måste vara unika och varje kanal behöver en giltig etikett.",
-                invalidDispatchDefaultChannel = "Standardradiokanalen finns inte. Välj en befintlig kanal eller ”Ingen” under larminställningarna.",
-                invalidDispatchKeywords = "Insatsplaner måste ha unika koder och giltiga krav av typen TYP:ANTAL.",
-                invalidDispatchPois = "POI-ID, namn och koordinater måste vara giltiga och unika.",
-                invalidDispatchRadioButtons = "Kontrollera radions funktionsknappar: använd varje knapp som stöds bara en gång och välj en åtgärd från dess lista.",
-                invalidDispatchRadioFmsKeys = "Kontrollera radions FMS-tangenter: använd varje tangent (0-9, * eller #) bara en gång och tilldela en befintlig statuskod eller lämna den utan tilldelning.",
-                invalidDispatchReadyStatus = "Välj en beredskapskod under larminställningarna som är markerad som tillgänglig i listan med statuskoder.",
-                invalidDispatchReporters = "Uppgifterna för kända anmälare överskrider tillåtet antal poster eller fältlängder.",
-                invalidDispatchRespondingStatus = "Välj en utryckningskod under larminställningarna som är markerad som otillgänglig i listan med statuskoder.",
-                invalidDispatchSettings = "Välj en befintlig tillgänglig beredskapsstatus, en otillgänglig utryckningsstatus och en giltig standardkanal.",
-                invalidDispatchStatusCodes = "FMS-koder måste vara unika och minst en status måste vara tillgänglig.",
-                invalidDispatchVehicleTypes = "Koder för insatsenhetstyper måste vara unika och fullständiga.",
-                invalidDispatchVehicles = "Enhets-ID och anropssignaler måste vara unika och alla typ- och stationsreferenser måste finnas.",
-            },
             settingFields = {
                 gangMinimumGrade = "Lägsta grad",
-                gang = "Gäng",
-                component = "Komponent",
-                description = "Beskrivning",
                 fineAmount = "Bötesbelopp",
-                itemName = "Föremålsnamn",
                 length = "Längd",
-                max = "Högst",
                 maxOverKmh = "Max över",
-                min = "Minus",
                 minOverKmh = "Min över",
-                model = "Objektmodell",
                 propModel = "Objektmodell",
-                reason = "Orsak",
                 vehicleClass = "Klass",
             },
             settingGroups = {
-                access = {
-                    label = "Åtkomst",
-                },
+                pepperSpray = { label = "Pepparsprej" },
                 animation = {
                     label = "Animering",
                 },
@@ -313,17 +130,11 @@ JobConfigLocales["sky_policejob:se"] = {
                 clampWeld = {
                     label = "Svetsning av hjulboja",
                 },
-                cleanup = {
-                    label = "Rensning",
-                },
                 collection = {
                     label = "Insamling",
                 },
                 controls = {
                     label = "Kontroller",
-                },
-                creator = {
-                    label = "Skapare",
                 },
                 crimeSceneTape = {
                     label = "Brottsplatsband",
@@ -346,12 +157,6 @@ JobConfigLocales["sky_policejob:se"] = {
                 delivery = {
                     label = "Leverans",
                 },
-                detection = {
-                    label = "Upptäckt",
-                },
-                dispatch = {
-                    label = "Utryckning",
-                },
                 escape = {
                     label = "Undkomma",
                 },
@@ -363,9 +168,6 @@ JobConfigLocales["sky_policejob:se"] = {
                 },
                 fastLock = {
                     label = "Automatisk snabblåsning",
-                },
-                general = {
-                    label = "Allmänt",
                 },
                 gpsTracker = {
                     label = "GPS-spårare",
@@ -451,10 +253,6 @@ JobConfigLocales["sky_policejob:se"] = {
                 jailOutfitMale = {
                     label = "Manlig outfit",
                 },
-                keybinds = {
-                    description = "Standardtangent för FiveM, t.ex. E, F6 eller MOUSE_BUTTON:MOUSE_RIGHT. Tomt betyder ingen standardtangent. Spelare kan ändra sina tangenter i FiveM-inställningarna; sparade personliga bindningar behålls.",
-                    label = "Kortkommandon",
-                },
                 keybindsHandcuff = {
                     label = "Snabbtangent för handfängsel",
                 },
@@ -515,20 +313,11 @@ JobConfigLocales["sky_policejob:se"] = {
                 playerSearchAnimation = {
                     label = "Animation för visitering",
                 },
-                props = {
-                    label = "Objekt",
-                },
                 reasons = {
                     label = "Orsaker",
                 },
-                release = {
-                    label = "Uthämtning",
-                },
                 restore = {
                     label = "Återställning",
-                },
-                rules = {
-                    label = "Regler",
                 },
                 scan = {
                     label = "Skanning",
@@ -587,9 +376,6 @@ JobConfigLocales["sky_policejob:se"] = {
                 theme = {
                     label = "Tema",
                 },
-                timing = {
-                    label = "Tidsinställning",
-                },
                 warningUi = {
                     label = "Varningsgränssnitt",
                 },
@@ -632,7 +418,6 @@ JobConfigLocales["sky_policejob:se"] = {
             },
             settingSections = {
                 radarGun = "Radarhandtag",
-                billing = "Fakturering",
                 cctv = "CCTV",
                 dispatch = "Utryckning",
                 equipment = "Utrustning",
@@ -646,32 +431,73 @@ JobConfigLocales["sky_policejob:se"] = {
                 speedCamera = "Fartkamera",
                 spikeStrips = "Spikmattor",
                 stations = "Stationer",
-                tablet = "Surfplatteappar",
                 tracking = "Spårning",
-                fakePlates = "Falska plattor",
-                general = "Allmän",
             },
             settingSubsections = {
                 app = "Fartkameraapp",
                 apps = "Appar",
                 billing = "Fakturering",
                 canteen = "Fängelsematsal",
-                dispatch = "Utryckning",
                 durability = "Hållbarhet",
                 electrical = "Elskåp",
-                general = "Allmänt",
                 handcuffs = "Handbojor och buntband",
                 inmates = "Intagna",
                 jobs = "Fängelsejobb",
-                keybinds = "Kortkommandon",
                 motionDetection = "Rörelsedetektering",
                 mugshot = "Signalementsfoto",
                 placement = "Placering",
                 repair = "Reparation",
                 timing = "Tidsinställning",
-                visuals = "Visuellt",
             },
             settings = {
+                pepperSprayEnabled = { label = "Aktivera pepparsprej" },
+                pepperSprayWeaponName = { label = "Vapennamn" },
+                pepperSprayDefaultAmmo = { label = "Standardfyllnad" },
+                pepperSprayMaxAmmo = { label = "Maximal fyllnad" },
+                pepperSprayEyeDropsEnabled = { label = "Aktivera ögondroppsmotgift" },
+                pepperSprayEyeDropsItem = { label = "Ögondroppsobjekt" },
+                pepperSprayDetectionControl = { label = "Spraykontroll" },
+                pepperSprayEffectDurationMs = { label = "Effektens varaktighet (ms)" },
+                pepperSprayMainTimecycle = { label = "Primär timecycle" },
+                pepperSprayExtraTimecycle = { label = "Extra timecycle" },
+                pepperSprayMaximumDistance = { label = "Maximalt avstånd" },
+                pepperSprayMaximumAngle = { label = "Maximal vinkel" },
+                pepperSpraySprayCanMaleAnimDict = { label = "Animationsordlista för sprayburk (man)" },
+                pepperSpraySprayCanMaleAnimName = { label = "Animationsnamn för sprayburk (man)" },
+                pepperSpraySprayCanMaleAnimFlag = { label = "Animationsflagga för sprayburk (man)" },
+                pepperSpraySprayCanFemaleAnimDict = { label = "Animationsordlista för sprayburk (kvinna)" },
+                pepperSpraySprayCanFemaleAnimName = { label = "Animationsnamn för sprayburk (kvinna)" },
+                pepperSpraySprayCanFemaleAnimFlag = { label = "Animationsflagga för sprayburk (kvinna)" },
+                pepperSprayStowMaleAnimDict = { label = "Animationsordlista för undanstoppning (man)" },
+                pepperSprayStowMaleAnimName = { label = "Animationsnamn för undanstoppning (man)" },
+                pepperSprayStowMaleAnimFlag = { label = "Animationsflagga för undanstoppning (man)" },
+                pepperSprayStowFemaleAnimDict = { label = "Animationsordlista för undanstoppning (kvinna)" },
+                pepperSprayStowFemaleAnimName = { label = "Animationsnamn för undanstoppning (kvinna)" },
+                pepperSprayStowFemaleAnimFlag = { label = "Animationsflagga för undanstoppning (kvinna)" },
+                pepperSprayStowDurationMs = { label = "Varaktighet för undanstoppningsanimation (ms)" },
+                pepperSprayVisualModel = { label = "Synlig propmodell" },
+                pepperSprayPosterTagBone = { label = "Handben" },
+                pepperSprayCalibratedPropOffsetX = { label = "Kalibrerad propförskjutning X" },
+                pepperSprayCalibratedPropOffsetY = { label = "Kalibrerad propförskjutning Y" },
+                pepperSprayCalibratedPropOffsetZ = { label = "Kalibrerad propförskjutning Z" },
+                pepperSprayCalibratedPropRotationX = { label = "Kalibrerad proprotation X" },
+                pepperSprayCalibratedPropRotationY = { label = "Kalibrerad proprotation Y" },
+                pepperSprayCalibratedPropRotationZ = { label = "Kalibrerad proprotation Z" },
+                pepperSprayEmitterAsset = { label = "Partikelresurs" },
+                pepperSprayEmitterName = { label = "Partikelnamn" },
+                pepperSprayEmitterScale = { label = "Partikelskala" },
+                pepperSprayScaledNozzleOffsetX = { label = "Munstycksförskjutning X" },
+                pepperSprayScaledNozzleOffsetY = { label = "Munstycksförskjutning Y" },
+                pepperSprayScaledNozzleOffsetZ = { label = "Munstycksförskjutning Z" },
+                pepperSprayLinearNozzleRotationX = { label = "Linjär munstycksrotation X" },
+                pepperSprayLinearNozzleRotationY = { label = "Linjär munstycksrotation Y" },
+                pepperSprayLinearNozzleRotationZ = { label = "Linjär munstycksrotation Z" },
+                pepperSpraySoundEnabled = { label = "Aktivera sprayljud" },
+                pepperSpraySoundName = { label = "Namn på sprayljud" },
+                pepperSpraySoundSet = { label = "Ljuduppsättning för spray" },
+                pepperSprayJobRestriction = { label = "Begränsa efter jobb" },
+                pepperSprayAllowedJobs = { label = "Tillåtna jobb", itemLabel = "Jobb" },
+                pepperSprayAffectNpcs = { label = "Påverka NPC:er" },
                 radarGunClearKey = { label = "Radarpistol: Rensa mätvärde" },
                 radarGunToggleUiKey = { label = "Radarpistol: Växla gränssnitt" },
                 radarGunNoTargetHoldMs = { label = "Målets kvarhållningstid (ms)" },
@@ -709,9 +535,13 @@ JobConfigLocales["sky_policejob:se"] = {
                     description = "Millisekunder som det tar att sätta på en fotboja.",
                     label = "Tid för påsättning",
                 },
-                ankleMonitorAnimScenario = {
-                    description = "Scenario som spelas upp vid påsättning av en fotboja.",
-                    label = "Scenario vid påsättning",
+                ankleMonitorAnimDict = {
+                    description = "Animationsordlista som används när fotbojan sätts på eller tas av.",
+                    label = "Animationsordlista",
+                },
+                ankleMonitorAnimName = {
+                    description = "Klipp från animationsordlistan som spelas upp när fotbojan sätts på eller tas av.",
+                    label = "Animationsklipp",
                 },
                 ankleMonitorAttachBone = {
                     description = "Ped-skelettdel som används för att fästa fotbojans objekt.",
@@ -813,51 +643,9 @@ JobConfigLocales["sky_policejob:se"] = {
                     description = "Stegstorlek som används för fotbojans zonkonturer.",
                     label = "Konturens stegstorlek",
                 },
-                billingAccount = {
-                    description = "Reservkonto som används när ett jobb saknar konfigurerat organisationskonto.",
-                    label = "Reservkonto för organisation",
-                },
-                billingCloseOnSuccess = {
-                    description = "Stäng faktureringsgränssnittet efter att en faktura har utfärdats.",
-                    label = "Stäng efter lyckad fakturering",
-                },
-                billingCurrency = {
-                    description = "Valutanyckel som används för fakturering. Lämna tomt för att använda standardvalutan.",
-                    label = "Valuta",
-                },
                 billingCustomReasons = {
                     description = "Tillåt anpassade faktureringsorsaker istället för endast förinställda.",
                     label = "Anpassade orsaker",
-                },
-                billingDepositToSociety = {
-                    description = "Sätt in faktureringsintäkter på jobbets organisationskonto.",
-                    label = "Sätt in till organisation",
-                },
-                billingMaxReasonLength = {
-                    description = "Maximalt antal tecken för anpassade faktureringsorsaker.",
-                    label = "Längd på orsak",
-                },
-                billingMode = {
-                    description = "Välj om polisfakturor debiteras omedelbart, kräver medborgarens godkännande, eller använder framework-faktureringssystemet.",
-                    label = "Faktureringsläge",
-                    options = {
-                        consent = "Betala eller neka",
-                        framework = "Framework-faktura",
-                        instant = "Omedelbar debitering",
-                    },
-                },
-                billingRange = {
-                    description = "Maximalt målavstånd för att utfärda polisfakturor.",
-                    label = "Faktureringsavstånd",
-                },
-                billingReasonPresets = {
-                    description = "Förinställda faktureringsorsaker som visas i faktureringsgränssnittet.",
-                    itemLabel = "Orsak",
-                    label = "Förinställda orsaker",
-                },
-                billingRefreshSeconds = {
-                    description = "Uppdateringsintervall för mål medan faktureringsgränssnittet är öppet.",
-                    label = "Uppdateringssekunder",
                 },
                 billingShowRecipientName = {
                     description = "Visa medborgarens namn i bötesförhandsvisningar och på kvitton.",
@@ -1233,6 +1021,16 @@ JobConfigLocales["sky_policejob:se"] = {
                 dispatchShotsFiredRequireDuty = {
                     description = "Meddela endast spelare som för närvarande är i tjänst.",
                     label = "Skottlossning kräver tjänst",
+                },
+                dispatchShotsFiredRestrictToAreas = {
+                    label = "Rapportera skott endast i angivna områden",
+                    description = "Skott kan utlösa ett larm inom de markerade områdena. Med en tom lista rapporteras inga skott.",
+                },
+                dispatchShotsFiredAreas = {
+                    label = "Rapporteringsområden",
+                    itemLabel = "Rapporteringsområde",
+                    description = "Rita områdena på kartan och spara inställningarna för att aktivera dem.",
+                    invalidPolygon = "Rita en gräns som omsluter en yta.",
                 },
                 dispatchShotsFiredSendDispatch = {
                     description = "Skapa utryckningsposter när skottlossning upptäcks.",
@@ -1802,6 +1600,30 @@ JobConfigLocales["sky_policejob:se"] = {
                     description = "Komponent för kvinnlig fängelseoutfits armar.",
                     label = "Armar",
                 },
+                jailOutfitFemaleBags1 = {
+                    description = "Inbyggt modellindex för fängelsekläderna: Väska.",
+                    label = "Väska 1",
+                },
+                jailOutfitFemaleBags2 = {
+                    description = "Inbyggt texturindex för fängelsekläderna: Väska.",
+                    label = "Väska 2",
+                },
+                jailOutfitFemaleBproof1 = {
+                    description = "Inbyggt modellindex för fängelsekläderna: Väst.",
+                    label = "Väst 1",
+                },
+                jailOutfitFemaleBproof2 = {
+                    description = "Inbyggt texturindex för fängelsekläderna: Väst.",
+                    label = "Väst 2",
+                },
+                jailOutfitFemaleBracelets1 = {
+                    description = "Inbyggt modellindex för fängelsekläderna: Armband. -1 tar bort föremålet.",
+                    label = "Armband 1",
+                },
+                jailOutfitFemaleBracelets2 = {
+                    description = "Inbyggt texturindex för fängelsekläderna: Armband.",
+                    label = "Armband 2",
+                },
                 jailOutfitFemaleChain1 = {
                     description = "Utseende för kvinnlig fängelseoutfits kedja.",
                     label = "Kedja 1",
@@ -1818,6 +1640,14 @@ JobConfigLocales["sky_policejob:se"] = {
                     description = "Textur för kvinnlig fängelseoutfits dekaler.",
                     label = "Dekaler 2",
                 },
+                jailOutfitFemaleEars1 = {
+                    description = "Inbyggt modellindex för fängelsekläderna: Öronsmycke. -1 tar bort föremålet.",
+                    label = "Öronsmycke 1",
+                },
+                jailOutfitFemaleEars2 = {
+                    description = "Inbyggt texturindex för fängelsekläderna: Öronsmycke.",
+                    label = "Öronsmycke 2",
+                },
                 jailOutfitFemaleGlasses1 = {
                     description = "Utseende för kvinnlig fängelseoutfits glasögon (-1 tar bort glasögonen).",
                     label = "Glasögon 1",
@@ -1833,6 +1663,14 @@ JobConfigLocales["sky_policejob:se"] = {
                 jailOutfitFemaleHelmet2 = {
                     description = "Textur för kvinnlig fängelseoutfits hjälm.",
                     label = "Hjälm 2",
+                },
+                jailOutfitFemaleMask1 = {
+                    description = "Inbyggt modellindex för fängelsekläderna: Mask.",
+                    label = "Mask 1",
+                },
+                jailOutfitFemaleMask2 = {
+                    description = "Inbyggt texturindex för fängelsekläderna: Mask.",
+                    label = "Mask 2",
                 },
                 jailOutfitFemalePants1 = {
                     description = "Utseende för kvinnlig fängelseoutfits byxor.",
@@ -1866,9 +1704,41 @@ JobConfigLocales["sky_policejob:se"] = {
                     description = "Textur för kvinnlig fängelseoutfits T-shirt.",
                     label = "T-shirt 2",
                 },
+                jailOutfitFemaleWatches1 = {
+                    description = "Inbyggt modellindex för fängelsekläderna: Armbandsur. -1 tar bort föremålet.",
+                    label = "Armbandsur 1",
+                },
+                jailOutfitFemaleWatches2 = {
+                    description = "Inbyggt texturindex för fängelsekläderna: Armbandsur.",
+                    label = "Armbandsur 2",
+                },
                 jailOutfitMaleArms = {
                     description = "Komponent för manlig fängelseoutfits armar.",
                     label = "Armar",
+                },
+                jailOutfitMaleBags1 = {
+                    description = "Inbyggt modellindex för fängelsekläderna: Väska.",
+                    label = "Väska 1",
+                },
+                jailOutfitMaleBags2 = {
+                    description = "Inbyggt texturindex för fängelsekläderna: Väska.",
+                    label = "Väska 2",
+                },
+                jailOutfitMaleBproof1 = {
+                    description = "Inbyggt modellindex för fängelsekläderna: Väst.",
+                    label = "Väst 1",
+                },
+                jailOutfitMaleBproof2 = {
+                    description = "Inbyggt texturindex för fängelsekläderna: Väst.",
+                    label = "Väst 2",
+                },
+                jailOutfitMaleBracelets1 = {
+                    description = "Inbyggt modellindex för fängelsekläderna: Armband. -1 tar bort föremålet.",
+                    label = "Armband 1",
+                },
+                jailOutfitMaleBracelets2 = {
+                    description = "Inbyggt texturindex för fängelsekläderna: Armband.",
+                    label = "Armband 2",
                 },
                 jailOutfitMaleChain1 = {
                     description = "Utseende för manlig fängelseoutfits kedja.",
@@ -1886,6 +1756,14 @@ JobConfigLocales["sky_policejob:se"] = {
                     description = "Textur för manlig fängelseoutfits dekaler.",
                     label = "Dekaler 2",
                 },
+                jailOutfitMaleEars1 = {
+                    description = "Inbyggt modellindex för fängelsekläderna: Öronsmycke. -1 tar bort föremålet.",
+                    label = "Öronsmycke 1",
+                },
+                jailOutfitMaleEars2 = {
+                    description = "Inbyggt texturindex för fängelsekläderna: Öronsmycke.",
+                    label = "Öronsmycke 2",
+                },
                 jailOutfitMaleGlasses1 = {
                     description = "Utseende för manlig fängelseoutfits glasögon (-1 tar bort glasögonen).",
                     label = "Glasögon 1",
@@ -1901,6 +1779,14 @@ JobConfigLocales["sky_policejob:se"] = {
                 jailOutfitMaleHelmet2 = {
                     description = "Textur för manlig fängelseoutfits hjälm.",
                     label = "Hjälm 2",
+                },
+                jailOutfitMaleMask1 = {
+                    description = "Inbyggt modellindex för fängelsekläderna: Mask.",
+                    label = "Mask 1",
+                },
+                jailOutfitMaleMask2 = {
+                    description = "Inbyggt texturindex för fängelsekläderna: Mask.",
+                    label = "Mask 2",
                 },
                 jailOutfitMalePants1 = {
                     description = "Utseende för manlig fängelseoutfits byxor.",
@@ -1933,6 +1819,14 @@ JobConfigLocales["sky_policejob:se"] = {
                 jailOutfitMaleTshirt2 = {
                     description = "Textur för manlig fängelseoutfits T-shirt.",
                     label = "T-shirt 2",
+                },
+                jailOutfitMaleWatches1 = {
+                    description = "Inbyggt modellindex för fängelsekläderna: Armbandsur. -1 tar bort föremålet.",
+                    label = "Armbandsur 1",
+                },
+                jailOutfitMaleWatches2 = {
+                    description = "Inbyggt texturindex för fängelsekläderna: Armbandsur.",
+                    label = "Armbandsur 2",
                 },
                 jailRequireJailTerminal = {
                     description = "Tillåt fängelsestraff från poliser endast nära en terminal för det valda fängelset.",
@@ -2165,30 +2059,6 @@ JobConfigLocales["sky_policejob:se"] = {
                 policePrimaryColor = {
                     description = "Standardfärg för polisens jobbgrupp.",
                     label = "Primärfärg",
-                },
-                propPlacementConsumeItem = {
-                    description = "Ta bort ett inventarieföremål när ett objekt placeras ut.",
-                    label = "Förbruka objektföremål",
-                },
-                propPlacementEnabled = {
-                    description = "Tillåt att konfigurerade polisobjekt placeras ut från föremål eller fordon.",
-                    label = "Objektplacering",
-                },
-                propPlacementItemNames = {
-                    description = "Koppla objektmodeller till inventarieföremålens namn för föremålsbaserad objektplacering.",
-                    label = "Namn för objektföremål",
-                },
-                propPlacementRequireOnDuty = {
-                    description = "Endast poliser i tjänst kan placera ut konfigurerade objekt.",
-                    label = "Objekt kräver tjänst",
-                },
-                propPlacementReturnItem = {
-                    description = "Ge tillbaka det förbrukade föremålet när ett utplacerat objekt tas bort.",
-                    label = "Återlämna objektföremål",
-                },
-                propPlacementVehicleAccess = {
-                    description = "Tillåt att jobbfordon exponerar sin konfigurerade objektsutrustning.",
-                    label = "Åtkomst till fordonsobjekt",
                 },
                 radialEnabled = {
                     description = "Aktivera polisens radialåtgärder.",
@@ -2857,6 +2727,10 @@ JobConfigLocales["sky_policejob:se"] = {
                     description = "Visa appen för socialtjänst.",
                     label = "Socialtjänst",
                 },
+                tabletFleetImpounds = {
+                    description = "Visar beslagtagna fordon från Skys fordonsparker i appen Fordon för poliser i tjänst.",
+                    label = "Beslagtagna fordonsparksfordon",
+                },
                 tabletVehicles = {
                     description = "Visa appen för fordonsregistret.",
                     label = "Fordon",
@@ -3202,10 +3076,6 @@ JobConfigLocales["sky_policejob:se"] = {
                     description = "Återupprätta fångens ursprungliga yrke efter frigivningen.",
                     label = "Återställa ursprungligt yrke",
                 },
-                primaryColor = {
-                    description = "Standardfärg för polisens jobbgrupp.",
-                    label = "Grundfärg",
-                },
                 speedCamAdvancedAllowFakePlateApproval = {
                     description = "Låt granskare fakturera den registrerade ägaren även när den fångade plattan flaggas som falska eller klonade.",
                     label = "Tillåt misstänkta falska plåtar",
@@ -3287,22 +3157,6 @@ JobConfigLocales["sky_policejob:se"] = {
                     description = "Kommandot används för att återställa den förvalda radarlayouten. Skriv in kommandonamnet utan ett snedstreck.",
                     label = "Återställ radarlayoutkommando",
                 },
-            },
-            trainingFieldDescriptions = {
-                allowSelfEnrollment = "Tillåter anställda att anmäla sig till tillgängliga träningspass.",
-                approvalRequired = "Håller självregistreringar i väntan tills en auktoriserad instruktör godkänner dem.",
-                defaultCapacity = "Standard antal platser som används när en ny träningspass skapas.",
-                enabled = "Gör träningsappen tillgänglig för detta jobb.",
-                requireOnDuty = "Kräver att anställda är i tjänst innan de öppnar eller använder Training App.",
-                upcomingDays = "Antal framtida dagar som visas i utbildningsprogrammets schema.",
-            },
-            trainingFields = {
-                allowSelfEnrollment = "Tillåt självregistrering",
-                approvalRequired = "Kräver inskrivningsgodkännande",
-                defaultCapacity = "Standardkapacitet",
-                enabled = "Möjlig utbildning",
-                requireOnDuty = "Krav på plikt",
-                upcomingDays = "Kommande period (dagar)",
             },
             locationDescriptions = {
                 jail_public_blip = "Positionen hämtas automatiskt från fängelsets spawnpunkt, eller från den första fängelseterminalen om ingen spawnpunkt har angetts.",

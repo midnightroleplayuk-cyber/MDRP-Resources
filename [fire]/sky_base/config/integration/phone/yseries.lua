@@ -2,6 +2,11 @@ if Sky.Config.phone ~= "yseries" then return end
 
 local RESOURCE = "yseries"
 
+if IsDuplicityVersion() then
+    Sky.PhoneDirectory.Resource = RESOURCE
+    Sky.PhoneDirectory.Lookup = Sky.PhoneDirectory.LookupOnline
+end
+
 function Sky.Functions.GetPhoneTrackingCapabilities()
     return { phoneNumber = true, socialMedia = false }
 end
@@ -143,7 +148,7 @@ function Sky.Functions.SendPhoneAppNotification(data, source)
         app   = data.app or data.identifier,
         title = data.title,
         text  = data.content or data.message or data.text,
-        timeout = data.timeout or data.closeTimeout,
+        timeout = data.timeout or data.closeTimeout or data.duration,
         icon  = data.icon,
         data  = data.data,
     }, "source", target)

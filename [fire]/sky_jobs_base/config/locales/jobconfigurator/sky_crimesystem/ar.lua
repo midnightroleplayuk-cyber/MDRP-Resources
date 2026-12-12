@@ -1,6 +1,93 @@
 JobConfigLocales["sky_crimesystem:ar"] = {
     Nui = {
         workshopConfig = {
+            crimeWorldInteractions = {
+                heist_action = "إجراءات السطو",
+                heist_workstation = "محطات عمل السطو",
+                heist_buyer = "مشتري غنائم السطو",
+                laboratory_site = "مداخل المختبرات",
+                laboratory_inside = "الوصول داخل المختبر",
+                laboratory_equipment = "معدات المختبر",
+                drug_processing = "محطات تصنيع المخدرات",
+                drug_plant = "النباتات المزروعة",
+                drug_harvest = "نقاط الحصاد",
+                drug_delivery = "تسليم المخدرات",
+                drug_contact = "جهات اتصال المخدرات",
+                drug_street_sale = "البيع في الشارع",
+                darknet_drop = "مخابئ الدارك نت",
+                darknet_meeting = "لقاءات الدارك نت",
+                weapon_station = "محطات الأسلحة",
+                interrogation = "نقاط الاستجواب",
+            },
+            crimeAlerts = {
+                mode = "طريقة الإبلاغ",
+                modeDescription = "ينشئ مركز البلاغات حادثة. يُظهر الإشعار تنبيهاً للمستلمين في الخدمة. تظل احتمالات الإنذار والحدود العامة سارية.",
+                chooseJob = "اختر الوظيفة",
+                modes = {
+                    off = "إيقاف",
+                    dispatch = "مركز البلاغات",
+                    notification = "إشعار",
+                    both = "كلاهما",
+                },
+                sourceDescriptions = {
+                    drugStreetSale = "قد تؤدي صفقة في الشارع إلى بلاغ في موقع البيع.",
+                    drugComplaint = "يمكن للمشترين الإبلاغ لاحقاً عن شراء سابق للمخدرات.",
+                    drugInformant = "قد يبلغ المشتري الذي يعمل مخبراً عن الصفقة.",
+                    drugUndercover = "قد يطلق المشتري المتخفي إنذاراً أثناء صفقة مع جهة اتصال.",
+                    drugProcessing = "قد تكشف مخاطر مراحل الإنتاج الفردية عن موقع الإنتاج.",
+                    drugHandoff = "قد يؤدي التسليم إلى معالج إلى بلاغ في موقع التسليم.",
+                    drugPocketCraft = "قد يؤدي التصنيع في الجيب إلى بلاغ في موقع التصنيع.",
+                    drugOutdoorGrow = "يمكن الإبلاغ عن النباتات الخارجية المشبوهة أثناء نموها.",
+                    drugConsumption = "قد يجذب تعاطي المخدرات انتباه العامة ويؤدي إلى بلاغ.",
+                    drugWorkerLeak = "قد يكشف الموظفون المرهقون أو غير المخلصين عن موقع المختبر.",
+                    drugRouteDelivery = "قد يؤدي التسليم على مسار بيع إلى إنذار في موقع التسليم.",
+                    drugRouteFailure = "قد تؤدي عملية تسليم فاشلة أو منتهية المهلة إلى بلاغ.",
+                    drugLabAssault = "قد يبلغ الإنذار الأمني أثناء هجوم على المختبر عن موقعه.",
+                    drugLabRaid = "قد يبلغ الإنذار الصاخب أثناء مداهمة المختبر عن موقعه.",
+                    drugMedical = "قد تؤدي المضاعفات الطبية اللاحقة لدى المشترين إلى بلاغ للمستلمين الطبيين.",
+                    atmRobbery = "قد يبلغ إنذار الصراف الآلي عن موقعه أثناء السرقة.",
+                    shopRobbery = "قد يبلغ إنذار المتجر عن المتجر الجاري سطوه.",
+                    pickpocket = "قد تؤدي نشلة ملحوظة إلى بلاغ في موقع الحادث.",
+                    heistAlarm = "قد يبلغ إنذار عملية السطو عن موقع الحادث.",
+                    interrogation = "قد يبلغ إنذار الاختطاف أو الاستجواب المضبوط عن موقع المشهد.",
+                },
+                title = "البلاغات والإنذارات",
+                general = "القيود العامة",
+                drugs = "بلاغات المخدرات",
+                other = "السرقات والبلاغات الأخرى",
+                enabled = "مفعّل",
+                dispatch = "مركز العمليات",
+                notifications = "إشعار الوظيفة",
+                jobs = "الوظائف المستقبلة",
+                enabledDescription = "السماح ببلاغات هذا الحدث. تظل احتمالية الإنذار الخاصة به سارية.",
+                dispatchDescription = "إنشاء بلاغ عبر نظام العمليات المُعدّ.",
+                notificationsDescription = "إشعار المستلمين الموجودين في الخدمة.",
+                jobsDescription = "اختر الوظائف المستقبلة. اترك القائمة فارغة لاستخدام المستلمين المحددين لهذه الميزة.",
+                sources = {
+                    drugStreetSale = "بيع المخدرات في الشارع",
+                    drugComplaint = "شكاوى المشترين",
+                    drugInformant = "المشترون المخبرون",
+                    drugUndercover = "جهات شراء متخفية",
+                    drugProcessing = "خطوات الإنتاج",
+                    drugHandoff = "التسليم إلى معالج",
+                    drugPocketCraft = "التصنيع المحمول",
+                    drugOutdoorGrow = "نمو النباتات الخارجية",
+                    drugConsumption = "تعاطي المخدرات",
+                    drugWorkerLeak = "بلاغات الموظفين",
+                    drugRouteDelivery = "تسليمات مسارات البيع",
+                    drugRouteFailure = "المسارات الفاشلة أو المنتهية",
+                    drugLabAssault = "إنذارات أمن المختبرات",
+                    drugLabRaid = "إنذارات المداهمات الصاخبة للمختبرات",
+                    drugMedical = "بلاغات طبية متعلقة بالمخدرات",
+                    atmRobbery = "سرقة أجهزة الصراف",
+                    shopRobbery = "سرقة المتاجر",
+                    pickpocket = "النشل",
+                    heistAlarm = "إنذارات السرقات",
+                    interrogation = "الخطف والاستجواب",
+                },
+            },
+            camperExitInteraction = "مخرج الكامبر",
+            camperShopInteraction = "معرض الكامبر",
             creatorCommand = "الأمر المباشر",
             roleDefaults = {
                 title = "الرتب",
@@ -71,9 +158,14 @@ JobConfigLocales["sky_crimesystem:ar"] = {
                     entryPluralLabel = "مناطق مخصصة",
                 },
                 objectsSection = {
-                    label = "أغراض الاستجواب",
-                    entryLabel = "كائن",
-                    entryPluralLabel = "أغراض الاستجواب",
+                    label = "كراسي الاستجواب",
+                    entryLabel = "كرسي الاستجواب",
+                    entryPluralLabel = "كراسي الاستجواب",
+                },
+                interrogation = {
+                    label = "كراسي الاستجواب",
+                    entryLabel = "كرسي الاستجواب",
+                    entryPluralLabel = "كراسي الاستجواب",
                 },
                 blockedZonesSection = {
                     label = "المناطق المحظورة",
@@ -124,6 +216,8 @@ JobConfigLocales["sky_crimesystem:ar"] = {
                 base_zone_invalid_polygon = "ضع ثلاث نقاط متميزة على الأقل دون تقاطع الحواف، ثم تحقق من الارتفاع (3–200 م) وفئة التوجيه.",
                 base_zone_point_limit = "تدعم منطقة القاعدة الرئيسية بحد أقصى 64 من نقاط الحدود.",
                 base_zone_required = "قم بتكوين منطقة قاعدة رئيسية صالحة لهذه الوظيفة الإجرامية أولاً.",
+                crime_interrogation_name_invalid = "أدخل اسمًا من حرف واحد إلى 100 حرف.",
+                crime_interrogation_db_write_failed = "تعذّر حفظ المحطة.",
                 crime_interrogation_invalid_model = "أدخل نموذج كائن صالحًا.",
                 crime_interrogation_invalid_coords = "ضع الكائن في موقع صالح.",
                 crime_interrogation_invalid_zone_points = "ضع ثلاث نقاط حدود صالحة على الأقل.",
@@ -158,7 +252,6 @@ JobConfigLocales["sky_crimesystem:ar"] = {
                     },
                     label = "منطقة القاعدة الرئيسية",
                 },
-                invalidSelection = "اختيار غير صالح: {value}",
             },
             locationDescriptions = {
                 crimeStationPosition = "النقطة الرئيسية لموقع هذه الوظيفة. إذا تم تفعيل علامة الخريطة (Blip) تحت الوظيفة ← العلامات، فستظهر هنا.",
@@ -446,12 +539,8 @@ JobConfigLocales["sky_crimesystem:ar"] = {
                 centerY = "المركز Y",
                 centerZ = "المركز Z",
                 deliveryMethod = "طريقة التسليم",
-                description = "الوصف",
-                enabled = "مُفعل",
                 groupKey = "مفتاح المجموعة",
-                id = "ID",
                 itemLabel = "تسمية البضائع",
-                itemName = "اسم عنصر الحقيبة",
                 knownScammer = "محتال معروف",
                 locationName = "اسم الموقع",
                 observerW = "اتجاه المراقب",
@@ -494,9 +583,6 @@ JobConfigLocales["sky_crimesystem:ar"] = {
                 unitPrice = "سعر الوحدة",
                 verified = "تاجر موثوق",
                 w = "الاتجاه",
-                x = "X",
-                y = "Y",
-                z = "Z",
                 shopClerkPosition = "موقع الموظف",
                 shopRegisterPosition = "موقع آلة تسجيل النقد",
                 shopSafePosition = "موقع الخزنة",
@@ -517,7 +603,7 @@ JobConfigLocales["sky_crimesystem:ar"] = {
                 creators = {
                     mainbaseZones = "اختر فصيلاً واضبط منطقة قاعدته.",
                     presetTerritories = "راجع المناطق المحددة مسبقاً واختر المناطق المفعّلة.",
-                    objectsSection = "إدارة كراسي الاستجواب وعربات الأدوات الدائمة.",
+                    objectsSection = "سمِّ كل محطة وضع الكرسي وعربة الأدوات معًا باستخدام أداة التحريك.",
                     blockedZonesSection = "حدد المناطق التي يُمنع فيها وضع عناصر الاستجواب.",
                     toolsSection = "اضبط الأدوات المتاحة أثناء الاستجواب.",
                     sessionsSection = "اعرض الاستجوابات النشطة وأنهِ الجلسات عند الحاجة.",
@@ -554,6 +640,9 @@ JobConfigLocales["sky_crimesystem:ar"] = {
                     pvpTakeoverMethods = "حدد المدة التي تستغرقها كل طريقة لاقتحام مدخل ما.",
                 },
                 drugs = {
+                    consumptionGeneral = "اضبط إعدادات «عام» في قسم «نظام المخدرات».",
+                    consumerDecay = "اضبط إعدادات «انخفاض التحمل والإدمان» في قسم «نظام المخدرات».",
+                    consumerEffects = "اضبط إعدادات «التأثيرات والمخاطر» في قسم «نظام المخدرات».",
                     creator = "يفتح محرر المخدرات في Sky Crime ويغلق أداة إعداد الوظائف.",
                     creatorSettings = "اضبط إعدادات «إعدادات المحرر» في قسم «نظام المخدرات».",
                     interfaceHud = "اضبط إعدادات «مواضع الواجهة» في قسم «نظام المخدرات».",
@@ -566,9 +655,9 @@ JobConfigLocales["sky_crimesystem:ar"] = {
                     performanceInteractionPromptIntervalMs = "إعداد التشغيل الخاص بـ الأداء / تفاعل / إرشاد التفاعل / الفاصل الزمني / مللي ثانية.",
                     performanceInteractionScanIntervalMs = "إعداد التشغيل الخاص بـ الأداء / تفاعل / فاصل الفحص / مللي ثانية.",
                     performanceMinimumScanIntervalMs = "إعداد التشغيل الخاص بـ الأداء / الحد الأدنى / فاصل الفحص / مللي ثانية.",
-                    performanceStreetPedActivationDistance = "إعداد التشغيل الخاص بـ الأداء / الشارع / شخصية (بيد)a40074848905d12c107f984aac5d9776 / تفعيل / المسافة.",
-                    performanceStreetPedIdleScanIntervalMs = "إعداد التشغيل الخاص بـ الأداء / الشارع / شخصية (بيد)a40074848905d12c107f984aac5d9776 / خاملاً / فاصل الفحص / مللي ثانية.",
-                    performanceStreetPedScanIntervalMs = "إعداد التشغيل الخاص بـ الأداء / الشارع / شخصية (بيد)a40074848905d12c107f984aac5d9776 / فاصل الفحص / مللي ثانية.",
+                    performanceStreetPedActivationDistance = "إعداد التشغيل الخاص بـ الأداء / الشارع / شخصية (بيد) / تفعيل / المسافة.",
+                    performanceStreetPedIdleScanIntervalMs = "إعداد التشغيل الخاص بـ الأداء / الشارع / شخصية (بيد) / خاملاً / فاصل الفحص / مللي ثانية.",
+                    performanceStreetPedScanIntervalMs = "إعداد التشغيل الخاص بـ الأداء / الشارع / شخصية (بيد) / فاصل الفحص / مللي ثانية.",
                     performanceWorldCachePadding = "إعداد التشغيل الخاص بـ الأداء / العالم / ذاكرة التخزين المؤقت / الهامش الإضافي.",
                     performanceWorldCacheRefreshIntervalMs = "إعداد التشغيل الخاص بـ الأداء / العالم / ذاكرة التخزين المؤقت / التحديث / الفاصل الزمني / مللي ثانية.",
                     performanceWorldIdleIntervalMs = "إعداد التشغيل الخاص بـ الأداء / العالم / خاملاً / الفاصل الزمني / مللي ثانية.",
@@ -632,7 +721,7 @@ JobConfigLocales["sky_crimesystem:ar"] = {
                     dynamicMarketEvents = "اضبط إعدادات «الأحداث» في قسم «شبكات المخدرات».",
                     dynamicMarketExactIntelReputation = "إعداد التشغيل الخاص بـ السوق الديناميكي / معلومات دقيقة / السمعة.",
                     dynamicMarketExactIntelTrust = "إعداد التشغيل الخاص بـ السوق الديناميكي / معلومات دقيقة / الثقة.",
-                    dynamicMarketGlobalZoneLabel = "إعداد التشغيل الخاص بـ السوق الديناميكي / عامa40074848905d12c107f984aac5d9776 / منطقة / التسمية.",
+                    dynamicMarketGlobalZoneLabel = "إعداد التشغيل الخاص بـ السوق الديناميكي / عام / منطقة / التسمية.",
                     dynamicMarketHistoryLimit = "إعداد التشغيل الخاص بـ السوق الديناميكي / حد السجل.",
                     dynamicMarketInitialDemand = "إعداد التشغيل الخاص بـ السوق الديناميكي / القيمة الأولية / الطلب.",
                     dynamicMarketInitialPriceMultiplier = "إعداد التشغيل الخاص بـ السوق الديناميكي / القيمة الأولية / مضاعف السعر.",
@@ -677,7 +766,7 @@ JobConfigLocales["sky_crimesystem:ar"] = {
                     dynamicMarketQualityConfidenceImpact = "إعداد التشغيل الخاص بـ السوق الديناميكي / الجودة / الثقة / التأثير.",
                     dynamicMarketQualityRange = "إعداد التشغيل الخاص بـ السوق الديناميكي / الجودة / نطاق القيم.",
                     dynamicMarketRarityBonusMaximum = "إعداد التشغيل الخاص بـ السوق الديناميكي / الندرة / مكافأة / الحد الأقصى.",
-                    dynamicMarketRegionalGlobalWeight = "إعداد التشغيل الخاص بـ السوق الديناميكي / إقليمي / عامa40074848905d12c107f984aac5d9776 / الوزن.",
+                    dynamicMarketRegionalGlobalWeight = "إعداد التشغيل الخاص بـ السوق الديناميكي / إقليمي / عام / الوزن.",
                     dynamicMarketRegionalLocalWeight = "إعداد التشغيل الخاص بـ السوق الديناميكي / إقليمي / محلي / الوزن.",
                     dynamicMarketResourceAliases = "اضبط إعدادات «مورد / الأسماء البديلة» في قسم «شبكات المخدرات».",
                     dynamicMarketResourceDirectionFallThreshold = "إعداد التشغيل الخاص بـ السوق الديناميكي / مورد / الاتجاه / الانخفاض / العتبة.",
@@ -1142,6 +1231,7 @@ JobConfigLocales["sky_crimesystem:ar"] = {
                 },
             },
             settingSections = {
+                drugTrade = "تجارة المخدرات",
                 weapons = "مسارات الأسلحة",
                 drugs = "نظام المخدرات",
                 drugProduction = "إنتاج المخدرات",
@@ -1238,7 +1328,8 @@ JobConfigLocales["sky_crimesystem:ar"] = {
                 drugCultivationUnlocks = { label = "فتح المستويات", description = "اضبط المستوى المطلوب للحاويات والركائز والمعدات والسلالات ومستويات الماسح." },
                 reputationRewards = { label = "إجراءات السمعة", description = "أضف إجراءات وعدّل النقاط وعطّل الإدخالات أو احذفها. الإدخالات المفعّلة فقط تمنح النقاط." },
                 reputationEnabled = { label = "تفعيل السمعة الإجرامية", description = "منح سمعة شخصية." },
-                reputationPointsPerLevel = { label = "النقاط لكل مستوى", description = "يتطلب كل مستوى هذا العدد من النقاط الإضافية." },
+                reputationPointsPerLevel = { label = "نقاط أول ترقية", description = "النقاط المطلوبة للانتقال من المستوى 1 إلى المستوى 2." },
+                reputationLevelGrowthPercent = { label = "زيادة النقاط لكل مستوى (%)", description = "النسبة التي تزيد بها النقاط المطلوبة لكل ترقية مقارنة بالترقية السابقة. عند 0% تكون النقاط ثابتة، وعند 20% تزيد بنسبة 20% في كل مرة." },
                 reputationMinimumJoinPoints = { label = "الحد الأدنى للسمعة للانضمام", description = "إجمالي النقاط المطلوبة للانضمام إلى فصيل إجرامي. 0 يعطّل الشرط. يحتفظ الأعضاء الحاليون بصلاحياتهم." },
                 reputation_atm = { label = "سرقة صراف آلي", description = "النقاط لكل عملية مكتملة بنجاح. 0 يعطّل هذه المكافأة." },
                 reputation_shop_register = { label = "صندوق المتجر", description = "النقاط لكل عملية مكتملة بنجاح. 0 يعطّل هذه المكافأة." },
@@ -1910,7 +2001,7 @@ JobConfigLocales["sky_crimesystem:ar"] = {
                     label = "فرصة هروب الـ NPC (%)",
                 },
                 pickpocketInteractionDistance = {
-                    description = "أقصى نطاق للعميل؛ يقوم الخادم بالتحقق مع هامش مزامنة صغير.",
+                    description = "أقصى مسافة بالأمتار إلى شخصية مناسبة مع خط رؤية واضح. لا يلزم التصويب الدقيق؛ يسمح الخادم بهامش مزامنة صغير.",
                     label = "مسافة التفاعل",
                 },
                 pickpocketItems = {
@@ -1949,8 +2040,8 @@ JobConfigLocales["sky_crimesystem:ar"] = {
                     label = "وقت انتظار الطلب",
                 },
                 pickpocketRequireCrimeJob = {
-                    description = "مفعل: يضيف الإجراء فقط للوظائف المسجلة في نظام الجريمة. معطل: يزيل إجراء القائمة الدائرية المدمج ويتطلب تصدير الخادم.",
-                    label = "استخدام القائمة الدائرية لوظيفة الجريمة",
+                    description = "عند التفعيل: يقتصر البدء على الوظائف المسجلة في Crime System. عند التعطيل: يتاح الإجراء في القائمة الدائرية للجميع، بما في ذلك العاطلون عن العمل.",
+                    label = "اشتراط وظيفة إجرامية",
                 },
                 pickpocketRequiredHits = {
                     description = "القيمة الأساسية لكل لعبة مصغرة. تزيد الأموال القيمة منها تدريجيًا؛ تتطلب العناصر النادرة للغاية ثماني ضربات على الأقل.",
@@ -1965,7 +2056,7 @@ JobConfigLocales["sky_crimesystem:ar"] = {
                     label = "وقت انتظار الـ NPC",
                 },
                 pvpAdminAce = {
-                    description = "كائن ACE يمنح صلاحية الوصول إلى إدارة أحداث PvP العالمية.",
+                    description = "صلاحية ACE المطلوبة لإنشاء وإدارة فعاليات PvP والمكافآت والقوالب المتكررة.",
                     label = "صلاحية ACE للمسؤول",
                 },
                 pvpArenaReturnSeconds = {
@@ -2040,7 +2131,7 @@ JobConfigLocales["sky_crimesystem:ar"] = {
                     },
                 },
                 pvpLeaderPermission = {
-                    description = "صلاحية الوظيفة المطلوبة لإنشاء، وتسجيل، وبدء، وإدارة فعاليات الفصيل.",
+                    description = "صلاحية الوظيفة المطلوبة لتسجيل فريق الفصيل في فعاليات PvP وسحب تسجيله.",
                     label = "صلاحية قائد الفصيل",
                 },
                 pvpMatchDurationMinutes = {
@@ -2192,7 +2283,7 @@ JobConfigLocales["sky_crimesystem:ar"] = {
                     label = "اسم مكافأة الخزينة",
                 },
                 shopRegisterRewardSort = {
-                    description = "اختر بين النقد وعنصر black_money.",
+                    description = "اختر بين النقد والأموال غير المشروعة.",
                     label = "نوع دفع صندوق النقد",
                 },
                 shopRegisters = {
@@ -2217,7 +2308,7 @@ JobConfigLocales["sky_crimesystem:ar"] = {
                     label = "اسم مكافأة الخزنة",
                 },
                 shopSafeRewardSort = {
-                    description = "اختر بين النقد وعنصر black_money.",
+                    description = "اختر بين النقد والأموال غير المشروعة.",
                     label = "نوع دفع الخزنة",
                 },
                 shopThreatGraceSeconds = {
@@ -2323,6 +2414,18 @@ JobConfigLocales["sky_crimesystem:ar"] = {
                     label = "إنشاء المختبرات بواسطة اللاعبين",
                     description = "يسمح للاعبين ذوي صلاحية الوصول بإنشاء مختبرات من قوالب المحرر دون صلاحيات إدارة.",
                 },
+                drugGroundCheckEnabled = {
+                    label = "فحص الأرض في الخارج",
+                    description = "يفحص مواقع ظهور نباتات الحقول والنباتات البرية وأماكن وضع الأصص الجديدة في الخارج.",
+                },
+                drugGroundCheckExcludeRoads = {
+                    label = "استبعاد الطرق",
+                    description = "يمنع المواقع التي تصنفها GTA كطرق، بما فيها المسارات غير المعبدة.",
+                },
+                drugGroundCheckMaterials = {
+                    label = "الأسطح المحظورة",
+                    description = "ينطبق على جميع المخدرات. صوّب نحو الأرض في اللعبة أو أدخل رمز المادة، ثم احفظ التغييرات.",
+                },
                 drugRuntimeOutdoorPlanting = {
                     label = "الزراعة في الهواء الطلق",
                     description = "يسمح للاعبين بزراعة نباتاتهم خارج المختبرات المُعدّة.",
@@ -2363,9 +2466,13 @@ JobConfigLocales["sky_crimesystem:ar"] = {
                     label = "عدة اختبار / الدقة",
                     description = "مقدار التفاوت المسموح في القيم المخفية باستخدام مجموعة فحص أساسية.",
                 },
+                drugDecayEnabled = {
+                    label = "تدهور جودة الدفعات",
+                    description = "تتراجع جودة دفعة المخدرات فقط عندما تكون الدفعة بأكملها في مخزونات اللاعبين المتصلين.",
+                },
                 drugDecayIntervalMinutes = {
                     label = "الاضمحلال / الفاصل الزمني",
-                    description = "الفاصل بالدقائق لـ فحوصات تراجع النضارة والتلوث.",
+                    description = "دقائق حمل الدفعة في مخزونات اللاعبين المتصلين لكل مرحلة تدهور.",
                 },
                 drugDefaultPackaging = {
                     label = "القيمة الافتراضية / التغليف",
@@ -2695,6 +2802,10 @@ JobConfigLocales["sky_crimesystem:ar"] = {
                     label = "دفعة / البيانات الوصفية / المفتاح",
                     description = "مفتاح بيانات المخزون الوصفية الذي تستخدمه التكاملات لبيانات الدفعات.",
                 },
+                drugMaxProcessingOrderQuantity = {
+                    label = "الحد الأقصى لكمية المعالجة",
+                    description = "أقصى عدد من العناصر النهائية لكل طلب معالجة في العالم، مثل 1000. تُنفذ الوصفات بدورات كاملة.",
+                },
                 drugDefaultProcessDuration = {
                     label = "مدة المعالجة الافتراضية",
                     description = "القيمة الافتراضية لـ المعالجة / المدة / ثوانٍ / دون قيمة خاصة للوصفة.",
@@ -2824,16 +2935,16 @@ JobConfigLocales["sky_crimesystem:ar"] = {
                     description = "إعداد التشغيل الخاص بـ الأداء / الحد الأدنى / فاصل الفحص / مللي ثانية.",
                 },
                 drugAdvancedPerformanceStreetPedActivationDistance = {
-                    label = "الأداء / الشارع / شخصية (بيد)a40074848905d12c107f984aac5d9776 / تفعيل / المسافة",
-                    description = "إعداد التشغيل الخاص بـ الأداء / الشارع / شخصية (بيد)a40074848905d12c107f984aac5d9776 / تفعيل / المسافة.",
+                    label = "الأداء / الشارع / شخصية (بيد) / تفعيل / المسافة",
+                    description = "إعداد التشغيل الخاص بـ الأداء / الشارع / شخصية (بيد) / تفعيل / المسافة.",
                 },
                 drugAdvancedPerformanceStreetPedIdleScanIntervalMs = {
-                    label = "الأداء / الشارع / شخصية (بيد)a40074848905d12c107f984aac5d9776 / خاملاً / فاصل الفحص / مللي ثانية",
-                    description = "إعداد التشغيل الخاص بـ الأداء / الشارع / شخصية (بيد)a40074848905d12c107f984aac5d9776 / خاملاً / فاصل الفحص / مللي ثانية.",
+                    label = "الأداء / الشارع / شخصية (بيد) / خاملاً / فاصل الفحص / مللي ثانية",
+                    description = "إعداد التشغيل الخاص بـ الأداء / الشارع / شخصية (بيد) / خاملاً / فاصل الفحص / مللي ثانية.",
                 },
                 drugAdvancedPerformanceStreetPedScanIntervalMs = {
-                    label = "الأداء / الشارع / شخصية (بيد)a40074848905d12c107f984aac5d9776 / فاصل الفحص / مللي ثانية",
-                    description = "إعداد التشغيل الخاص بـ الأداء / الشارع / شخصية (بيد)a40074848905d12c107f984aac5d9776 / فاصل الفحص / مللي ثانية.",
+                    label = "الأداء / الشارع / شخصية (بيد) / فاصل الفحص / مللي ثانية",
+                    description = "إعداد التشغيل الخاص بـ الأداء / الشارع / شخصية (بيد) / فاصل الفحص / مللي ثانية.",
                 },
                 drugAdvancedPerformanceWorldCachePadding = {
                     label = "الأداء / العالم / ذاكرة التخزين المؤقت / الهامش الإضافي",
@@ -2884,8 +2995,8 @@ JobConfigLocales["sky_crimesystem:ar"] = {
                     description = "إعداد التشغيل الخاص بـ السوق الديناميكي / الاتجاه / العتبة.",
                 },
                 drugAdvancedDynamicMarketEnabled = {
-                    label = "السوق الديناميكي / مفعّل",
-                    description = "إعداد التشغيل الخاص بـ السوق الديناميكي / مفعّل.",
+                    label = "الأسعار الديناميكية",
+                    description = "يضبط الأسعار حسب العرض والمبيعات والجودة والأحداث الإقليمية.",
                 },
                 drugAdvancedDynamicMarketEventChance = {
                     label = "السوق الديناميكي / الحدث / فرصة",
@@ -3024,8 +3135,8 @@ JobConfigLocales["sky_crimesystem:ar"] = {
                     description = "إعداد التشغيل الخاص بـ السوق الديناميكي / معلومات دقيقة / الثقة.",
                 },
                 drugAdvancedDynamicMarketGlobalZoneLabel = {
-                    label = "السوق الديناميكي / عامa40074848905d12c107f984aac5d9776 / منطقة / التسمية",
-                    description = "إعداد التشغيل الخاص بـ السوق الديناميكي / عامa40074848905d12c107f984aac5d9776 / منطقة / التسمية.",
+                    label = "السوق الديناميكي / عام / منطقة / التسمية",
+                    description = "إعداد التشغيل الخاص بـ السوق الديناميكي / عام / منطقة / التسمية.",
                 },
                 drugAdvancedDynamicMarketHistoryLimit = {
                     label = "السوق الديناميكي / حد السجل",
@@ -3136,8 +3247,8 @@ JobConfigLocales["sky_crimesystem:ar"] = {
                     description = "إعداد التشغيل الخاص بـ السوق الديناميكي / الحد الأقصى / عمر المعلومة / الدقائق.",
                 },
                 drugAdvancedDynamicMarketMaximumPriceMultiplier = {
-                    label = "السوق الديناميكي / الحد الأقصى / مضاعف السعر",
-                    description = "إعداد التشغيل الخاص بـ السوق الديناميكي / الحد الأقصى / مضاعف السعر.",
+                    label = "أعلى مضاعف للسعر",
+                    description = "الحد الأعلى الديناميكي: 2 يعني ضعف السعر الأساسي قبل المضاعفات الأخرى.",
                 },
                 drugAdvancedDynamicMarketMinimumIntelAgeMinutes = {
                     label = "السوق الديناميكي / الحد الأدنى / عمر المعلومة / الدقائق",
@@ -3148,8 +3259,8 @@ JobConfigLocales["sky_crimesystem:ar"] = {
                     description = "إعداد التشغيل الخاص بـ السوق الديناميكي / الحد الأدنى / المقياس / النافذة الزمنية / الدقائق.",
                 },
                 drugAdvancedDynamicMarketMinimumPriceMultiplier = {
-                    label = "السوق الديناميكي / الحد الأدنى للسعر / المضاعف",
-                    description = "إعداد التشغيل الخاص بـ السوق الديناميكي / الحد الأدنى للسعر / المضاعف.",
+                    label = "أدنى مضاعف للسعر",
+                    description = "الحد الأدنى الديناميكي: 0.5 يعني نصف السعر الأساسي قبل المضاعفات الأخرى.",
                 },
                 drugAdvancedDynamicMarketMinimumUpdateMinutes = {
                     label = "السوق الديناميكي / الحد الأدنى / التحديث / الدقائق",
@@ -3204,8 +3315,8 @@ JobConfigLocales["sky_crimesystem:ar"] = {
                     description = "إعداد التشغيل الخاص بـ السوق الديناميكي / الندرة / مكافأة / الحد الأقصى.",
                 },
                 drugAdvancedDynamicMarketRegionalGlobalWeight = {
-                    label = "السوق الديناميكي / إقليمي / عامa40074848905d12c107f984aac5d9776 / الوزن",
-                    description = "إعداد التشغيل الخاص بـ السوق الديناميكي / إقليمي / عامa40074848905d12c107f984aac5d9776 / الوزن.",
+                    label = "السوق الديناميكي / إقليمي / عام / الوزن",
+                    description = "إعداد التشغيل الخاص بـ السوق الديناميكي / إقليمي / عام / الوزن.",
                 },
                 drugAdvancedDynamicMarketRegionalLocalWeight = {
                     label = "السوق الديناميكي / إقليمي / محلي / الوزن",
@@ -3460,8 +3571,8 @@ JobConfigLocales["sky_crimesystem:ar"] = {
                     description = "إعداد التشغيل الخاص بـ السوق الديناميكي / الاتجاه / الحد الأدنى / القوة.",
                 },
                 drugAdvancedDynamicMarketUpdateMinutes = {
-                    label = "السوق الديناميكي / التحديث / الدقائق",
-                    description = "إعداد التشغيل الخاص بـ السوق الديناميكي / التحديث / الدقائق.",
+                    label = "دورة الأسعار (دقائق)",
+                    description = "الفاصل المعتاد بين حسابات الأسعار. قد تؤدي الأحداث وإجراءات السوق إلى تحديث مبكر.",
                 },
                 drugAdvancedDynamicMarketVolatilityMaximum = {
                     label = "السوق الديناميكي / تقلب الأسعار / الحد الأقصى",
@@ -3592,8 +3703,8 @@ JobConfigLocales["sky_crimesystem:ar"] = {
                     description = "إعداد التشغيل الخاص بـ اهتمام الشرطة والمخاطر / الاضمحلال / لكل دورة تحديث / مختبر.",
                 },
                 drugAdvancedHeatDecayPerTickPlayer = {
-                    label = "اهتمام الشرطة والمخاطر / الاضمحلال / لكل دورة تحديث / اللاعب",
-                    description = "إعداد التشغيل الخاص بـ اهتمام الشرطة والمخاطر / الاضمحلال / لكل دورة تحديث / اللاعب.",
+                    label = "انخفاض اشتباه اللاعب",
+                    description = "نقاط الاشتباه المخصومة في كل فاصل. قد يضيف النشاط المستمر نقاطا جديدة.",
                 },
                 drugAdvancedHeatDecayPerTickRoute = {
                     label = "اهتمام الشرطة والمخاطر / الاضمحلال / لكل دورة تحديث / المسار",
@@ -3604,8 +3715,8 @@ JobConfigLocales["sky_crimesystem:ar"] = {
                     description = "إعداد التشغيل الخاص بـ اهتمام الشرطة والمخاطر / الاضمحلال / لكل دورة تحديث / منطقة.",
                 },
                 drugAdvancedHeatEnabled = {
-                    label = "اهتمام الشرطة والمخاطر / مفعّل",
-                    description = "إعداد التشغيل الخاص بـ اهتمام الشرطة والمخاطر / مفعّل.",
+                    label = "تتبع الاشتباه",
+                    description = "يتتبع اشتباه اللاعبين والمختبرات والتجار والمسارات. للمداهمات مفتاح مستقل أدناه.",
                 },
                 drugAdvancedHeatEnforcementHeatCritical = {
                     label = "اهتمام الشرطة والمخاطر / التواجد الأمني / الضغط الأمني / حرجة",
@@ -3816,8 +3927,8 @@ JobConfigLocales["sky_crimesystem:ar"] = {
                     description = "إعداد التشغيل الخاص بـ اهتمام الشرطة والمخاطر / العتبات / متوسطة.",
                 },
                 drugAdvancedHeatTickMinutes = {
-                    label = "اهتمام الشرطة والمخاطر / دورة التحديث / الدقائق",
-                    description = "إعداد التشغيل الخاص بـ اهتمام الشرطة والمخاطر / دورة التحديث / الدقائق.",
+                    label = "فاصل انخفاض الاشتباه (دقائق)",
+                    description = "معدل انخفاض الاشتباه المتراكم.",
                 },
                 drugAdvancedHeatWholesaleHeatMultiplier = {
                     label = "اهتمام الشرطة والمخاطر / بيع الجملة / الضغط الأمني / المضاعف",
@@ -4208,12 +4319,12 @@ JobConfigLocales["sky_crimesystem:ar"] = {
                     description = "إعداد التشغيل الخاص بـ شبكة الاتصالات / تاجر / محاكاة / المنطقة / مخاطرة / التخفيض.",
                 },
                 drugAdvancedContactNetworkDealerTickMinutes = {
-                    label = "شبكة الاتصالات / تاجر / دورة التحديث / الدقائق",
-                    description = "إعداد التشغيل الخاص بـ شبكة الاتصالات / تاجر / دورة التحديث / الدقائق.",
+                    label = "فاصل مبيعات التجار (دقائق)",
+                    description = "معدل محاولات البيع وفقدان الولاء لدى التجار المستأجرين.",
                 },
                 drugAdvancedContactNetworkDealerWage = {
-                    label = "شبكة الاتصالات / تاجر / الأجر",
-                    description = "إعداد التشغيل الخاص بـ شبكة الاتصالات / تاجر / الأجر.",
+                    label = "دفع أجر التاجر",
+                    description = "تكلفة إجراء دفع أجر التاجر، وليست خصما تلقائيا لكل دورة بيع.",
                 },
                 drugAdvancedContactNetworkDealerWageDecay = {
                     label = "شبكة الاتصالات / تاجر / الأجر / الاضمحلال",
@@ -4272,8 +4383,8 @@ JobConfigLocales["sky_crimesystem:ar"] = {
                     description = "إعداد التشغيل الخاص بـ شبكة الاتصالات / إعادة تعيين الطلب (بالدقائق).",
                 },
                 drugAdvancedContactNetworkEnabled = {
-                    label = "شبكة الاتصالات / مفعّل",
-                    description = "إعداد التشغيل الخاص بـ شبكة الاتصالات / مفعّل.",
+                    label = "جهات الاتصال وتجار NPC",
+                    description = "يبدل مواقع جهات الاتصال ويشغل البيع التلقائي لتجار NPC المستأجرين.",
                 },
                 drugAdvancedContactNetworkExactLocationTrust = {
                     label = "شبكة الاتصالات / الموقع الدقيق / الثقة",
@@ -4364,8 +4475,8 @@ JobConfigLocales["sky_crimesystem:ar"] = {
                     description = "إعداد التشغيل الخاص بـ شبكة الاتصالات / الإعلان / المدة / الدقائق.",
                 },
                 drugAdvancedContactNetworkMaxOwnedDealers = {
-                    label = "شبكة الاتصالات / الحد الأقصى / مملوكة / التجار",
-                    description = "إعداد التشغيل الخاص بـ شبكة الاتصالات / الحد الأقصى / مملوكة / التجار.",
+                    label = "التجار لكل لاعب",
+                    description = "أقصى عدد من تجار NPC يمكن للاعب استئجارهم.",
                 },
                 drugAdvancedContactNetworkMinimumBuyerDeliveryDistance = {
                     label = "شبكة الاتصالات / الحد الأدنى / مشتري / مسافة التسليم",
@@ -5372,8 +5483,8 @@ JobConfigLocales["sky_crimesystem:ar"] = {
                     description = "إعداد التشغيل الخاص بـ شبكة الأعمال / فترة انتظار الإجراء / ثوانٍ.",
                 },
                 drugAdvancedBusinessNetworkBalanceBaseUnitPrice = {
-                    label = "شبكة الأعمال / الرصيد / القيمة الأساسية / سعر الوحدة",
-                    description = "إعداد التشغيل الخاص بـ شبكة الأعمال / الرصيد / القيمة الأساسية / سعر الوحدة.",
+                    label = "سعر الوحدة الأساسي للشبكة",
+                    description = "السعر المرجعي لمبيعات الشبكة وعقودها. تؤثر الجودة وشروط الصفقة على النتيجة.",
                 },
                 drugAdvancedBusinessNetworkBalanceNetworkHeatPerDealer = {
                     label = "شبكة الأعمال / الرصيد / حرارة الشبكة / لكل تاجر",
@@ -5860,8 +5971,8 @@ JobConfigLocales["sky_crimesystem:ar"] = {
                     description = "إعداد التشغيل الخاص بـ شبكة الأعمال / القيمة الافتراضية / نقل.",
                 },
                 drugAdvancedBusinessNetworkEnabled = {
-                    label = "شبكة الأعمال / مفعّل",
-                    description = "إعداد التشغيل الخاص بـ شبكة الأعمال / مفعّل.",
+                    label = "شبكة التوزيع",
+                    description = "يفعل المستودعات والموظفين وعقود التسليم ومسارات النقل.",
                 },
                 drugAdvancedBusinessNetworkHubsDistributioncenterCapacity = {
                     label = "شبكة الأعمال / مراكز التوزيع / مركز التوزيع / السعة",
@@ -5924,16 +6035,16 @@ JobConfigLocales["sky_crimesystem:ar"] = {
                     description = "إعداد التشغيل الخاص بـ شبكة الأعمال / الحدود / دفتر الحسابات / الصفوف.",
                 },
                 drugAdvancedBusinessNetworkLimitsRoutes = {
-                    label = "شبكة الأعمال / الحدود / المسارات",
-                    description = "إعداد التشغيل الخاص بـ شبكة الأعمال / الحدود / المسارات.",
+                    label = "المسارات لكل شبكة",
+                    description = "أقصى عدد من مسارات النقل في كل شبكة.",
                 },
                 drugAdvancedBusinessNetworkLimitsStaff = {
-                    label = "شبكة الأعمال / الحدود / موظفون",
-                    description = "إعداد التشغيل الخاص بـ شبكة الأعمال / الحدود / موظفون.",
+                    label = "الموظفون لكل شبكة",
+                    description = "أقصى عدد من البائعين والسعاة المستأجرين في كل شبكة.",
                 },
                 drugAdvancedBusinessNetworkPayoutAccount = {
-                    label = "شبكة الأعمال / المستحقات / الحساب",
-                    description = "إعداد التشغيل الخاص بـ شبكة الأعمال / المستحقات / الحساب.",
+                    label = "حساب دفع الأرباح",
+                    description = "حساب اللاعب الذي يستقبل الأرباح المسحوبة: money أو bank أو black_money.",
                 },
                 drugAdvancedBusinessNetworkRanksItem1Contracts = {
                     label = "شبكة الأعمال / الرتب / 1 / العقود",
@@ -6460,8 +6571,8 @@ JobConfigLocales["sky_crimesystem:ar"] = {
                     description = "إعداد التشغيل الخاص بـ شبكة الأعمال / التشغيل داخل اللعبة / المسار / الفشل / الأسباب / 4.",
                 },
                 drugAdvancedBusinessNetworkRuntimeRouteFailureValueMultiplier = {
-                    label = "شبكة الأعمال / التشغيل داخل اللعبة / المسار / الفشل / القيمةa40074848905d12c107f984aac5d9776 / المضاعف",
-                    description = "إعداد التشغيل الخاص بـ شبكة الأعمال / التشغيل داخل اللعبة / المسار / الفشل / القيمةa40074848905d12c107f984aac5d9776 / المضاعف.",
+                    label = "شبكة الأعمال / التشغيل داخل اللعبة / المسار / الفشل / القيمة / المضاعف",
+                    description = "إعداد التشغيل الخاص بـ شبكة الأعمال / التشغيل داخل اللعبة / المسار / الفشل / القيمة / المضاعف.",
                 },
                 drugAdvancedBusinessNetworkRuntimeRouteHeatAmountDivisor = {
                     label = "شبكة الأعمال / التشغيل داخل اللعبة / المسار / الضغط الأمني / الكمية / المقسوم عليه",
@@ -6857,28 +6968,43 @@ JobConfigLocales["sky_crimesystem:ar"] = {
                 },
             },
             territoryMap = {
-                addPoint = "أضف نقطة",
-                clear = "مسح",
-                create = "إنشاء",
-                custom = "مناطق مخصصة",
-                deletePoint = "حذف النقطة",
                 eyebrow = "محرر المناطق",
-                minimum = "الحد الأدنى 3",
-                pointCount = "نقاط {count}",
-                presets = "المناطق المحددة مسبقاً",
-                shown = "تظهر على الخريطة",
-                street = "الشارع",
-                supply = "العرض",
-                territories = "المناطق",
-                type = "نوع المنطقة",
-                undo = "تراجع",
             },
             shopPositionTools = {
                 currentPosition = "استخدام الموقع الحالي",
                 selectEntity = "اختيار العنصر",
                 selectEntityHint = "وجه الليزر نحو آلة تسجيل النقد أو الخزنة. اضغط Enter: لاستخدام موقع واتجاه العنصر المحدد. Backspace: للإلغاء.",
             },
+            drugGroundCheck = {
+                code = "رمز المادة",
+                inspect = "فحص السطح",
+                aim = "صوّب نحو الأرض",
+                capture = "إضافة السطح",
+                cancel = "إلغاء",
+                backspace = "حذف للخلف",
+                invalid = "أدخل رمز مادة سطح صالحًا في GTA.",
+                duplicate = "هذا السطح موجود بالفعل في القائمة.",
+                failed = "تعذر فحص السطح.",
+                remove = "إزالة {material}",
+                materials = {
+                    ["0x8F9CD58F"] = "طريق ترابي",
+                    ["0x8E4D8AFF"] = "مسار رملي",
+                    ["0x10DD5498"] = "أسفلت",
+                    ["0xB26EEFB0"] = "أسفلت مطلي",
+                    ["0x70726A55"] = "أسفلت به حفر",
+                    ["0x5C67C62A"] = "أسفلت مغطى بالثلج",
+                    ["0x72C668B6"] = "حصى السكك الحديدية",
+                    ["0x7EDC5571"] = "حصى",
+                    ["0xD63CCDDB"] = "تربة",
+                    ["0x4F747B87"] = "عشب",
+                    ["0x46CA81E8"] = "خرسانة",
+                    ["0x38BBD00C"] = "حصى",
+                    ["0xB34E900D"] = "عشب",
+                    ["0xE47A3E41"] = "عشب",
+                },
+            },
             drugSettingSubsections = {
+                groundCheck = "فحص الأرض",
                 cultivationLevels = "مستويات الزراعة",
                 general = "عام",
                 runtime = "الوصول إلى إجراءات اللعب",
@@ -6900,6 +7026,27 @@ JobConfigLocales["sky_crimesystem:ar"] = {
                 business = "شبكة الأعمال",
             },
             drugSettingGroups = {
+                groundCheckGeneral = { label = "الزراعة في الخارج" },
+                tradeSales = {
+                    label = "المبيعات والأسعار",
+                    description = "الأسعار الأساسية ومضاعفات البيع. اضبط سعر كل مخدر في Drug Creator.",
+                },
+                tradeDynamics = {
+                    label = "الأسعار الديناميكية",
+                    description = "يؤثر العرض والمبيعات والأحداث الإقليمية على الأسعار. تنطبق هذه الحدود على مضاعف السعر الديناميكي.",
+                },
+                tradeRisk = {
+                    label = "الاشتباه والعواقب",
+                    description = "يزيد النشاط من الاشتباه. للتتبع ومداهمات المختبر مفاتيح مستقلة؛ التخريب والحدود الأخرى ضمن الإعدادات المتقدمة.",
+                },
+                tradeContacts = {
+                    label = "جهات الاتصال والتجار",
+                    description = "المشترون والثقة وتجار NPC المستأجرون. حدودهم ومدفوعاتهم منفصلة عن شبكة التوزيع.",
+                },
+                tradeDistribution = {
+                    label = "شبكة التوزيع",
+                    description = "المستودعات والموظفون والعقود والنقل. اختر من يدفع التكاليف وحساب الأرباح المسحوبة.",
+                },
                 cultivationGeneral = { label = "عام" },
                 cultivationCurve = { label = "منحنى المستويات" },
                 cultivationExperience = { label = "مكافآت الخبرة" },
@@ -7040,13 +7187,13 @@ JobConfigLocales["sky_crimesystem:ar"] = {
                     label = "الحد الأدنى / فاصل الفحص / مللي ثانية",
                 },
                 performanceStreetPedActivationDistance = {
-                    label = "الشارع / شخصية (بيد)a40074848905d12c107f984aac5d9776 / تفعيل / المسافة",
+                    label = "الشارع / شخصية (بيد) / تفعيل / المسافة",
                 },
                 performanceStreetPedIdleScanIntervalMs = {
-                    label = "الشارع / شخصية (بيد)a40074848905d12c107f984aac5d9776 / خاملاً / فاصل الفحص / مللي ثانية",
+                    label = "الشارع / شخصية (بيد) / خاملاً / فاصل الفحص / مللي ثانية",
                 },
                 performanceStreetPedScanIntervalMs = {
-                    label = "الشارع / شخصية (بيد)a40074848905d12c107f984aac5d9776 / فاصل الفحص / مللي ثانية",
+                    label = "الشارع / شخصية (بيد) / فاصل الفحص / مللي ثانية",
                 },
                 performanceWorldCachePadding = {
                     label = "العالم / ذاكرة التخزين المؤقت / الهامش الإضافي",
@@ -7112,7 +7259,7 @@ JobConfigLocales["sky_crimesystem:ar"] = {
                     label = "معلومات دقيقة / الثقة",
                 },
                 dynamicMarketGlobalZoneLabel = {
-                    label = "عامa40074848905d12c107f984aac5d9776 / منطقة / التسمية",
+                    label = "عام / منطقة / التسمية",
                 },
                 dynamicMarketHistoryLimit = {
                     label = "حد السجل",
@@ -7247,7 +7394,7 @@ JobConfigLocales["sky_crimesystem:ar"] = {
                     label = "الندرة / مكافأة / الحد الأقصى",
                 },
                 dynamicMarketRegionalGlobalWeight = {
-                    label = "إقليمي / عامa40074848905d12c107f984aac5d9776 / الوزن",
+                    label = "إقليمي / عام / الوزن",
                 },
                 dynamicMarketRegionalLocalWeight = {
                     label = "إقليمي / محلي / الوزن",
@@ -8016,6 +8163,8 @@ JobConfigLocales["sky_crimesystem:ar"] = {
                 rescueSecondsDescription = "عدد الثواني التي يحتاجها المنقذ لفك قيود الضحية.",
                 rescueItemLabel = "عنصر الإنقاذ",
                 rescueItemDescription = "العنصر الذي يحتاجه المنقذ. اترك الحقل فارغاً لعدم اشتراط أي عنصر.",
+                damageEnabledLabel = "ضرر الأدوات",
+                damageEnabledDescription = "السماح لأدوات الاستجواب بخفض الصحة. يبقى العلاج متاحاً.",
                 allowInventoryLabel = "الضحية تحتفظ بالحقيبة",
                 allowInventoryDescription = "يمكن للضحية المقيدة أن تفتح حقيبتها.",
                 dispatchEnabledLabel = "تفعيل تنبيهات الشرطة",
@@ -8062,16 +8211,16 @@ JobConfigLocales["sky_crimesystem:ar"] = {
                 cameraWorkDescription = "تحريك الكاميرا عند تقييد شخص ما وأثناء استخدام الأدوات.",
                 screenEffectsLabel = "مؤثرات الشاشة",
                 screenEffectsDescription = "اهتزاز، وميض، وتغبيش، وفلاتر ألوان على شاشة الضحية.",
-                objectsSection = "أغراض الاستجواب",
-                objectsEntry = "كائن",
-                objectsEditLabel = "أغراض الاستجواب",
-                objectsEditDescription = "وضع كراسي دائمة وعربات أدوات على الخريطة.",
-                objectsEditButton = "تعديل الأغراض",
+                objectsSection = "كراسي الاستجواب",
+                objectsEntry = "كرسي الاستجواب",
+                objectsEditLabel = "كراسي الاستجواب",
+                objectsEditDescription = "سمِّ كل محطة وضع الكرسي وعربة الأدوات معًا باستخدام أداة التحريك.",
+                objectsEditButton = "تعديل الكراسي",
                 objectsKindLabel = "نوع الغرض",
                 objectsKindChair = "كرسي",
                 objectsKindCart = "عربة أدوات",
                 objectsModelLabel = "نموذج مادة",
-                objectsPositionLabel = "الموقع",
+                objectsPositionLabel = "موضع الكرسي وعربة الأدوات",
                 blockedZonesSection = "المناطق المحظورة",
                 blockedZonesEntry = "منطقة",
                 blockedZonesEditLabel = "المناطق المحظورة",
@@ -8082,11 +8231,10 @@ JobConfigLocales["sky_crimesystem:ar"] = {
                 toolsSection = "أدوات",
                 toolsEntry = "أداة",
                 toolsEditLabel = "أدوات",
-                toolsEditDescription = "إضافة أو تعديل الأدوات التي يمكن استخدامها على الضحية.",
+                toolsEditDescription = "اضبط الضرر والشفاء والتقدم للأدوات المتاحة.",
                 toolsEditButton = "تعديل الأدوات",
-                toolsItemLabel = "العنصر المطلوب",
-                toolsConsumeLabel = "استهلاك مادة",
-                toolsDamageLabel = "الضرر لكل استخدام",
+                toolsPresetLabel = "مشهد GTA",
+                toolsDamageLabel = "الضرر / العلاج لكل استخدام",
                 toolsHealthFloorLabel = "الحد الأدنى للصحة",
                 toolsCooldownLabel = "وقت الانتظار بالثواني",
                 toolsProgressLabel = "التقدم لكل استخدام",

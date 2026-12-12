@@ -1,11 +1,26 @@
 if Sky.Config.voice ~= "yaca" then return end
+Sky.Voice._ProviderResource = "yaca-voice"
 
 local RESOURCE = "yaca-voice"
 
 if IsDuplicityVersion() then
     local previous_voice_ranges = {}
+    local locked_players = {}
 
-    function Sky.Voice._ApplyPlayerProximityOverride(player_source, range)
+    function Sky.Voice._ReadPlayerMuted(player_source)
+        if GetResourceState(RESOURCE) ~= "started" then return nil, "provider_unavailable" end
+        -- Despite its name, the official getter returns voiceSettings.forceMuted.
+        return not not exports[RESOURCE]:getPlayerAliveStatus(player_source)
+    end
+
+    function Sky.Voice._WritePlayerMuted(player_source, muted)
+        if GetResourceState(RESOURCE) ~= "started" then return false, "provider_unavailable" end
+        exports[RESOURCE]:setPlayerAliveStatus(player_source, not muted)
+        if (not not exports[RESOURCE]:getPlayerAliveStatus(player_source)) ~= muted then return false, "provider_error" end
+        return true
+    end
+
+    function Sky.Voice._ApplyPlayerProximityOverride(player_source, range, options)
         if GetResourceState(RESOURCE) ~= "started" then
             return false, "provider_unavailable"
         end
@@ -56,6 +71,15 @@ if IsDuplicityVersion() then
             return false, "provider_error"
         end
         previous_voice_ranges[player_source] = previous_range
+        if options and options.lockUserControl then
+            local locked, lock_error = Sky.Cb.TriggerWithTimeout("sky_base:voice:yacaRangeLock", player_source, 5000, true)
+            if not locked then
+                exports[RESOURCE]:setPlayerVoiceRange(player_source, previous_range)
+                previous_voice_ranges[player_source] = nil
+                return false, lock_error or "provider_error"
+            end
+            locked_players[player_source] = true
+        end
         return true
     end
 
@@ -65,12 +89,20 @@ if IsDuplicityVersion() then
             return true
         end
         if options and options.playerDropped then
+            locked_players[player_source] = nil
             previous_voice_ranges[player_source] = nil
             return true
         end
         if GetResourceState(RESOURCE) ~= "started" then
             return false, "provider_unavailable"
         end
+        if locked_players[player_source] and options and options.resourceStop then
+            TriggerClientEvent("sky_base:voice:yacaClearRangeLock", player_source)
+        elseif locked_players[player_source] then
+            local unlocked, lock_error = Sky.Cb.TriggerWithTimeout("sky_base:voice:yacaRangeLock", player_source, 5000, false)
+            if not unlocked then return false, lock_error or "provider_error" end
+        end
+        locked_players[player_source] = nil
         local ok, provider_error = pcall(function()
             exports[RESOURCE]:setPlayerVoiceRange(player_source, previous_range)
         end)
@@ -92,6 +124,7 @@ if IsDuplicityVersion() then
             return
         end
         previous_voice_ranges = {}
+        locked_players = {}
         Sky.Voice._InvalidatePlayerProximityOverrides("provider_unavailable")
     end)
 
@@ -109,6 +142,26 @@ if IsDuplicityVersion() then
         return exports[RESOURCE]:getPlayersInRadioFrequency(tostring(channel_id)) or {}
     end
 else
+    function Sky.Voice._StartRestrictionClient()
+        local previous_allowed
+        local function set_lock(locked)
+            if GetResourceState(RESOURCE) ~= "started" then return false, "provider_unavailable" end
+            if locked then
+                if previous_allowed == nil then previous_allowed = exports[RESOURCE]:getVoiceRangeChangeAllowedState() end
+                exports[RESOURCE]:setVoiceRangeChangeAllowedState(false)
+            elseif previous_allowed ~= nil then
+                exports[RESOURCE]:setVoiceRangeChangeAllowedState(previous_allowed)
+                previous_allowed = nil
+            end
+            return true
+        end
+        Sky.Cb.Register("sky_base:voice:yacaRangeLock", set_lock)
+        RegisterNetEvent("sky_base:voice:yacaClearRangeLock", function() set_lock(false) end)
+        AddEventHandler("onClientResourceStop", function(resource_name)
+            if resource_name == GetCurrentResourceName() then set_lock(false) end
+            if resource_name == RESOURCE then previous_allowed = nil end
+        end)
+    end
     Sky.Voice._radioCommands = {
         primary = { resource = RESOURCE, command = "+yaca:radioTalking" },
         secondary = { resource = RESOURCE, command = "+yaca:secondaryRadioTalking" }

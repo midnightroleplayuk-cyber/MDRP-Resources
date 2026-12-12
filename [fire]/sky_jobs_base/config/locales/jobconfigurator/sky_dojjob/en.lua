@@ -31,13 +31,6 @@ JobConfigLocales["sky_dojjob:en"] = {
                     label = "Courthouses",
                 },
             },
-            extensions = {
-                invalidSelection = "Invalid selection: {value}",
-                trainingSettings = {
-                    description = "Configure training access, enrollment, approvals, and course planning for this job.",
-                    label = "Training settings",
-                },
-            },
             features = {
                 dojHandovers = {
                     label = "Handovers",
@@ -318,11 +311,9 @@ JobConfigLocales["sky_dojjob:en"] = {
                 courtroom = "Courtroom",
                 registries = "Registry",
                 courthouses = "Courthouses",
-                general = "General",
                 legalCodes = "Legal codes",
                 offences = "Fine catalogue",
                 recordsAccess = "Case-file access",
-                tablet = "Tablet",
                 taxes = "Taxes",
             },
             gavel = {
@@ -392,6 +383,10 @@ JobConfigLocales["sky_dojjob:en"] = {
                 dojCourtroomGavel = {
                     label = "Judge gavel",
                     description = "Gavel model, hand attachment, animation, sound and strike patterns. Changes also apply without restarting.",
+                },
+                dojHearingSelfCheckInCloseMinutes = {
+                    label = "Self check-in deadline",
+                    description = "Minutes after the scheduled start. 0 keeps check-in open until the hearing ends.",
                 },
                 dojHearingParticipantRoles = {
                     label = "Participant roles",
@@ -581,22 +576,6 @@ JobConfigLocales["sky_dojjob:en"] = {
                     description = "Amount charged for each vehicle owned by a player.",
                     label = "Tax per vehicle",
                 },
-            },
-            trainingFieldDescriptions = {
-                allowSelfEnrollment = "Allows employees to enroll themselves in available training sessions.",
-                approvalRequired = "Keeps self-enrollments pending until an authorized instructor approves them.",
-                defaultCapacity = "Default number of seats used when a new training session is created.",
-                enabled = "Makes the Training App available to this job.",
-                requireOnDuty = "Requires employees to be on duty before opening or using the Training App.",
-                upcomingDays = "Number of future days shown in the Training App schedule.",
-            },
-            trainingFields = {
-                allowSelfEnrollment = "Allow self-enrollment",
-                approvalRequired = "Require enrollment approval",
-                defaultCapacity = "Default capacity",
-                enabled = "Enable training",
-                requireOnDuty = "Require duty",
-                upcomingDays = "Upcoming period (days)",
             },
         },
     },

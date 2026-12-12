@@ -9,10 +9,15 @@ CREATE TABLE IF NOT EXISTS `sky_jobs_business_documents` (
     `request_key` VARCHAR(64) NOT NULL,
     `revision` INT UNSIGNED NOT NULL DEFAULT 1,
     `created_at` TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    `deleted_at` DATETIME NULL,
     PRIMARY KEY (`id`),
     UNIQUE KEY `uq_job_document_request` (`job`, `author_identifier`, `request_key`),
-    KEY `idx_job_document_list` (`job`, `template_key`, `id`)
+    KEY `idx_job_document_list` (`job`, `template_key`, `id`),
+    KEY `idx_job_document_active` (`job`, `deleted_at`, `id`)
 ) ENGINE=InnoDB;
+
+ALTER TABLE `sky_jobs_business_documents` ADD COLUMN IF NOT EXISTS `deleted_at` DATETIME NULL;
+CREATE INDEX IF NOT EXISTS `idx_job_document_active` ON `sky_jobs_business_documents` (`job`, `deleted_at`, `id`);
 
 CREATE TABLE IF NOT EXISTS `sky_jobs_service_card_settings` (
     `job` VARCHAR(64) NOT NULL,
@@ -186,6 +191,16 @@ CREATE TABLE
 
 CREATE TABLE
     IF NOT EXISTS `sky_jobs_storageitems` (
+        `name` TEXT NOT NULL,
+        `amount` INT NOT NULL,
+        `metadata` LONGTEXT NULL,
+        `metadata_key` VARCHAR(32) NOT NULL DEFAULT '__nil__',
+        `station_id` VARCHAR(100) NOT NULL,
+        UNIQUE KEY `uniq_station_item_metadata` (`station_id`, `name`(100), `metadata_key`)
+    );
+
+CREATE TABLE
+    IF NOT EXISTS `sky_jobs_fridgeitems` (
         `name` TEXT NOT NULL,
         `amount` INT NOT NULL,
         `metadata` LONGTEXT NULL,
@@ -374,6 +389,33 @@ ALTER TABLE `sky_jobs_logs`
     ADD COLUMN IF NOT EXISTS `amount` INT NULL AFTER `currency`,
     ADD COLUMN IF NOT EXISTS `payment_reference` VARBINARY(128) NULL AFTER `amount`,
     ADD UNIQUE INDEX IF NOT EXISTS `uniq_job_payment` (`job`, `payment_reference`);
+
+-- Bonus reservations and their existing finance receipt are changed in one transaction.
+ALTER TABLE `sky_jobs_logs` ENGINE=InnoDB;
+
+CREATE TABLE IF NOT EXISTS `sky_jobs_bonus_payments` (
+    `id` BIGINT UNSIGNED NOT NULL AUTO_INCREMENT,
+    `job` VARCHAR(50) NOT NULL,
+    `society_account` VARCHAR(128) NOT NULL,
+    `manager_identifier` VARBINARY(128) NOT NULL,
+    `manager_name` VARCHAR(64) NOT NULL,
+    `target_identifier` VARBINARY(128) NOT NULL,
+    `target_name` VARCHAR(128) NOT NULL,
+    `currency` VARCHAR(64) NOT NULL,
+    `amount` INT UNSIGNED NOT NULL,
+    `request_id` VARBINARY(64) NOT NULL,
+    `content` TEXT NOT NULL,
+    `phase` VARCHAR(24) NOT NULL,
+    `error_code` VARCHAR(64) NOT NULL DEFAULT '',
+    `next_attempt_at_ts` BIGINT NOT NULL DEFAULT 0,
+    `created_at` DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    `updated_at` DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+    `paid_at` DATETIME NULL,
+    PRIMARY KEY (`id`),
+    UNIQUE KEY `uq_job_bonus_request` (`job`, `manager_identifier`, `request_id`),
+    KEY `idx_bonus_pending` (`phase`, `next_attempt_at_ts`, `id`),
+    KEY `idx_bonus_recipient` (`target_identifier`, `phase`, `id`)
+) ENGINE=InnoDB;
 
 CREATE TABLE
     IF NOT EXISTS `sky_jobs_finance_balances` (
@@ -687,6 +729,7 @@ CREATE TABLE
         `settings` LONGTEXT NULL,
         `jobs_initialized` TINYINT(1) NOT NULL DEFAULT 0,
         `dispatch_defaults_migrated` TINYINT(1) NOT NULL DEFAULT 0,
+        `primary_groups_migrated` TINYINT(1) NOT NULL DEFAULT 0,
         `registry_catalog_migrated` TINYINT(1) NOT NULL DEFAULT 0,
         `revision` BIGINT NOT NULL DEFAULT 0,
         `updated_at` DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
@@ -722,6 +765,7 @@ CREATE TABLE
 ALTER TABLE `sky_jobs_configurator_settings` ADD COLUMN IF NOT EXISTS `settings` LONGTEXT NULL;
 ALTER TABLE `sky_jobs_configurator_settings` ADD COLUMN IF NOT EXISTS `jobs_initialized` TINYINT(1) NOT NULL DEFAULT 0;
 ALTER TABLE `sky_jobs_configurator_settings` ADD COLUMN IF NOT EXISTS `dispatch_defaults_migrated` TINYINT(1) NOT NULL DEFAULT 0;
+ALTER TABLE `sky_jobs_configurator_settings` ADD COLUMN IF NOT EXISTS `primary_groups_migrated` TINYINT(1) NOT NULL DEFAULT 0;
 ALTER TABLE `sky_jobs_configurator_settings` ADD COLUMN IF NOT EXISTS `revision` BIGINT NOT NULL DEFAULT 0;
 
 UPDATE `sky_jobs_configurator_settings`

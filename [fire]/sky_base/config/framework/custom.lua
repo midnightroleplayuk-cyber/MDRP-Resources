@@ -123,7 +123,7 @@ end
 
 function Sky.FW.PrepareEmptyGroupMembership(name, kind, authorize)
     Sky.Debug("error", "[Sky.FW.PrepareEmptyGroupMembership] Group creation vacancy is unsupported on the custom framework: %s", tostring(name))
-    return nil, "unsupported_framework"
+    return false, "unsupported_framework"
 end
 
 function Sky.FW.ReadGangMemberSnapshot(gang_name, authorize)
@@ -138,7 +138,7 @@ end
 
 function Sky.FW.ReadJobAdoptionSnapshot(job_name, aliases)
     Sky.Debug("error", "[Sky.FW.ReadJobAdoptionSnapshot] Persisted adoption snapshots are unsupported on the custom framework: %s", tostring(job_name))
-    return nil, "unsupported_framework"
+    return false, "unsupported_framework"
 end
 
 function Sky.FW.SetJob(source_or_identifier, job_name, job_grade)

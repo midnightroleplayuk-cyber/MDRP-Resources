@@ -16,10 +16,13 @@ function Sky.VehicleKeys.SetLockState(vehicle, locked)
     return true
 end
 
-function Sky.VehicleKeys.Give(player_id, plate, model)
+function Sky.VehicleKeys.GiveOwned(player_id, plate, model)
     if Sky.Config.vehiclekeys == "auto" or Sky.Config.vehiclekeys == "none" then return end
     TriggerClientEvent("sky_base:client:giveVehicleKeys", player_id, plate, model)
 end
+
+-- Providers may use different grants for registered vehicles and session access.
+Sky.VehicleKeys.Give = Sky.VehicleKeys.GiveOwned
 
 function Sky.VehicleKeys.Remove(player_id, plate, model)
     if Sky.Config.vehiclekeys == "auto" or Sky.Config.vehiclekeys == "none" then return end

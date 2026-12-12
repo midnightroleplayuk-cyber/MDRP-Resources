@@ -18,8 +18,7 @@ JobConfigLocales["sky_jobcreator:en"] = {
                 sky_jobscreator_gangs = { title = "Gang Creator", subtitle = "Manage native gangs and ranks." },
             },
             extensions = {
-                billingSettings = { label = "Billing", description = "Allow this job to issue new invoices. Existing invoices remain available." },
-                billingPrices = { label = "Invoice catalogue", description = "Reasons and prices used when issuing invoices for this job.", itemLabel = "Invoice item" },
+                billingPrices = {   itemLabel = "Invoice item" },
             },
             billingFields = {
                 enabled = "Issue invoices", reason = "Reason key", label = "Display name", amount = "Amount",

@@ -1,11 +1,38 @@
 if Sky.Config.voice ~= "saltychat" then return end
+Sky.Voice._ProviderResource = "saltychat"
 
 local RESOURCE = "saltychat"
 
 if IsDuplicityVersion() then
     local previous_voice_ranges = {}
+    local locked_ranges = {}
 
-    function Sky.Voice._ApplyPlayerProximityOverride(player_source, range)
+    function Sky.Voice._ReadPlayerMuted(player_source)
+        if GetResourceState(RESOURCE) ~= "started" or exports[RESOURCE]:GetPlayerVoiceRange(player_source) <= 0 then return nil, "provider_unavailable" end
+        return not exports[RESOURCE]:GetPlayerAlive(player_source)
+    end
+
+    function Sky.Voice._WritePlayerMuted(player_source, muted)
+        if GetResourceState(RESOURCE) ~= "started" then return false, "provider_unavailable" end
+        exports[RESOURCE]:SetPlayerAlive(player_source, not muted)
+        if (not exports[RESOURCE]:GetPlayerAlive(player_source)) ~= muted then return false, "provider_error" end
+        return true
+    end
+
+    function Sky.Voice._StartRestrictionServer()
+        AddStateBagChangeHandler("SaltyChat_VoiceRange", nil, function(bag_name, _, value)
+        local id = tonumber(bag_name:match("^player:(%d+)$"))
+        if id and locked_ranges[id] and tonumber(value) ~= locked_ranges[id] then
+            SetTimeout(0, function()
+                if locked_ranges[id] and GetResourceState(RESOURCE) == "started" then
+                    exports[RESOURCE]:SetPlayerVoiceRange(id, locked_ranges[id])
+                end
+            end)
+        end
+        end)
+    end
+
+    function Sky.Voice._ApplyPlayerProximityOverride(player_source, range, options)
         if GetResourceState(RESOURCE) ~= "started" then
             return false, "provider_unavailable"
         end
@@ -56,10 +83,12 @@ if IsDuplicityVersion() then
             return false, "provider_error"
         end
         previous_voice_ranges[player_source] = previous_range
+        locked_ranges[player_source] = (not options or options.lockUserControl ~= false) and range or nil
         return true
     end
 
     function Sky.Voice._ClearPlayerProximityOverride(player_source, options)
+        locked_ranges[player_source] = nil
         local previous_range = previous_voice_ranges[player_source]
         if previous_range == nil then
             return true
@@ -92,6 +121,7 @@ if IsDuplicityVersion() then
             return
         end
         previous_voice_ranges = {}
+        locked_ranges = {}
         Sky.Voice._InvalidatePlayerProximityOverrides("provider_unavailable")
     end)
 

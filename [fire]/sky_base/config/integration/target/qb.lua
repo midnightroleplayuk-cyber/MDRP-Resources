@@ -31,6 +31,7 @@ local function map_options(options, target_bone)
             type = "client",
             icon = opt.icon,
             label = opt.label,
+            distance = tonumber(opt.distance),
             action = onSelect and function(entity)
                 onSelect({ entity = entity, name = opt.name, bone = target_bone })
             end or nil,

@@ -18,8 +18,7 @@ JobConfigLocales["sky_jobcreator:se"] = {
                 sky_jobscreator_gangs = { title = "Gängskapare", subtitle = "Hantera inbyggda gäng och deras grader." },
             },
             extensions = {
-                billingSettings = { label = "Fakturering", description = "Tillåt jobbet att skapa nya fakturor. Befintliga fakturor finns kvar." },
-                billingPrices = { label = "Fakturakatalog", description = "Orsaker och priser för jobbets fakturor.", itemLabel = "Fakturarad" },
+                billingPrices = {   itemLabel = "Fakturarad" },
             },
             billingFields = {
                 enabled = "Skapa fakturor", reason = "Orsakskod", label = "Visningsnamn", amount = "Belopp",
@@ -35,7 +34,7 @@ JobConfigLocales["sky_jobcreator:se"] = {
                 },
                 creatorDefaultDuty = {
                     label = "Börja i tjänst",
-                    description = "Ursprunglig tjänstestatus för nya QBCore/Qbox-jobb.",
+                    description = "Standard för nya QBCore/Qbox-jobb: spelare går i tjänst när jobbet tilldelas. Vid inloggning gäller inställningen endast om ForceJobDefaultDutyAtLogin är aktiverat. Det separata jobbet för spelare som är ur tjänst konfigureras oberoende.",
                 },
                 creatorOffDutyPay = {
                     label = "Lön utanför tjänst",

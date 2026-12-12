@@ -10,12 +10,37 @@ interactions use them without requiring a specific police or ambulance resource:
 - `restraint_tool` (assisted release of handcuffs and zipties)
 - `legcuffs`
 - `headbag`
+- `gag` (gag; name configurable in `Config.Gag.item`)
 - `drug_test_kit`
 - `advanced_drug_test_kit`
 - `fake_drug_sample_clean`
 
 Ready-to-copy item definitions for supported inventories are maintained in the
 Sky-Systems documentation under **Jobs Base > Inventory Items**.
+
+## Gag item
+
+Add `gag` to your inventory's item catalog. For ox_inventory, merge its entry
+from the supplied `items_ox.lua` into `ox_inventory/data/items.lua` and copy the
+supplied `gag.png` into `ox_inventory/web/images/`. Keep inventory
+consumption disabled (`consume = 0`): Jobs Base owns consumption and return.
+For native ESX/QB or another inventory, create the same item name through that
+inventory's normal item setup and copy the supplied image to its item image directory.
+Jobs Base registers the usable-item action automatically; do not add a second callback.
+
+Restart the inventory as required by its item setup and start Jobs Base afterward.
+Use the item beside a restrained player, or choose **Apply gag** in the player
+radial. If no other player is within the configured range (2 m by default), using
+the item applies it to yourself, or removes your existing gag. Self-application
+requires free hands and does not require a job or civilian interaction grant.
+Both paths require the item when applying. The default consumes one gag and returns it
+to the person who removes it. Without restraints, a gagged player can remove their
+own gag through the radial menu. Automatic cleanup does not grant replacement items.
+
+Configure these rules through `/jobconfig` → Jobs Base → Interactions → Gag, or
+Job Creator → Settings → Player interactions. `Config.Gag` supplies the plaintext
+settings when the ingame configurator is disabled. With the configurator enabled,
+saved overrides apply; use its existing import workflow for local configuration changes.
 
 ## Restraint checks in Chezza and Hex Inventory
 

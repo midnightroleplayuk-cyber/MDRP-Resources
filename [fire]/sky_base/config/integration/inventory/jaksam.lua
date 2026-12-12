@@ -213,18 +213,11 @@ end
 ---@return boolean
 function Sky.FW.CanCarryWeapon(source, weaponName, metadata)
     local uppercase_weapon_name = string.upper(weaponName)
-    if Sky.Config.framework == "esx" then
-        local x_player = ESX.GetPlayerFromId(source)
-        if not x_player then
-            Sky.Debug("error", "[Sky.FW.CanCarryWeapon] Jaksam ESX player not found (source=%s)", tostring(source))
-            return false
-        end
-        return not x_player.hasWeapon(uppercase_weapon_name)
-    end
     return exports["jaksam_inventory"]:canCarryItem(source, uppercase_weapon_name, 1)
 end
 
----@description Add a weapon through Jaksam's ESX compatibility hook or inventory export; returns success.
+-- Jaksam stores weapons as items; its ESX hasWeapon/removeWeapon hooks are stubs.
+---@description Add a weapon through Jaksam's inventory export; returns success.
 ---@param source number
 ---@param weaponName string
 ---@param ammo number
@@ -232,49 +225,35 @@ end
 ---@return boolean
 function Sky.FW.AddWeapon(source, weaponName, ammo, metadata)
     local uppercase_weapon_name = string.upper(weaponName)
-    if Sky.Config.framework == "esx" then
-        local x_player = ESX.GetPlayerFromId(source)
-        if not x_player then
-            Sky.Debug("error", "[Sky.FW.AddWeapon] Jaksam ESX player not found (source=%s)", tostring(source))
-            return false
-        end
-        if x_player.hasWeapon(uppercase_weapon_name) then
-            return false
-        end
-        x_player.addWeapon(uppercase_weapon_name, ammo)
-        return x_player.hasWeapon(uppercase_weapon_name)
-    end
     return Sky.FW.AddItem(source, uppercase_weapon_name, 1, nil, metadata or { ammo = ammo }) == true
 end
 
----@description Remove a weapon through Jaksam's ESX compatibility hook or inventory export; returns success.
+---@description Remove a weapon through Jaksam's inventory export; returns success.
 ---@param source number
 ---@param weaponName string
 ---@param metadata? table
 ---@return boolean
 function Sky.FW.RemoveWeapon(source, weaponName, metadata)
     local uppercase_weapon_name = string.upper(weaponName)
-    if Sky.Config.framework == "esx" then
-        local x_player = ESX.GetPlayerFromId(source)
-        if not x_player then
-            Sky.Debug("error", "[Sky.FW.RemoveWeapon] Jaksam ESX player not found (source=%s)", tostring(source))
-            return false
-        end
-        if not x_player.hasWeapon(uppercase_weapon_name) then
-            return false
-        end
-        x_player.removeWeapon(uppercase_weapon_name)
-        return not x_player.hasWeapon(uppercase_weapon_name)
-    end
     return Sky.FW.RemoveItem(source, uppercase_weapon_name, 1, nil, metadata) > 0
 end
 
----@description Registers an ESX usable item callback.
+---@description Registers a usable item callback with the Sky argument contract.
 ---@param name string
 ---@param callback function|nil
 ---@return boolean
 function Sky.FW.RegisterUsableItem(name, callback)
-    exports['jaksam_inventory']:registerUsableItem(name, callback)
+    local use_callback
+    if callback then
+        use_callback = function(source, item_or_name, inventory_item)
+            -- Jaksam passes the item name before the item table on ESX.
+            if type(item_or_name) == "string" then
+                return callback(source, inventory_item)
+            end
+            return callback(source, item_or_name)
+        end
+    end
+    exports["jaksam_inventory"]:registerUsableItem(name, use_callback)
     return true
 end
 

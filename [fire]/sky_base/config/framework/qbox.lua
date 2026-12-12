@@ -197,8 +197,13 @@ if Sky.Config.framework == "qbox" then
     end
 
     function Sky.FW.GetName(sourceOrIdentifier)
-        local xPlayer = exports.qbx_core:GetPlayer(sourceOrIdentifier)
-        if not xPlayer and tonumber(sourceOrIdentifier) and tonumber(sourceOrIdentifier) <= 0 then
+        local xPlayer
+        if type(sourceOrIdentifier) == "number" then
+            xPlayer = exports.qbx_core:GetPlayer(sourceOrIdentifier)
+        elseif type(sourceOrIdentifier) == "string" then
+            xPlayer = exports.qbx_core:GetPlayerByCitizenId(sourceOrIdentifier)
+        end
+        if not xPlayer and type(sourceOrIdentifier) ~= "string" then
             return "Unknown Player"
         end
 
@@ -258,6 +263,7 @@ if Sky.Config.framework == "qbox" then
             from = "players p",
             joins = {},
             identifier = "p.citizenid",
+            citizenNumber = "p.citizenid",
             firstname = "JSON_UNQUOTE(JSON_EXTRACT(p.charinfo, '$.firstname'))",
             lastname = "JSON_UNQUOTE(JSON_EXTRACT(p.charinfo, '$.lastname'))",
             gender = [[CASE
@@ -583,7 +589,7 @@ if Sky.Config.framework == "qbox" then
 
     function Sky.FW.ReadJobAdoptionSnapshot(job_name, aliases)
         Sky.Debug("error", "[Sky.FW.ReadJobAdoptionSnapshot] Persisted adoption snapshots are unsupported on Qbox: %s", tostring(job_name))
-        return nil, "unsupported_framework"
+        return false, "unsupported_framework"
     end
 
 

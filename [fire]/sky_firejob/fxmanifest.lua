@@ -4,9 +4,9 @@ lua54 'yes'
 
 author 'Sky-Systems'
 description 'Fire Job'
-version "1.20.0"
+version "1.25.0"
 
--- sky-profiler-build: Bbf94767429f2791e7ad75dbb98189278
+-- sky-profiler-build: Bfda471d585d361ab2333f1ebc12018c0
 -- Sky Profiler: optional performance diagnostics for Sky support.
 -- Default: disabled. Adds anonymous IDs to manually recorded FiveM profiles.
 -- No automatic recordings or uploads. Private source mapping stays with Sky.
@@ -26,6 +26,7 @@ shared_scripts {
     "source/dependencies.lua",
     '@sky_jobs_base/source/shared/job_keybind_config.lua',
     'source/shared/fire_effects.lua',
+    'source/shared/fire_sync.lua',
     '@sky_jobs_base/source/shared/state_sync.lua',
 	'source/shared/heli_bucket_geometry.lua',
 	'source/shared/water_monitor_geometry.lua',

@@ -9,142 +9,6 @@ JobConfigLocales["sky_policejob:cz"] = {
                     title = "Policie",
                 },
             },
-            dispatchActions = {
-                addChannel = "Přidat rádiový kanál",
-                addKeyword = "Přidat klíčové slovo",
-                addPoi = "Přidat bod zájmu",
-                addReporter = "Přidat oznamovatele",
-                addStatus = "Přidat stav FMS",
-                addVehicle = "Přidat virtuální jednotku",
-                addVehicleType = "Přidat typ jednotky",
-                currentLocation = "Použít aktuální polohu",
-            },
-            dispatchFieldDescriptions = {
-                autoAlarm = "Při vytvoření incidentu okamžitě přiřadí odpovídající dostupné jednotky.",
-                available = "Jednotky v tomto stavu mohou být navrženy a přiřazeny k novému incidentu.",
-                averageResponseSpeedKmh = "Vypočítá zobrazený odhad příjezdu z přímé vzdálenosti.",
-                callsign = "Jedinečný rádiový volací znak zobrazený, když hráči obsluhují tuto virtuální jednotku.",
-                centerEnabled = "Umožňuje oprávněným členům ve službě obsluhovat dispečink.",
-                channelId = "ID rádiového kanálu pro PMA Voice, SaltyChat a YACA. Číselná ID jako 2500 zůstávají nezměněna; PMA Voice mapuje textová ID na stabilní číslo.",
-                channelLabel = "Čitelný název kanálu zobrazený dispečerům a jednotkám.",
-                crewCapacity = "Nejvyšší počet členů jednotky. Hodnota 0 znamená neomezenou posádku.",
-                defaultChannel = "Dispečeři se k tomuto kanálu připojují na začátku směny. Jednotky se připojují ručně na kartě Rádio. Chcete-li použít výchozí nastavení skupiny úloh, vyberte možnost Žádná.",
-                emergencyAppEnabled = "Umožňuje vybrat tuto úlohu jako veřejnou službu v aplikaci Tísňové volání.",
-                enabled = "Zpřístupní tuto úlohu aplikaci Dispatch a incidentům mezi úlohami.",
-                icon = "Vyberte ikonu zobrazenou pro tuto kategorii jednotek v aplikaci Dispatch.",
-                incidentAssessmentEnabled = "Zobrazuje lékařské otázky a otázky týkající se posouzení nebezpečí v celém příjmu incidentů.",
-                jobs = "Další názvy úloh, které přijímají incidenty pomocí tohoto klíčového slova.",
-                joinLocked = "Po obsazení jednotky zabrání připojení dalších členů.",
-                minimumCrew = "Nejnižší počet členů ve vybraných jednotkách tohoto výjezdového plánu.",
-                noUnitFallback = "Bez střediska nebo personální jednotky odešle oznámení Sky všem členům ve službě.",
-                poiId = "Stálý technický identifikátor, na který lze odkazovat i po přejmenování bodu zájmu.",
-                radius = "Maximální vzdálenost v metrech, na kterou lze slyšet hlášení stanice.",
-                readyStatusCode = "Stav FMS použitý, když je prostředek připraven k vyslání.",
-                requirements = "Odpovězte na poptávku jako páry TYPE:COUNT, například PATROL:2,CRIME:1.",
-                resourceType = "Zařadí operační prostředek pro filtrování a koordinaci dispečinku.",
-                respondingStatusCode = "Stav FMS použitý, když prostředek vyjíždí k události.",
-                shortLabel = "Volitelný krátký popisek na šesti tlačítkách paměti rádiových kanálů.",
-                stationId = "Přiřadí jednotku ke stanici nastavené v profilu dispečinku.",
-                statusCode = "Číselný stav FMS zobrazený na ručním rádiu.",
-                statusLabel = "Význam tohoto stavu FMS pro dispečery a jednotky.",
-                unitId = "Stálý technický identifikátor zachová jednotku i po změně volacího znaku.",
-                vehicleType = "Musí odpovídat kódu typu vozidla nakonfigurovanému v předchozí podsekci.",
-                vehicleTypeCode = "Krátký kód jednotky používaný v požadavcích na odezvu, například PATROL, CRIME, EMS nebo RESCUE.",
-                vehicleTypeLabel = "Čitelný název této kategorie jednotek.",
-            },
-            dispatchFields = {
-                address = "Adresa",
-                autoAlarm = "Automatický alarm",
-                available = "K dispozici k odeslání",
-                averageResponseSpeedKmh = "Odhadovaná rychlost odezvy (km/h)",
-                callsign = "Volací značka",
-                category = "Kategorie",
-                centerEnabled = "Povolit dispečink",
-                channelId = "ID kanálu",
-                code = "Kód",
-                crewCapacity = "Kapacita posádky",
-                defaultChannel = "Výchozí rádiový kanál",
-                emergencyAppEnabled = "Zobrazit v aplikaci Emergency App",
-                enabled = "Povolit odeslání",
-                icon = "Ikona",
-                incidentAssessmentEnabled = "Povolit vyhodnocení stavu nouze",
-                jobs = "Cílové úlohy (oddělené čárkami)",
-                joinLocked = "Uzamknout připojení posádky",
-                keywordCode = "Kód klíčového slova",
-                label = "Štítek",
-                minimumCrew = "Minimální posádka",
-                name = "Jméno",
-                noUnitFallback = "Informujte zaměstnance ve službě bez jednotek",
-                noneChannel = "Žádné / výchozí skupina",
-                note = "Poznámka",
-                phone = "Telefon",
-                poiId = "Stálé ID bodu zájmu",
-                radius = "Poloměr oznámení",
-                readyStatusCode = "Kód stavu připravenosti",
-                requirements = "Požadované jednotky (například PATROL:2,CRIME:1)",
-                resourceType = "Typ prostředku",
-                respondingStatusCode = "Kód stavu výjezdu",
-                shortLabel = "Popisek paměti rádia",
-                stationId = "ID stanice",
-                type = "Typ",
-                unitId = "Stálé ID jednotky",
-                vehicleType = "Typ jednotky odpovědi",
-                radioButton = "Tlačítko",
-                radioButtonAction = "Činnost tlačítka",
-                radioButtonStatus = "FMS Stav",
-            },
-            dispatchIconOptions = {
-                crime = "Kriminální jednotka",
-                emergency = "Pohotovostní jednotka",
-                ems = "Jednotka EMS",
-                fire = "Požární jednotka",
-                heavy = "Těžká jednotka",
-                k9 = "Jednotka K-9",
-                medical = "Lékařská jednotka",
-                patrol = "Hlídka",
-                rescue = "Záchranná jednotka",
-                service = "Servisní jednotka",
-                supervisor = "Vedoucí",
-                tactical = "Taktická jednotka",
-            },
-            dispatchNavigation = {
-                active = "Odeslání aktivní",
-                description = "Nakonfigurujte nouzový příjem, rádio, jednotky, plány odezvy, umístění a data reportérů pro tuto úlohu.",
-                inactive = "Odesílání zakázáno",
-                steps = {
-                    accessText = "Povolte odesílání a rozhodněte, zda tato úloha může obsluhovat dispečink.",
-                    accessTitle = "Přístup a nouzový příjem",
-                    fleetText = "Konfigurace kanálů, stavových kódů FMS, typů vozidel a volacích značek.",
-                    fleetTitle = "Rádio a flotila",
-                    responseText = "Dokončete pomocí klíčových slov, požadavků na odezvu a bodů zájmu.",
-                    responseTitle = "Plány odezvy",
-                },
-                summary = {
-                    channels = "Rozhlasové kanály",
-                    plans = "Plány odezvy",
-                    reporters = "Známí oznamovatelé",
-                    statuses = "Dostupné FMS",
-                    units = "Virtuální jednotky",
-                },
-                title = "Odeslání",
-                warnings = {
-                    channels = "Neexistují žádné explicitní rádiové kanály; bude použit záložní kanál pracovní skupiny.",
-                    defaultChannel = "Vybraný výchozí kanál již neexistuje.",
-                    disabled = "Odesílání je pro tuto úlohu zakázáno.",
-                    statuses = "Musí být k dispozici alespoň jeden stav FMS, aby bylo možné spustit alarm.",
-                },
-            },
-            extensionDescriptions = {
-                dispatchChannels = "Definuje rádiové kanály, ke kterým se mohou připojit jednotky a personální dispečinky.",
-                dispatchKeywords = "Definuje klíčová slova incidentu, požadovaný počet vozidel, zúčastněné úlohy a volitelný automatický alarm.",
-                dispatchPois = "Ukládá stanice a společná místa pro formuláře incidentů a hlášení stanic podle polohy.",
-                dispatchReporters = "Spravuje jména oznamovatelů, telefonní čísla a poznámky dispečinku pro tuto profesi.",
-                dispatchStatusCodes = "Konfiguruje štítky stavu FMS a které stavy se počítají jako dostupné pro nové incidenty.",
-                dispatchVehicleTypes = "Definuje kategorie jednotek používané plány reakce, jako je Patrol, Crime Unit, EMS nebo Rescue.",
-                dispatchVehicles = "Definuje virtuální expediční vozidla, která mohou být obsluhována odkudkoli, aniž by bylo nutné vytvořit vozidlo.",
-                dispatchRadioButtons = "Nastaví centrálně nastavenou akci pro každé fyzické funkční tlačítko.",
-                dispatchRadioFmsKeys = "Přiřadí FMS status na fyzické číselné klávesy. Keypad provádí pouze FMS změny.",
-            },
             extensions = {
                 caseNumbering = {
                     label = "Čísla případů",
@@ -156,26 +20,6 @@ JobConfigLocales["sky_policejob:cz"] = {
                         },
                     },
                 },
-                dispatchReporters = "Známí oznamovatelé",
-                invalidSelection = "Neplatná volba: {value}",
-                trainingSettings = {
-                    description = "Nakonfigurujte přístup ke školení, registraci, schválení a plánování kurzu pro tuto úlohu.",
-                    label = "Nastavení tréninku",
-                },
-                dispatchChannels = "Rozhlasové kanály",
-                dispatchKeywords = "Klíčová slova a plány odezvy",
-                dispatchPois = "Dispečink POI",
-                dispatchSettings = {
-                    description = "Nastavte dispečerský přístup, nouzový příjem a výchozí rádiový kanál.",
-                    label = "Nastavení odeslání",
-                },
-                dispatchStatusCodes = "Kódy stavu",
-                dispatchVehicleTypes = "Vyšlete typy vozidel",
-                dispatchVehicles = "Údaje o expedici flotily",
-                emptyDescription = "Pomocí tlačítka Přidat výše vytvořte první položku.",
-                emptyTitle = "Zatím není nic nakonfigurováno",
-                dispatchRadioButtons = "Knoflíky pro radiovou funkci",
-                dispatchRadioFmsKeys = "FMS Klíčové přiřazení",
             },
             features = {
                 billing = {
@@ -227,44 +71,17 @@ JobConfigLocales["sky_policejob:cz"] = {
                     label = "Palubní radar",
                 },
             },
-            messages = {
-                dispatchEmergencyRequiresDispatch = "Zobrazení této práce v tísňové aplikaci vyžaduje zapnutý dispečink. Zapněte dispečink nebo v jeho nastavení vypněte zobrazení v tísňové aplikaci.",
-                dispatchJobNotCovered = "Žádný aktivní dispečink nepokrývá práci „{job}“. V sky_jobs_base/config/config.lua přidejte „{job}“ do coveredJobs v příslušném profilu Config.Dispatch.centers a restartujte sky_jobs_base. Obnovení nastavení toto přiřazení nemění.",
-                invalidDispatchChannels = "ID rádiových kanálů musí být jedinečná a každý kanál musí mít platný název.",
-                invalidDispatchDefaultChannel = "Výchozí rádiový kanál neexistuje. V nastavení dispečinku vyberte existující kanál nebo „Žádný“.",
-                invalidDispatchKeywords = "Výjezdové plány musí mít jedinečné kódy a platné požadavky TYP:POČET.",
-                invalidDispatchPois = "ID, názvy a souřadnice bodů zájmu musí být platné a jedinečné.",
-                invalidDispatchRadioButtons = "Zkontrolujte funkční tlačítka rádia: každé podporované tlačítko použijte jen jednou a vyberte akci z jeho seznamu.",
-                invalidDispatchRadioFmsKeys = "Zkontrolujte klávesy FMS rádia: každou klávesu (0-9, * nebo #) použijte jen jednou a přiřaďte jí existující stavový kód nebo ji nechte nepřiřazenou.",
-                invalidDispatchReadyStatus = "V nastavení dispečinku vyberte kód připravenosti, který je v seznamu stavových kódů označen jako dostupný.",
-                invalidDispatchReporters = "Data známých oznamovatelů překračují povolený počet položek nebo délku polí.",
-                invalidDispatchRespondingStatus = "V nastavení dispečinku vyberte kód výjezdu, který je v seznamu stavových kódů označen jako nedostupný.",
-                invalidDispatchSettings = "Vyberte existující dostupný stav připravenosti, nedostupný stav výjezdu a platný výchozí kanál.",
-                invalidDispatchStatusCodes = "Kódy FMS musí být jedinečné a alespoň jeden stav musí být dostupný.",
-                invalidDispatchVehicleTypes = "Kódy typů výjezdových jednotek musí být jedinečné a úplné.",
-                invalidDispatchVehicles = "ID jednotek a volací znaky musí být jedinečné a odkazy na typy i stanice musí existovat.",
-            },
             settingFields = {
                 gangMinimumGrade = "Minimální hodnost",
-                gang = "Gang",
-                component = "Komponenta",
-                description = "Popis",
                 fineAmount = "Výše pokuty",
-                itemName = "Název předmětu",
                 length = "Délka",
-                max = "Max.",
                 maxOverKmh = "Max. překročení",
-                min = "Min",
                 minOverKmh = "Min. překročení",
-                model = "Model rekvizity",
                 propModel = "Model rekvizity",
-                reason = "Důvod",
                 vehicleClass = "Třída",
             },
             settingGroups = {
-                access = {
-                    label = "Přístup",
-                },
+                pepperSpray = { label = "Pepřový sprej" },
                 animation = {
                     label = "Animace",
                 },
@@ -313,17 +130,11 @@ JobConfigLocales["sky_policejob:cz"] = {
                 clampWeld = {
                     label = "Odřezávání botičky",
                 },
-                cleanup = {
-                    label = "Úklid",
-                },
                 collection = {
                     label = "Sběr",
                 },
                 controls = {
                     label = "Ovládání",
-                },
-                creator = {
-                    label = "Tvůrce",
                 },
                 crimeSceneTape = {
                     label = "Páska místa činu",
@@ -346,12 +157,6 @@ JobConfigLocales["sky_policejob:cz"] = {
                 delivery = {
                     label = "Doručení",
                 },
-                detection = {
-                    label = "Detekce",
-                },
-                dispatch = {
-                    label = "Dispečink",
-                },
                 escape = {
                     label = "Útěk",
                 },
@@ -363,9 +168,6 @@ JobConfigLocales["sky_policejob:cz"] = {
                 },
                 fastLock = {
                     label = "Automatické rychlé zaměření",
-                },
-                general = {
-                    label = "Obecné",
                 },
                 gpsTracker = {
                     label = "GPS lokátor",
@@ -451,10 +253,6 @@ JobConfigLocales["sky_policejob:cz"] = {
                 jailOutfitMale = {
                     label = "Pánské oblečení",
                 },
-                keybinds = {
-                    description = "Výchozí klávesa FiveM, např. E, F6 nebo MOUSE_BUTTON:MOUSE_RIGHT. Prázdná hodnota znamená žádnou výchozí klávesu. Hráči mohou měnit přiřazení v nastavení FiveM; uložená osobní přiřazení zůstanou zachována.",
-                    label = "Klávesové zkratky",
-                },
                 keybindsHandcuff = {
                     label = "Klávesa spoutání",
                 },
@@ -515,20 +313,11 @@ JobConfigLocales["sky_policejob:cz"] = {
                 playerSearchAnimation = {
                     label = "Animace prohlídky",
                 },
-                props = {
-                    label = "Rekvizity",
-                },
                 reasons = {
                     label = "Důvody",
                 },
-                release = {
-                    label = "Vyzvednutí",
-                },
                 restore = {
                     label = "Obnovení",
-                },
-                rules = {
-                    label = "Pravidla",
                 },
                 scan = {
                     label = "Sken",
@@ -587,9 +376,6 @@ JobConfigLocales["sky_policejob:cz"] = {
                 theme = {
                     label = "Motiv",
                 },
-                timing = {
-                    label = "Časování",
-                },
                 warningUi = {
                     label = "Varovné rozhraní",
                 },
@@ -632,7 +418,6 @@ JobConfigLocales["sky_policejob:cz"] = {
             },
             settingSections = {
                 radarGun = "Radarová pistole",
-                billing = "Fakturace",
                 cctv = "CCTV",
                 dispatch = "Dispečink",
                 equipment = "Vybavení",
@@ -646,32 +431,73 @@ JobConfigLocales["sky_policejob:cz"] = {
                 speedCamera = "Rychlostní kamera",
                 spikeStrips = "Hřebíkové pásy",
                 stations = "Stanice",
-                tablet = "Aplikace tabletu",
                 tracking = "Sledování",
-                fakePlates = "Falešné desky",
-                general = "Generál",
             },
             settingSubsections = {
                 app = "Aplikace rychlostní kamery",
                 apps = "Aplikace",
                 billing = "Fakturace",
                 canteen = "Vězeňská kantýna",
-                dispatch = "Dispečink",
                 durability = "Odolnost",
                 electrical = "Vězeňský rozvaděč",
-                general = "Obecné",
                 handcuffs = "Pouta a stahovací pásky",
                 inmates = "Vězni",
                 jobs = "Vězeňské práce",
-                keybinds = "Klávesové zkratky",
                 motionDetection = "Detekce pohybu",
                 mugshot = "Identifikační fotografie",
                 placement = "Umístění",
                 repair = "Oprava",
                 timing = "Časování",
-                visuals = "Vzhled",
             },
             settings = {
+                pepperSprayEnabled = { label = "Povolit pepřový sprej" },
+                pepperSprayWeaponName = { label = "Název zbraně" },
+                pepperSprayDefaultAmmo = { label = "Výchozí náplň" },
+                pepperSprayMaxAmmo = { label = "Maximální náplň" },
+                pepperSprayEyeDropsEnabled = { label = "Povolit protijed v očních kapkách" },
+                pepperSprayEyeDropsItem = { label = "Předmět očních kapek" },
+                pepperSprayDetectionControl = { label = "Ovládání spreje" },
+                pepperSprayEffectDurationMs = { label = "Doba účinku (ms)" },
+                pepperSprayMainTimecycle = { label = "Hlavní timecycle" },
+                pepperSprayExtraTimecycle = { label = "Dodatečný timecycle" },
+                pepperSprayMaximumDistance = { label = "Maximální vzdálenost" },
+                pepperSprayMaximumAngle = { label = "Maximální úhel" },
+                pepperSpraySprayCanMaleAnimDict = { label = "Slovník animace spreje (muž)" },
+                pepperSpraySprayCanMaleAnimName = { label = "Název animace spreje (muž)" },
+                pepperSpraySprayCanMaleAnimFlag = { label = "Příznak animace spreje (muž)" },
+                pepperSpraySprayCanFemaleAnimDict = { label = "Slovník animace spreje (žena)" },
+                pepperSpraySprayCanFemaleAnimName = { label = "Název animace spreje (žena)" },
+                pepperSpraySprayCanFemaleAnimFlag = { label = "Příznak animace spreje (žena)" },
+                pepperSprayStowMaleAnimDict = { label = "Slovník animace uložení (muž)" },
+                pepperSprayStowMaleAnimName = { label = "Název animace uložení (muž)" },
+                pepperSprayStowMaleAnimFlag = { label = "Příznak animace uložení (muž)" },
+                pepperSprayStowFemaleAnimDict = { label = "Slovník animace uložení (žena)" },
+                pepperSprayStowFemaleAnimName = { label = "Název animace uložení (žena)" },
+                pepperSprayStowFemaleAnimFlag = { label = "Příznak animace uložení (žena)" },
+                pepperSprayStowDurationMs = { label = "Doba animace uložení (ms)" },
+                pepperSprayVisualModel = { label = "Viditelný model rekvizity" },
+                pepperSprayPosterTagBone = { label = "Kost ruky" },
+                pepperSprayCalibratedPropOffsetX = { label = "Kalibrovaný posun rekvizity X" },
+                pepperSprayCalibratedPropOffsetY = { label = "Kalibrovaný posun rekvizity Y" },
+                pepperSprayCalibratedPropOffsetZ = { label = "Kalibrovaný posun rekvizity Z" },
+                pepperSprayCalibratedPropRotationX = { label = "Kalibrované natočení rekvizity X" },
+                pepperSprayCalibratedPropRotationY = { label = "Kalibrované natočení rekvizity Y" },
+                pepperSprayCalibratedPropRotationZ = { label = "Kalibrované natočení rekvizity Z" },
+                pepperSprayEmitterAsset = { label = "Zdroj částic" },
+                pepperSprayEmitterName = { label = "Název částice" },
+                pepperSprayEmitterScale = { label = "Měřítko částice" },
+                pepperSprayScaledNozzleOffsetX = { label = "Posun trysky X" },
+                pepperSprayScaledNozzleOffsetY = { label = "Posun trysky Y" },
+                pepperSprayScaledNozzleOffsetZ = { label = "Posun trysky Z" },
+                pepperSprayLinearNozzleRotationX = { label = "Lineární natočení trysky X" },
+                pepperSprayLinearNozzleRotationY = { label = "Lineární natočení trysky Y" },
+                pepperSprayLinearNozzleRotationZ = { label = "Lineární natočení trysky Z" },
+                pepperSpraySoundEnabled = { label = "Povolit zvuk spreje" },
+                pepperSpraySoundName = { label = "Název zvuku spreje" },
+                pepperSpraySoundSet = { label = "Sada zvuků spreje" },
+                pepperSprayJobRestriction = { label = "Omezit podle zaměstnání" },
+                pepperSprayAllowedJobs = { label = "Povolená zaměstnání", itemLabel = "Zaměstnání" },
+                pepperSprayAffectNpcs = { label = "Ovlivnit NPC" },
                 radarGunClearKey = { label = "Radarová pistole: Vymazat měření" },
                 radarGunToggleUiKey = { label = "Radarová pistole: Přepnout rozhraní" },
                 radarGunNoTargetHoldMs = { label = "Doba uchování cíle (ms)" },
@@ -709,9 +535,13 @@ JobConfigLocales["sky_policejob:cz"] = {
                     description = "Počet milisekund strávených nasazováním elektronického náramku.",
                     label = "Doba nasazení",
                 },
-                ankleMonitorAnimScenario = {
-                    description = "Scénář přehrávaný při nasazování elektronického náramku.",
-                    label = "Scénář nasazení",
+                ankleMonitorAnimDict = {
+                    description = "Slovník animací pro nasazení nebo sejmutí elektronického náramku.",
+                    label = "Slovník animací",
+                },
+                ankleMonitorAnimName = {
+                    description = "Klip ze slovníku animací přehrávaný při nasazení nebo sejmutí náramku.",
+                    label = "Animační klip",
                 },
                 ankleMonitorAttachBone = {
                     description = "Kost postavy (ped) použitá k připojení rekvizity elektronického náramku.",
@@ -794,7 +624,7 @@ JobConfigLocales["sky_policejob:cz"] = {
                     label = "Interval kontroly zóny",
                 },
                 ankleMonitorZoneDispatchCooldownSeconds = {
-                    description = "Počet sekund před odesláním dalšího hlášení o zóně elektronického náramku.",
+                    description = "Počet sekund, po kterých lze poslat další hlášení o překročení zóny elektronického náramku.",
                     label = "Prodleva dispečinku zóny",
                 },
                 ankleMonitorZoneEnabled = {
@@ -813,51 +643,9 @@ JobConfigLocales["sky_policejob:cz"] = {
                     description = "Velikost kroku použitá pro obrysy zóny elektronického náramku.",
                     label = "Krok obrysu",
                 },
-                billingAccount = {
-                    description = "Záložní účet použitý, pokud práce nemá nakonfigurovaný účet společnosti.",
-                    label = "Záložní účet společnosti",
-                },
-                billingCloseOnSuccess = {
-                    description = "Zavřít rozhraní účtování po vystavení účtu.",
-                    label = "Zavřít po úspěchu",
-                },
-                billingCurrency = {
-                    description = "Klíč měny použitý pro účtování. Ponechte prázdné pro výchozí měnu.",
-                    label = "Měna",
-                },
                 billingCustomReasons = {
                     description = "Povolit vlastní důvody účtování místo pouze předvoleb.",
                     label = "Vlastní důvody",
-                },
-                billingDepositToSociety = {
-                    description = "Ukládat příjmy z účtování na účet společnosti dané práce.",
-                    label = "Vklad do společnosti",
-                },
-                billingMaxReasonLength = {
-                    description = "Maximální počet znaků pro vlastní důvod účtování.",
-                    label = "Délka důvodu",
-                },
-                billingMode = {
-                    description = "Zvolte, zda policejní účty strhávají platbu okamžitě, vyžadují potvrzení od občana, nebo používají systém účtování rámce.",
-                    label = "Režim účtování",
-                    options = {
-                        consent = "Zaplatit nebo odmítnout",
-                        framework = "Účet rámce",
-                        instant = "Okamžitá platba",
-                    },
-                },
-                billingRange = {
-                    description = "Maximální vzdálenost k cíli pro vystavení policejního účtu.",
-                    label = "Dosah účtování",
-                },
-                billingReasonPresets = {
-                    description = "Předvolené důvody účtování zobrazené v rozhraní účtování.",
-                    itemLabel = "Důvod",
-                    label = "Předvolby důvodů",
-                },
-                billingRefreshSeconds = {
-                    description = "Interval obnovení cíle, dokud je otevřené rozhraní účtování.",
-                    label = "Sekundy obnovení",
                 },
                 billingShowRecipientName = {
                     description = "Zobrazit jméno občana v náhledech pokut a na účtenkách.",
@@ -1233,6 +1021,16 @@ JobConfigLocales["sky_policejob:cz"] = {
                 dispatchShotsFiredRequireDuty = {
                     description = "Upozornit pouze hráče, kteří jsou aktuálně ve službě.",
                     label = "Hlášení výstřelů vyžaduje službu",
+                },
+                dispatchShotsFiredRestrictToAreas = {
+                    label = "Hlásit výstřely jen v určených oblastech",
+                    description = "Výstřely mohou vyvolat hlášení uvnitř vyznačených oblastí. Při prázdném seznamu se výstřely nehlásí.",
+                },
+                dispatchShotsFiredAreas = {
+                    label = "Oblasti hlášení",
+                    itemLabel = "Oblast hlášení",
+                    description = "Vyznačte oblasti na mapě a změny potvrďte uložením nastavení.",
+                    invalidPolygon = "Vyznačte hranici, která uzavírá plochu.",
                 },
                 dispatchShotsFiredSendDispatch = {
                     description = "Vytvořit záznam dispečinku při zjištění výstřelů.",
@@ -1802,6 +1600,30 @@ JobConfigLocales["sky_policejob:cz"] = {
                     description = "Komponenta rukou dámského vězeňského oblečení.",
                     label = "Ruce",
                 },
+                jailOutfitFemaleBags1 = {
+                    description = "Nativní index modelu vězeňského oblečení: Taška.",
+                    label = "Taška 1",
+                },
+                jailOutfitFemaleBags2 = {
+                    description = "Nativní index textury vězeňského oblečení: Taška.",
+                    label = "Taška 2",
+                },
+                jailOutfitFemaleBproof1 = {
+                    description = "Nativní index modelu vězeňského oblečení: Vesta.",
+                    label = "Vesta 1",
+                },
+                jailOutfitFemaleBproof2 = {
+                    description = "Nativní index textury vězeňského oblečení: Vesta.",
+                    label = "Vesta 2",
+                },
+                jailOutfitFemaleBracelets1 = {
+                    description = "Nativní index modelu vězeňského oblečení: Náramek. Hodnota -1 předmět odstraní.",
+                    label = "Náramek 1",
+                },
+                jailOutfitFemaleBracelets2 = {
+                    description = "Nativní index textury vězeňského oblečení: Náramek.",
+                    label = "Náramek 2",
+                },
                 jailOutfitFemaleChain1 = {
                     description = "Model řetízku dámského vězeňského oblečení.",
                     label = "Řetízek 1",
@@ -1818,6 +1640,14 @@ JobConfigLocales["sky_policejob:cz"] = {
                     description = "Textura nášivek dámského vězeňského oblečení.",
                     label = "Nášivky 2",
                 },
+                jailOutfitFemaleEars1 = {
+                    description = "Nativní index modelu vězeňského oblečení: Náušnice. Hodnota -1 předmět odstraní.",
+                    label = "Náušnice 1",
+                },
+                jailOutfitFemaleEars2 = {
+                    description = "Nativní index textury vězeňského oblečení: Náušnice.",
+                    label = "Náušnice 2",
+                },
                 jailOutfitFemaleGlasses1 = {
                     description = "Model brýlí dámského vězeňského oblečení (-1 odstraní brýle).",
                     label = "Brýle 1",
@@ -1833,6 +1663,14 @@ JobConfigLocales["sky_policejob:cz"] = {
                 jailOutfitFemaleHelmet2 = {
                     description = "Textura helmy dámského vězeňského oblečení.",
                     label = "Helma 2",
+                },
+                jailOutfitFemaleMask1 = {
+                    description = "Nativní index modelu vězeňského oblečení: Maska.",
+                    label = "Maska 1",
+                },
+                jailOutfitFemaleMask2 = {
+                    description = "Nativní index textury vězeňského oblečení: Maska.",
+                    label = "Maska 2",
                 },
                 jailOutfitFemalePants1 = {
                     description = "Model kalhot dámského vězeňského oblečení.",
@@ -1866,9 +1704,41 @@ JobConfigLocales["sky_policejob:cz"] = {
                     description = "Textura trička dámského vězeňského oblečení.",
                     label = "Tričko 2",
                 },
+                jailOutfitFemaleWatches1 = {
+                    description = "Nativní index modelu vězeňského oblečení: Hodinky. Hodnota -1 předmět odstraní.",
+                    label = "Hodinky 1",
+                },
+                jailOutfitFemaleWatches2 = {
+                    description = "Nativní index textury vězeňského oblečení: Hodinky.",
+                    label = "Hodinky 2",
+                },
                 jailOutfitMaleArms = {
                     description = "Komponenta rukou pánského vězeňského oblečení.",
                     label = "Ruce",
+                },
+                jailOutfitMaleBags1 = {
+                    description = "Nativní index modelu vězeňského oblečení: Taška.",
+                    label = "Taška 1",
+                },
+                jailOutfitMaleBags2 = {
+                    description = "Nativní index textury vězeňského oblečení: Taška.",
+                    label = "Taška 2",
+                },
+                jailOutfitMaleBproof1 = {
+                    description = "Nativní index modelu vězeňského oblečení: Vesta.",
+                    label = "Vesta 1",
+                },
+                jailOutfitMaleBproof2 = {
+                    description = "Nativní index textury vězeňského oblečení: Vesta.",
+                    label = "Vesta 2",
+                },
+                jailOutfitMaleBracelets1 = {
+                    description = "Nativní index modelu vězeňského oblečení: Náramek. Hodnota -1 předmět odstraní.",
+                    label = "Náramek 1",
+                },
+                jailOutfitMaleBracelets2 = {
+                    description = "Nativní index textury vězeňského oblečení: Náramek.",
+                    label = "Náramek 2",
                 },
                 jailOutfitMaleChain1 = {
                     description = "Model řetízku pánského vězeňského oblečení.",
@@ -1886,6 +1756,14 @@ JobConfigLocales["sky_policejob:cz"] = {
                     description = "Textura nášivek pánského vězeňského oblečení.",
                     label = "Nášivky 2",
                 },
+                jailOutfitMaleEars1 = {
+                    description = "Nativní index modelu vězeňského oblečení: Náušnice. Hodnota -1 předmět odstraní.",
+                    label = "Náušnice 1",
+                },
+                jailOutfitMaleEars2 = {
+                    description = "Nativní index textury vězeňského oblečení: Náušnice.",
+                    label = "Náušnice 2",
+                },
                 jailOutfitMaleGlasses1 = {
                     description = "Model brýlí pánského vězeňského oblečení (-1 odstraní brýle).",
                     label = "Brýle 1",
@@ -1901,6 +1779,14 @@ JobConfigLocales["sky_policejob:cz"] = {
                 jailOutfitMaleHelmet2 = {
                     description = "Textura helmy pánského vězeňského oblečení.",
                     label = "Helma 2",
+                },
+                jailOutfitMaleMask1 = {
+                    description = "Nativní index modelu vězeňského oblečení: Maska.",
+                    label = "Maska 1",
+                },
+                jailOutfitMaleMask2 = {
+                    description = "Nativní index textury vězeňského oblečení: Maska.",
+                    label = "Maska 2",
                 },
                 jailOutfitMalePants1 = {
                     description = "Model kalhot pánského vězeňského oblečení.",
@@ -1933,6 +1819,14 @@ JobConfigLocales["sky_policejob:cz"] = {
                 jailOutfitMaleTshirt2 = {
                     description = "Textura trička pánského vězeňského oblečení.",
                     label = "Tričko 2",
+                },
+                jailOutfitMaleWatches1 = {
+                    description = "Nativní index modelu vězeňského oblečení: Hodinky. Hodnota -1 předmět odstraní.",
+                    label = "Hodinky 1",
+                },
+                jailOutfitMaleWatches2 = {
+                    description = "Nativní index textury vězeňského oblečení: Hodinky.",
+                    label = "Hodinky 2",
                 },
                 jailRequireJailTerminal = {
                     description = "Povolit policistům ukládat trest vězení pouze poblíž terminálu vybrané věznice.",
@@ -2165,30 +2059,6 @@ JobConfigLocales["sky_policejob:cz"] = {
                 policePrimaryColor = {
                     description = "Výchozí barva skupiny policejních povolání.",
                     label = "Hlavní barva",
-                },
-                propPlacementConsumeItem = {
-                    description = "Odebrat jeden předmět z inventáře při umístění rekvizity.",
-                    label = "Spotřebovat předmět rekvizity",
-                },
-                propPlacementEnabled = {
-                    description = "Umožnit umístění nakonfigurovaných policejních rekvizit z předmětů nebo vozidel.",
-                    label = "Umístění rekvizit",
-                },
-                propPlacementItemNames = {
-                    description = "Mapování modelů rekvizit na názvy předmětů v inventáři pro umísťování na základě předmětů.",
-                    label = "Názvy předmětů rekvizit",
-                },
-                propPlacementRequireOnDuty = {
-                    description = "Rekvizity mohou umísťovat pouze policisté ve službě.",
-                    label = "Rekvizity vyžadují službu",
-                },
-                propPlacementReturnItem = {
-                    description = "Vrátit spotřebovaný předmět zpět při odstranění umístěné rekvizity.",
-                    label = "Vrátit předmět rekvizity",
-                },
-                propPlacementVehicleAccess = {
-                    description = "Umožnit pracovním vozidlům zpřístupnit jejich nakonfigurovanou výbavu rekvizit.",
-                    label = "Přístup k rekvizitám vozidla",
                 },
                 radialEnabled = {
                     description = "Povolit radiální akce policie.",
@@ -2861,6 +2731,10 @@ JobConfigLocales["sky_policejob:cz"] = {
                     description = "Zobrazit aplikaci veřejně prospěšných prací.",
                     label = "Veřejně prospěšné práce",
                 },
+                tabletFleetImpounds = {
+                    description = "Zobrazí policistům ve službě zabavená vozidla flotil Sky v aplikaci Vozidla.",
+                    label = "Zabavená vozidla flotil",
+                },
                 tabletVehicles = {
                     description = "Zobrazit aplikaci evidence vozidel.",
                     label = "Vozidla",
@@ -3206,10 +3080,6 @@ JobConfigLocales["sky_policejob:cz"] = {
                     description = "Obnovit původní profesi vězně po propuštění.",
                     label = "Obnovit původní povolání",
                 },
-                primaryColor = {
-                    description = "Výchozí barva skupiny policejních povolání.",
-                    label = "Základní barva",
-                },
                 speedCamAdvancedAllowFakePlateApproval = {
                     description = "Povolit recenzentům fakturovat registrovaného majitele, i když je zachycená deska označena jako falešná nebo klonovaná.",
                     label = "Povolit podezřelé falešné značky",
@@ -3287,22 +3157,6 @@ JobConfigLocales["sky_policejob:cz"] = {
                     description = "Příkaz použitý k obnovení výchozího uspořádání radaru. Zadejte název příkazu bez lomítka.",
                     label = "Obnovit příkaz k uspořádání radaru",
                 },
-            },
-            trainingFieldDescriptions = {
-                allowSelfEnrollment = "Umožňuje zaměstnancům přihlásit se na dostupná školení.",
-                approvalRequired = "Ponechává nevyřízené vlastní registrace, dokud je neschválí autorizovaný instruktor.",
-                defaultCapacity = "Výchozí počet sedadel použitých při vytvoření nového tréninku.",
-                enabled = "Zpřístupní aplikaci Training pro tuto úlohu.",
-                requireOnDuty = "Vyžaduje, aby zaměstnanci měli službu před otevřením nebo použitím aplikace Training.",
-                upcomingDays = "Počet budoucích dnů zobrazených v plánu aplikace Training.",
-            },
-            trainingFields = {
-                allowSelfEnrollment = "Povolit samoregistraci",
-                approvalRequired = "Vyžadovat schválení registrace",
-                defaultCapacity = "Výchozí kapacita",
-                enabled = "Povolit školení",
-                requireOnDuty = "Vyžadovat povinnost",
-                upcomingDays = "Nadcházející období (dny)",
             },
             locationDescriptions = {
                 jail_public_blip = "Pozice se automaticky přebírá z bodu objevení vězňů, případně z prvního vězeňského terminálu.",

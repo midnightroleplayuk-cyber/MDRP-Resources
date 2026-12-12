@@ -2,6 +2,11 @@
 -- Copy the matching PNG files for the entries that define client.image.
 -- Sky_Jobs.Printers removes one item only after a successful refill.
 return {
+    ["gag"] = {
+        label = "Knebel", weight = 50, stack = true, close = true, consume = 0,
+        description = "Ein Knebel zum Einschränken der Stimme einer Person.",
+        client = { image = "gag.png" },
+    },
     ["restraint_tool"] = {
         label = "Restraint tool", weight = 200, stack = true, close = true, consume = 0,
         description = "A tool for freeing another person from handcuffs or zipties.",

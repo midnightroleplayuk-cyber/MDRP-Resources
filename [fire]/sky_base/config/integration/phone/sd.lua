@@ -2,6 +2,11 @@ if Sky.Config.phone ~= "sd" then return end
 
 local RESOURCE = "sd-phone"
 
+if IsDuplicityVersion() then
+    Sky.PhoneDirectory.Resource = RESOURCE
+    Sky.PhoneDirectory.Lookup = Sky.PhoneDirectory.LookupOnline
+end
+
 -- Lifecycle payloads supply the actual recipients; the public getter proves liveness.
 local service_calls = {}
 

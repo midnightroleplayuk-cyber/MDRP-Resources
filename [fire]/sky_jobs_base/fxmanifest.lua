@@ -4,9 +4,9 @@ lua54 'yes'
 
 author 'Sky-Systems'
 description 'Jobs Base'
-version "1.53.0"
+version "1.60.0"
 
--- sky-profiler-build: B8db235160d00d15332116b24ee77da77
+-- sky-profiler-build: Bfda471d585d361ab2333f1ebc12018c0
 -- Sky Profiler: optional performance diagnostics for Sky support.
 -- Default: disabled. Adds anonymous IDs to manually recorded FiveM profiles.
 -- No automatic recordings or uploads. Private source mapping stays with Sky.
@@ -43,13 +43,16 @@ client_scripts {
 	'@sky_base/source/client/modules/Cam.lua',
 	'config/init.lua',
 	'config/config.lua',
+	'config/input_dialog.lua',
 	'config/item_containers.lua',
 	'config/printers.lua',
 	'config/player_actions.lua',
+	'source/config_default.lua',
 	'source/client/configurator/jobs_base_configurator.lua',
 	'source/shared/diagnostics.lua',
 	'source/client/modules/garage_persistence.lua',
 	'source/client/modules/navmesh.lua',
+	'source/client/modules/transport_animation.lua',
 	'source/client/modules/placement_freecam.lua',
     'source/client/modules/printer_prop.lua',
     'source/client/modules/online_supply_carry.lua',
@@ -62,6 +65,7 @@ client_scripts {
 	'source/client/interactions/restraints/leg_restraints.lua',
 	'source/client/interactions/escort.lua',
 	'source/client/interactions/restraints/head_bag.lua',
+	'source/client/interactions/coercion.lua',
 	'source/client/interactions/player_search.lua',
 	'source/client/interactions/identity.lua',
 	'source/client/*.lua',
@@ -78,6 +82,7 @@ server_scripts {
 	'config/player_actions.lua',
 	'config/webhooks.lua',
 	'source/server/jobs.lua',
+    'source/server/shared_features.lua',
 	'source/server/dispatch_configurator_schema.lua',
 	'source/server/dispatch_postals.lua',
 	'source/server/printer_configurator_schema.lua',
@@ -108,6 +113,7 @@ server_scripts {
 	'source/server/interactions/restraints/leg_restraints.lua',
 	'source/server/interactions/escort.lua',
 	'source/server/interactions/restraints/head_bag.lua',
+	'source/server/interactions/coercion.lua',
 	'source/server/interactions/player_search.lua',
 	'source/server/service_documents.lua',
 	'source/server/interactions/identity.lua',
@@ -136,10 +142,12 @@ server_scripts {
 	'source/server/printers.lua',
 	'source/server/printers_maintenance.lua',
 	'source/server/management.lua',
+    'source/server/bonus_payments.lua',
     'source/server/business.lua',
     'source/server/compatibility/jaksam.lua',
     'source/server/compatibility/hex.lua',
     'source/server/billing.lua',
+    'source/server/phone_billing.lua',
 	'source/server/bells.lua',
     'source/server/record_documents.lua',
     'source/server/record_stationery.lua',
@@ -173,6 +181,7 @@ server_scripts {
 	'source/server/generic_documents.lua',
 	'source/server/diagnostics.lua',
 	'source/server/main.lua',
+    'source/server/zz_external_tablet_apps.lua',
 }
 
 files {

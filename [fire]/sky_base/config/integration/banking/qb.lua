@@ -14,7 +14,11 @@ local function confirm_mutation(operation, name, result)
 end
 
 local function ensure_account(name)
-    if Sky.ManagedJobs.OwnsAccount(name) then return end
+    local managed, kind = Sky.ManagedJobs.OwnsAccount(name, true)
+    if managed then
+        local account = exports[RESOURCE]:GetAccount(name)
+        return type(account) == "table" and account.account_name == name and account.account_type == kind
+    end
     if ensured_accounts[name] then return end
     if GetResourceState(RESOURCE) ~= "started" then return end
 
@@ -77,23 +81,22 @@ Sky.FW.SharedAccountProvisioner = {
 
 function Sky.FW.GetSharedAccountBalance(name, options)
     name = name:gsub("^society_", "")
-    ensure_account(name)
-    if Sky.ManagedJobs.OwnsAccount(name) and not exports[RESOURCE]:GetAccount(name) then
-        error("[banking/qb] Managed account is not loaded: " .. name)
+    if ensure_account(name) == false then
+        error("[banking/qb] Managed account is missing or has a different account type: " .. name)
     end
     return exports[RESOURCE]:GetAccountBalance(name) or 0
 end
 
 function Sky.FW.AddSharedAccountBalance(name, amount, options)
     name = name:gsub("^society_", "")
-    ensure_account(name)
+    if ensure_account(name) == false then return false end
     local result = exports[RESOURCE]:AddMoney(name, amount, options and options.reason)
     return confirm_mutation("Deposit", name, result)
 end
 
 function Sky.FW.RemoveSharedAccountBalance(name, amount, options)
     name = name:gsub("^society_", "")
-    ensure_account(name)
+    if ensure_account(name) == false then return false end
     local balance = exports[RESOURCE]:GetAccountBalance(name)
     if type(balance) ~= "number" then
         error("[banking/qb] Account balance unavailable: " .. name)

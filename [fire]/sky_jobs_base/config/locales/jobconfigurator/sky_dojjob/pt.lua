@@ -104,11 +104,9 @@ JobConfigLocales["sky_dojjob:pt"] = {
                 courtroom = "Sala do Tribunal",
                 registries = "Registo",
                 courthouses = "Tribunais",
-                general = "Geral",
                 legalCodes = "Códigos legais",
                 offences = "Catálogo fino",
                 recordsAccess = "Acesso ao ficheiro de casos",
-                tablet = "Comprimido",
                 taxes = "Impostos",
             },
             settings = {
@@ -132,6 +130,10 @@ JobConfigLocales["sky_dojjob:pt"] = {
                 dojCourtroomGavel = {
                     label = "Juiz Givel",
                     description = "Modelo de Gavel, acessório de mão, animação, som e padrões de greve. As alterações também se aplicam sem reiniciar.",
+                },
+                dojHearingSelfCheckInCloseMinutes = {
+                    label = "Prazo para confirmar presença",
+                    description = "Minutos após o início previsto. Com 0, a confirmação de presença permanece disponível até ao fim da audiência.",
                 },
                 dojHearingParticipantRoles = {
                     label = "Funções dos participantes",
@@ -286,7 +288,7 @@ JobConfigLocales["sky_dojjob:pt"] = {
                     label = "Requerer o direito",
                 },
                 dojTaxCurrency = {
-                    description = "Sky Base currency used only when the payment method is direct.",
+                    description = "Moeda do Sky Base usada apenas quando o método de pagamento é direto.",
                     label = "Moeda directa",
                 },
                 dojTaxHouseAmount = {
@@ -425,13 +427,6 @@ JobConfigLocales["sky_dojjob:pt"] = {
                     label = "Tribunais",
                 },
             },
-            extensions = {
-                invalidSelection = "Seleção inválida: {value}",
-                trainingSettings = {
-                    description = "Configure o acesso ao treinamento, inscrições, aprovações e planejamento de cursos para este trabalho.",
-                    label = "Configuração do treino",
-                },
-            },
             locations = {
                 stationPosition = "Localização / Blip no mapa",
                 stationPositionHint = "Ponto principal deste local de trabalho. Se o blip no mapa estiver ativado em Trabalho → Blips, ele aparecerá aqui.",
@@ -552,22 +547,6 @@ JobConfigLocales["sky_dojjob:pt"] = {
                 x = "X",
                 y = "Y",
                 z = "Z",
-            },
-            trainingFieldDescriptions = {
-                allowSelfEnrollment = "Permite que os funcionários se inscrevam em sessões de treinamento disponíveis.",
-                approvalRequired = "Mantém as auto-inscrições pendentes até que um instrutor autorizado as aprove.",
-                defaultCapacity = "Número por omissão de lugares utilizados quando é criada uma nova sessão de treino.",
-                enabled = "Torna o aplicativo de treinamento disponível para este trabalho.",
-                requireOnDuty = "Requer que os funcionários estejam de plantão antes de abrir ou usar o aplicativo de treinamento.",
-                upcomingDays = "Número de dias futuros mostrados na programação do aplicativo de treinamento.",
-            },
-            trainingFields = {
-                allowSelfEnrollment = "Permitir o auto- matrícula",
-                approvalRequired = "Requer a aprovação da matrícula",
-                defaultCapacity = "Capacidade por defeito",
-                enabled = "Habilitar treinamento",
-                requireOnDuty = "Requerer o direito",
-                upcomingDays = "Próximo período (dias)",
             },
         },
     },

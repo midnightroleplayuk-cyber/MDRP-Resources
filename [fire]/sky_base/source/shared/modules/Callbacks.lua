@@ -127,7 +127,7 @@ function CallbackCore.RegisterRequestEvent(event_name, callback_name, handler)
 
     registered_events[event_name] = true
     -- Retain this route after its owner stops so subsequent requests still receive a missing-callback response.
-    RegisterNetEvent(event_name, SkyCallbackProfiler.Named("B8db235160d00d15332116b24ee77da77", "Ccdc0ca0ba843b775ec7ba239", function(name, request_id, data)
+    RegisterNetEvent(event_name, SkyCallbackProfiler.Named("Bfda471d585d361ab2333f1ebc12018c0", "C63e4de197bf61d8444acf326", function(name, request_id, data)
         if name ~= callback_name then
             Sky.Debug("warn", ("Ignored callback request with key %s on event %s."):format(tostring(name), event_name))
             return
@@ -146,7 +146,7 @@ function CallbackCore.RegisterResponseEvents(callback_name, request_store, handl
         local event_name = CallbackCore.EventName(prefix, callback_name)
         if not registered_events[event_name] then
             registered_events[event_name] = true
-            RegisterNetEvent(event_name, SkyCallbackProfiler.Named("B8db235160d00d15332116b24ee77da77", "Ca99aa259d9e1b779e2b1b4c7", function(request_id, ...)
+            RegisterNetEvent(event_name, SkyCallbackProfiler.Named("Bfda471d585d361ab2333f1ebc12018c0", "Cdca18ed2293368e87a642fbb", function(request_id, ...)
                 local request = request_store.Get(request_id)
                 if request == nil then
                     return
@@ -400,7 +400,7 @@ function CallbackCore.CreateRequestStore(on_resolve)
         requests[request_id] = request
 
         -- Keep only the id/generation in the timer, not a completed response or callback.
-        SetTimeout(timeout, SkyCallbackProfiler.Named("B8db235160d00d15332116b24ee77da77", "Cf0130bc01d3719f5d6e5c5ac", function()
+        SetTimeout(timeout, SkyCallbackProfiler.Named("Bfda471d585d361ab2333f1ebc12018c0", "Cbef012bb34f18af472071f96", function()
             local pending = requests[request_id]
             if pending == nil or pending.generation ~= request_generation then
                 return
@@ -432,7 +432,7 @@ function CallbackCore.CreateRequestStore(on_resolve)
             request.promise:resolve(result)
         elseif request.callback then
             local callback = request.callback
-            CreateThread(SkyCallbackProfiler.Named("B8db235160d00d15332116b24ee77da77", "Cfe8e3e0fbe0f36f980717fb5", function()
+            CreateThread(SkyCallbackProfiler.Named("Bfda471d585d361ab2333f1ebc12018c0", "Caff177eaec960432eb680305", function()
                 if result.success then
                     callback(table.unpack(result.data, 1, result.data.n or #result.data))
                 else
@@ -535,7 +535,7 @@ function CallbackCore.CreateTrace()
         sessions[#sessions + 1] = session
         if #sessions > 8 then table.remove(sessions, 1) end
         active_session = session
-        SetTimeout(duration, SkyCallbackProfiler.Named("B8db235160d00d15332116b24ee77da77", "C666407fc44b89c0cdd45064a", function()
+        SetTimeout(duration, SkyCallbackProfiler.Named("Bfda471d585d361ab2333f1ebc12018c0", "C6f079feb019dc959785a92bf", function()
             if active_session == session then trace.Stop(id) end
         end))
         return trace.Get(id)

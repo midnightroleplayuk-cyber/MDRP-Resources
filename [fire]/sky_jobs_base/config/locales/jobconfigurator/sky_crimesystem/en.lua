@@ -1,6 +1,93 @@
 JobConfigLocales["sky_crimesystem:en"] = {
     Nui = {
         workshopConfig = {
+            crimeWorldInteractions = {
+                heist_action = "Heist actions",
+                heist_workstation = "Heist workstations",
+                heist_buyer = "Heist loot buyer",
+                laboratory_site = "Laboratory entrances",
+                laboratory_inside = "Laboratory interior access",
+                laboratory_equipment = "Laboratory equipment",
+                drug_processing = "Drug processing stations",
+                drug_plant = "Cultivated plants",
+                drug_harvest = "Harvest points",
+                drug_delivery = "Drug deliveries",
+                drug_contact = "Drug contacts",
+                drug_street_sale = "Street sales",
+                darknet_drop = "Darknet dead drops",
+                darknet_meeting = "Darknet meetings",
+                weapon_station = "Weapon stations",
+                interrogation = "Interrogation points",
+            },
+            crimeAlerts = {
+                mode = "Report via",
+                modeDescription = "Dispatch creates an incident. Job notification alerts recipients on duty. Alarm chances and general limits still apply.",
+                chooseJob = "Choose job",
+                modes = {
+                    off = "Off",
+                    dispatch = "Dispatch",
+                    notification = "Notification",
+                    both = "Both",
+                },
+                sourceDescriptions = {
+                    drugStreetSale = "A street sale can trigger a report at the sale location.",
+                    drugComplaint = "Buyers can report a previous drug purchase afterwards.",
+                    drugInformant = "A buyer acting as an informant can report the sale.",
+                    drugUndercover = "An undercover buyer can raise an alarm during a contact deal.",
+                    drugProcessing = "Risks during individual production steps can reveal the production location.",
+                    drugHandoff = "Handing goods to a processor can trigger a report at the handover location.",
+                    drugPocketCraft = "Pocket crafting can trigger a report at the crafting location.",
+                    drugOutdoorGrow = "Suspicious outdoor plants can be reported while they are still growing.",
+                    drugConsumption = "Drug consumption can attract public attention and trigger a report.",
+                    drugWorkerLeak = "Stressed or disloyal lab workers can reveal the lab location.",
+                    drugRouteDelivery = "A handover on a sales route can raise an alarm at the delivery location.",
+                    drugRouteFailure = "A failed or expired delivery can trigger a report.",
+                    drugLabAssault = "The security alarm during an attack on a lab can report its location.",
+                    drugLabRaid = "A loud alarm during a lab raid can report its location.",
+                    drugMedical = "Delayed medical consequences for buyers can trigger a report to medical recipients.",
+                    atmRobbery = "An ATM alarm can report its location during a robbery.",
+                    shopRobbery = "A triggered shop alarm can report the shop being robbed.",
+                    pickpocket = "A noticed pickpocket attempt can trigger a report at the scene.",
+                    heistAlarm = "A triggered heist alarm can report the incident location.",
+                    interrogation = "The configured kidnapping or interrogation alarm can report the scene location.",
+                },
+                title = "Reports & alarms",
+                general = "General limits",
+                drugs = "Drug reports",
+                other = "Robberies & other reports",
+                enabled = "Enabled",
+                dispatch = "Dispatch",
+                notifications = "Job notification",
+                jobs = "Recipient jobs",
+                enabledDescription = "Allow reports from this event. Its alarm chance still applies.",
+                dispatchDescription = "Send an incident through the configured dispatch integration.",
+                notificationsDescription = "Notify recipients who are on duty.",
+                jobsDescription = "Choose recipient jobs. Leave empty to use the recipients configured for this feature.",
+                sources = {
+                    drugStreetSale = "Street drug sales",
+                    drugComplaint = "Buyer complaints",
+                    drugInformant = "Buyer informants",
+                    drugUndercover = "Undercover buyer contacts",
+                    drugProcessing = "Production steps",
+                    drugHandoff = "Processing handoffs",
+                    drugPocketCraft = "Pocket crafting",
+                    drugOutdoorGrow = "Outdoor plant growth",
+                    drugConsumption = "Drug consumption",
+                    drugWorkerLeak = "Worker informants",
+                    drugRouteDelivery = "Route deliveries",
+                    drugRouteFailure = "Failed or expired routes",
+                    drugLabAssault = "Laboratory security alarms",
+                    drugLabRaid = "Loud laboratory raids",
+                    drugMedical = "Drug-related medical reports",
+                    atmRobbery = "ATM robberies",
+                    shopRobbery = "Shop robberies",
+                    pickpocket = "Pickpocketing",
+                    heistAlarm = "Heist alarms",
+                    interrogation = "Abduction and interrogation",
+                },
+            },
+            camperExitInteraction = "Camper exit",
+            camperShopInteraction = "Camper dealership",
             creatorCommand = "Direct command",
             roleDefaults = {
                 title = "Roles",
@@ -71,9 +158,14 @@ JobConfigLocales["sky_crimesystem:en"] = {
                     entryPluralLabel = "Custom territories",
                 },
                 objectsSection = {
-                    label = "Interrogation objects",
-                    entryLabel = "Object",
-                    entryPluralLabel = "Interrogation objects",
+                    label = "Interrogation chairs",
+                    entryLabel = "Interrogation chair",
+                    entryPluralLabel = "Interrogation chairs",
+                },
+                interrogation = {
+                    label = "Interrogation chairs",
+                    entryLabel = "Interrogation chair",
+                    entryPluralLabel = "Interrogation chairs",
                 },
                 blockedZonesSection = {
                     label = "Blocked zones",
@@ -124,6 +216,8 @@ JobConfigLocales["sky_crimesystem:en"] = {
                 base_zone_invalid_polygon = "Place at least three distinct points without crossing edges, then check the height (3–200 m) and routing bucket.",
                 base_zone_point_limit = "A mainbase zone supports at most 64 boundary points.",
                 base_zone_required = "Configure a valid mainbase zone for this crime job first.",
+                crime_interrogation_name_invalid = "Enter a name with 1 to 100 characters.",
+                crime_interrogation_db_write_failed = "The station could not be saved.",
                 crime_interrogation_invalid_model = "Enter a valid object model.",
                 crime_interrogation_invalid_coords = "Place the object at a valid position.",
                 crime_interrogation_invalid_zone_points = "Place at least three valid boundary points.",
@@ -158,7 +252,6 @@ JobConfigLocales["sky_crimesystem:en"] = {
                     },
                     label = "Mainbase zone",
                 },
-                invalidSelection = "Invalid selection: {value}",
             },
             locationDescriptions = {
                 crimeStationPosition = "Main point of this job location. If the map blip is enabled under Job → Blips, it appears here.",
@@ -446,12 +539,8 @@ JobConfigLocales["sky_crimesystem:en"] = {
                 centerY = "Center Y",
                 centerZ = "Center Z",
                 deliveryMethod = "Delivery method",
-                description = "Description",
-                enabled = "Enabled",
                 groupKey = "Group key",
-                id = "ID",
                 itemLabel = "Goods label",
-                itemName = "Inventory item name",
                 knownScammer = "Known scammer",
                 locationName = "Location name",
                 observerW = "Observer heading",
@@ -494,9 +583,6 @@ JobConfigLocales["sky_crimesystem:en"] = {
                 unitPrice = "Unit price",
                 verified = "Verified trader",
                 w = "Heading",
-                x = "X",
-                y = "Y",
-                z = "Z",
                 shopClerkPosition = "Clerk position",
                 shopRegisterPosition = "Register position",
                 shopSafePosition = "Safe position",
@@ -517,7 +603,7 @@ JobConfigLocales["sky_crimesystem:en"] = {
                 creators = {
                     mainbaseZones = "Select a faction and configure its base zone.",
                     presetTerritories = "Review preset districts and choose which are enabled.",
-                    objectsSection = "Manage permanent interrogation chairs and tool carts.",
+                    objectsSection = "Name each station and place its chair and tool cart together with the gizmo.",
                     blockedZonesSection = "Define areas where interrogation objects cannot be placed.",
                     toolsSection = "Configure the tools available during interrogations.",
                     sessionsSection = "View active interrogations and end sessions when needed.",
@@ -554,6 +640,9 @@ JobConfigLocales["sky_crimesystem:en"] = {
                     pvpTakeoverMethods = "Configure how long each method takes to breach an entrance.",
                 },
                 drugs = {
+                    consumptionGeneral = "Configure \"General\" in the \"Drug System\" section.",
+                    consumerDecay = "Configure \"Tolerance & Addiction Decay\" in the \"Drug System\" section.",
+                    consumerEffects = "Configure \"Effects & Risk\" in the \"Drug System\" section.",
                     creator = "Open the Sky Crime Drug Creator menu and close the Job Configurator.",
                     creatorSettings = "Configure \"Creator Settings\" in the \"Drug System\" section.",
                     interfaceHud = "Configure \"Interface Positions\" in the \"Drug System\" section.",
@@ -1142,6 +1231,7 @@ JobConfigLocales["sky_crimesystem:en"] = {
                 },
             },
             settingSections = {
+                drugTrade = "Drug Trade",
                 weapons = "Weapon Routes",
                 drugs = "Drug System",
                 drugProduction = "Drug Production",
@@ -1260,8 +1350,12 @@ JobConfigLocales["sky_crimesystem:en"] = {
                     description = "Award personal reputation.",
                 },
                 reputationPointsPerLevel = {
-                    label = "Points per level",
-                    description = "Each level requires this many additional points.",
+                    label = "Points for the first level-up",
+                    description = "Points required to go from level 1 to level 2.",
+                },
+                reputationLevelGrowthPercent = {
+                    label = "Points increase per level (%)",
+                    description = "How much the point cost increases for each level-up after the first. At 0% the cost stays flat. At 20% each level-up costs 20% more.",
                 },
                 reputationMinimumJoinPoints = {
                     label = "Minimum reputation to join",
@@ -1982,7 +2076,7 @@ JobConfigLocales["sky_crimesystem:en"] = {
                     label = "NPC flee chance (%)",
                 },
                 pickpocketInteractionDistance = {
-                    description = "Maximum client range; the server validates with a small synchronization margin.",
+                    description = "Maximum distance in metres to a suitable NPC in clear line of sight. Exact aiming is not required; the server allows a small synchronization margin.",
                     label = "Interaction distance",
                 },
                 pickpocketItems = {
@@ -2021,8 +2115,8 @@ JobConfigLocales["sky_crimesystem:en"] = {
                     label = "Request cooldown",
                 },
                 pickpocketRequireCrimeJob = {
-                    description = "Enabled: adds the action only to registered Crime System jobs. Disabled: removes the built-in radial action and requires the server export.",
-                    label = "Use Crime-job radial",
+                    description = "Enabled: only registered Crime System jobs may start. Disabled: the radial action is available to everyone, including unemployed players.",
+                    label = "Require crime job",
                 },
                 pickpocketRequiredHits = {
                     description = "Base value for every minigame. Valuable cash raises it in steps; extremely rare items require at least eight hits.",
@@ -2037,7 +2131,7 @@ JobConfigLocales["sky_crimesystem:en"] = {
                     label = "NPC cooldown",
                 },
                 pvpAdminAce = {
-                    description = "ACE object that grants global PvP event management access.",
+                    description = "ACE object required to create and manage PvP events, rewards and recurring templates.",
                     label = "Administrator ACE",
                 },
                 pvpArenaReturnSeconds = {
@@ -2112,7 +2206,7 @@ JobConfigLocales["sky_crimesystem:en"] = {
                     },
                 },
                 pvpLeaderPermission = {
-                    description = "Job permission required to create, register, start, and manage faction events.",
+                    description = "Job permission required to register and withdraw the faction's team from PvP events.",
                     label = "Faction leader permission",
                 },
                 pvpMatchDurationMinutes = {
@@ -2264,7 +2358,7 @@ JobConfigLocales["sky_crimesystem:en"] = {
                     label = "Register reward name",
                 },
                 shopRegisterRewardSort = {
-                    description = "Choose whether registers pay cash or the black_money item.",
+                    description = "Choose whether registers pay cash or dirty money.",
                     label = "Register payout type",
                 },
                 shopRegisters = {
@@ -2289,7 +2383,7 @@ JobConfigLocales["sky_crimesystem:en"] = {
                     label = "Safe reward name",
                 },
                 shopSafeRewardSort = {
-                    description = "Choose whether safes pay cash or the black_money item.",
+                    description = "Choose whether safes pay cash or dirty money.",
                     label = "Safe payout type",
                 },
                 shopThreatGraceSeconds = {
@@ -2395,6 +2489,18 @@ JobConfigLocales["sky_crimesystem:en"] = {
                     label = "Player Lab Creation",
                     description = "Allow non-admin players with runtime access to create labs from creator definitions.",
                 },
+                drugGroundCheckEnabled = {
+                    label = "Check ground outdoors",
+                    description = "Checks field and wild plant spawn points and new outdoor plant pots.",
+                },
+                drugGroundCheckExcludeRoads = {
+                    label = "Exclude roads",
+                    description = "Blocks positions GTA identifies as roads, including unpaved tracks.",
+                },
+                drugGroundCheckMaterials = {
+                    label = "Blocked surfaces",
+                    description = "Applies to all drugs. Aim at the ground in-game or enter a material code. Save to apply your changes.",
+                },
                 drugRuntimeOutdoorPlanting = {
                     label = "Outdoor Planting",
                     description = "Allow player-owned outdoor planting outside a configured lab.",
@@ -2435,9 +2541,13 @@ JobConfigLocales["sky_crimesystem:en"] = {
                     label = "Testing Kit Accuracy",
                     description = "How much hidden value variance a basic testing kit may have.",
                 },
+                drugDecayEnabled = {
+                    label = "Batch Decay",
+                    description = "Drug batches lose quality while fully carried in online players' inventories.",
+                },
                 drugDecayIntervalMinutes = {
                     label = "Decay Interval",
-                    description = "Minutes between freshness and contamination decay checks.",
+                    description = "Minutes carried in online players' inventories per decay step.",
                 },
                 drugDefaultPackaging = {
                     label = "Default Packaging",
@@ -2767,6 +2877,10 @@ JobConfigLocales["sky_crimesystem:en"] = {
                     label = "Batch Metadata Key",
                     description = "Inventory metadata key used by integrations for batch data.",
                 },
+                drugMaxProcessingOrderQuantity = {
+                    label = "Maximum processing quantity",
+                    description = "Maximum finished items per world processing order, for example 1000. Recipes produce whole runs.",
+                },
                 drugDefaultProcessDuration = {
                     label = "Default Process Time",
                     description = "Default processing duration in seconds when a recipe has no custom duration.",
@@ -2956,8 +3070,8 @@ JobConfigLocales["sky_crimesystem:en"] = {
                     description = "Runtime setting for Dynamic Market / Direction Threshold.",
                 },
                 drugAdvancedDynamicMarketEnabled = {
-                    label = "Dynamic Market / Enabled",
-                    description = "Runtime setting for Dynamic Market / Enabled.",
+                    label = "Dynamic prices",
+                    description = "Adjust prices to supply, sales, quality and regional events.",
                 },
                 drugAdvancedDynamicMarketEventChance = {
                     label = "Dynamic Market / Event Chance",
@@ -3208,8 +3322,8 @@ JobConfigLocales["sky_crimesystem:en"] = {
                     description = "Runtime setting for Dynamic Market / Maximum Intel Age Minutes.",
                 },
                 drugAdvancedDynamicMarketMaximumPriceMultiplier = {
-                    label = "Dynamic Market / Maximum Price Multiplier",
-                    description = "Runtime setting for Dynamic Market / Maximum Price Multiplier.",
+                    label = "Maximum price factor",
+                    description = "Dynamic price ceiling: 2 means twice the base price, before other sale factors.",
                 },
                 drugAdvancedDynamicMarketMinimumIntelAgeMinutes = {
                     label = "Dynamic Market / Minimum Intel Age Minutes",
@@ -3220,8 +3334,8 @@ JobConfigLocales["sky_crimesystem:en"] = {
                     description = "Runtime setting for Dynamic Market / Minimum Metric Window Minutes.",
                 },
                 drugAdvancedDynamicMarketMinimumPriceMultiplier = {
-                    label = "Dynamic Market / Minimum Price Multiplier",
-                    description = "Runtime setting for Dynamic Market / Minimum Price Multiplier.",
+                    label = "Minimum price factor",
+                    description = "Dynamic price floor: 0.5 means half the base price, before other sale factors.",
                 },
                 drugAdvancedDynamicMarketMinimumUpdateMinutes = {
                     label = "Dynamic Market / Minimum Update Minutes",
@@ -3532,8 +3646,8 @@ JobConfigLocales["sky_crimesystem:en"] = {
                     description = "Runtime setting for Dynamic Market / Trend Minimum Strength.",
                 },
                 drugAdvancedDynamicMarketUpdateMinutes = {
-                    label = "Dynamic Market / Update Minutes",
-                    description = "Runtime setting for Dynamic Market / Update Minutes.",
+                    label = "Price cycle (minutes)",
+                    description = "Normal time between price calculations. Events and market actions can trigger an earlier update.",
                 },
                 drugAdvancedDynamicMarketVolatilityMaximum = {
                     label = "Dynamic Market / Volatility Maximum",
@@ -3664,8 +3778,8 @@ JobConfigLocales["sky_crimesystem:en"] = {
                     description = "Runtime setting for Heat & Risk / Decay Per Tick / Lab.",
                 },
                 drugAdvancedHeatDecayPerTickPlayer = {
-                    label = "Heat & Risk / Decay Per Tick / Player",
-                    description = "Runtime setting for Heat & Risk / Decay Per Tick / Player.",
+                    label = "Player heat decay",
+                    description = "Heat points removed from a player each interval. Ongoing activity can add new heat.",
                 },
                 drugAdvancedHeatDecayPerTickRoute = {
                     label = "Heat & Risk / Decay Per Tick / Route",
@@ -3676,8 +3790,8 @@ JobConfigLocales["sky_crimesystem:en"] = {
                     description = "Runtime setting for Heat & Risk / Decay Per Tick / Zone.",
                 },
                 drugAdvancedHeatEnabled = {
-                    label = "Heat & Risk / Enabled",
-                    description = "Runtime setting for Heat & Risk / Enabled.",
+                    label = "Track suspicion",
+                    description = "Track heat for players, labs, dealers and routes. Lab raids use the separate switch below.",
                 },
                 drugAdvancedHeatEnforcementHeatCritical = {
                     label = "Heat & Risk / Enforcement Heat / Critical",
@@ -3888,8 +4002,8 @@ JobConfigLocales["sky_crimesystem:en"] = {
                     description = "Runtime setting for Heat & Risk / Thresholds / Medium.",
                 },
                 drugAdvancedHeatTickMinutes = {
-                    label = "Heat & Risk / Tick Minutes",
-                    description = "Runtime setting for Heat & Risk / Tick Minutes.",
+                    label = "Heat decay interval (minutes)",
+                    description = "How often accumulated heat decreases.",
                 },
                 drugAdvancedHeatWholesaleHeatMultiplier = {
                     label = "Heat & Risk / Wholesale Heat Multiplier",
@@ -4280,12 +4394,12 @@ JobConfigLocales["sky_crimesystem:en"] = {
                     description = "Runtime setting for Contact Network / Dealer Simulation / Territory Risk Reduction.",
                 },
                 drugAdvancedContactNetworkDealerTickMinutes = {
-                    label = "Contact Network / Dealer Tick Minutes",
-                    description = "Runtime setting for Contact Network / Dealer Tick Minutes.",
+                    label = "Dealer sales interval (minutes)",
+                    description = "How often hired dealers attempt sales and lose loyalty.",
                 },
                 drugAdvancedContactNetworkDealerWage = {
-                    label = "Contact Network / Dealer Wage",
-                    description = "Runtime setting for Contact Network / Dealer Wage.",
+                    label = "Dealer wage payment",
+                    description = "Cost of the Pay dealer action, not an automatic charge each sales interval.",
                 },
                 drugAdvancedContactNetworkDealerWageDecay = {
                     label = "Contact Network / Dealer Wage Decay",
@@ -4344,8 +4458,8 @@ JobConfigLocales["sky_crimesystem:en"] = {
                     description = "Runtime setting for Contact Network / Demand Reset Minutes.",
                 },
                 drugAdvancedContactNetworkEnabled = {
-                    label = "Contact Network / Enabled",
-                    description = "Runtime setting for Contact Network / Enabled.",
+                    label = "Contacts & NPC dealers",
+                    description = "Run automatic contact rotations and sales by hired NPC dealers.",
                 },
                 drugAdvancedContactNetworkExactLocationTrust = {
                     label = "Contact Network / Exact Location Trust",
@@ -4436,8 +4550,8 @@ JobConfigLocales["sky_crimesystem:en"] = {
                     description = "Runtime setting for Contact Network / Listing Duration Minutes.",
                 },
                 drugAdvancedContactNetworkMaxOwnedDealers = {
-                    label = "Contact Network / Max Owned Dealers",
-                    description = "Runtime setting for Contact Network / Max Owned Dealers.",
+                    label = "Dealers per player",
+                    description = "Maximum NPC dealers a player may hire.",
                 },
                 drugAdvancedContactNetworkMinimumBuyerDeliveryDistance = {
                     label = "Contact Network / Minimum Buyer Delivery Distance",
@@ -5444,8 +5558,8 @@ JobConfigLocales["sky_crimesystem:en"] = {
                     description = "Runtime setting for Business Network / Action Cooldown Seconds.",
                 },
                 drugAdvancedBusinessNetworkBalanceBaseUnitPrice = {
-                    label = "Business Network / Balance / Base Unit Price",
-                    description = "Runtime setting for Business Network / Balance / Base Unit Price.",
+                    label = "Network base unit price",
+                    description = "Reference price per unit for network sales and contracts. Quality and deal factors change the result.",
                 },
                 drugAdvancedBusinessNetworkBalanceNetworkHeatPerDealer = {
                     label = "Business Network / Balance / Network Heat Per Dealer",
@@ -5932,8 +6046,8 @@ JobConfigLocales["sky_crimesystem:en"] = {
                     description = "Runtime setting for Business Network / Default Transport.",
                 },
                 drugAdvancedBusinessNetworkEnabled = {
-                    label = "Business Network / Enabled",
-                    description = "Runtime setting for Business Network / Enabled.",
+                    label = "Distribution network",
+                    description = "Enable warehouses, staff, delivery contracts and transport routes.",
                 },
                 drugAdvancedBusinessNetworkHubsDistributioncenterCapacity = {
                     label = "Business Network / Hubs / Distribution center / Capacity",
@@ -5996,16 +6110,16 @@ JobConfigLocales["sky_crimesystem:en"] = {
                     description = "Runtime setting for Business Network / Limits / Ledger Rows.",
                 },
                 drugAdvancedBusinessNetworkLimitsRoutes = {
-                    label = "Business Network / Limits / Routes",
-                    description = "Runtime setting for Business Network / Limits / Routes.",
+                    label = "Routes per network",
+                    description = "Maximum transport routes in each network.",
                 },
                 drugAdvancedBusinessNetworkLimitsStaff = {
-                    label = "Business Network / Limits / Staff",
-                    description = "Runtime setting for Business Network / Limits / Staff.",
+                    label = "Staff per network",
+                    description = "Maximum hired pushers and runners in each network.",
                 },
                 drugAdvancedBusinessNetworkPayoutAccount = {
-                    label = "Business Network / Payout Account",
-                    description = "Runtime setting for Business Network / Payout Account.",
+                    label = "Profit payout account",
+                    description = "Player account receiving collected profits: money, bank or black_money.",
                 },
                 drugAdvancedBusinessNetworkRanksItem1Contracts = {
                     label = "Business Network / Ranks / 1 / Contracts",
@@ -6929,28 +7043,43 @@ JobConfigLocales["sky_crimesystem:en"] = {
                 },
             },
             territoryMap = {
-                addPoint = "Add point",
-                clear = "Clear",
-                create = "Create",
-                custom = "Custom territories",
-                deletePoint = "Delete point",
                 eyebrow = "Territory editor",
-                minimum = "Minimum 3",
-                pointCount = "{count} points",
-                presets = "Preset districts",
-                shown = "Shown on map",
-                street = "Street",
-                supply = "Supply",
-                territories = "Territories",
-                type = "Territory type",
-                undo = "Undo",
             },
             shopPositionTools = {
                 currentPosition = "Use current position",
                 selectEntity = "Select entity",
                 selectEntityHint = "Aim the laser at a register or safe. Enter: use the outlined prop's position and heading. Backspace: cancel.",
             },
+            drugGroundCheck = {
+                code = "Material code",
+                inspect = "Check surface",
+                aim = "Aim at the ground",
+                capture = "Add surface",
+                cancel = "Cancel",
+                backspace = "Backspace",
+                invalid = "Enter a valid GTA collision material code.",
+                duplicate = "This surface is already on the list.",
+                failed = "Unable to check the surface.",
+                remove = "Remove {material}",
+                materials = {
+                    ["0x8F9CD58F"] = "Dirt track",
+                    ["0x8E4D8AFF"] = "Sand track",
+                    ["0x10DD5498"] = "Asphalt",
+                    ["0xB26EEFB0"] = "Painted asphalt",
+                    ["0x70726A55"] = "Asphalt with potholes",
+                    ["0x5C67C62A"] = "Snow-covered asphalt",
+                    ["0x72C668B6"] = "Railway gravel",
+                    ["0x7EDC5571"] = "Gravel",
+                    ["0xD63CCDDB"] = "Soil",
+                    ["0x4F747B87"] = "Grass",
+                    ["0x46CA81E8"] = "Concrete",
+                    ["0x38BBD00C"] = "Gravel",
+                    ["0xB34E900D"] = "Grass",
+                    ["0xE47A3E41"] = "Grass",
+                },
+            },
             drugSettingSubsections = {
+                groundCheck = "Ground check",
                 cultivationLevels = "Cultivation levels",
                 general = "General",
                 runtime = "Runtime Access",
@@ -6972,6 +7101,27 @@ JobConfigLocales["sky_crimesystem:en"] = {
                 business = "Business Network",
             },
             drugSettingGroups = {
+                groundCheckGeneral = { label = "Outdoor cultivation" },
+                tradeSales = {
+                    label = "Sales & Prices",
+                    description = "Base prices and sale multipliers. Set each drug's individual price in the Drug Creator.",
+                },
+                tradeDynamics = {
+                    label = "Dynamic Prices",
+                    description = "Supply, sales and regional events affect prices. These limits apply to the dynamic price factor.",
+                },
+                tradeRisk = {
+                    label = "Heat & Consequences",
+                    description = "Activity raises suspicion. Heat tracking and lab raids have separate switches; sabotage and other thresholds are under Advanced.",
+                },
+                tradeContacts = {
+                    label = "Contacts & Dealers",
+                    description = "Buyers, trust and hired NPC dealers. Their limits and payments are separate from the distribution network.",
+                },
+                tradeDistribution = {
+                    label = "Distribution Network",
+                    description = "Warehouses, staff, contracts and transport routes. Choose who pays costs and where collected profits go.",
+                },
                 cultivationGeneral = {
                     label = "General",
                 },
@@ -8096,6 +8246,8 @@ JobConfigLocales["sky_crimesystem:en"] = {
                 rescueSecondsDescription = "Seconds a rescuer needs to cut the victim loose.",
                 rescueItemLabel = "Rescue item",
                 rescueItemDescription = "Item a rescuer needs. Leave empty to require none.",
+                damageEnabledLabel = "Tool damage",
+                damageEnabledDescription = "Allow interrogation tools to reduce health. Healing remains available.",
                 allowInventoryLabel = "Victim keeps inventory",
                 allowInventoryDescription = "A tied-up victim can still open their inventory.",
                 dispatchEnabledLabel = "Enable police alerts",
@@ -8142,16 +8294,16 @@ JobConfigLocales["sky_crimesystem:en"] = {
                 cameraWorkDescription = "Move the camera when tying someone up and during tool use.",
                 screenEffectsLabel = "Screen effects",
                 screenEffectsDescription = "Shake, flash, blur and colour filters on the victim's screen.",
-                objectsSection = "Interrogation objects",
-                objectsEntry = "Object",
-                objectsEditLabel = "Interrogation objects",
-                objectsEditDescription = "Place permanent chairs and tool carts on the map.",
-                objectsEditButton = "Edit objects",
+                objectsSection = "Interrogation chairs",
+                objectsEntry = "Interrogation chair",
+                objectsEditLabel = "Interrogation chairs",
+                objectsEditDescription = "Name each station and place its chair and tool cart together with the gizmo.",
+                objectsEditButton = "Edit chairs",
                 objectsKindLabel = "Object type",
                 objectsKindChair = "Chair",
                 objectsKindCart = "Tool cart",
                 objectsModelLabel = "Prop model",
-                objectsPositionLabel = "Position",
+                objectsPositionLabel = "Chair and tool cart position",
                 blockedZonesSection = "Blocked zones",
                 blockedZonesEntry = "Zone",
                 blockedZonesEditLabel = "Blocked zones",
@@ -8162,11 +8314,10 @@ JobConfigLocales["sky_crimesystem:en"] = {
                 toolsSection = "Tools",
                 toolsEntry = "Tool",
                 toolsEditLabel = "Tools",
-                toolsEditDescription = "Add or adjust the tools that can be used on a victim.",
+                toolsEditDescription = "Adjust the damage, healing and progress of the available tools.",
                 toolsEditButton = "Edit tools",
-                toolsItemLabel = "Required item",
-                toolsConsumeLabel = "Consume item",
-                toolsDamageLabel = "Damage per use",
+                toolsPresetLabel = "GTA sequence",
+                toolsDamageLabel = "Damage / healing per use",
                 toolsHealthFloorLabel = "Health floor",
                 toolsCooldownLabel = "Cooldown in seconds",
                 toolsProgressLabel = "Progress per use",

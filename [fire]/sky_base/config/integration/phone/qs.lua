@@ -6,6 +6,24 @@ local RESOURCE = GetResourceState("qs-smartphone") == "started" and "qs-smartpho
 
 local warnedPushApps = {}
 
+if IsDuplicityVersion() then
+    Sky.PhoneDirectory.Resource = RESOURCE
+    function Sky.PhoneDirectory.Lookup(identifiers, placeholders)
+        local query = [[
+            SELECT `identifier`, `phone_number` FROM `users`
+            WHERE `identifier` IN (%s)
+        ]]
+        if Sky.Config.framework == "qb" or Sky.Config.framework == "qbox" then
+            query = [[
+                SELECT `citizenid` AS `identifier`,
+                    NULLIF(JSON_UNQUOTE(JSON_EXTRACT(`charinfo`, '$.phone')), 'null') AS `phone_number`
+                FROM `players` WHERE `citizenid` IN (%s)
+            ]]
+        end
+        return Sky.Query(query:format(placeholders), identifiers)
+    end
+end
+
 local function build_app_url(app)
     local resource = app.resource or GetCurrentResourceName()
     local url = app.url
@@ -119,7 +137,7 @@ function Sky.Functions.SendPhoneAppNotification(data, source)
         title = data.title,
         subtitle = data.subtitle,
         text = data.content or data.message or data.text,
-        closeTimeout = data.closeTimeout
+        closeTimeout = data.closeTimeout or data.duration
     })
 end
 

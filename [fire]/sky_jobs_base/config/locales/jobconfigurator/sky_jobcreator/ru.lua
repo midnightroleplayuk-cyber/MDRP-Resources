@@ -18,8 +18,7 @@ JobConfigLocales["sky_jobcreator:ru"] = {
                 sky_jobscreator_gangs = { title = "Создатель банды", subtitle = "Управляйте нативными бандами и их рангами." },
             },
             extensions = {
-                billingSettings = { label = "Счета", description = "Разрешить этой работе выставлять новые счета. Существующие счета остаются доступными." },
-                billingPrices = { label = "Каталог счетов", description = "Причины и цены для счетов этой работы.", itemLabel = "Позиция счёта" },
+                billingPrices = {   itemLabel = "Позиция счёта" },
             },
             billingFields = {
                 enabled = "Выставлять счета", reason = "Код причины", label = "Отображаемое имя", amount = "Сумма",
@@ -35,7 +34,7 @@ JobConfigLocales["sky_jobcreator:ru"] = {
                 },
                 creatorDefaultDuty = {
                     label = "Начинать на службе",
-                    description = "Начальное состояние службы для новых работ QBCore/Qbox.",
+                    description = "Настройка по умолчанию для новых профессий QBCore/Qbox: при назначении профессии игрок заступает на службу. При входе это действует только при включённом ForceJobDefaultDutyAtLogin. Отдельная профессия для состояния вне службы настраивается независимо.",
                 },
                 creatorOffDutyPay = {
                     label = "Зарплата вне службы",

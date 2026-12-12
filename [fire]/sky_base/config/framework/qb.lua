@@ -113,6 +113,20 @@ if Sky.Config.framework == "qb" then
     if not IsDuplicityVersion() then return end
     -- Server Side from here
 
+    AddEventHandler("QBCore:Server:UpdateObject", function()
+        if type(source) == "number" and source > 0 then
+            Sky.Debug("debug", "[QBCore:Server:UpdateObject] Ignored a client-origin refresh")
+            return
+        end
+        QBCore = exports["qb-core"]:GetCoreObject()
+    end)
+
+    -- The queued stop event clears Lua's previous export references before this runs.
+    AddEventHandler("onServerResourceStart", function(resource_name)
+        if resource_name ~= "qb-core" then return end
+        QBCore = exports["qb-core"]:GetCoreObject()
+    end)
+
     local gang_snapshot_generation = 0
     for _, event_name in ipairs({ "onResourceStart", "onResourceStop" }) do
         AddEventHandler(event_name, function(resource_name)
@@ -234,13 +248,13 @@ if Sky.Config.framework == "qb" then
         return tostring(xPlayer.PlayerData.citizenid)
     end
 
-    function Sky.FW.GetName(source)
-        local xPlayer = tonumber(source) and QBCore.Functions.GetPlayer(tonumber(source))
-        local identifier = source
-        if xPlayer then
+    function Sky.FW.GetName(sourceOrIdentifier)
+        local identifier = sourceOrIdentifier
+        if type(sourceOrIdentifier) == "number" then
+            local xPlayer = QBCore.Functions.GetPlayer(sourceOrIdentifier)
+            if not xPlayer then return end
             identifier = xPlayer.PlayerData.citizenid
-        end
-        if tonumber(identifier) and tonumber(identifier) <= 0 then
+        elseif type(sourceOrIdentifier) ~= "string" then
             return
         end
 
@@ -315,6 +329,7 @@ if Sky.Config.framework == "qb" then
             from = "players p",
             joins = {},
             identifier = "p.citizenid",
+            citizenNumber = "p.citizenid",
             firstname = "JSON_UNQUOTE(JSON_EXTRACT(p.charinfo, '$.firstname'))",
             lastname = "JSON_UNQUOTE(JSON_EXTRACT(p.charinfo, '$.lastname'))",
             gender = [[CASE
@@ -756,7 +771,11 @@ if Sky.Config.framework == "qb" then
         if xPlayer.PlayerData.job.onduty == desired_duty then return true end
 
         xPlayer.Functions.SetJobDuty(desired_duty)
-        return xPlayer.PlayerData.job.onduty == desired_duty
+
+        -- The player data returned across resources is a snapshot.
+        local current_player = QBCore.Functions.GetPlayer(source)
+        if not current_player or current_player.PlayerData.citizenid ~= xPlayer.PlayerData.citizenid then return false end
+        return current_player.PlayerData.job.onduty == desired_duty
     end
 
     ---Toggle Duty status for a player
@@ -815,7 +834,7 @@ if Sky.Config.framework == "qb" then
 
     function Sky.FW.ReadJobAdoptionSnapshot(job_name, aliases)
         Sky.Debug("error", "[Sky.FW.ReadJobAdoptionSnapshot] Persisted adoption snapshots are unsupported on QBCore: %s", tostring(job_name))
-        return nil, "unsupported_framework"
+        return false, "unsupported_framework"
     end
 
 
@@ -823,8 +842,7 @@ if Sky.Config.framework == "qb" then
     ---@return {name: string, label: string, grades: {[string]: {grade: number, name: string, label: string, payment: string}}}
     function Sky.FW.GetJobs()
         local jobs = {}
-        local shared = exports["qb-core"]:GetCoreObject({ "Shared" }).Shared
-        for name, job in pairs(shared.Jobs) do
+        for name, job in pairs(QBCore.Shared.Jobs) do
             local grades = {}
             for grade_index, grade in pairs(job.grades) do
                 local grade_key = tostring(grade_index)
@@ -849,8 +867,7 @@ if Sky.Config.framework == "qb" then
     ---@return {name: string, label: string, grades: {[string]: {grade: number, name: string, label: string, payment: number}}}
     function Sky.FW.GetGangs()
         local gangs = {}
-        local shared = exports["qb-core"]:GetCoreObject({ "Shared" }).Shared
-        for name, gang in pairs(shared.Gangs) do
+        for name, gang in pairs(QBCore.Shared.Gangs) do
             local grades = {}
             for gradeIndex, grade in pairs(gang.grades) do
                 grades[tostring(gradeIndex)] = Sky.Table.Clone(grade)

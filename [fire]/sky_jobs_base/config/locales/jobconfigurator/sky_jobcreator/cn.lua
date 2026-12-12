@@ -18,8 +18,7 @@ JobConfigLocales["sky_jobcreator:cn"] = {
                 sky_jobscreator_gangs = { title = "黑帮创造者", subtitle = "管理原生帮派及其等级。" },
             },
             extensions = {
-                billingSettings = { label = "账单", description = "允许此职业开具新账单。现有账单仍可查看。" },
-                billingPrices = { label = "账单目录", description = "此职业开具账单时使用的原因和价格。", itemLabel = "账单项目" },
+                billingPrices = {   itemLabel = "账单项目" },
             },
             billingFields = {
                 enabled = "开具账单", reason = "原因标识", label = "显示名称", amount = "金额",
@@ -35,7 +34,7 @@ JobConfigLocales["sky_jobcreator:cn"] = {
                 },
                 creatorDefaultDuty = {
                     label = "默认在岗",
-                    description = "新建 QBCore/Qbox 职业的初始值班状态。",
+                    description = "新建 QBCore/Qbox 职业的默认设置：玩家获分配此职业时开始值班。登录时仅在启用 ForceJobDefaultDutyAtLogin 后应用该设置。单独的下班职业需另行配置。",
                 },
                 creatorOffDutyPay = {
                     label = "离岗时支付工资",

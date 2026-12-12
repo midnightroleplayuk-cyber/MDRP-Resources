@@ -18,8 +18,7 @@ JobConfigLocales["sky_jobcreator:fr"] = {
                 sky_jobscreator_gangs = { title = "Créateur de gangs", subtitle = "Gérez les gangs natifs et leurs grades." },
             },
             extensions = {
-                billingSettings = { label = "Facturation", description = "Autoriser ce métier à émettre de nouvelles factures. Les factures existantes restent accessibles." },
-                billingPrices = { label = "Catalogue des factures", description = "Motifs et prix des factures de ce métier.", itemLabel = "Ligne de facture" },
+                billingPrices = {   itemLabel = "Ligne de facture" },
             },
             billingFields = {
                 enabled = "Émettre des factures", reason = "Identifiant du motif", label = "Nom affiché", amount = "Montant",
@@ -35,7 +34,7 @@ JobConfigLocales["sky_jobcreator:fr"] = {
                 },
                 creatorDefaultDuty = {
                     label = "Commencer en service",
-                    description = "État de service initial des nouveaux métiers QBCore/Qbox.",
+                    description = "Valeur par défaut des nouveaux métiers QBCore/Qbox : les joueurs prennent leur service à l’attribution du métier. À la connexion, ce réglage ne s’applique que si ForceJobDefaultDutyAtLogin est activé. Le métier distinct hors service se configure séparément.",
                 },
                 creatorOffDutyPay = {
                     label = "Salaire hors service",

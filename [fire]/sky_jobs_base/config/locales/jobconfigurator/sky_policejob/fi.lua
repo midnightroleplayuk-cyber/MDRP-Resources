@@ -9,142 +9,6 @@ JobConfigLocales["sky_policejob:fi"] = {
                     title = "Poliisin työt",
                 },
             },
-            dispatchActions = {
-                addChannel = "Lisää radiokanava",
-                addKeyword = "Lisää avainsana",
-                addPoi = "Lisää kohde",
-                addReporter = "Lisää ilmoittaja",
-                addStatus = "Lisää FMS-tila",
-                addVehicle = "Lisää virtuaaliyksikkö",
-                addVehicleType = "Lisää yksikkötyyppi",
-                currentLocation = "Käytä nykyistä sijaintia",
-            },
-            dispatchFieldDescriptions = {
-                autoAlarm = "Määrittää välittömästi vastaavat käytettävissä olevat yksiköt, kun tapahtuma luodaan.",
-                available = "Tässä tilassa olevia yksiköitä voidaan ehdottaa ja määrittää uudelle tapahtumalle.",
-                averageResponseSpeedKmh = "Laskee näytetyn saapumisarvion suoran etäisyyden perusteella.",
-                callsign = "Ainutlaatuinen radiokutsu, joka näytetään, kun pelaajat työskentelevät tässä virtuaaliyksikössä.",
-                centerEnabled = "Sallii päivystävän valtuutetun jäsenen työskennellä lähetyskeskuksessa.",
-                channelId = "Radiokanavan tunnus PMA Voicelle, SaltyChatille ja YACA:lle. Numeeriset tunnukset, kuten 2500, pysyvät ennallaan; PMA Voice kartoittaa tekstitunnukset vakaaseen numeroon.",
-                channelLabel = "Luettavissa oleva kanavan nimi näytetään lähettäjille ja yksiköille.",
-                crewCapacity = "Yksikön miehistön enimmäismäärä. Arvo 0 sallii rajattoman miehistön.",
-                defaultChannel = "Työnvälittäjät liittyvät tähän kanavaan aloittaessaan työvuoronsa. Yksiköt liittyvät manuaalisesti Radio-välilehdeltä. Valitse Ei mitään, jos haluat käyttää työryhmän oletusasetusta.",
-                emergencyAppEnabled = "Tekee tästä työstä valittavan julkisena palveluna Hätäpuhelinsovelluksessa.",
-                enabled = "Asettaa tämän työn Dispatch App -sovelluksen ja työnvälisten tapahtumien saataville.",
-                icon = "Valitse Dispatch-sovelluksessa tälle yksikkökategorialle näkyvä kuvake.",
-                incidentAssessmentEnabled = "Näyttää lääketieteellisiä ja vaaranarviointikysymyksiä koko tapahtuman tiedot.",
-                jobs = "Muita töiden nimiä, jotka vastaanottavat tämän avainsanan avulla tapahtuvia tapahtumia.",
-                joinLocked = "Estää uusia henkilöitä liittymästä sen jälkeen, kun yksikkö on miehitetty.",
-                minimumCrew = "Tämän vastesuunnitelman valittujen yksiköiden miehistön vähimmäismäärä.",
-                noUnitFallback = "Ilman keskustaa tai henkilöstöyksikköä lähettää Sky-ilmoituksen kaikille päivystävälle jäsenelle.",
-                poiId = "Pysyvä tekninen tunnus, johon hätäkeskusprofiili voi viitata kohteen nimeämisen jälkeenkin.",
-                radius = "Suurin etäisyys metreinä, jolla aseman tiedotus voidaan kuulla.",
-                readyStatusCode = "FMS-tila, joka asetetaan resurssin tullessa hälytysvalmiiksi.",
-                requirements = "Vastauspyyntö TYYPPI:COUNT-pareina, esimerkiksi PATROL:2,CRIMI:1.",
-                resourceType = "Luokittelee operatiivisen resurssin hätäkeskuksen suodatusta ja koordinointia varten.",
-                respondingStatusCode = "FMS-tila, joka asetetaan resurssin vastatessa tehtävään.",
-                shortLabel = "Valinnainen lyhyt nimi kuudelle radiokanavan muistipainikkeelle.",
-                stationId = "Liittää yksikön hätäkeskusprofiilissa määritettyyn asemaan.",
-                statusCode = "Numeerinen FMS-tila, joka näkyy kädessä pidettävässä radiossa.",
-                statusLabel = "Tämän FMS-tilan merkitys lähettäjille ja yksiköille.",
-                unitId = "Pysyvä tekninen tunnus säilyttää yksikön, vaikka kutsutunnus muuttuu.",
-                vehicleType = "On vastattava edellisessä alaosiossa määritettyä ajoneuvotyypin koodia.",
-                vehicleTypeCode = "Lyhyt yksikkökoodi, jota käytetään vastausvaatimuksissa, esimerkiksi PATROL, CRIME, EMS tai RESCUE.",
-                vehicleTypeLabel = "Tämän yksikköluokan luettava nimi.",
-            },
-            dispatchFields = {
-                address = "Osoite",
-                autoAlarm = "Automaattinen hälytys",
-                available = "Lähetettävissä",
-                averageResponseSpeedKmh = "Arvioitu vastenopeus (km/h)",
-                callsign = "Kutsumerkki",
-                category = "Luokka",
-                centerEnabled = "Ota välityskeskus käyttöön",
-                channelId = "Kanavan tunnus",
-                code = "Koodi",
-                crewCapacity = "Miehistökapasiteetti",
-                defaultChannel = "Oletusradiokanava",
-                emergencyAppEnabled = "Näytä hätäsovelluksessa",
-                enabled = "Ota lähetys käyttöön",
-                icon = "Kuvake",
-                incidentAssessmentEnabled = "Ota hätätilanteen arviointi käyttöön",
-                jobs = "Kohdetyöt (pilkuilla erotettuna)",
-                joinLocked = "Lukitse miehistöön liittyminen",
-                keywordCode = "Avainsanakoodi",
-                label = "Etiketti",
-                minimumCrew = "Miehistön vähimmäismäärä",
-                name = "Nimi",
-                noUnitFallback = "Ilmoita päivystävälle henkilökunnalle ilman yksiköitä",
-                noneChannel = "Ei mitään / ryhmän oletus",
-                note = "Huom",
-                phone = "Puhelin",
-                poiId = "Pysyvä POI-tunnus",
-                radius = "Ilmoituksen säde",
-                readyStatusCode = "Valmiustilan koodi",
-                requirements = "Vaaditut yksiköt (esimerkiksi PATROL:2, CRIME:1)",
-                resourceType = "Resurssityyppi",
-                respondingStatusCode = "Vastetilan koodi",
-                shortLabel = "Radiomuistin nimi",
-                stationId = "Asematunnus",
-                type = "Tyyppi",
-                unitId = "Pysyvä yksikkötunnus",
-                vehicleType = "Vastausyksikön tyyppi",
-                radioButton = "Nappi",
-                radioButtonAction = "Nappitoiminta",
-                radioButtonStatus = "FMS Tila",
-            },
-            dispatchIconOptions = {
-                crime = "Rikosyksikkö",
-                emergency = "Hätäyksikkö",
-                ems = "EMS-yksikkö",
-                fire = "Paloyksikkö",
-                heavy = "Raskas yksikkö",
-                k9 = "K-9-yksikkö",
-                medical = "Sairaanhoitoyksikkö",
-                patrol = "Partio",
-                rescue = "Pelastusyksikkö",
-                service = "Palveluyksikkö",
-                supervisor = "Valvoja",
-                tactical = "Taktinen yksikkö",
-            },
-            dispatchNavigation = {
-                active = "Lähetys käynnissä",
-                description = "Määritä tätä työtä varten hätävastaanotto, radio, yksiköt, toimintasuunnitelmat, sijainnit ja toimittajatiedot.",
-                inactive = "Lähetys poistettu käytöstä",
-                steps = {
-                    accessText = "Ota lähetys käyttöön ja päätä, voiko tämä työ työllistää välityskeskuksen.",
-                    accessTitle = "Pääsy ja hätäotto",
-                    fleetText = "Määritä kanavat, FMS-tilakoodit, ajoneuvotyypit ja kutsumerkit.",
-                    fleetTitle = "Radio ja laivasto",
-                    responseText = "Viimeistele avainsanat, vastausvaatimukset ja POI-kohteet.",
-                    responseTitle = "Vastaussuunnitelmat",
-                },
-                summary = {
-                    channels = "Radiokanavat",
-                    plans = "Vastaussuunnitelmat",
-                    reporters = "Tunnetut ilmoittajat",
-                    statuses = "Saatavilla FMS",
-                    units = "Virtuaaliyksiköt",
-                },
-                title = "Lähetys",
-                warnings = {
-                    channels = "Ei ole olemassa erityisiä radiokanavia. työryhmän varakanavaa käytetään.",
-                    defaultChannel = "Valittua oletuskanavaa ei enää ole.",
-                    disabled = "Lähetys on poistettu käytöstä tässä työssä.",
-                    statuses = "Vähintään yhden FMS-tilan on oltava saatavilla, jotta yksiköt voivat hälyttää.",
-                },
-            },
-            extensionDescriptions = {
-                dispatchChannels = "Määrittää radiokanavat, joihin yksiköt ja miehistölliset lähetyskeskukset voivat liittyä.",
-                dispatchKeywords = "Määrittää tapahtuman avainsanat, vaaditut ajoneuvomäärät, osallistuvat työt ja valinnaisen automaattisen hälytyksen.",
-                dispatchPois = "Tallentaa asemat ja yleiset sijainnit tapahtumalomakkeille ja sijaintiin perustuville asemailmoituksille.",
-                dispatchReporters = "Ylläpitää tehtäväkohtaisia ilmoittajien nimiä, takaisinsoittonumeroita ja hätäkeskuksen muistiinpanoja.",
-                dispatchStatusCodes = "Määrittää FMS-tilatunnisteet ja mitkä tilat lasketaan käytettävissä oleviksi uusille tapahtumille.",
-                dispatchVehicleTypes = "Määrittää toimintasuunnitelmien käyttämät yksikköluokat, kuten partio, rikosyksikkö, hätäkeskus tai pelastus.",
-                dispatchVehicles = "Määrittelee virtuaaliset lähetysajoneuvot, jotka voidaan saada miehistöä mistä tahansa ilman, että vaaditaan synnytettyä ajoneuvoa.",
-                dispatchRadioButtons = "Asettaa kullekin fyysiselle toimintopainikkeelle keskitetyn ennalta määritetyn toiminnan.",
-                dispatchRadioFmsKeys = "Asettaa FMS statuksen fyysisille numeroavaimille. Näppäimistössä tapahtuu vain FMS muutosta.",
-            },
             extensions = {
                 caseNumbering = {
                     label = "Tapausnumerot",
@@ -156,26 +20,6 @@ JobConfigLocales["sky_policejob:fi"] = {
                         },
                     },
                 },
-                dispatchReporters = "Tunnetut ilmoittajat",
-                invalidSelection = "Virheellinen valinta: {value}",
-                trainingSettings = {
-                    description = "Määritä koulutuksen käyttöoikeudet, ilmoittautuminen, hyväksynnät ja kurssin suunnittelu tälle työlle.",
-                    label = "Harjoitusasetukset",
-                },
-                dispatchChannels = "Radiokanavat",
-                dispatchKeywords = "Asiasanat ja vastaussuunnitelmat",
-                dispatchPois = "LÄHTÖPOIKEUDET",
-                dispatchSettings = {
-                    description = "Määritä lähetysyhteys, hätävarasisäänotto ja oletusradiokanava.",
-                    label = "Lähetyksen asetukset",
-                },
-                dispatchStatusCodes = "Tilakoodit",
-                dispatchVehicleTypes = "Välitysajoneuvotyypit",
-                dispatchVehicles = "Lähtökalustoa koskevat tiedot",
-                emptyDescription = "Luo ensimmäinen merkintä yllä olevalla lisäyspainikkeella.",
-                emptyTitle = "Mitään ei ole vielä määritetty",
-                dispatchRadioButtons = "Radiotoiminnon painikkeet",
-                dispatchRadioFmsKeys = "FMS Avaintehtävä",
             },
             features = {
                 billing = {
@@ -227,49 +71,22 @@ JobConfigLocales["sky_policejob:fi"] = {
                     label = "Ajoneuvon radar",
                 },
             },
-            messages = {
-                dispatchEmergencyRequiresDispatch = "Työn näyttäminen hätäpuhelusovelluksessa edellyttää, että hälytystoiminto on käytössä. Ota se käyttöön tai poista työn näkyvyys hätäpuhelusovelluksessa hälytysasetuksista.",
-                dispatchJobNotCovered = "Mikään käytössä oleva hätäkeskus ei kata työtä ”{job}”. Lisää ”{job}” tiedostossa sky_jobs_base/config/config.lua sopivan Config.Dispatch.centers-profiilin coveredJobs-listaan ja käynnistä sky_jobs_base uudelleen. Asetusten palauttaminen ei muuta tätä määritystä.",
-                invalidDispatchChannels = "Radiokanavien tunnusten on oltava yksilöllisiä ja jokaisella kanavalla on oltava kelvollinen nimi.",
-                invalidDispatchDefaultChannel = "Oletusradiokanavaa ei ole olemassa. Valitse hälytysasetuksissa olemassa oleva kanava tai ”Ei mitään”.",
-                invalidDispatchKeywords = "Vastesuunnitelmilla on oltava yksilölliset koodit ja kelvolliset TYYPPI:MÄÄRÄ-vaatimukset.",
-                invalidDispatchPois = "Kohteiden tunnusten, nimien ja koordinaattien on oltava kelvollisia ja yksilöllisiä.",
-                invalidDispatchRadioButtons = "Tarkista radion toimintopainikkeet: käytä kutakin tuettua painiketta vain kerran ja valitse toiminto sen luettelosta.",
-                invalidDispatchRadioFmsKeys = "Tarkista radion FMS-näppäimet: käytä kutakin näppäintä (0-9, * tai #) vain kerran ja määritä sille olemassa oleva tilakoodi tai jätä se määrittämättä.",
-                invalidDispatchReadyStatus = "Valitse hälytysasetuksissa valmiuden tilakoodi, joka on merkitty saatavilla olevaksi tilakoodien luettelossa.",
-                invalidDispatchReporters = "Tunnettujen ilmoittajien tiedot ylittävät sallitun määrän tai kenttien pituudet.",
-                invalidDispatchRespondingStatus = "Valitse hälytysasetuksissa tehtävälle lähdön tilakoodi, joka on merkitty varatuksi tilakoodien luettelossa.",
-                invalidDispatchSettings = "Valitse olemassa oleva vapaa valmiustila, varattu vastetila ja kelvollinen oletuskanava.",
-                invalidDispatchStatusCodes = "FMS-koodien on oltava yksilöllisiä ja vähintään yhden tilan on oltava vapaa.",
-                invalidDispatchVehicleTypes = "Vasteyksiköiden tyyppikoodien on oltava yksilöllisiä ja täydellisiä.",
-                invalidDispatchVehicles = "Yksikkötunnusten ja kutsutunnusten on oltava yksilöllisiä ja kaikkien tyyppi- ja asemaviittausten on oltava olemassa.",
-            },
             settingFields = {
                 gangMinimumGrade = "Vähimmäisarvo",
-                gang = "Jengi",
-                component = "Komponentti",
-                description = "Kuvaus",
                 fineAmount = "Sakon määrä",
-                itemName = "Tavaran nimi",
                 length = "Pituus",
-                max = "Maks",
                 maxOverKmh = "Enint. ylitys",
-                min = "Minimi",
                 minOverKmh = "Väh. ylitys",
-                model = "Esineen malli",
                 propModel = "Esineen malli",
-                reason = "Syy",
                 vehicleClass = "Luokka",
             },
             settingGroups = {
-                access = {
-                    label = "Käyttöoikeus",
-                },
+                pepperSpray = { label = "Pippurisumute" },
                 animation = {
                     label = "Animaatio",
                 },
                 ankleMonitor = {
-                    label = "Nilkkaranneke",
+                    label = "Sähköinen nilkkapanta",
                 },
                 ankleMonitorAccess = {
                     label = "Nilkkarannekkeen käyttöoikeus",
@@ -313,17 +130,11 @@ JobConfigLocales["sky_policejob:fi"] = {
                 clampWeld = {
                     label = "Pyöränlukon hitsaus",
                 },
-                cleanup = {
-                    label = "Siivous",
-                },
                 collection = {
                     label = "Kerääminen",
                 },
                 controls = {
                     label = "Ohjaimet",
-                },
-                creator = {
-                    label = "Luoja",
                 },
                 crimeSceneTape = {
                     label = "Rikospaikan eristysnauha",
@@ -346,12 +157,6 @@ JobConfigLocales["sky_policejob:fi"] = {
                 delivery = {
                     label = "Toimitus",
                 },
-                detection = {
-                    label = "Tunnistus",
-                },
-                dispatch = {
-                    label = "Hälytys",
-                },
                 escape = {
                     label = "Pakeneminen",
                 },
@@ -363,9 +168,6 @@ JobConfigLocales["sky_policejob:fi"] = {
                 },
                 fastLock = {
                     label = "Automaattinen pikalukitus",
-                },
-                general = {
-                    label = "Yleiset",
                 },
                 gpsTracker = {
                     label = "GPS-seurain",
@@ -451,10 +253,6 @@ JobConfigLocales["sky_policejob:fi"] = {
                 jailOutfitMale = {
                     label = "Miesten asu",
                 },
-                keybinds = {
-                    description = "FiveM-oletusnäppäin, esim. E, F6 tai MOUSE_BUTTON:MOUSE_RIGHT. Tyhjä tarkoittaa, ettei oletusnäppäintä ole. Pelaajat voivat muuttaa näppäimiään FiveM-asetuksissa; tallennetut omat määritykset säilyvät.",
-                    label = "Näppäimet",
-                },
                 keybindsHandcuff = {
                     label = "Käsirautojen pikanäppäin",
                 },
@@ -515,20 +313,11 @@ JobConfigLocales["sky_policejob:fi"] = {
                 playerSearchAnimation = {
                     label = "Henkilöntarkastuksen animaatio",
                 },
-                props = {
-                    label = "Esineet",
-                },
                 reasons = {
                     label = "Syyt",
                 },
-                release = {
-                    label = "Vapautus",
-                },
                 restore = {
                     label = "Palautus",
-                },
-                rules = {
-                    label = "Säännöt",
                 },
                 scan = {
                     label = "Skannaus",
@@ -587,9 +376,6 @@ JobConfigLocales["sky_policejob:fi"] = {
                 theme = {
                     label = "Teema",
                 },
-                timing = {
-                    label = "Ajoitus",
-                },
                 warningUi = {
                     label = "Varoituskäyttöliittymä",
                 },
@@ -632,7 +418,6 @@ JobConfigLocales["sky_policejob:fi"] = {
             },
             settingSections = {
                 radarGun = "Tutkapistooli",
-                billing = "Laskutus",
                 cctv = "CCTV",
                 dispatch = "Hälytykset",
                 equipment = "Varusteet",
@@ -646,32 +431,73 @@ JobConfigLocales["sky_policejob:fi"] = {
                 speedCamera = "Nopeuskamera",
                 spikeStrips = "Piikkimatot",
                 stations = "Asemat",
-                tablet = "Tablettisovellukset",
                 tracking = "Seuranta",
-                fakePlates = "Väärennetyt levyt",
-                general = "Kenraali",
             },
             settingSubsections = {
                 app = "Nopeuskamerasovellus",
                 apps = "Sovellukset",
                 billing = "Laskutus",
                 canteen = "Vankilan kanttiini",
-                dispatch = "Hälytykset",
                 durability = "Kestävyys",
                 electrical = "Vankilan sähkökeskus",
-                general = "Yleiset",
                 handcuffs = "Käsiraudat ja nippusiteet",
                 inmates = "Vangit",
                 jobs = "Vankilatyöt",
-                keybinds = "Näppäimet",
                 motionDetection = "Liikkeentunnistus",
                 mugshot = "Tunnistekuva",
                 placement = "Sijoittelu",
                 repair = "Korjaus",
                 timing = "Ajoitus",
-                visuals = "Visuaalit",
             },
             settings = {
+                pepperSprayEnabled = { label = "Ota pippurisumute käyttöön" },
+                pepperSprayWeaponName = { label = "Aseen nimi" },
+                pepperSprayDefaultAmmo = { label = "Oletustäyttö" },
+                pepperSprayMaxAmmo = { label = "Enimmäistäyttö" },
+                pepperSprayEyeDropsEnabled = { label = "Ota silmätippavastalääke käyttöön" },
+                pepperSprayEyeDropsItem = { label = "Silmätippaesine" },
+                pepperSprayDetectionControl = { label = "Sumutuksen ohjain" },
+                pepperSprayEffectDurationMs = { label = "Vaikutuksen kesto (ms)" },
+                pepperSprayMainTimecycle = { label = "Pää-timecycle" },
+                pepperSprayExtraTimecycle = { label = "Lisä-timecycle" },
+                pepperSprayMaximumDistance = { label = "Enimmäisetäisyys" },
+                pepperSprayMaximumAngle = { label = "Enimmäiskulma" },
+                pepperSpraySprayCanMaleAnimDict = { label = "Sumutepullon animaatiosanakirja (mies)" },
+                pepperSpraySprayCanMaleAnimName = { label = "Sumutepullon animaation nimi (mies)" },
+                pepperSpraySprayCanMaleAnimFlag = { label = "Sumutepullon animaatiolippu (mies)" },
+                pepperSpraySprayCanFemaleAnimDict = { label = "Sumutepullon animaatiosanakirja (nainen)" },
+                pepperSpraySprayCanFemaleAnimName = { label = "Sumutepullon animaation nimi (nainen)" },
+                pepperSpraySprayCanFemaleAnimFlag = { label = "Sumutepullon animaatiolippu (nainen)" },
+                pepperSprayStowMaleAnimDict = { label = "Pois laittamisen animaatiosanakirja (mies)" },
+                pepperSprayStowMaleAnimName = { label = "Pois laittamisen animaation nimi (mies)" },
+                pepperSprayStowMaleAnimFlag = { label = "Pois laittamisen animaatiolippu (mies)" },
+                pepperSprayStowFemaleAnimDict = { label = "Pois laittamisen animaatiosanakirja (nainen)" },
+                pepperSprayStowFemaleAnimName = { label = "Pois laittamisen animaation nimi (nainen)" },
+                pepperSprayStowFemaleAnimFlag = { label = "Pois laittamisen animaatiolippu (nainen)" },
+                pepperSprayStowDurationMs = { label = "Pois laittamisen animaation kesto (ms)" },
+                pepperSprayVisualModel = { label = "Näkyvä esinemalli" },
+                pepperSprayPosterTagBone = { label = "Käden luu" },
+                pepperSprayCalibratedPropOffsetX = { label = "Kalibroitu esineen siirtymä X" },
+                pepperSprayCalibratedPropOffsetY = { label = "Kalibroitu esineen siirtymä Y" },
+                pepperSprayCalibratedPropOffsetZ = { label = "Kalibroitu esineen siirtymä Z" },
+                pepperSprayCalibratedPropRotationX = { label = "Kalibroitu esineen kierto X" },
+                pepperSprayCalibratedPropRotationY = { label = "Kalibroitu esineen kierto Y" },
+                pepperSprayCalibratedPropRotationZ = { label = "Kalibroitu esineen kierto Z" },
+                pepperSprayEmitterAsset = { label = "Partikkeliresurssi" },
+                pepperSprayEmitterName = { label = "Partikkelin nimi" },
+                pepperSprayEmitterScale = { label = "Partikkelin skaala" },
+                pepperSprayScaledNozzleOffsetX = { label = "Suuttimen siirtymä X" },
+                pepperSprayScaledNozzleOffsetY = { label = "Suuttimen siirtymä Y" },
+                pepperSprayScaledNozzleOffsetZ = { label = "Suuttimen siirtymä Z" },
+                pepperSprayLinearNozzleRotationX = { label = "Suuttimen lineaarinen kierto X" },
+                pepperSprayLinearNozzleRotationY = { label = "Suuttimen lineaarinen kierto Y" },
+                pepperSprayLinearNozzleRotationZ = { label = "Suuttimen lineaarinen kierto Z" },
+                pepperSpraySoundEnabled = { label = "Ota sumutusääni käyttöön" },
+                pepperSpraySoundName = { label = "Sumutusäänen nimi" },
+                pepperSpraySoundSet = { label = "Sumutusäänten sarja" },
+                pepperSprayJobRestriction = { label = "Rajoita ammatin mukaan" },
+                pepperSprayAllowedJobs = { label = "Sallitut ammatit", itemLabel = "Ammatti" },
+                pepperSprayAffectNpcs = { label = "Vaikuta NPC-hahmoihin" },
                 radarGunClearKey = { label = "Tutkapistooli: Tyhjennä mittaus" },
                 radarGunToggleUiKey = { label = "Tutkapistooli: Vaihda käyttöliittymää" },
                 radarGunNoTargetHoldMs = { label = "Kohteen säilytysaika (ms)" },
@@ -709,9 +535,13 @@ JobConfigLocales["sky_policejob:fi"] = {
                     description = "Millisekunnit, jotka nilkkarannekkeen kiinnittämiseen kuluu.",
                     label = "Laittamisen kesto",
                 },
-                ankleMonitorAnimScenario = {
-                    description = "Skenaario, joka toistetaan nilkkarannekkeen kiinnittämisen aikana.",
-                    label = "Laittamisen skenaario",
+                ankleMonitorAnimDict = {
+                    description = "Nilkkarannekkeen kiinnittämiseen tai poistamiseen käytettävä animaatiosanakirja.",
+                    label = "Animaatiosanakirja",
+                },
+                ankleMonitorAnimName = {
+                    description = "Sanakirjan animaatio, joka toistetaan nilkkaranneketta kiinnitettäessä tai poistettaessa.",
+                    label = "Animaatioklippi",
                 },
                 ankleMonitorAttachBone = {
                     description = "Ped-luu, johon nilkkarannekkeen esine kiinnitetään.",
@@ -727,7 +557,7 @@ JobConfigLocales["sky_policejob:fi"] = {
                 },
                 ankleMonitorEnabled = {
                     description = "Ota käyttöön nilkkarannekkeen kiinnittäminen.",
-                    label = "Nilkkaranneke",
+                    label = "Sähköinen nilkkapanta",
                 },
                 ankleMonitorItem = {
                     description = "Nilkkarannekkeiden kiinnittämiseen käytettävä varaston tavara.",
@@ -813,51 +643,9 @@ JobConfigLocales["sky_policejob:fi"] = {
                     description = "Nilkkarannekkeen alueen ääriviivoissa käytettävä askelkoko.",
                     label = "Ääriviivan askel",
                 },
-                billingAccount = {
-                    description = "Varatili, jota käytetään, kun työllä ei ole määritettyä yritystiliä.",
-                    label = "Varatili yritykselle",
-                },
-                billingCloseOnSuccess = {
-                    description = "Sulje laskutuksen käyttöliittymä, kun lasku on laadittu.",
-                    label = "Sulje onnistumisen jälkeen",
-                },
-                billingCurrency = {
-                    description = "Laskutuksessa käytettävä valuutta-avain. Jätä tyhjäksi käyttääksesi oletusvaluuttaa.",
-                    label = "Valuutta",
-                },
                 billingCustomReasons = {
                     description = "Salli mukautetut laskutussyyt pelkkien esiasetusten sijaan.",
                     label = "Mukautetut syyt",
-                },
-                billingDepositToSociety = {
-                    description = "Talleta laskutuksen tulot työn yritystilille.",
-                    label = "Talleta yritykselle",
-                },
-                billingMaxReasonLength = {
-                    description = "Mukautetun laskutussyyn suurin sallittu merkkimäärä.",
-                    label = "Syyn pituus",
-                },
-                billingMode = {
-                    description = "Valitse, veloittaako poliisin lasku heti, vaatiiko se kansalaisen vahvistuksen, vai käytetäänkö frameworkin laskutusjärjestelmää.",
-                    label = "Laskutustapa",
-                    options = {
-                        consent = "Maksa tai kieltäydy",
-                        framework = "Frameworkin lasku",
-                        instant = "Välitön veloitus",
-                    },
-                },
-                billingRange = {
-                    description = "Suurin kohde-etäisyys poliisilaskujen laatimiseen.",
-                    label = "Laskutusetäisyys",
-                },
-                billingReasonPresets = {
-                    description = "Laskutuksen käyttöliittymässä näytettävät esiasetetut laskutussyyt.",
-                    itemLabel = "Syy",
-                    label = "Syyn esiasetukset",
-                },
-                billingRefreshSeconds = {
-                    description = "Kohteen päivitysväli, kun laskutuksen käyttöliittymä on auki.",
-                    label = "Päivitys sekunneissa",
                 },
                 billingShowRecipientName = {
                     description = "Näytä kansalaisen nimi sakkoluonnoksissa ja kuiteissa.",
@@ -1233,6 +1021,16 @@ JobConfigLocales["sky_policejob:fi"] = {
                 dispatchShotsFiredRequireDuty = {
                     description = "Ilmoita vain pelaajille, jotka ovat parhaillaan työvuorossa.",
                     label = "Laukaukset vaativat työvuoron",
+                },
+                dispatchShotsFiredRestrictToAreas = {
+                    label = "Ilmoita laukauksista vain määritetyillä alueilla",
+                    description = "Laukaukset voivat aiheuttaa hälytyksen piirretyillä alueilla. Tyhjällä listalla laukauksista ei ilmoiteta.",
+                },
+                dispatchShotsFiredAreas = {
+                    label = "Ilmoitusalueet",
+                    itemLabel = "Ilmoitusalue",
+                    description = "Piirrä alueet kartalle ja ota ne käyttöön tallentamalla asetukset.",
+                    invalidPolygon = "Piirrä rajat niin, että niiden sisään jää alue.",
                 },
                 dispatchShotsFiredSendDispatch = {
                     description = "Luo hälytysmerkintä, kun laukauksia havaitaan.",
@@ -1802,6 +1600,30 @@ JobConfigLocales["sky_policejob:fi"] = {
                     description = "Naisten vankilan asun käsivarsikomponentti.",
                     label = "Käsivarret",
                 },
+                jailOutfitFemaleBags1 = {
+                    description = "Vankila-asun natiivi malli-indeksi: Laukku.",
+                    label = "Laukku 1",
+                },
+                jailOutfitFemaleBags2 = {
+                    description = "Vankila-asun natiivi tekstuuri-indeksi: Laukku.",
+                    label = "Laukku 2",
+                },
+                jailOutfitFemaleBproof1 = {
+                    description = "Vankila-asun natiivi malli-indeksi: Liivi.",
+                    label = "Liivi 1",
+                },
+                jailOutfitFemaleBproof2 = {
+                    description = "Vankila-asun natiivi tekstuuri-indeksi: Liivi.",
+                    label = "Liivi 2",
+                },
+                jailOutfitFemaleBracelets1 = {
+                    description = "Vankila-asun natiivi malli-indeksi: Rannekoru. -1 poistaa esineen.",
+                    label = "Rannekoru 1",
+                },
+                jailOutfitFemaleBracelets2 = {
+                    description = "Vankila-asun natiivi tekstuuri-indeksi: Rannekoru.",
+                    label = "Rannekoru 2",
+                },
                 jailOutfitFemaleChain1 = {
                     description = "Naisten vankilan asun ketjun malli (drawable).",
                     label = "Ketju 1",
@@ -1818,6 +1640,14 @@ JobConfigLocales["sky_policejob:fi"] = {
                     description = "Naisten vankilan asun tarrojen tekstuuri.",
                     label = "Tarrat 2",
                 },
+                jailOutfitFemaleEars1 = {
+                    description = "Vankila-asun natiivi malli-indeksi: Korvakoru. -1 poistaa esineen.",
+                    label = "Korvakoru 1",
+                },
+                jailOutfitFemaleEars2 = {
+                    description = "Vankila-asun natiivi tekstuuri-indeksi: Korvakoru.",
+                    label = "Korvakoru 2",
+                },
                 jailOutfitFemaleGlasses1 = {
                     description = "Naisten vankilan asun silmälasien malli (drawable, -1 poistaa silmälasit).",
                     label = "Silmälasit 1",
@@ -1833,6 +1663,14 @@ JobConfigLocales["sky_policejob:fi"] = {
                 jailOutfitFemaleHelmet2 = {
                     description = "Naisten vankilan asun kypärän tekstuuri.",
                     label = "Kypärä 2",
+                },
+                jailOutfitFemaleMask1 = {
+                    description = "Vankila-asun natiivi malli-indeksi: Naamio.",
+                    label = "Naamio 1",
+                },
+                jailOutfitFemaleMask2 = {
+                    description = "Vankila-asun natiivi tekstuuri-indeksi: Naamio.",
+                    label = "Naamio 2",
                 },
                 jailOutfitFemalePants1 = {
                     description = "Naisten vankilan asun housujen malli (drawable).",
@@ -1866,9 +1704,41 @@ JobConfigLocales["sky_policejob:fi"] = {
                     description = "Naisten vankilan asun T-paidan tekstuuri.",
                     label = "T-paita 2",
                 },
+                jailOutfitFemaleWatches1 = {
+                    description = "Vankila-asun natiivi malli-indeksi: Rannekello. -1 poistaa esineen.",
+                    label = "Rannekello 1",
+                },
+                jailOutfitFemaleWatches2 = {
+                    description = "Vankila-asun natiivi tekstuuri-indeksi: Rannekello.",
+                    label = "Rannekello 2",
+                },
                 jailOutfitMaleArms = {
                     description = "Miesten vankilan asun käsivarsikomponentti.",
                     label = "Käsivarret",
+                },
+                jailOutfitMaleBags1 = {
+                    description = "Vankila-asun natiivi malli-indeksi: Laukku.",
+                    label = "Laukku 1",
+                },
+                jailOutfitMaleBags2 = {
+                    description = "Vankila-asun natiivi tekstuuri-indeksi: Laukku.",
+                    label = "Laukku 2",
+                },
+                jailOutfitMaleBproof1 = {
+                    description = "Vankila-asun natiivi malli-indeksi: Liivi.",
+                    label = "Liivi 1",
+                },
+                jailOutfitMaleBproof2 = {
+                    description = "Vankila-asun natiivi tekstuuri-indeksi: Liivi.",
+                    label = "Liivi 2",
+                },
+                jailOutfitMaleBracelets1 = {
+                    description = "Vankila-asun natiivi malli-indeksi: Rannekoru. -1 poistaa esineen.",
+                    label = "Rannekoru 1",
+                },
+                jailOutfitMaleBracelets2 = {
+                    description = "Vankila-asun natiivi tekstuuri-indeksi: Rannekoru.",
+                    label = "Rannekoru 2",
                 },
                 jailOutfitMaleChain1 = {
                     description = "Miesten vankilan asun ketjun malli (drawable).",
@@ -1886,6 +1756,14 @@ JobConfigLocales["sky_policejob:fi"] = {
                     description = "Miesten vankilan asun tarrojen tekstuuri.",
                     label = "Tarrat 2",
                 },
+                jailOutfitMaleEars1 = {
+                    description = "Vankila-asun natiivi malli-indeksi: Korvakoru. -1 poistaa esineen.",
+                    label = "Korvakoru 1",
+                },
+                jailOutfitMaleEars2 = {
+                    description = "Vankila-asun natiivi tekstuuri-indeksi: Korvakoru.",
+                    label = "Korvakoru 2",
+                },
                 jailOutfitMaleGlasses1 = {
                     description = "Miesten vankilan asun silmälasien malli (drawable, -1 poistaa silmälasit).",
                     label = "Silmälasit 1",
@@ -1901,6 +1779,14 @@ JobConfigLocales["sky_policejob:fi"] = {
                 jailOutfitMaleHelmet2 = {
                     description = "Miesten vankilan asun kypärän tekstuuri.",
                     label = "Kypärä 2",
+                },
+                jailOutfitMaleMask1 = {
+                    description = "Vankila-asun natiivi malli-indeksi: Naamio.",
+                    label = "Naamio 1",
+                },
+                jailOutfitMaleMask2 = {
+                    description = "Vankila-asun natiivi tekstuuri-indeksi: Naamio.",
+                    label = "Naamio 2",
                 },
                 jailOutfitMalePants1 = {
                     description = "Miesten vankilan asun housujen malli (drawable).",
@@ -1933,6 +1819,14 @@ JobConfigLocales["sky_policejob:fi"] = {
                 jailOutfitMaleTshirt2 = {
                     description = "Miesten vankilan asun T-paidan tekstuuri.",
                     label = "T-paita 2",
+                },
+                jailOutfitMaleWatches1 = {
+                    description = "Vankila-asun natiivi malli-indeksi: Rannekello. -1 poistaa esineen.",
+                    label = "Rannekello 1",
+                },
+                jailOutfitMaleWatches2 = {
+                    description = "Vankila-asun natiivi tekstuuri-indeksi: Rannekello.",
+                    label = "Rannekello 2",
                 },
                 jailRequireJailTerminal = {
                     description = "Salli poliisin määräämä vankeus vain valitun vankilan terminaalin lähellä.",
@@ -2165,30 +2059,6 @@ JobConfigLocales["sky_policejob:fi"] = {
                 policePrimaryColor = {
                     description = "Poliisin työryhmän oletusväri.",
                     label = "Pääväri",
-                },
-                propPlacementConsumeItem = {
-                    description = "Poista yksi tavara varastosta, kun esine sijoitetaan.",
-                    label = "Kuluta esinetavara",
-                },
-                propPlacementEnabled = {
-                    description = "Salli määritettyjen poliisiesineiden sijoittaminen tavaroista tai ajoneuvoista.",
-                    label = "Esineiden sijoittelu",
-                },
-                propPlacementItemNames = {
-                    description = "Yhdistä esinemallit varaston tavaranimiin tavarapohjaista esineiden sijoittelua varten.",
-                    label = "Esineiden tavaranimet",
-                },
-                propPlacementRequireOnDuty = {
-                    description = "Vain työvuorossa olevat virkamiehet voivat sijoittaa määritettyjä esineitä.",
-                    label = "Esineet vaativat työvuoron",
-                },
-                propPlacementReturnItem = {
-                    description = "Anna kulutettu tavara takaisin, kun sijoitettu esine poistetaan.",
-                    label = "Palauta esinetavara",
-                },
-                propPlacementVehicleAccess = {
-                    description = "Salli työajoneuvojen tarjota niille määritetty esinevarustus.",
-                    label = "Ajoneuvon esineiden käyttöoikeus",
                 },
                 radialEnabled = {
                     description = "Ota käyttöön poliisin toimintopyörän toiminnot.",
@@ -2861,6 +2731,10 @@ JobConfigLocales["sky_policejob:fi"] = {
                     description = "Näytä sosiaalityön sovellus.",
                     label = "Sosiaalityö",
                 },
+                tabletFleetImpounds = {
+                    description = "Näyttää Skyn takavarikoidun ajoneuvokaluston Ajoneuvot-sovelluksessa virantoimituksessa oleville poliiseille.",
+                    label = "Takavarikoitu ajoneuvokalusto",
+                },
                 tabletVehicles = {
                     description = "Näytä ajoneuvorekisterin sovellus.",
                     label = "Ajoneuvot",
@@ -3206,10 +3080,6 @@ JobConfigLocales["sky_policejob:fi"] = {
                     description = "Palauta vangin alkuperäinen ammatti vapautumisen jälkeen.",
                     label = "Palauta alkuperäinen ammatti",
                 },
-                primaryColor = {
-                    description = "Poliisin työryhmän oletusväri.",
-                    label = "Pääväri",
-                },
                 speedCamAdvancedAllowFakePlateApproval = {
                     description = "Anna arvioijien laskuttaa rekisteröityä omistajaa silloinkin, kun kiinniotettu levy on merkitty väärennetyksi tai kloonatuksi.",
                     label = "Salli epäiltyjen väärennettyjen rekisterikilpien käyttö",
@@ -3287,22 +3157,6 @@ JobConfigLocales["sky_policejob:fi"] = {
                     description = "Komentoa käytettiin palauttamaan oletustutkan asettelu. Anna komennon nimi ilman viivausta.",
                     label = "Nollaa tutkan asettelukomento",
                 },
-            },
-            trainingFieldDescriptions = {
-                allowSelfEnrollment = "Mahdollistaa työntekijöiden ilmoittautumisen saatavilla oleviin koulutustilaisuuksiin.",
-                approvalRequired = "Pitää itse ilmoittautumiset vireillä, kunnes valtuutettu ohjaaja hyväksyy ne.",
-                defaultCapacity = "Uusi harjoituskerta luotaessa käytettyjen istumapaikkojen oletusmäärä.",
-                enabled = "Tarjoaa koulutussovelluksen tähän työhön.",
-                requireOnDuty = "Edellyttää työntekijöiden olevan päivystyksessä ennen koulutussovelluksen avaamista tai käyttöä.",
-                upcomingDays = "Koulutussovelluksen aikataulussa näkyvä tulevien päivien määrä.",
-            },
-            trainingFields = {
-                allowSelfEnrollment = "Salli itse ilmoittautuminen",
-                approvalRequired = "Vaadi rekisteröinnin hyväksyntä",
-                defaultCapacity = "Oletuskapasiteetti",
-                enabled = "Ota koulutus käyttöön",
-                requireOnDuty = "Vaadi tulli",
-                upcomingDays = "Tuleva ajanjakso (päiviä)",
             },
             locationDescriptions = {
                 jail_public_blip = "Sijainti otetaan automaattisesti vankilan ilmestymispisteestä tai ensimmäisestä vankilapäätteestä, jos ilmestymispistettä ei ole asetettu.",

@@ -104,11 +104,9 @@ JobConfigLocales["sky_dojjob:fi"] = {
                 courtroom = "Oikeussali",
                 registries = "Rekisteri",
                 courthouses = "Oikeustalot",
-                general = "Kenraali",
                 legalCodes = "Oikeudelliset säännöt",
                 offences = "Hieno luettelo",
                 recordsAccess = "Tapauskansioon pääsy",
-                tablet = "Tabletti",
                 taxes = "Verot",
             },
             settings = {
@@ -132,6 +130,10 @@ JobConfigLocales["sky_dojjob:fi"] = {
                 dojCourtroomGavel = {
                     label = "Tuomari nuiji",
                     description = "Gavel-malli, käsien kiinnitys, animaatio, ääni- ja lakkokuviot. Muutokset pätevät myös ilman käynnistämistä uudelleen.",
+                },
+                dojHearingSelfCheckInCloseMinutes = {
+                    label = "Itseilmoittautumisen määräaika",
+                    description = "Minuutteja suunnitellun alkamisajan jälkeen. Arvo 0 pitää ilmoittautumisen avoinna istunnon loppuun asti.",
                 },
                 dojHearingParticipantRoles = {
                     label = "Osallistujan roolit",
@@ -286,7 +288,7 @@ JobConfigLocales["sky_dojjob:fi"] = {
                     label = "Vaadi tulli",
                 },
                 dojTaxCurrency = {
-                    description = "Sky Base currency used only when the payment method is direct.",
+                    description = "Sky Basen valuutta, jota käytetään vain suorassa maksussa.",
                     label = "Suora valuutta",
                 },
                 dojTaxHouseAmount = {
@@ -425,13 +427,6 @@ JobConfigLocales["sky_dojjob:fi"] = {
                     label = "Oikeustalot",
                 },
             },
-            extensions = {
-                invalidSelection = "Virheellinen valinta: {value}",
-                trainingSettings = {
-                    description = "Määritä koulutuksen käyttöoikeudet, ilmoittautuminen, hyväksynnät ja kurssin suunnittelu tälle työlle.",
-                    label = "Harjoitusasetukset",
-                },
-            },
             locations = {
                 stationPosition = "Sijainti / kartan blip",
                 stationPositionHint = "Tämän työpaikan pääpiste. Jos kartan blip on käytössä kohdassa Job → Blips, se näkyy tässä.",
@@ -552,22 +547,6 @@ JobConfigLocales["sky_dojjob:fi"] = {
                 x = "X",
                 y = "Y",
                 z = "Z",
-            },
-            trainingFieldDescriptions = {
-                allowSelfEnrollment = "Mahdollistaa työntekijöiden ilmoittautumisen saatavilla oleviin koulutustilaisuuksiin.",
-                approvalRequired = "Pitää itse ilmoittautumiset vireillä, kunnes valtuutettu ohjaaja hyväksyy ne.",
-                defaultCapacity = "Uusi harjoituskerta luotaessa käytettyjen istumapaikkojen oletusmäärä.",
-                enabled = "Tarjoaa koulutussovelluksen tähän työhön.",
-                requireOnDuty = "Edellyttää työntekijöiden olevan päivystyksessä ennen koulutussovelluksen avaamista tai käyttöä.",
-                upcomingDays = "Koulutussovelluksen aikataulussa näkyvä tulevien päivien määrä.",
-            },
-            trainingFields = {
-                allowSelfEnrollment = "Salli itse ilmoittautuminen",
-                approvalRequired = "Vaadi rekisteröinnin hyväksyntä",
-                defaultCapacity = "Oletuskapasiteetti",
-                enabled = "Ota koulutus käyttöön",
-                requireOnDuty = "Vaadi tulli",
-                upcomingDays = "Tuleva ajanjakso (päiviä)",
             },
         },
     },

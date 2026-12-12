@@ -169,8 +169,8 @@ if Sky.Config.framework == "esx" then
     --Update Job
     RegisterNetEvent('esx:setJob', function(job, lastJob)
         _sky_dbg("esx:setJob", job, lastJob)
+        -- ESX also emits esx:setJob on the server, where Sky updates PlayerCache.
         TriggerEvent("sky_base:updateJob", job)
-        TriggerServerEvent("sky_base:updateJob", job)
     end)
 
     function Sky.FW.GetOwnedVehicleCount()
@@ -217,6 +217,12 @@ if Sky.Config.framework == "esx" then
 
     AddEventHandler("esx:playerLogout", function(playerId)
         _sky_dbg("esx:playerLogout (server)", playerId)
+        TriggerEvent("sky_base:playerUnloaded", playerId)
+    end)
+
+    -- ESX also uses this cleanup event for character logout. Unload consumers are idempotent.
+    AddEventHandler("esx:playerDropped", function(playerId)
+        _sky_dbg("esx:playerDropped (server)", playerId)
         TriggerEvent("sky_base:playerUnloaded", playerId)
     end)
 
@@ -415,6 +421,8 @@ if Sky.Config.framework == "esx" then
                 "LEFT JOIN jobs j ON CAST(j.name AS CHAR) = CAST(u.job AS CHAR)"
             },
             identifier = "u.identifier",
+            citizenNumber = "u.ssn",
+            citizenNumberColumn = { tableName = "users", columnName = "ssn" },
             firstname = "u.firstname",
             lastname = "u.lastname",
             gender = [[CASE
@@ -444,7 +452,7 @@ if Sky.Config.framework == "esx" then
             account = "money"
         end
         local xPlayer = ESX.GetPlayerFromId(source)
-        xPlayer.addAccountMoney(account, amount)
+        return xPlayer.addAccountMoney(account, amount)
     end
 
     function Sky.FW.RemoveAccountMoney(source, account, amount, options)
@@ -467,10 +475,20 @@ if Sky.Config.framework == "esx" then
     -- Native membership counts; off-duty aliases follow GetJobUsers' inclusion rules.
     function Sky.FW.GetGroupMemberCounts()
         local counts = { job = {}, gang = {} }
-        local stored = {}
-        for _, row in ipairs(Sky.Query("SELECT job, COUNT(*) AS total FROM users WHERE job IS NOT NULL GROUP BY job", {})) do
+        local stored, online, identifiers, placeholders = {}, {}, {}, {}
+        for _, player in pairs(ESX.GetExtendedPlayers()) do
+            local name = player.getJob().name
+            online[name] = (online[name] or 0) + 1
+            identifiers[#identifiers + 1], placeholders[#placeholders + 1] = player.identifier, "?"
+        end
+        -- ESX persists online job switches later. Count their live assignments once,
+        -- excluding their older SQL rows rather than waiting for the next player save.
+        local query = "SELECT job, COUNT(*) AS total FROM users WHERE job IS NOT NULL"
+        if #identifiers > 0 then query = query .. " AND identifier NOT IN (" .. table.concat(placeholders, ",") .. ")" end
+        for _, row in ipairs(Sky.Query(query .. " GROUP BY job", identifiers)) do
             stored[row.job] = tonumber(row.total)
         end
+        for name, total in pairs(online) do stored[name] = (stored[name] or 0) + total end
         for key, definition in pairs(Sky.FW.GetJobs()) do
             local name = definition.name or key
             local aliases = { [name] = true, ["off" .. name] = true, ["off_" .. name] = true }

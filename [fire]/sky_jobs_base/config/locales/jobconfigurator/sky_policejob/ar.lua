@@ -9,142 +9,6 @@ JobConfigLocales["sky_policejob:ar"] = {
                     title = "وظائف الشرطة",
                 },
             },
-            dispatchActions = {
-                addChannel = "إضافة قناة راديو",
-                addKeyword = "إضافة كلمة مفتاحية",
-                addPoi = "إضافة نقطة اهتمام",
-                addReporter = "إضافة مبلّغ",
-                addStatus = "إضافة حالة FMS",
-                addVehicle = "إضافة وحدة افتراضية",
-                addVehicleType = "إضافة نوع وحدة",
-                currentLocation = "استخدم الموقع الحالي",
-            },
-            dispatchFieldDescriptions = {
-                autoAlarm = "يقوم فورًا بتعيين الوحدات المطابقة المتاحة عند إنشاء حادثة.",
-                available = "قد يتم اقتراح الوحدات في هذه الحالة وتعيينها لحادث جديد.",
-                averageResponseSpeedKmh = "لحساب تقدير الوصول المعروض من مسافة الخط المستقيم.",
-                callsign = "تظهر إشارة نداء الراديو الفريدة عندما يقوم اللاعبون بتوظيف هذه الوحدة الافتراضية.",
-                centerEnabled = "يسمح للأعضاء المناوبين المعتمدين بتوظيف مركز إرسال.",
-                channelId = "معرف قناة الراديو لـ PMA Voice وSaltyChat وYACA. تظل المعرفات الرقمية مثل 2500 دون تغيير؛ يقوم PMA Voice بتعيين معرفات نصية إلى رقم ثابت.",
-                channelLabel = "يظهر اسم القناة المقروء للمرسلين والوحدات.",
-                crewCapacity = "أقصى عدد من الأفراد الذين يمكنهم شغل الوحدة. استخدم 0 لطاقم غير محدود.",
-                defaultChannel = "ينضم المرسلون إلى هذه القناة عند بدء مناوبتهم. تنضم الوحدات يدويًا من علامة التبويب \"الراديو\". حدد لا شيء لاستخدام الإعداد الافتراضي لمجموعة المهام.",
-                emergencyAppEnabled = "يجعل هذه الوظيفة قابلة للتحديد كخدمة عامة في تطبيق هاتف الطوارئ.",
-                enabled = "يجعل هذه الوظيفة متاحة لتطبيق Dispatch والحوادث المشتركة بين الوظائف.",
-                icon = "حدد الرمز الموضح لفئة الوحدة هذه في تطبيق Dispatch.",
-                incidentAssessmentEnabled = "يعرض الأسئلة الطبية وتقييم المخاطر في تناول الحادث بالكامل.",
-                jobs = "أسماء الوظائف الإضافية التي تتلقى حوادث باستخدام هذه الكلمة الأساسية.",
-                joinLocked = "يمنع أفرادًا إضافيين من الانضمام بعد شغل الوحدة.",
-                minimumCrew = "الحد الأدنى لعدد الأفراد في الوحدات المختارة لخطة الاستجابة.",
-                noUnitFallback = "بدون مركز أو وحدة عاملة، يرسل إشعار Sky إلى جميع الأعضاء المناوبين.",
-                poiId = "معرّف تقني ثابت يمكن لملفات المحطات الرجوع إليه حتى بعد تغيير اسم نقطة الاهتمام.",
-                radius = "أقصى مسافة بالأمتار يمكن من خلالها سماع إعلان المحطة.",
-                readyStatusCode = "حالة FMS التي تُطبّق عندما يصبح المورد جاهزًا للتوجيه.",
-                requirements = "طلب الاستجابة كأزواج TYPE:COUNT، على سبيل المثال PATROL:2،CRIME:1.",
-                resourceType = "يصنّف المورد التشغيلي لاستخدامه في مرشحات مركز التوجيه والتنسيق.",
-                respondingStatusCode = "حالة FMS التي تُطبّق عندما يستجيب المورد لبلاغ.",
-                shortLabel = "اسم مختصر اختياري يظهر على أزرار ذاكرة قنوات الراديو الستة.",
-                stationId = "يربط هذه الوحدة بمحطة مضبوطة في ملف مركز التوجيه.",
-                statusCode = "تظهر حالة FMS الرقمية على الراديو المحمول باليد.",
-                statusLabel = "معنى حالة FMS للمرسلين والوحدات.",
-                unitId = "معرّف تقني ثابت يحافظ على الوحدة حتى عند تغيير نداء الراديو.",
-                vehicleType = "يجب أن يتطابق مع رمز نوع السيارة الذي تم تكوينه في القسم الفرعي السابق.",
-                vehicleTypeCode = "رمز الوحدة القصير المستخدم في متطلبات الاستجابة، على سبيل المثال PATROL أو CRIME أو EMS أو RESCUE.",
-                vehicleTypeLabel = "الاسم المقروء لفئة الوحدة هذه.",
-            },
-            dispatchFields = {
-                address = "العنوان",
-                autoAlarm = "إنذار تلقائي",
-                available = "متاح للإرسال",
-                averageResponseSpeedKmh = "سرعة الاستجابة المقدرة (كم/ساعة)",
-                callsign = "إشارة النداء",
-                category = "الفئة",
-                centerEnabled = "تمكين مركز الإرسال",
-                channelId = "معرف القناة",
-                code = "الكود",
-                crewCapacity = "سعة الطاقم",
-                defaultChannel = "قناة الراديو الافتراضية",
-                emergencyAppEnabled = "عرض في تطبيق الطوارئ",
-                enabled = "تمكين الإرسال",
-                icon = "أيقونة",
-                incidentAssessmentEnabled = "تمكين تقييم الطوارئ",
-                jobs = "المهام المستهدفة (مفصولة بفواصل)",
-                joinLocked = "قفل انضمام الطاقم",
-                keywordCode = "رمز الكلمة الرئيسية",
-                label = "التسمية",
-                minimumCrew = "الحد الأدنى للطاقم",
-                name = "الاسم",
-                noUnitFallback = "قم بإخطار الموظفين المناوبين بدون وحدات",
-                noneChannel = "لا يوجد / المجموعة الافتراضية",
-                note = "ملاحظة",
-                phone = "الهاتف",
-                poiId = "معرّف نقطة الاهتمام الثابت",
-                radius = "نطاق الإعلان",
-                readyStatusCode = "رمز حالة الجاهزية",
-                requirements = "الوحدات المطلوبة (على سبيل المثال PATROL:2,CRIME:1)",
-                resourceType = "نوع المورد",
-                respondingStatusCode = "رمز حالة الاستجابة",
-                shortLabel = "اسم ذاكرة الراديو",
-                stationId = "معرّف المحطة",
-                type = "النوع",
-                unitId = "معرّف الوحدة الثابت",
-                vehicleType = "نوع وحدة الاستجابة",
-                radioButton = "زر زر",
-                radioButtonAction = "زر العمل",
-                radioButtonStatus = "FMS الحالة",
-            },
-            dispatchIconOptions = {
-                crime = "وحدة الجريمة",
-                emergency = "وحدة الطوارئ",
-                ems = "وحدة EMS",
-                fire = "وحدة الإطفاء",
-                heavy = "الوحدة الثقيلة",
-                k9 = "وحدة K-9",
-                medical = "الوحدة الطبية",
-                patrol = "دورية",
-                rescue = "وحدة الإنقاذ",
-                service = "وحدة الخدمة",
-                supervisor = "المشرف",
-                tactical = "الوحدة التكتيكية",
-            },
-            dispatchNavigation = {
-                active = "الإرسال نشط",
-                description = "قم بتكوين مدخل الطوارئ والراديو والوحدات وخطط الاستجابة والمواقع وبيانات المراسل لهذه المهمة.",
-                inactive = "تم تعطيل الإرسال",
-                steps = {
-                    accessText = "قم بتمكين الإرسال وتحديد ما إذا كانت هذه الوظيفة يمكنها توظيف مركز إرسال.",
-                    accessTitle = "الوصول ومدخل الطوارئ",
-                    fleetText = "تكوين القنوات ورموز حالة FMS وأنواع المركبات وإشارات الاتصال.",
-                    fleetTitle = "الراديو والأسطول",
-                    responseText = "أنهي بالكلمات الرئيسية ومتطلبات الاستجابة والنقاط المهمة.",
-                    responseTitle = "خطط الاستجابة",
-                },
-                summary = {
-                    channels = "قنوات الراديو",
-                    plans = "خطط الاستجابة",
-                    reporters = "المبلّغون المعروفون",
-                    statuses = "متاح FMS",
-                    units = "الوحدات الافتراضية",
-                },
-                title = "إرسال",
-                warnings = {
-                    channels = "لا توجد قنوات راديو صريحة؛ سيتم استخدام القناة الاحتياطية لمجموعة الوظائف.",
-                    defaultChannel = "القناة الافتراضية المحددة لم تعد موجودة.",
-                    disabled = "تم تعطيل الإرسال لهذه المهمة.",
-                    statuses = "يجب أن تتوفر حالة FMS واحدة على الأقل حتى يمكن إنذار الوحدات.",
-                },
-            },
-            extensionDescriptions = {
-                dispatchChannels = "يحدد قنوات الراديو التي يمكن للوحدات ومراكز إرسال الموظفين الانضمام إليها.",
-                dispatchKeywords = "يحدد الكلمات الرئيسية للحوادث، وأعداد المركبات المطلوبة، والمهام المشاركة، والإنذار التلقائي الاختياري.",
-                dispatchPois = "يقوم بتخزين المحطات والمواقع المشتركة لنماذج الحوادث وإعلانات المحطات القائمة على الموقع.",
-                dispatchReporters = "يدير أسماء المبلّغين وأرقام معاودة الاتصال وملاحظات مركز التوجيه الخاصة بالوظيفة.",
-                dispatchStatusCodes = "يقوم بتكوين تسميات حالة FMS والحالات التي تعتبر متاحة للحوادث الجديدة.",
-                dispatchVehicleTypes = "يحدد فئات الوحدات المستخدمة بواسطة خطط الاستجابة، مثل الدورية أو وحدة الجريمة أو EMS أو الإنقاذ.",
-                dispatchVehicles = "يحدد مركبات الإرسال الافتراضية التي يمكن تجهيزها من أي مكان دون الحاجة إلى مركبة منشورة.",
-                dispatchRadioButtons = "تعيين الإجراء المحدد مسبقًا مركزيًا لكل زر دالة فيزيائية.",
-                dispatchRadioFmsKeys = "يعين حالة FMS لمفاتيح الأرقام الفعلية. لوحة المفاتيح ينفذ فقط FMS التغييرات.",
-            },
             extensions = {
                 caseNumbering = {
                     label = "أرقام القضايا",
@@ -156,26 +20,6 @@ JobConfigLocales["sky_policejob:ar"] = {
                         },
                     },
                 },
-                dispatchReporters = "المبلّغون المعروفون",
-                invalidSelection = "اختيار غير صالح: {value}",
-                trainingSettings = {
-                    description = "قم بتكوين الوصول إلى التدريب والتسجيل والموافقات وتخطيط الدورة التدريبية لهذه الوظيفة.",
-                    label = "إعدادات التدريب",
-                },
-                dispatchChannels = "قنوات الراديو",
-                dispatchKeywords = "الكلمات المفتاحية وخطط الاستجابة",
-                dispatchPois = "POIs الإرسال",
-                dispatchSettings = {
-                    description = "تكوين وصول الإرسال ، ومدخول الطوارئ ، وقناة الراديو الافتراضية.",
-                    label = "إعدادات الإرسالName",
-                },
-                dispatchStatusCodes = "رموز الحالة",
-                dispatchVehicleTypes = "أنواع مركبات الإرسال",
-                dispatchVehicles = "إرسال بيانات الأسطول",
-                emptyDescription = "استخدم زر الإضافة أعلاه لإنشاء الإدخال الأول.",
-                emptyTitle = "لم يتم تكوين أي شيء حتى الآن",
-                dispatchRadioButtons = "أزرار وظيفة الراديو",
-                dispatchRadioFmsKeys = "FMS تعيين مفتاح",
             },
             features = {
                 billing = {
@@ -227,49 +71,22 @@ JobConfigLocales["sky_policejob:ar"] = {
                     label = "رادار المركبة",
                 },
             },
-            messages = {
-                dispatchEmergencyRequiresDispatch = "يتطلب عرض هذه الوظيفة في تطبيق الطوارئ تفعيل نظام الإرسال. فعّل نظام الإرسال أو أوقف عرض الوظيفة في تطبيق الطوارئ من إعدادات الإرسال.",
-                dispatchJobNotCovered = "لا يغطي أي مركز إرسال مفعّل الوظيفة «{job}». في sky_jobs_base/config/config.lua، أضف «{job}» إلى coveredJobs في الملف التعريفي المناسب ضمن Config.Dispatch.centers، ثم أعد تشغيل sky_jobs_base. إعادة ضبط الإعدادات لا تغيّر هذا التعيين.",
-                invalidDispatchChannels = "يجب أن تكون معرّفات قنوات الراديو فريدة وأن تحمل كل قناة اسمًا صالحًا.",
-                invalidDispatchDefaultChannel = "قناة الراديو الافتراضية غير موجودة. اختر قناة موجودة أو «لا شيء» في إعدادات الإرسال.",
-                invalidDispatchKeywords = "يجب أن تكون رموز خطط الاستجابة فريدة وأن تستخدم متطلبات صالحة بصيغة النوع:العدد.",
-                invalidDispatchPois = "يجب أن تكون معرّفات نقاط الاهتمام وأسماؤها وإحداثياتها صالحة وفريدة.",
-                invalidDispatchRadioButtons = "تحقق من أزرار وظائف الراديو: استخدم كل زر مدعوم مرة واحدة فقط، واختر إجراءً من قائمته.",
-                invalidDispatchRadioFmsKeys = "تحقق من مفاتيح FMS للراديو: استخدم كل مفتاح (0-9 أو * أو #) مرة واحدة فقط، وعيّن له رمز حالة موجودًا أو اتركه دون تعيين.",
-                invalidDispatchReadyStatus = "اختر رمز حالة الجاهزية في إعدادات الإرسال، على أن يكون محددًا كمتاح في قائمة رموز الحالة.",
-                invalidDispatchReporters = "تتجاوز بيانات المبلّغين المعروفين العدد المسموح أو أطوال الحقول.",
-                invalidDispatchRespondingStatus = "اختر رمز حالة التوجه إلى البلاغ في إعدادات الإرسال، على أن يكون محددًا كغير متاح في قائمة رموز الحالة.",
-                invalidDispatchSettings = "اختر حالة جاهزية موجودة ومتاحة، وحالة استجابة غير متاحة، وقناة افتراضية صالحة.",
-                invalidDispatchStatusCodes = "يجب أن تكون رموز FMS فريدة وأن تتوفر حالة واحدة على الأقل.",
-                invalidDispatchVehicleTypes = "يجب أن تكون رموز أنواع وحدات الاستجابة فريدة ومكتملة.",
-                invalidDispatchVehicles = "يجب أن تكون معرّفات الوحدات ونداءاتها فريدة وأن تكون مراجع النوع والمحطة صالحة.",
-            },
             settingFields = {
                 gangMinimumGrade = "الحد الأدنى للرتبة",
-                gang = "عصابة",
-                component = "المكون",
-                description = "الوصف",
                 fineAmount = "مبلغ الغرامة",
-                itemName = "اسم العنصر",
                 length = "الطول",
-                max = "الحد الأقصى",
                 maxOverKmh = "الحد الأقصى للتجاوز",
-                min = "الحد الأدنى",
                 minOverKmh = "الحد الأدنى للتجاوز",
-                model = "نموذج الدعامة",
                 propModel = "نموذج الدعامة",
-                reason = "السبب",
                 vehicleClass = "الفئة",
             },
             settingGroups = {
-                access = {
-                    label = "الصلاحية",
-                },
+                pepperSpray = { label = "رذاذ الفلفل" },
                 animation = {
                     label = "الحركة",
                 },
                 ankleMonitor = {
-                    label = "سوار الكاحل",
+                    label = "سوار الكاحل الإلكتروني",
                 },
                 ankleMonitorAccess = {
                     label = "صلاحية سوار الكاحل",
@@ -313,17 +130,11 @@ JobConfigLocales["sky_policejob:ar"] = {
                 clampWeld = {
                     label = "لحام قفل العجلة",
                 },
-                cleanup = {
-                    label = "التنظيف",
-                },
                 collection = {
                     label = "الجمع",
                 },
                 controls = {
                     label = "عناصر التحكم",
-                },
-                creator = {
-                    label = "المنشئ",
                 },
                 crimeSceneTape = {
                     label = "شريط مسرح الجريمة",
@@ -346,12 +157,6 @@ JobConfigLocales["sky_policejob:ar"] = {
                 delivery = {
                     label = "التسليم",
                 },
-                detection = {
-                    label = "الكشف",
-                },
-                dispatch = {
-                    label = "الاستدعاء",
-                },
                 escape = {
                     label = "الهروب",
                 },
@@ -363,9 +168,6 @@ JobConfigLocales["sky_policejob:ar"] = {
                 },
                 fastLock = {
                     label = "القفل السريع التلقائي",
-                },
-                general = {
-                    label = "عام",
                 },
                 gpsTracker = {
                     label = "متتبع GPS",
@@ -451,10 +253,6 @@ JobConfigLocales["sky_policejob:ar"] = {
                 jailOutfitMale = {
                     label = "زي الذكور",
                 },
-                keybinds = {
-                    description = "تعيين FiveM الافتراضي، مثل E أو F6 أو MOUSE_BUTTON:MOUSE_RIGHT. الحقل الفارغ يعني عدم وجود مفتاح افتراضي. يستطيع اللاعبون تغيير تعييناتهم في إعدادات FiveM مع الاحتفاظ بالتعيينات المحفوظة.",
-                    label = "اختصارات المفاتيح",
-                },
                 keybindsHandcuff = {
                     label = "اختصار التكبيل",
                 },
@@ -515,20 +313,11 @@ JobConfigLocales["sky_policejob:ar"] = {
                 playerSearchAnimation = {
                     label = "حركة تفتيش اللاعب",
                 },
-                props = {
-                    label = "عناصر الدعامات",
-                },
                 reasons = {
                     label = "الأسباب",
                 },
-                release = {
-                    label = "الإطلاق",
-                },
                 restore = {
                     label = "الاستعادة",
-                },
-                rules = {
-                    label = "القواعد",
                 },
                 scan = {
                     label = "المسح",
@@ -587,9 +376,6 @@ JobConfigLocales["sky_policejob:ar"] = {
                 theme = {
                     label = "المظهر",
                 },
-                timing = {
-                    label = "التوقيت",
-                },
                 warningUi = {
                     label = "واجهة التحذير",
                 },
@@ -632,7 +418,6 @@ JobConfigLocales["sky_policejob:ar"] = {
             },
             settingSections = {
                 radarGun = "مسدس الرادار",
-                billing = "الفواتير",
                 cctv = "كاميرات المراقبة",
                 dispatch = "الاستدعاء",
                 equipment = "المعدات",
@@ -646,32 +431,73 @@ JobConfigLocales["sky_policejob:ar"] = {
                 speedCamera = "كاميرا السرعة",
                 spikeStrips = "مسامير تفجير الإطارات",
                 stations = "المحطات",
-                tablet = "تطبيقات الجهاز اللوحي",
                 tracking = "التتبع",
-                fakePlates = "لوحات وهمية",
-                general = "عام",
             },
             settingSubsections = {
                 app = "تطبيق كاميرا السرعة",
                 apps = "التطبيقات",
                 billing = "الفواتير",
                 canteen = "مقصف السجن",
-                dispatch = "الاستدعاء",
                 durability = "المتانة",
                 electrical = "كهرباء السجن",
-                general = "عام",
                 handcuffs = "الأصفاد والأربطة البلاستيكية",
                 inmates = "نزلاء السجن",
                 jobs = "وظائف السجن",
-                keybinds = "اختصارات المفاتيح",
                 motionDetection = "اكتشاف الحركة",
                 mugshot = "صورة الحجز",
                 placement = "الوضع",
                 repair = "الإصلاح",
                 timing = "التوقيت",
-                visuals = "المظاهر البصرية",
             },
             settings = {
+                pepperSprayEnabled = { label = "تفعيل رذاذ الفلفل" },
+                pepperSprayWeaponName = { label = "اسم السلاح" },
+                pepperSprayDefaultAmmo = { label = "التعبئة الافتراضية" },
+                pepperSprayMaxAmmo = { label = "الحد الأقصى للتعبئة" },
+                pepperSprayEyeDropsEnabled = { label = "تفعيل ترياق قطرات العين" },
+                pepperSprayEyeDropsItem = { label = "عنصر قطرات العين" },
+                pepperSprayDetectionControl = { label = "زر الرش" },
+                pepperSprayEffectDurationMs = { label = "مدة التأثير (مللي ثانية)" },
+                pepperSprayMainTimecycle = { label = "مرشح الوقت الرئيسي" },
+                pepperSprayExtraTimecycle = { label = "مرشح الوقت الإضافي" },
+                pepperSprayMaximumDistance = { label = "أقصى مسافة" },
+                pepperSprayMaximumAngle = { label = "أقصى زاوية" },
+                pepperSpraySprayCanMaleAnimDict = { label = "قاموس حركة عبوة الرش للذكور" },
+                pepperSpraySprayCanMaleAnimName = { label = "اسم حركة عبوة الرش للذكور" },
+                pepperSpraySprayCanMaleAnimFlag = { label = "علامة حركة عبوة الرش للذكور" },
+                pepperSpraySprayCanFemaleAnimDict = { label = "قاموس حركة عبوة الرش للإناث" },
+                pepperSpraySprayCanFemaleAnimName = { label = "اسم حركة عبوة الرش للإناث" },
+                pepperSpraySprayCanFemaleAnimFlag = { label = "علامة حركة عبوة الرش للإناث" },
+                pepperSprayStowMaleAnimDict = { label = "قاموس حركة التخزين للذكور" },
+                pepperSprayStowMaleAnimName = { label = "اسم حركة التخزين للذكور" },
+                pepperSprayStowMaleAnimFlag = { label = "علامة حركة التخزين للذكور" },
+                pepperSprayStowFemaleAnimDict = { label = "قاموس حركة التخزين للإناث" },
+                pepperSprayStowFemaleAnimName = { label = "اسم حركة التخزين للإناث" },
+                pepperSprayStowFemaleAnimFlag = { label = "علامة حركة التخزين للإناث" },
+                pepperSprayStowDurationMs = { label = "مدة حركة التخزين (مللي ثانية)" },
+                pepperSprayVisualModel = { label = "نموذج المجسم المرئي" },
+                pepperSprayPosterTagBone = { label = "عظمة اليد" },
+                pepperSprayCalibratedPropOffsetX = { label = "إزاحة المجسم المعايرة X" },
+                pepperSprayCalibratedPropOffsetY = { label = "إزاحة المجسم المعايرة Y" },
+                pepperSprayCalibratedPropOffsetZ = { label = "إزاحة المجسم المعايرة Z" },
+                pepperSprayCalibratedPropRotationX = { label = "دوران المجسم المعاير X" },
+                pepperSprayCalibratedPropRotationY = { label = "دوران المجسم المعاير Y" },
+                pepperSprayCalibratedPropRotationZ = { label = "دوران المجسم المعاير Z" },
+                pepperSprayEmitterAsset = { label = "مورد الجسيمات" },
+                pepperSprayEmitterName = { label = "اسم الجسيمات" },
+                pepperSprayEmitterScale = { label = "حجم الجسيمات" },
+                pepperSprayScaledNozzleOffsetX = { label = "إزاحة الفوهة X" },
+                pepperSprayScaledNozzleOffsetY = { label = "إزاحة الفوهة Y" },
+                pepperSprayScaledNozzleOffsetZ = { label = "إزاحة الفوهة Z" },
+                pepperSprayLinearNozzleRotationX = { label = "دوران الفوهة الخطي X" },
+                pepperSprayLinearNozzleRotationY = { label = "دوران الفوهة الخطي Y" },
+                pepperSprayLinearNozzleRotationZ = { label = "دوران الفوهة الخطي Z" },
+                pepperSpraySoundEnabled = { label = "تفعيل صوت الرش" },
+                pepperSpraySoundName = { label = "اسم صوت الرش" },
+                pepperSpraySoundSet = { label = "مجموعة أصوات الرش" },
+                pepperSprayJobRestriction = { label = "تقييد حسب الوظيفة" },
+                pepperSprayAllowedJobs = { label = "الوظائف المسموح بها", itemLabel = "وظيفة" },
+                pepperSprayAffectNpcs = { label = "التأثير على الشخصيات غير القابلة للعب" },
                 radarGunClearKey = { label = "مسدس الرادار: مسح القراءة" },
                 radarGunToggleUiKey = { label = "مسدس الرادار: تبديل الواجهة" },
                 radarGunNoTargetHoldMs = { label = "مدة حفظ الهدف (مللي ثانية)" },
@@ -709,9 +535,13 @@ JobConfigLocales["sky_policejob:ar"] = {
                     description = "المللي ثانية المستغرقة في تطبيق سوار الكاحل.",
                     label = "مدة التطبيق",
                 },
-                ankleMonitorAnimScenario = {
-                    description = "السيناريو الذي يتم تشغيله أثناء تطبيق سوار الكاحل.",
-                    label = "سيناريو التطبيق",
+                ankleMonitorAnimDict = {
+                    description = "قاموس الحركة المستخدم عند تركيب سوار الكاحل أو إزالته.",
+                    label = "قاموس الحركة",
+                },
+                ankleMonitorAnimName = {
+                    description = "مقطع الحركة الذي يُشغّل من القاموس عند تركيب السوار أو إزالته.",
+                    label = "مقطع الحركة",
                 },
                 ankleMonitorAttachBone = {
                     description = "عظمة الشخصية المستخدمة لتثبيت دعامة سوار الكاحل.",
@@ -727,7 +557,7 @@ JobConfigLocales["sky_policejob:ar"] = {
                 },
                 ankleMonitorEnabled = {
                     description = "تفعيل وضع أسورة الكاحل.",
-                    label = "سوار الكاحل",
+                    label = "سوار الكاحل الإلكتروني",
                 },
                 ankleMonitorItem = {
                     description = "عنصر الحقيبة المستخدم لوضع أسورة الكاحل.",
@@ -813,51 +643,9 @@ JobConfigLocales["sky_policejob:ar"] = {
                     description = "حجم الخطوة المستخدم لخطوط منطقة سوار الكاحل التوضيحية.",
                     label = "خطوة الخط التوضيحي",
                 },
-                billingAccount = {
-                    description = "الحساب الاحتياطي المستخدم عندما لا تملك الوظيفة حساب شركة مهيأ.",
-                    label = "حساب الشركة الاحتياطي",
-                },
-                billingCloseOnSuccess = {
-                    description = "إغلاق واجهة الفوترة بعد إصدار الفاتورة.",
-                    label = "الإغلاق بعد النجاح",
-                },
-                billingCurrency = {
-                    description = "مفتاح العملة المستخدم للفوترة. اتركه فارغاً لاستخدام العملة الافتراضية.",
-                    label = "العملة",
-                },
                 billingCustomReasons = {
                     description = "السماح بأسباب فوترة مخصصة بدلاً من الاقتصار على الأسباب الجاهزة.",
                     label = "أسباب مخصصة",
-                },
-                billingDepositToSociety = {
-                    description = "إيداع إيرادات الفوترة في حساب شركة الوظيفة.",
-                    label = "الإيداع في حساب الشركة",
-                },
-                billingMaxReasonLength = {
-                    description = "أقصى عدد أحرف لأسباب الفوترة المخصصة.",
-                    label = "طول السبب",
-                },
-                billingMode = {
-                    description = "اختر ما إذا كانت فواتير الشرطة تُخصم فوراً، أو تتطلب موافقة المواطن، أو تستخدم نظام فوترة الإطار.",
-                    label = "وضع الفوترة",
-                    options = {
-                        consent = "الدفع أو الرفض",
-                        framework = "فاتورة الإطار",
-                        instant = "خصم فوري",
-                    },
-                },
-                billingRange = {
-                    description = "أقصى مسافة للهدف لإصدار فواتير الشرطة.",
-                    label = "نطاق الفوترة",
-                },
-                billingReasonPresets = {
-                    description = "أسباب الفوترة الجاهزة المعروضة في واجهة الفوترة.",
-                    itemLabel = "السبب",
-                    label = "الأسباب الجاهزة",
-                },
-                billingRefreshSeconds = {
-                    description = "فاصل تحديث الهدف أثناء فتح واجهة الفوترة.",
-                    label = "ثواني التحديث",
                 },
                 billingShowRecipientName = {
                     description = "إظهار اسم المواطن في معاينات المخالفات والإيصالات.",
@@ -1233,6 +1021,16 @@ JobConfigLocales["sky_policejob:ar"] = {
                 dispatchShotsFiredRequireDuty = {
                     description = "إشعار اللاعبين قيد الخدمة فقط.",
                     label = "تنبيه إطلاق النار يتطلب الخدمة",
+                },
+                dispatchShotsFiredRestrictToAreas = {
+                    label = "الإبلاغ عن الطلقات داخل مناطق البلاغ فقط",
+                    description = "يمكن الإبلاغ عن الطلقات داخل المناطق المرسومة. إذا كانت القائمة فارغة، فلن تُسجَّل بلاغات عن الطلقات.",
+                },
+                dispatchShotsFiredAreas = {
+                    label = "مناطق البلاغ",
+                    itemLabel = "منطقة بلاغ",
+                    description = "ارسم حدود المناطق على الخريطة، ثم احفظ الإعدادات لتطبيقها.",
+                    invalidPolygon = "ارسم حدودًا تحيط بمساحة.",
                 },
                 dispatchShotsFiredSendDispatch = {
                     description = "إنشاء مدخلات استدعاء عند اكتشاف إطلاق نار.",
@@ -1802,6 +1600,30 @@ JobConfigLocales["sky_policejob:ar"] = {
                     description = "مكون ذراعي زي السجن للإناث.",
                     label = "الذراعان",
                 },
+                jailOutfitFemaleBags1 = {
+                    description = "معرّف النموذج الأصلي لملابس السجن: حقيبة.",
+                    label = "حقيبة 1",
+                },
+                jailOutfitFemaleBags2 = {
+                    description = "معرّف النسيج الأصلي لملابس السجن: حقيبة.",
+                    label = "حقيبة 2",
+                },
+                jailOutfitFemaleBproof1 = {
+                    description = "معرّف النموذج الأصلي لملابس السجن: سترة.",
+                    label = "سترة 1",
+                },
+                jailOutfitFemaleBproof2 = {
+                    description = "معرّف النسيج الأصلي لملابس السجن: سترة.",
+                    label = "سترة 2",
+                },
+                jailOutfitFemaleBracelets1 = {
+                    description = "معرّف النموذج الأصلي لملابس السجن: سوار. تزيل القيمة -1 هذا العنصر.",
+                    label = "سوار 1",
+                },
+                jailOutfitFemaleBracelets2 = {
+                    description = "معرّف النسيج الأصلي لملابس السجن: سوار.",
+                    label = "سوار 2",
+                },
                 jailOutfitFemaleChain1 = {
                     description = "نموذج سلسلة زي السجن للإناث.",
                     label = "السلسلة 1",
@@ -1818,6 +1640,14 @@ JobConfigLocales["sky_policejob:ar"] = {
                     description = "نسيج شعارات زي السجن للإناث.",
                     label = "الشعارات 2",
                 },
+                jailOutfitFemaleEars1 = {
+                    description = "معرّف النموذج الأصلي لملابس السجن: زينة الأذن. تزيل القيمة -1 هذا العنصر.",
+                    label = "زينة الأذن 1",
+                },
+                jailOutfitFemaleEars2 = {
+                    description = "معرّف النسيج الأصلي لملابس السجن: زينة الأذن.",
+                    label = "زينة الأذن 2",
+                },
                 jailOutfitFemaleGlasses1 = {
                     description = "نموذج نظارات زي السجن للإناث (استخدم -1 لإزالة النظارات).",
                     label = "النظارات 1",
@@ -1833,6 +1663,14 @@ JobConfigLocales["sky_policejob:ar"] = {
                 jailOutfitFemaleHelmet2 = {
                     description = "نسيج خوذة زي السجن للإناث.",
                     label = "الخوذة 2",
+                },
+                jailOutfitFemaleMask1 = {
+                    description = "معرّف النموذج الأصلي لملابس السجن: قناع.",
+                    label = "قناع 1",
+                },
+                jailOutfitFemaleMask2 = {
+                    description = "معرّف النسيج الأصلي لملابس السجن: قناع.",
+                    label = "قناع 2",
                 },
                 jailOutfitFemalePants1 = {
                     description = "نموذج بنطال زي السجن للإناث.",
@@ -1866,9 +1704,41 @@ JobConfigLocales["sky_policejob:ar"] = {
                     description = "نسيج قميص زي السجن للإناث.",
                     label = "قميص 2",
                 },
+                jailOutfitFemaleWatches1 = {
+                    description = "معرّف النموذج الأصلي لملابس السجن: ساعة. تزيل القيمة -1 هذا العنصر.",
+                    label = "ساعة 1",
+                },
+                jailOutfitFemaleWatches2 = {
+                    description = "معرّف النسيج الأصلي لملابس السجن: ساعة.",
+                    label = "ساعة 2",
+                },
                 jailOutfitMaleArms = {
                     description = "مكون ذراعي زي السجن للذكور.",
                     label = "الذراعان",
+                },
+                jailOutfitMaleBags1 = {
+                    description = "معرّف النموذج الأصلي لملابس السجن: حقيبة.",
+                    label = "حقيبة 1",
+                },
+                jailOutfitMaleBags2 = {
+                    description = "معرّف النسيج الأصلي لملابس السجن: حقيبة.",
+                    label = "حقيبة 2",
+                },
+                jailOutfitMaleBproof1 = {
+                    description = "معرّف النموذج الأصلي لملابس السجن: سترة.",
+                    label = "سترة 1",
+                },
+                jailOutfitMaleBproof2 = {
+                    description = "معرّف النسيج الأصلي لملابس السجن: سترة.",
+                    label = "سترة 2",
+                },
+                jailOutfitMaleBracelets1 = {
+                    description = "معرّف النموذج الأصلي لملابس السجن: سوار. تزيل القيمة -1 هذا العنصر.",
+                    label = "سوار 1",
+                },
+                jailOutfitMaleBracelets2 = {
+                    description = "معرّف النسيج الأصلي لملابس السجن: سوار.",
+                    label = "سوار 2",
                 },
                 jailOutfitMaleChain1 = {
                     description = "نموذج سلسلة زي السجن للذكور.",
@@ -1886,6 +1756,14 @@ JobConfigLocales["sky_policejob:ar"] = {
                     description = "نسيج شعارات زي السجن للذكور.",
                     label = "الشعارات 2",
                 },
+                jailOutfitMaleEars1 = {
+                    description = "معرّف النموذج الأصلي لملابس السجن: زينة الأذن. تزيل القيمة -1 هذا العنصر.",
+                    label = "زينة الأذن 1",
+                },
+                jailOutfitMaleEars2 = {
+                    description = "معرّف النسيج الأصلي لملابس السجن: زينة الأذن.",
+                    label = "زينة الأذن 2",
+                },
                 jailOutfitMaleGlasses1 = {
                     description = "نموذج نظارات زي السجن للذكور (استخدم -1 لإزالة النظارات).",
                     label = "النظارات 1",
@@ -1901,6 +1779,14 @@ JobConfigLocales["sky_policejob:ar"] = {
                 jailOutfitMaleHelmet2 = {
                     description = "نسيج خوذة زي السجن للذكور.",
                     label = "الخوذة 2",
+                },
+                jailOutfitMaleMask1 = {
+                    description = "معرّف النموذج الأصلي لملابس السجن: قناع.",
+                    label = "قناع 1",
+                },
+                jailOutfitMaleMask2 = {
+                    description = "معرّف النسيج الأصلي لملابس السجن: قناع.",
+                    label = "قناع 2",
                 },
                 jailOutfitMalePants1 = {
                     description = "نموذج بنطال زي السجن للذكور.",
@@ -1933,6 +1819,14 @@ JobConfigLocales["sky_policejob:ar"] = {
                 jailOutfitMaleTshirt2 = {
                     description = "نسيج قميص زي السجن للذكور.",
                     label = "قميص 2",
+                },
+                jailOutfitMaleWatches1 = {
+                    description = "معرّف النموذج الأصلي لملابس السجن: ساعة. تزيل القيمة -1 هذا العنصر.",
+                    label = "ساعة 1",
+                },
+                jailOutfitMaleWatches2 = {
+                    description = "معرّف النسيج الأصلي لملابس السجن: ساعة.",
+                    label = "ساعة 2",
                 },
                 jailRequireJailTerminal = {
                     description = "السماح بأحكام السجن التي يصدرها الضباط فقط بالقرب من محطة السجن المحدد.",
@@ -2165,30 +2059,6 @@ JobConfigLocales["sky_policejob:ar"] = {
                 policePrimaryColor = {
                     description = "اللون الافتراضي لمجموعة وظائف الشرطة.",
                     label = "اللون الأساسي",
-                },
-                propPlacementConsumeItem = {
-                    description = "إزالة عنصر واحد من الحقيبة عند وضع دعامة.",
-                    label = "استهلاك عنصر الدعامة",
-                },
-                propPlacementEnabled = {
-                    description = "السماح بوضع دعامات الشرطة المهيأة من العناصر أو المركبات.",
-                    label = "وضع الدعامات",
-                },
-                propPlacementItemNames = {
-                    description = "ربط نماذج الدعامات بأسماء عناصر الحقيبة لوضع الدعامات المعتمد على العناصر.",
-                    label = "أسماء عناصر الدعامات",
-                },
-                propPlacementRequireOnDuty = {
-                    description = "فقط الضباط قيد الخدمة يمكنهم وضع الدعامات المهيأة.",
-                    label = "الدعامات تتطلب الخدمة",
-                },
-                propPlacementReturnItem = {
-                    description = "إعادة العنصر المستهلك عند إزالة الدعامة الموضوعة.",
-                    label = "إعادة عنصر الدعامة",
-                },
-                propPlacementVehicleAccess = {
-                    description = "السماح لمركبات الوظيفة بإتاحة تجهيزة الدعامات المهيأة الخاصة بها.",
-                    label = "صلاحية دعامة المركبة",
                 },
                 radialEnabled = {
                     description = "تفعيل إجراءات القائمة الدائرية للشرطة.",
@@ -2861,6 +2731,10 @@ JobConfigLocales["sky_policejob:ar"] = {
                     description = "إظهار تطبيق العمل الاجتماعي.",
                     label = "العمل الاجتماعي",
                 },
+                tabletFleetImpounds = {
+                    description = "يعرض مركبات أساطيل Sky المحجوزة في تطبيق المركبات لأفراد الشرطة أثناء الخدمة.",
+                    label = "مركبات الأسطول المحجوزة",
+                },
                 tabletVehicles = {
                     description = "إظهار تطبيق سجل المركبات.",
                     label = "المركبات",
@@ -3206,10 +3080,6 @@ JobConfigLocales["sky_policejob:ar"] = {
                     description = "استعادة مهنة السجين الأصلية بعد الإفراج عنه. عاجزة عن إبقائهم عاطلين عن العمل.",
                     label = "استعادة المهنة الأصلية",
                 },
-                primaryColor = {
-                    description = "اللون الافتراضي لمجموعة وظائف الشرطة.",
-                    label = "اللون الأساسي",
-                },
                 speedCamAdvancedAllowFakePlateApproval = {
                     description = "السماح للمراجعين بفاتورة المالك المسجل حتى عندما يتم وضع علامة على اللوحة التي تم التقاطها على أنها مزيفة أو مستنسخة.",
                     label = "السماح لوحات وهمية يشتبه",
@@ -3288,22 +3158,6 @@ JobConfigLocales["sky_policejob:ar"] = {
                     label = "إعادة تعيين أمر تخطيط الرادار",
                 },
             },
-            trainingFieldDescriptions = {
-                allowSelfEnrollment = "يسمح للموظفين بتسجيل أنفسهم في الدورات التدريبية المتاحة.",
-                approvalRequired = "يبقي التسجيلات الذاتية معلقة حتى يوافق عليها مدرس معتمد.",
-                defaultCapacity = "العدد الافتراضي للمقاعد المستخدمة عند إنشاء جلسة تدريب جديدة.",
-                enabled = "يجعل تطبيق التدريب متاحًا لهذه الوظيفة.",
-                requireOnDuty = "يتطلب من الموظفين أن يكونوا في الخدمة قبل فتح تطبيق التدريب أو استخدامه.",
-                upcomingDays = "عدد الأيام المستقبلية الموضحة في جدول تطبيق التدريب.",
-            },
-            trainingFields = {
-                allowSelfEnrollment = "السماح بالتسجيل الذاتي",
-                approvalRequired = "يتطلب موافقة التسجيل",
-                defaultCapacity = "السعة الافتراضية",
-                enabled = "تمكين التدريب",
-                requireOnDuty = "يتطلب واجبًا",
-                upcomingDays = "الفترة القادمة (أيام)",
-            },
             locationDescriptions = {
                 jail_public_blip = "يُحدد الموقع تلقائيًا من نقطة ظهور السجناء، أو من أول محطة للسجن إذا لم تُضبط نقطة الظهور.",
             },
@@ -3318,6 +3172,6 @@ JobConfigLocales["sky_policejob:ar"] = {
     JobConfiguratorImportHistoryFailed = "نجحت عملية الاستيراد ، لكن لم يتم حفظ إدخال تاريخها.",
     JobConfiguratorImportNoData = "'%s' لا يوفر بيانات استيراد config.lua.",
     JobConfiguratorImportSuccess = "قيم config.lua المستوردة لـ '%s': %d المهن ، وإعداد %d ، وميزة %d ، وانحرافات التفاعل %d المطبقة.",
-    JobConfiguratorTitle = "تهيئة الوظائفa40074848905d12c107f984aac5d9776",
+    JobConfiguratorTitle = "تهيئة الوظائف",
     JobConfiguratorUnknown = "غير معروف التكوين المهنة.",
 }

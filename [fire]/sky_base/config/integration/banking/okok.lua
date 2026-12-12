@@ -6,7 +6,7 @@ local RESOURCE = "okokBanking"
 local function resolve_account(name, required)
     name = name:gsub("^society_", "")
     local prefixed_name = "society_" .. name
-    local saved = Sky.DB.Select("SELECT society FROM okokbanking_societies WHERE society IN (?, ?) LIMIT 2", { name, prefixed_name })
+    local saved = Sky.DB.Select("SELECT society, society_name, value, iban FROM okokbanking_societies WHERE society IN (?, ?) LIMIT 2", { name, prefixed_name })
     local account_name = saved and saved[1] and saved[1].society
     local account_error
     if not saved then
@@ -31,10 +31,14 @@ end
 
 -- This adapter owns okok society accounts. For okok's ESX addonaccount mode, select banking = "esx".
 
+Sky.FW.SharedAccountCreationSupported = true
+Sky.FW.SharedAccountCreationAwaited = true
 Sky.FW.SharedAccountProvisioner = {
+    provider = "okok",
     resource = RESOURCE,
+    freshCreationSupported = true,
     probe = function(name, kind)
-        local result = { accountType = "job", canCreate = false }
+        local result = { accountType = "job", canCreate = kind == "job" }
         if kind ~= "job" then
             result.status, result.error = "blocked", "account_creation_unsupported"
             return result
@@ -42,6 +46,7 @@ Sky.FW.SharedAccountProvisioner = {
         local account_name, account_error = resolve_account(name)
         result.persisted, result.id = account_name ~= nil, account_name
         if account_error then
+            result.canCreate = false
             result.status, result.error = "blocked", account_error
         elseif not account_name then
             result.status = "missing"
@@ -57,6 +62,17 @@ Sky.FW.SharedAccountProvisioner = {
             end
         end
         return result
+    end,
+    create = function(name, label, kind, options)
+        if kind ~= "job" then return false, nil, false end
+        if options and options.authorize and not options.authorize() then return false, nil, false end
+        local iban = "SKY" .. Sky.Math.GetRandomNumbers(24)
+        local inserted = Sky.DB.Update("INSERT INTO okokbanking_societies (society, society_name, value, iban) "
+            .. "SELECT ?, ?, 0, ? WHERE NOT EXISTS (SELECT 1 FROM okokbanking_societies WHERE society IN (?, ?)) "
+            .. "AND NOT EXISTS (SELECT 1 FROM okokbanking_societies WHERE iban = ?)",
+            { name, label, iban, name, "society_" .. name, iban })
+        if inserted ~= 1 then return false end
+        return true, name
     end
 }
 
