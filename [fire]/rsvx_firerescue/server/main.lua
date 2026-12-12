@@ -34,6 +34,10 @@ lib.callback.register('rsvx_fire:duty:toggle', function(src, stationId)
     return true, state
 end)
 
+if GetCurrentResourceName() ~= 'rsvx_firerescue' then
+    print(('^1[rsvx_fire] This resource is running as "%s". ox_inventory items call rsvx_firerescue.useItem, so items will not work. Rename the folder to rsvx_firerescue, or change the item exports to %s.useItem.^0'):format(GetCurrentResourceName(), GetCurrentResourceName()))
+end
+
 lib.callback.register('rsvx_fire:init', function(src)
     local d = Perm.Info(src)
     if not d then return { fire = false } end

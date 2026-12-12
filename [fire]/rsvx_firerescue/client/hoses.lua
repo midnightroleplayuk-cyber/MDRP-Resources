@@ -3,6 +3,15 @@ local hoseRopes, feedRopes, transferRopes = {}, {}, {}
 local remoteFx = {}
 local localFx, localFxKey
 local pedOffset = vec3(0.2, 0.75, 0.35)
+local branchTip = vec3(0.0, 0.19, 0.045) -- nozzle end of rsvx_branch in model space
+local aimAnim = { 'weapons@misc@fire_ext', 'aim_low_loop' }
+
+-- Spray offset from the ped, taken from the branch tip when the branch prop exists.
+local function nozzleOffset(ped, prop)
+    if not prop or prop == 0 or not DoesEntityExist(prop) then return pedOffset end
+    local tip = GetOffsetFromEntityInWorldCoords(prop, branchTip.x, branchTip.y, branchTip.z)
+    return GetOffsetFromEntityGivenWorldCoords(ped, tip.x, tip.y, tip.z)
+end
 
 local function stashId(plate) return 'rsvx_appl_' .. plate:gsub('%s', '') end
 
@@ -67,6 +76,17 @@ local function statusText(st)
 end
 
 local forcedAim = false
+local heldPitch = nil
+
+-- Re-attach the branch to the body at chest height, pointing along the given pitch.
+local function holdBranch(ped, prop, pitch)
+    if not prop or not DoesEntityExist(prop) then return end
+    local h = Config.Props.branchHeld
+    pitch = Utils.clamp(pitch, h.minPitch, h.maxPitch)
+    if heldPitch and math.abs(pitch - heldPitch) < 3.0 then return end
+    heldPitch = pitch
+    AttachEntityToEntity(prop, ped, 0, h.pos.x, h.pos.y, h.pos.z, pitch, 0.0, 0.0, true, true, false, true, 1, true)
+end
 
 local function sprayLoop()
     CreateThread(function()
@@ -81,10 +101,13 @@ local function sprayLoop()
             end
             local free = not IsPedInAnyVehicle(ped, false) and not IsPedRagdoll(ped)
             local aiming = s.kind ~= 'monitor' and free and IsDisabledControlPressed(0, 25)
-            local pressing = free and IsDisabledControlPressed(0, 24) and (s.kind == 'monitor' or aiming)
+            local cam0 = GetGameplayCamRot(2).z
+            local facing = s.kind == 'monitor' or math.abs((cam0 - GetEntityHeading(ped) + 540.0) % 360.0 - 180.0) < 30.0
+            local pressing = free and IsDisabledControlPressed(0, 24) and (s.kind == 'monitor' or (aiming and facing))
             -- Forced aim makes the ped strafe facing the camera, so you can move side to side while flowing.
             if aiming ~= forcedAim then forcedAim = aiming SetPlayerForcedAim(cache.playerId, aiming) end
             if aiming then
+                DisableAimCamThisUpdate() -- keep the normal follow camera, no over-the-shoulder snap
                 ShowHudComponentThisFrame(14)
                 DisablePlayerFiring(cache.playerId, true)
             end
@@ -100,9 +123,28 @@ local function sprayLoop()
                 origin = GetOffsetFromEntityInWorldCoords(s.veh, s.off.x, s.off.y, s.off.z)
                 entity, off = s.veh, s.off
             else
-                if aiming and math.abs(GetDisabledControlNormal(0, 30)) < 0.1 and math.abs(GetDisabledControlNormal(0, 31)) < 0.1 then SetEntityHeading(ped, cam.z) end
-                origin = GetOffsetFromEntityInWorldCoords(ped, pedOffset.x, pedOffset.y, pedOffset.z)
-                entity, off = ped, pedOffset
+                if aiming then
+                    -- turn towards the camera at up to ~360 degrees a second instead of snapping
+                    local hdg = GetEntityHeading(ped)
+                    local diff = (cam.z - hdg + 540.0) % 360.0 - 180.0
+                    local step = 360.0 * GetFrameTime()
+                    if math.abs(diff) > 1.0 then SetEntityHeading(ped, hdg + Utils.clamp(diff, -step, step)) end
+                end
+                if s.kind == 'hose' then
+                    if not IsEntityPlayingAnim(ped, aimAnim[1], aimAnim[2], 3) then
+                        lib.requestAnimDict(aimAnim[1])
+                        TaskPlayAnim(ped, aimAnim[1], aimAnim[2], 8.0, -8.0, -1, 49, 0, false, false, false)
+                    end
+                    holdBranch(ped, s.prop, aiming and pitch or Config.Props.branchHeld.idlePitch)
+                elseif aiming and not IsEntityPlayingAnim(ped, aimAnim[1], aimAnim[2], 3) then
+                    lib.requestAnimDict(aimAnim[1])
+                    TaskPlayAnim(ped, aimAnim[1], aimAnim[2], 8.0, -8.0, -1, 49, 0, false, false, false)
+                elseif not aiming and IsEntityPlayingAnim(ped, aimAnim[1], aimAnim[2], 3) then
+                    StopAnimTask(ped, aimAnim[1], aimAnim[2], 2.0)
+                end
+                off = nozzleOffset(ped, s.kind == 'hose' and s.prop or nil)
+                origin = GetOffsetFromEntityInWorldCoords(ped, off.x, off.y, off.z)
+                entity = ped
                 if s.kind == 'hose' then
                     if not DoesEntityExist(s.veh) then FR.StopSpray() break end
                     local d = #(GetEntityCoords(ped) - GetOffsetFromEntityInWorldCoords(s.veh, s.off.x, s.off.y, s.off.z))
@@ -149,6 +191,7 @@ local function sprayLoop()
             Wait(0)
         end
         if forcedAim then forcedAim = false SetPlayerForcedAim(cache.playerId, false) end
+        heldPitch = nil
         stopLocalFx()
     end)
 end
@@ -170,6 +213,7 @@ function FR.TakeHose(veh, hoseType)
     if not prop then return FR.Notify('Branch model missing - check Config.Props.branch.', 'error') end
     local timeout = GetGameTimer() + 2000
     while not NetworkGetEntityIsNetworked(prop) and GetGameTimer() < timeout do Wait(10) end
+    if Config.Debug then print(('[rsvx_fire] branch prop %s networked=%s net=%s veh net=%s'):format(prop, NetworkGetEntityIsNetworked(prop), ObjToNet(prop), VehToNet(veh))) end
     local ok, info = lib.callback.await('rsvx_fire:hose:take', false, VehToNet(veh), hoseType, ObjToNet(prop))
     if not ok then
         DeleteEntity(prop)
@@ -247,7 +291,8 @@ RegisterNetEvent('rsvx_fire:client:sprayFx', function(src, data)
     if player == -1 then return end
     local ped = GetPlayerPed(player)
     if not DoesEntityExist(ped) or #(GetEntityCoords(ped) - GetEntityCoords(cache.ped)) > 150.0 then return end
-    local entity, off, rot = ped, pedOffset, fxRot(data.pitch)
+    local h = hoseData[src]
+    local entity, off, rot = ped, nozzleOffset(ped, data.kind == 'hose' and h and FR.NetEntity(h.prop) or nil), fxRot(data.pitch)
     if data.kind == 'monitor' then
         entity = FR.NetEntity(data.veh)
         if entity == 0 then return end
@@ -274,6 +319,11 @@ end)
 -- Hose and hydrant feed ropes for every client in range.
 RegisterNetEvent('rsvx_fire:client:hoses', function(hoses, feeds, transfers)
     hoseData, feedData, transferData = hoses or {}, feeds or {}, transfers or {}
+    if Config.Debug then
+        local n = 0
+        for src, h in pairs(hoseData) do n = n + 1 print(('[rsvx_fire] hose data: player %s veh net %s prop net %s type %s'):format(src, h.veh, h.prop, h.type)) end
+        print(('[rsvx_fire] hose sync received: %d hoses'):format(n))
+    end
 end)
 
 -- Other scripts (tow trucks, winches) unload rope textures; without them GTA draws nothing.
@@ -313,6 +363,9 @@ CreateThread(function()
         for src, h in pairs(hoseData) do
             local veh, prop = FR.NetEntity(h.veh), FR.NetEntity(h.prop)
             local ok = veh ~= 0 and prop ~= 0 and #(GetEntityCoords(veh) - pos) < 120.0
+            if Config.Debug and not ok and not hoseRopes[src] then
+                print(('[rsvx_fire] hose for %s not drawn: veh=%s (net %s exists %s) prop=%s (net %s exists %s)'):format(src, veh, h.veh, NetworkDoesNetworkIdExist(h.veh or 0), prop, h.prop, NetworkDoesNetworkIdExist(h.prop or 0)))
+            end
             if ok and not hoseRopes[src] then
                 hoseRopes[src] = { rope = makeRope(veh, prop, (Config.Hoses[h.type] or Config.Hoses.main).length, h.off) }
             elseif not ok then

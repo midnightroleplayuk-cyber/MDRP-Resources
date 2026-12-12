@@ -240,6 +240,67 @@ hydrantsMenu = function()
     lib.showContext('rsvx_fire_adm_hyd')
 end
 
+-- Scheduled calls -----------------------------------------------------------------------
+
+local DAYS = { { value = 1, label = 'Mon' }, { value = 2, label = 'Tue' }, { value = 3, label = 'Wed' }, { value = 4, label = 'Thu' }, { value = 5, label = 'Fri' }, { value = 6, label = 'Sat' }, { value = 7, label = 'Sun' } }
+local scheduleMenu
+
+local function saveSchedule(list)
+    local ok, err = lib.callback.await('rsvx_fire:admin:saveSchedule', false, list)
+    if result(ok, err, 'Scheduled calls saved.') then refresh() end
+    scheduleMenu()
+end
+
+local function editCall(idx)
+    local list = S.schedule
+    local e = list[idx] or { type = S.types[1].value, time = '19:00', days = { 1, 2, 3, 4, 5, 6, 7 }, priority = 2, minOnDuty = 1, enabled = true }
+    local i = lib.inputDialog(idx and 'Edit scheduled call' or 'New scheduled call', {
+        { type = 'select', label = 'Incident type', options = S.types, default = e.type, required = true },
+        { type = 'input', label = 'Time (24h, server time)', default = e.time, required = true, placeholder = '19:30' },
+        { type = 'multi-select', label = 'Days', options = DAYS, default = e.days, required = true },
+        { type = 'select', label = 'Location', options = { { value = 'random', label = 'Random location for that type' }, { value = 'keep', label = 'Keep saved location' }, { value = 'here', label = 'Where I am standing now' } }, default = e.coords and 'keep' or 'random' },
+        { type = 'number', label = 'Priority (1 = highest, blank = type default)', default = e.priority, min = 1, max = 4 },
+        { type = 'input', label = 'Call details (shown to crews and dispatch)', default = e.description },
+        { type = 'number', label = 'Only if at least this many firefighters on duty', default = e.minOnDuty or 0, min = 0 },
+        { type = 'checkbox', label = 'Enabled', checked = e.enabled ~= false },
+    })
+    if not i then return scheduleMenu() end
+    local coords = e.coords
+    if i[4] == 'random' then coords = nil
+    elseif i[4] == 'here' then local p = GetEntityCoords(cache.ped) coords = { x = p.x, y = p.y, z = p.z - 0.95 } end
+    local entry = { id = e.id, type = i[1], time = i[2], days = i[3], coords = coords, priority = i[5], description = i[6], minOnDuty = i[7], enabled = i[8] }
+    if idx then list[idx] = entry else list[#list + 1] = entry end
+    saveSchedule(list)
+end
+
+scheduleMenu = function()
+    local labels = {}
+    for _, t in ipairs(S.types) do labels[t.value] = t.label end
+    local opts = { { title = 'Add scheduled call', icon = 'plus', onSelect = function() editCall(nil) end } }
+    for idx, e in ipairs(S.schedule) do
+        local dn = {}
+        for _, d in ipairs(e.days) do dn[#dn + 1] = DAYS[d].label end
+        opts[#opts + 1] = {
+            title = ('%s  %s'):format(e.time, labels[e.type] or e.type), icon = e.enabled and 'clock' or 'pause',
+            description = ('%s - %s%s'):format(table.concat(dn, ' '), e.coords and 'fixed location' or 'random location', e.enabled and '' or ' - disabled'),
+            onSelect = function()
+                lib.registerContext({ id = 'rsvx_fire_adm_call', title = ('%s %s'):format(e.time, labels[e.type] or e.type), menu = 'rsvx_fire_adm_sched', onBack = scheduleMenu, options = {
+                    { title = 'Edit', icon = 'pen', onSelect = function() editCall(idx) end },
+                    { title = 'Run now', icon = 'play', onSelect = function()
+                        local ok, res = lib.callback.await('rsvx_fire:admin:runScheduled', false, e.id)
+                        FR.Notify(ok and ('Created %s'):format(res) or res or 'Unable', ok and 'success' or 'error')
+                    end },
+                    { title = e.enabled and 'Disable' or 'Enable', icon = e.enabled and 'pause' or 'play', onSelect = function() e.enabled = not e.enabled saveSchedule(S.schedule) end },
+                    { title = 'Delete', icon = 'trash', onSelect = function() table.remove(S.schedule, idx) saveSchedule(S.schedule) end },
+                } })
+                lib.showContext('rsvx_fire_adm_call')
+            end,
+        }
+    end
+    lib.registerContext({ id = 'rsvx_fire_adm_sched', title = 'Scheduled calls', menu = 'rsvx_fire_adm', onBack = function() mainMenu() end, options = opts })
+    lib.showContext('rsvx_fire_adm_sched')
+end
+
 -- Pay, dispatch, alarms, explosions -------------------------------------------------------
 
 local function simple(key, title, fields)
@@ -264,6 +325,7 @@ mainMenu = function()
         { title = 'Job and grades', icon = 'id-card', description = ('%s (%s)%s'):format(d.label, name, S.jobExists and '' or ' - not created in Qbox yet'), onSelect = jobSetup },
         { title = 'Stations', icon = 'building', description = 'Clock-in, lockers, bays, alarm lights and speakers', onSelect = function() ExecuteCommand('fireeditor') end },
         { title = 'Appliances', icon = 'truck-front', description = 'Vehicles, tanks, pumps, monitors, stock and stations', onSelect = appliancesMenu },
+        { title = 'Scheduled calls', icon = 'clock', description = 'Incidents that come in at set times and days', onSelect = scheduleMenu },
         { title = 'Hydrants', icon = 'faucet-drip', description = 'Extra hydrant models and placed hydrant points', onSelect = hydrantsMenu },
         {
             title = 'Pay', icon = 'sterling-sign', description = 'Crew pay per incident and Apex Banking society income',

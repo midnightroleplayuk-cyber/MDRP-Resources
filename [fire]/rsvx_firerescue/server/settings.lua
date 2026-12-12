@@ -50,6 +50,8 @@ local function snapshot()
     return {
         appliances = Config.Appliances, departments = Config.Departments, grades = Settings.data.grades or grades,
         hydrants = Settings.data.hydrants or { models = {}, points = {} },
+        schedule = Settings.data.schedule or {},
+        types = (function() local t = {} for k, d in pairs(Config.IncidentTypes) do t[#t + 1] = { value = k, label = d.label } end table.sort(t, function(a, b) return a.label < b.label end) return t end)(),
         pay = Config.Pay, dispatch = Config.Dispatch, alarms = Config.Alarms, explosions = Config.Explosions,
         jobExists = qbx ~= nil, job = job,
         stations = (function() local s = {} for id, st in pairs(Config.Stations) do s[#s + 1] = { value = id, label = st.label } end return s end)(),
@@ -204,4 +206,75 @@ lib.callback.register('rsvx_fire:admin:saveSimple', function(src, key, p)
     end
     save(key, out, GetPlayerName(src))
     return true
+end)
+
+-- Scheduled calls ----------------------------------------------------------------
+lib.callback.register('rsvx_fire:admin:saveSchedule', function(src, list)
+    if not admin(src) or type(list) ~= 'table' then return false end
+    local out = {}
+    for i, e in ipairs(list) do
+        if i > 50 then break end
+        local h, m = tostring(e.time or ''):match('^(%d%d?):(%d%d)$')
+        h, m = tonumber(h), tonumber(m)
+        if not Config.IncidentTypes[e.type] then return false, ('Call %d has an unknown incident type.'):format(i) end
+        if not h or h > 23 or m > 59 then return false, ('Call %d needs a time like 19:30.'):format(i) end
+        local days = {}
+        for _, d in ipairs(type(e.days) == 'table' and e.days or {}) do
+            d = int(d, 1, 7)
+            if d then days[#days + 1] = d end
+        end
+        if #days == 0 then return false, ('Call %d needs at least one day.'):format(i) end
+        out[#out + 1] = {
+            id = Security.Str(e.id, 20) or tostring(os.time() + i), type = e.type, time = ('%02d:%02d'):format(h, m), days = days,
+            coords = e.coords and Security.Vec(e.coords) and { x = Utils.round(e.coords.x, 2), y = Utils.round(e.coords.y, 2), z = Utils.round(e.coords.z, 2) } or nil,
+            description = Security.Str(e.description, 200), priority = int(e.priority, 1, 4),
+            minOnDuty = int(e.minOnDuty, 0, 64, 0), enabled = e.enabled ~= false,
+        }
+    end
+    save('schedule', out, GetPlayerName(src))
+    return true
+end)
+
+local function runScheduled(e, by)
+    if Utils.count(Incidents.active) >= Config.Fire.maxIncidents then return false, 'Maximum active incidents reached.' end
+    return Incidents.Create({
+        type = e.type, coords = e.coords and vec3(e.coords.x, e.coords.y, e.coords.z) or nil, priority = e.priority,
+        description = e.description, origin = 'scheduled', by = by or 'Control',
+    })
+end
+
+lib.callback.register('rsvx_fire:admin:runScheduled', function(src, id)
+    if not admin(src) then return false end
+    for _, e in ipairs(Settings.data.schedule or {}) do
+        if e.id == id then
+            local inc, err = runScheduled(e, GetPlayerName(src))
+            return inc ~= nil, inc and inc.ref or err
+        end
+    end
+    return false, 'Not found.'
+end)
+
+-- Checked every 20s against server local time; each call fires once per matching minute.
+CreateThread(function()
+    local fired = {}
+    while true do
+        Wait(20000)
+        local now = os.date('*t')
+        local day = now.wday == 1 and 7 or now.wday - 1 -- 1 = Monday
+        local hm = ('%02d:%02d'):format(now.hour, now.min)
+        local stamp = os.date('%Y%m%d') .. hm
+        for _, e in ipairs(Settings.data.schedule or {}) do
+            if e.enabled and e.time == hm and fired[e.id] ~= stamp then
+                local today = false
+                for _, d in ipairs(e.days) do if d == day then today = true end end
+                if today then
+                    fired[e.id] = stamp
+                    if #Perm.OnDutyPlayers() >= (e.minOnDuty or 0) then
+                        local inc, err = runScheduled(e)
+                        print(('[rsvx_fire] scheduled call %s %s: %s'):format(e.id, e.type, inc and inc.ref or err))
+                    end
+                end
+            end
+        end
+    end
 end)

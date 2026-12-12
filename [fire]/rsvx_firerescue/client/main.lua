@@ -144,6 +144,19 @@ end
 
 RegisterNetEvent('QBCore:Client:OnPlayerLoaded', boot)
 RegisterNetEvent('QBCore:Client:OnJobUpdate', function() FR.Refresh() end)
+
+-- Duty toggled outside our station terminals (Qbox /duty, other duty scripts).
+local refreshQueued = false
+local function queueRefresh()
+    if refreshQueued then return end
+    refreshQueued = true
+    SetTimeout(500, function() refreshQueued = false FR.Refresh() end)
+end
+RegisterNetEvent('QBCore:Client:SetDuty', queueRefresh)
+RegisterNetEvent('QBCore:Player:SetPlayerData', function(pd)
+    local job = pd and pd.job
+    if job and (Framework.IsFireJob(job.name) ~= (FR.data.fire == true) or (FR.data.fire and job.onduty ~= FR.onDuty)) then queueRefresh() end
+end)
 RegisterNetEvent('QBCore:Client:OnPlayerUnload', function()
     FR.data, FR.onDuty = { fire = false }, false
     TriggerEvent('rsvx_fire:client:offDuty')
