@@ -288,24 +288,33 @@ return {
 
 			--? For icons, use Iconify: https://icon-sets.iconify.design
 			Categories = { --! Required for all shops
-				{ name = "Meat", type = "meat", icon = "iconito:lamb" },
+				{ name = "Burgershot", type = "BS", icon = "iconito:lamb" },
 				{ name = "Fish", type = "fish", icon = "iconito:fish" },
 				{ name = "Fruit & Veg", type = "veg", icon = "iconito:apple" },
-				{ name = "Alcohol", type = "alcohol", icon = "iconito:cocktail" }, --! Required for all shops
+				{ name = "Bars", type = "alcohol", icon = "iconito:cocktail" }, --! Required for all shops
 				{ name = "Soft Drinks", type = "soft", icon = "iconito:soda" },
 				{ name = "Other", type = "other", icon = "iconito:flour" },
 			},
 
 			Items = {
-				-- Meat
-				{ name = "bs_raw_patty", label = "Raw Beef Patty", category = "meat", price = 5 },
-				{ name = "bs_bacon", label = "Bacon Rashers", category = "meat", price = 5 },
-				{ name = "bs_chicken_fillet", label = "Chicken Fillet", category = "meat", price = 5 },
-				{ name = "bs_nuggets_frozen", label = "Frozen Nuggets", category = "meat", price = 5 },
+				-- BURGERSHOT
+				{ name = "bs_raw_patty", label = "Raw Beef Patty", category = "bs", price = 5 },
+				{ name = "bs_bacon", label = "Bacon Rashers", category = "bs", price = 5 },
+				{ name = "bs_chicken_fillet", label = "Chicken Fillet", category = "bs", price = 5 },
+				{ name = "bs_nuggets_frozen", label = "Frozen Nuggets", category = "bs", price = 5 },
+				{ name = "bs_lettuce", label = "Lettuce", category = "bs", price = 3 },
+				{ name = "bs_tomato", label = "Tomato", category = "bs", price = 3 },
+				{ name = "bs_onion", label = "Onion", category = "bs", price = 3 },
+				{ name = "bs_pickles", label = "Pickles", category = "bs", price = 3 },
+				{ name = "bs_potato", label = "Potato", category = "bs", price = 5 },
+				{ name = "bs_burger_bun", label = "Burger Bun", category = "bs", price = 2 },
+				{ name = "bs_cheese", label = "Cheese Slice", category = "bs", price = 3 },
+				{ name = "bs_sauce", label = "Burger Sauce", category = "bs", price = 5 },
+				{ name = "bs_tortilla", label = "Tortilla Wrap", category = "bs", price = 3 },
 
 				-- Fish
-				{ name = "water", label = "Water Bottle", category = "drinks", price = 25 },
-				{ name = "sprunk", label = "Sprunk Can", category = "drinks", price = 35 },
+				--{ name = "water", label = "Water Bottle", category = "drinks", price = 25 },
+				--{ name = "sprunk", label = "Sprunk Can", category = "drinks", price = 35 },
 				--{ name = "WEAPON_PETROLCAN", label = "Petrol Can", category = "drinks", price = 35 },
 
 				-- Fruit & Veg
@@ -314,13 +323,9 @@ return {
 				{ name = "orange", label = "Orange", category = "veg", price = 2 },
 				{ name = "pineapple", label = "Pineapple", category = "veg", price = 5 },
 				{ name = "coconut", label = "Coconut", category = "veg", price = 5 },
-				{ name = "bs_lettuce", label = "Lettuce", category = "veg", price = 3 },
-				{ name = "bs_tomato", label = "Tomato", category = "veg", price = 3 },
-				{ name = "bs_onion", label = "Onion", category = "veg", price = 3 },
-				{ name = "bs_pickles", label = "Pickles", category = "veg", price = 3 },
-				{ name = "bs_potato", label = "Potato", category = "veg", price = 5 },
+				
 
-				-- Alcohol
+				-- Misc Bars
 				{ name = "whiskey", label = "Whiskey", category = "alcohol", price = 20 },
 				{ name = "vodka", label = "Vodka", category = "alcohol", price = 18 },
 				{ name = "rum", label = "Rum", category = "alcohol", price = 25 },
@@ -335,22 +340,27 @@ return {
 				{ name = "red_wine_bottle", label = "Red Wine Bottle", category = "alcohol", price = 20 },
 				{ name = "white_wine_bottle", label = "White Wine Bottle", category = "alcohol", price = 20 },
 				{ name = "champagne_bottle", label = "Champagne Bottle", category = "alcohol", price = 20 },
+				{ name = "ice", label = "Ice", category = "other", price = 2 },
+				{ name = "sugar", label = "Sugar", category = "other", price = 5 },
+				{ name = "salt", label = "Salt", category = "other", price = 5 },
+				{ name = "cola", label = "cola", category = "soft", price = 10 },
+				{ name = "lime", label = "Lime", category = "veg", price = 2 },
+				{ name = "mint", label = "Mint", category = "veg", price = 2 },
+				{ name = "orange", label = "Orange", category = "veg", price = 2 },
+				{ name = "pineapple", label = "Pineapple", category = "veg", price = 5 },
+				{ name = "coconut", label = "Coconut", category = "veg", price = 5 },
+				
 
 
 
 				-- Soft Drinks
-				{ name = "cola", label = "cola", category = "soft", price = 10 },
+				--{ name = "cola", label = "cola", category = "soft", price = 10 },
 				--{ name = "ice", label = "Ice", category = "soft", price = 2 },
 				--{ name = "medikit", label = "Medikit", category = "healing", price = 200 },
 
 				-- Other
-				{ name = "ice", label = "Ice", category = "other", price = 2 },
-				{ name = "sugar", label = "Sugar", category = "other", price = 5 },
-				{ name = "salt", label = "Salt", category = "other", price = 5 },
-				{ name = "bs_burger_bun", label = "Burger Bun", category = "other", price = 2 },
-				{ name = "bs_cheese", label = "Cheese Slice", category = "other", price = 3 },
-				{ name = "bs_sauce", label = "Burger Sauce", category = "other", price = 5 },
-				{ name = "bs_tortilla", label = "Tortilla Wrap", category = "other", price = 3 },
+				
+				
 				
 			},
 
