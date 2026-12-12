@@ -46,7 +46,7 @@ Config = {
     -- The job's society account must already exist in the selected provider.
     -- billing = "okok" selects okokBilling; it does not require banking = "okok".
     -- "auto" detects running resources, not okok's private account mode. Select banking explicitly for these setups.
-    banking = "auto", -- auto, custom, sky, apex, ars, oxlyn, retro, devmosaic, crm, codem, codem-supreme-banking, qs, okok, bablo, fd, rx, tgg, kartik, esx, qb, renewed, pc, wasabi, groot, ak47, jaksam, hex, synz - can be customized in config/integration/banking
+    banking = "apex", -- auto, custom, sky, apex, ars, oxlyn, retro, devmosaic, crm, codem, codem-supreme-banking, qs, okok, bablo, fd, rx, tgg, kartik, esx, qb, renewed, pc, wasabi, groot, ak47, jaksam, hex, synz - can be customized in config/integration/banking
     useSkyBankingFallback = false, -- Uses sky_base's own DB-backed job accounts when the selected banking resource fails. Set banking = "sky" to force it.
     useMph = false, -- use mph or kmh for speed
     debug = false, -- legacy master switch: true enables every log level
@@ -84,7 +84,7 @@ Config = {
         green = 255,
         blue = 255,
     },
-    target = "none", -- none (marker + help notification), custom, ox, qb, tgiann, vivum, g-interact, lation_interact, auto - can be customized in config/integration/target. "auto" picks a started target resource and replaces the normal marker interaction, only opt-in.
+    target = "ox", -- none (marker + help notification), custom, ox, qb, tgiann, vivum, g-interact, lation_interact, auto - can be customized in config/integration/target. "auto" picks a started target resource and replaces the normal marker interaction, only opt-in.
     showMarkersWithTarget = true, -- keep drawing configured interaction markers when target is enabled
     useStreamerMode = false, -- enable streamer mode
     maxPing = 5000, -- max ping allowed for events

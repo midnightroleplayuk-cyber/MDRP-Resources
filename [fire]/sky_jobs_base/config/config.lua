@@ -1385,7 +1385,7 @@ Config.LegRestraints = {
     enabled = true,
     requireItem = false,
     item = "legcuffs",
-    useItem = "radial", -- "radial", "inventory", or "both"
+    useItem = "inventory", -- "radial", "inventory", or "both"
     maxDistance = 2.0,
     requireCuffed = true,
     animDict = "anim@amb@clubhouse@tutorial@bkr_tut_ig3@",
@@ -2102,7 +2102,7 @@ Config.PlayerIdentityCard = {
 }
 
 Config.JobRadial = {
-    enabled = true, -- Controls Sky's radial UI. Set false for an external radial using getExternalRadialActions / triggerExternalRadialMenuAction, or use ox_target / qb-target. Exports and direct action keybinds remain available. Tablet access through a target system uses the tablet item's usable-item flow.
+    enabled = false, -- Controls Sky's radial UI. Set false for an external radial using getExternalRadialActions / triggerExternalRadialMenuAction, or use ox_target / qb-target. Exports and direct action keybinds remain available. Tablet access through a target system uses the tablet item's usable-item flow.
     allowedJobs = {}, -- Empty keeps normal action-based access. Set { "police" } to restrict Sky's radial UI to that job/group. Target actions, exports and direct keybinds keep their own access rules.
     key = "g",
     mode = "toggle", -- "hold" (hold key, release to select) or "toggle" (press to open/close)
