@@ -58,7 +58,6 @@ lib.callback.register('rsvx_fire:ba:toggle', function(src, slotId)
         return true, false
     end
     if not Perm.OnDuty(src) then return false, L('not_on_duty') end
-    if Config.BA.requireQualification and not Quals.Check(src, 'ba') then return false end
     local slot = exports.ox_inventory:GetSlot(src, tonumber(slotId) or -1)
     if not slot or slot.name ~= Config.BA.item then return false end
     local meta = slot.metadata or {}
@@ -75,7 +74,7 @@ end)
 
 lib.callback.register('rsvx_fire:ba:eco', function(src, incId)
     local inc = Incidents.Get(incId)
-    if not inc or not Perm.OnDuty(src) or not Quals.Check(src, 'ba_eco') then return false end
+    if not inc or not Perm.OnDuty(src) then return false end
     if not Security.Near(src, inc.coords, inc.radius + 40.0) then return false, L('too_far') end
     local d = Framework.GetData(src)
     local c = Security.Coords(src)

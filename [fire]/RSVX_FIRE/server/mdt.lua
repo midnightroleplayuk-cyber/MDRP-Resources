@@ -9,7 +9,6 @@ end
 local function canCommand(src, inc)
     local ok, d = Perm.Has(src, 'incident.command')
     if not ok then return false, d end
-    if not Quals.Check(src, 'incident_command', true) then return false, d end
     return inc.commander == nil or inc.commander == d.citizenid or d.grade >= 4, d
 end
 
@@ -18,16 +17,13 @@ function A.bootstrap(src)
     local types = {}
     for k, t in pairs(Config.IncidentTypes) do types[#types + 1] = { key = k, label = t.label, kind = t.kind, priority = t.priority } end
     table.sort(types, function(a, b) return a.label < b.label end)
-    local quals = {}
-    for k, q in pairs(Config.Qualifications.list) do quals[#quals + 1] = { key = k, label = q.label, assessment = Config.Training.assessments[k] ~= nil } end
-    table.sort(quals, function(a, b) return a.label < b.label end)
     local stations = {}
     for k, s in pairs(Config.Stations) do stations[#stations + 1] = { key = k, label = s.label } end
     local rtc = {}
     for k in pairs(Config.RTC.scenarios) do rtc[#rtc + 1] = k end
     return {
         me = { citizenid = d.citizenid, name = d.name, grade = d.grade, rank = Config.Grades[d.grade], callsign = Personnel.Callsign(d.citizenid), onduty = d.onduty, department = Config.Departments[d.job].label },
-        perms = perms(src), grades = Config.Grades, qualifications = quals, statuses = Config.Dispatch.statuses, types = types,
+        perms = perms(src), grades = Config.Grades, statuses = Config.Dispatch.statuses, types = types,
         classifications = Config.ReportClassifications, causes = Config.Investigation.categories, stations = stations, rtcScenarios = rtc,
         requests = { 'Additional pump', 'Aerial appliance', 'Heavy rescue unit', 'Hazmat unit', 'Incident command unit', 'Water tender', 'police', 'ambulance', 'Utility company' },
     }
@@ -76,7 +72,6 @@ local commandOps = {}
 function commandOps.setCommander(src, inc, d, data)
     local a = inc.attending[data.citizenid]
     if not a then return false, 'Must be attending.' end
-    if not Quals.Has(data.citizenid, 'incident_command') then return false, 'They do not hold Incident Command.' end
     for _, other in pairs(inc.attending) do if other.role == 'Incident Commander' then other.role = 'Crew' end end
     inc.commander, inc.commanderName, a.role = data.citizenid, a.name, 'Incident Commander'
     Incidents.Log(inc, ('Incident command transferred to %s'):format(a.name), d.name)
@@ -228,8 +223,7 @@ function A.person(src, data)
     local r = cid and Personnel.Get(cid)
     if not r then return nil end
     return {
-        person = r, rank = Config.Grades[r.grade], qualifications = Quals.List(cid),
-        training = MySQL.query.await('SELECT qualification, instructor, score, passed, created_at FROM rsvx_fire_training WHERE citizenid = ? ORDER BY id DESC LIMIT 25', { cid }) or {},
+        person = r, rank = Config.Grades[r.grade],
         ba = MySQL.query.await('SELECT incident_ref, serial, entry_pressure, exit_pressure, entered_at, exited_at FROM rsvx_fire_ba_log WHERE citizenid = ? ORDER BY id DESC LIMIT 15', { cid }) or {},
     }
 end
@@ -240,13 +234,6 @@ function A.personnel(src, data)
     if data.op == 'grade' then return Personnel.SetGrade(src, data.citizenid, data.grade) end
     if data.op == 'dismiss' then return Personnel.Dismiss(src, data.citizenid) end
     if data.op == 'callsign' then return Personnel.SetCallsign(src, data.citizenid, data.callsign) end
-    if data.op == 'qualGrant' or data.op == 'qualRevoke' then
-        local ok, d = Perm.Require(src, 'qualification.award')
-        if not ok or not Config.Qualifications.list[data.qualification] or not Personnel.Get(data.citizenid) then return false end
-        if data.op == 'qualGrant' then Quals.Grant(data.citizenid, data.qualification, d.name) else Quals.Revoke(data.citizenid, data.qualification) end
-        DB.Audit(d.name, data.op, { citizenid = data.citizenid, qualification = data.qualification })
-        return true
-    end
     return false
 end
 
@@ -326,11 +313,6 @@ end
 
 function A.investStatement(src, data)
     return Investigation.Statement(src, data and data.id, data and data.witness, data and data.text)
-end
-
-function A.training(src)
-    if not Perm.Has(src, 'personnel.view', false) then return {} end
-    return MySQL.query.await('SELECT t.qualification, t.instructor, t.score, t.passed, t.created_at, p.name FROM rsvx_fire_training t LEFT JOIN rsvx_fire_personnel p ON p.citizenid = t.citizenid ORDER BY t.id DESC LIMIT 100') or {}
 end
 
 function A.station(src, data)

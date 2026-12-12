@@ -2,7 +2,7 @@ local open = {}
 local hinted = 0
 
 local function canInvestigate()
-    return FR.Can('investigate') and FR.HasQual('fire_investigation')
+    return FR.Can('investigate')
 end
 
 local function nearest()

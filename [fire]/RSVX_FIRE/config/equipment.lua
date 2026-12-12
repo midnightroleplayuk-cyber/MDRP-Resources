@@ -29,7 +29,7 @@ Config.Extinguishers = {
 
 -- Items issued from station equipment lockers.
 Config.Locker = {
-    { item = 'ba_set', minGrade = 0, qualification = 'ba', max = 1 },
+    { item = 'ba_set', minGrade = 0, max = 1 },
     { item = 'thermal_camera', minGrade = 1, max = 1 },
     { item = 'extinguisher_water', minGrade = 0, max = 1 },
     { item = 'extinguisher_foam', minGrade = 0, max = 1 },
@@ -37,20 +37,20 @@ Config.Locker = {
     { item = 'extinguisher_powder', minGrade = 0, max = 1 },
     { item = 'glass_punch', minGrade = 0, max = 1 },
     { item = 'stabilisation_blocks', minGrade = 0, max = 1 },
-    { item = 'hydraulic_cutter', minGrade = 1, qualification = 'rtc', max = 1 },
-    { item = 'hydraulic_spreader', minGrade = 1, qualification = 'rtc', max = 1 },
-    { item = 'hydraulic_ram', minGrade = 1, qualification = 'rtc', max = 1 },
-    { item = 'hv_gloves', minGrade = 1, qualification = 'rtc', max = 1 },
+    { item = 'hydraulic_cutter', minGrade = 1, max = 1 },
+    { item = 'hydraulic_spreader', minGrade = 1, max = 1 },
+    { item = 'hydraulic_ram', minGrade = 1, max = 1 },
+    { item = 'hv_gloves', minGrade = 1, max = 1 },
     { item = 'gas_monitor', minGrade = 1, max = 1 },
-    { item = 'rescue_rope', minGrade = 1, qualification = 'height', max = 1 },
-    { item = 'harness', minGrade = 1, qualification = 'height', max = 1 },
-    { item = 'water_rescue_kit', minGrade = 1, qualification = 'water_rescue', max = 1 },
+    { item = 'rescue_rope', minGrade = 1, max = 1 },
+    { item = 'harness', minGrade = 1, max = 1 },
+    { item = 'water_rescue_kit', minGrade = 1, max = 1 },
     { item = 'spill_kit', minGrade = 1, max = 1 },
-    { item = 'decon_kit', minGrade = 1, qualification = 'hazmat', max = 1 },
+    { item = 'decon_kit', minGrade = 1, max = 1 },
     { item = 'machinery_kit', minGrade = 1, max = 1 },
     { item = 'animal_kit', minGrade = 0, max = 1 },
-    { item = 'evidence_bag', minGrade = 3, qualification = 'fire_investigation', max = 5 },
-    { item = 'evidence_camera', minGrade = 3, qualification = 'fire_investigation', max = 1 },
+    { item = 'evidence_bag', minGrade = 3, max = 5 },
+    { item = 'evidence_camera', minGrade = 3, max = 1 },
 }
 
 Config.ItemLabels = {
@@ -87,7 +87,7 @@ Config.Uniforms = {
         female = { { component = 11, drawable = 259, texture = 0 } },
     },
     rtc = {
-        label = 'RTC rescue clothing', minGrade = 1, qualification = 'rtc', ppe = true,
+        label = 'RTC rescue clothing', minGrade = 1, ppe = true,
         male = { { component = 11, drawable = 314, texture = 1 }, { component = 4, drawable = 120, texture = 1 }, { prop = 0, drawable = 137, texture = 1 } },
         female = { { component = 11, drawable = 325, texture = 1 }, { component = 4, drawable = 126, texture = 1 }, { prop = 0, drawable = 136, texture = 1 } },
     },
@@ -97,12 +97,12 @@ Config.Uniforms = {
         female = { { component = 11, drawable = 46, texture = 0 }, { component = 4, drawable = 30, texture = 0 } },
     },
     hazmat = {
-        label = 'Gas-tight chemical suit', minGrade = 1, qualification = 'hazmat', ppe = true, tags = { 'hazmat' },
+        label = 'Gas-tight chemical suit', minGrade = 1, ppe = true, tags = { 'hazmat' },
         male = { { component = 11, drawable = 67, texture = 0 }, { component = 4, drawable = 40, texture = 0 }, { component = 6, drawable = 25, texture = 0 } },
         female = { { component = 11, drawable = 61, texture = 0 }, { component = 4, drawable = 40, texture = 0 }, { component = 6, drawable = 25, texture = 0 } },
     },
     command = {
-        label = 'Incident commander tabard', minGrade = 2, qualification = 'incident_command',
+        label = 'Incident commander tabard', minGrade = 2,
         male = { { component = 9, drawable = 0, texture = 0 }, { component = 11, drawable = 314, texture = 0 } },
         female = { { component = 9, drawable = 0, texture = 0 }, { component = 11, drawable = 325, texture = 0 } },
     },

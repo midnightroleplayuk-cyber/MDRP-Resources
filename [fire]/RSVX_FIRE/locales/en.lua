@@ -2,7 +2,6 @@ Locales = Locales or {}
 Locales.en = {
     no_permission = 'You do not have permission to do that.',
     not_on_duty = 'You must be on duty.',
-    not_qualified = 'You are not qualified: %s',
     missing_item = 'You need: %s',
     too_far = 'You are too far away.',
     slow_down = 'Slow down.',

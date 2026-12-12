@@ -44,17 +44,6 @@ RegisterNUICallback('waypoint', function(c, cb)
     cb(true)
 end)
 
-RegisterNUICallback('quizSubmit', function(body, cb)
-    local res = lib.callback.await('rsvx_fire:training:submit', false, body.answers)
-    SetNuiFocus(false, false)
-    cb(res or false)
-end)
-
-RegisterNetEvent('rsvx_fire:client:quiz', function(quiz)
-    SetNuiFocus(true, true)
-    FR.Nui({ type = 'quiz', quiz = quiz })
-end)
-
 RegisterCommand('firemdt', function() FR.OpenMDT() end, false)
 
 AddEventHandler('onResourceStop', function(res)

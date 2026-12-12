@@ -16,7 +16,7 @@ function FR.OpenGarage(stationId)
     for _, a in ipairs(list or {}) do
         opts[#opts + 1] = {
             title = a.label, icon = a.locked and 'lock' or 'truck-front', disabled = a.locked,
-            description = a.locked and ('Requires %s%s'):format(Config.Grades[a.minGrade], a.qualification and (' and ' .. a.qualification) or '') or nil,
+            description = a.locked and ('Requires %s'):format(Config.Grades[a.minGrade]) or nil,
             onSelect = function()
                 local ok, info = lib.callback.await('rsvx_fire:garage:spawn', false, stationId, a.key)
                 if not ok then return FR.Notify(info or 'Unable to book out appliance.', 'error') end

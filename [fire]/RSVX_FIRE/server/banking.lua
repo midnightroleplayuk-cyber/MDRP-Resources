@@ -44,7 +44,7 @@ end
 -- Pays crews in attendance when an incident is closed (not cancelled).
 function Banking.PayIncident(inc)
     local P = Config.Pay
-    if not P.enabled then return end
+    if not P.enabled or inc.origin == 'training' then return end
     local job = inc.department or next(Config.Departments)
     local base = (P.types[inc.type] or P.individual) + P.perSeverity * (inc.severity or 1)
     local payees = {}

@@ -27,11 +27,6 @@ function FR.Refresh()
     TriggerEvent('rsvx_fire:client:refreshed', FR.data)
 end
 
-function FR.HasQual(q)
-    if not q or not Config.Qualifications.enforce then return true end
-    return FR.data.qualifications and FR.data.qualifications[q] == true
-end
-
 function FR.Can(perm)
     local req = Config.Permissions[perm]
     return FR.onDuty and req ~= nil and (FR.data.grade or -1) >= req

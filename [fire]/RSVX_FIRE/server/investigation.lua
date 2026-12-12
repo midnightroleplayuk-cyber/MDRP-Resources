@@ -46,7 +46,7 @@ local function ctx(src, id, needNear)
     local inv = Open[tonumber(id) or -1]
     if not inv or inv.status ~= 'open' then return nil end
     local ok = Perm.Require(src, 'investigate')
-    if not ok or not Quals.Check(src, 'fire_investigation') then return nil end
+    if not ok then return nil end
     if needNear and not Security.Near(src, inv.coords, Config.Investigation.radius) then return nil, L('too_far') end
     return inv, Framework.GetData(src)
 end

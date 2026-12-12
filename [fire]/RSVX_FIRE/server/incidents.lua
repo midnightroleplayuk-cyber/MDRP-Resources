@@ -260,7 +260,7 @@ function Incidents.Close(inc, by, cancelled)
     BA.CloseIncident(inc)
     MySQL.update.await('UPDATE rsvx_fire_incidents SET status = ?, severity = ?, commander = ?, street = ?, state = ?, closed_at = NOW(), outcome = COALESCE(outcome, ?) WHERE id = ?',
         { inc.status, inc.severity, inc.commanderName, inc.street, serialise(inc), inc.id, cancelled and 'Cancelled' or (inc.allOut and 'Extinguished / resolved' or 'Closed by incident commander') })
-    if not cancelled and inc.kind == 'fire' and inc.hadFires then Investigation.Open(inc) end
+    if not cancelled and inc.kind == 'fire' and inc.hadFires and inc.origin ~= 'training' then Investigation.Open(inc) end
     if not cancelled then Banking.PayIncident(inc) end
     despawn(inc)
     Active[inc.id] = nil
@@ -350,7 +350,7 @@ local function tickFire(inc, d, wf, t)
             table.remove(inc.fires, i)
         else
             if t >= f.ra then
-                local chance = (f.c == 'gas' and not inc.isolated.gas) and 1.0 or Config.Fire.reigniteChance
+                local chance = ((f.c == 'gas' and not inc.isolated.gas) or inc.origin == 'training') and 1.0 or Config.Fire.reigniteChance
                 if math.random() < chance then
                     f.s, f.i, f.ov = 1, 25, 0
                     Incidents.Log(inc, 'Reignition detected')
@@ -409,7 +409,7 @@ local function tickArrivals(inc)
             Incidents.Log(inc, ('%s (%s) in attendance'):format(a.name, a.callsign))
             Personnel.SetStatus(a.src, 'on_scene')
             if inc.status == 'pending' or inc.status == 'dispatched' then Incidents.SetStatus(inc, 'in_progress') end
-            if not inc.commander and Quals.Has(cid, 'incident_command') then
+            if not inc.commander then
                 local d = Framework.GetData(a.src)
                 if d and d.grade >= Config.Permissions['incident.command'] then
                     inc.commander, inc.commanderName, a.role = cid, a.name, 'Incident Commander'

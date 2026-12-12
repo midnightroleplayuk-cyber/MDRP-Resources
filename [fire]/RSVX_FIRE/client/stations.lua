@@ -19,7 +19,7 @@ end
 local function uniformMenu(stationId)
     local opts = {}
     for key, u in pairs(Config.Uniforms) do
-        local locked = (FR.data.grade or 0) < u.minGrade or not FR.HasQual(u.qualification)
+        local locked = (FR.data.grade or 0) < u.minGrade
         opts[#opts + 1] = {
             title = u.label, icon = locked and 'lock' or 'shirt', disabled = locked,
             onSelect = function()
@@ -57,10 +57,9 @@ end
 local function lockerMenu(stationId)
     local opts = {}
     for _, e in ipairs(Config.Locker) do
-        local locked = (FR.data.grade or 0) < e.minGrade or not FR.HasQual(e.qualification)
+        local locked = (FR.data.grade or 0) < e.minGrade
         opts[#opts + 1] = {
             title = Config.ItemLabels[e.item] or e.item, icon = locked and 'lock' or 'box', disabled = locked,
-            description = e.qualification and Config.Qualifications.list[e.qualification].label or nil,
             onSelect = function()
                 local ok, err = lib.callback.await('rsvx_fire:locker:issue', false, stationId, e.item)
                 FR.Notify(ok and ('Issued: %s'):format(Config.ItemLabels[e.item] or e.item) or err or 'Unable', ok and 'success' or 'error')
@@ -121,21 +120,6 @@ local function noticeMenu(stationId)
     lib.showContext('rsvx_fire_notices')
 end
 
-local function trainingMenu()
-    local quals = {}
-    for k, q in pairs(Config.Qualifications.list) do
-        if Config.Training.assessments[k] then quals[#quals + 1] = { value = k, label = q.label } end
-    end
-    table.sort(quals, function(a, b) return a.label < b.label end)
-    local input = lib.inputDialog('Start training assessment', {
-        { type = 'number', label = 'Trainee server ID', required = true },
-        { type = 'select', label = 'Qualification', options = quals, required = true },
-    })
-    if not input then return end
-    local ok, err = lib.callback.await('rsvx_fire:training:start', false, input[1], input[2])
-    FR.Notify(ok and 'Assessment sent to the trainee.' or err or 'Unable', ok and 'success' or 'error')
-end
-
 local built = { blips = {}, zones = {} }
 
 local function buildStations()
@@ -174,10 +158,6 @@ local function buildStations()
                 local ok, n = lib.callback.await('rsvx_fire:ba:service', false, id)
                 FR.Notify(ok and ('Serviced %d items.'):format(n) or n or 'Unable', ok and 'success' or 'error')
             end,
-        } })
-        zone(st.training, { {
-            name = 'rsvx_fire_training', icon = 'fa-solid fa-graduation-cap', label = 'Training room: start assessment', canInteract = function() return FR.Can('qualification.assess') end,
-            onSelect = trainingMenu,
         } })
         zone(st.noticeboard, { { name = 'rsvx_fire_notices', icon = 'fa-solid fa-thumbtack', label = 'Station noticeboard', canInteract = isFire, onSelect = function() noticeMenu(id) end } })
         zone(st.garage.menu, { { name = 'rsvx_fire_garage', icon = 'fa-solid fa-truck-front', label = 'Appliance bay', canInteract = function() return FR.onDuty end, onSelect = function() FR.OpenGarage(id) end } })

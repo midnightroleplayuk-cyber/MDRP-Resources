@@ -157,7 +157,6 @@ local function operationsMenu(scene)
     local opts = {}
     opts[#opts + 1] = {
         title = scene.eco and ('BA entry control: %s'):format(scene.eco.name) or 'Set up BA entry control here', icon = 'clipboard-user', disabled = scene.eco ~= nil,
-        description = 'Requires BA Entry Control qualification',
         onSelect = function()
             local ok, err = lib.callback.await('rsvx_fire:ba:eco', false, scene.id)
             FR.Notify(ok and 'Entry control point established.' or err or 'Unable', ok and 'success' or 'error')
@@ -183,7 +182,6 @@ local function operationsMenu(scene)
             local st = spec.stages[r.stage]
             local req = {}
             if st.item then req[#req + 1] = Config.ItemLabels[st.item] end
-            if st.qualification then req[#req + 1] = Config.Qualifications.list[st.qualification].label end
             if st.uniform then req[#req + 1] = st.uniform .. ' PPE' end
             if st.ba then req[#req + 1] = 'BA' end
             if st.helpers then req[#req + 1] = st.helpers .. ' crew' end

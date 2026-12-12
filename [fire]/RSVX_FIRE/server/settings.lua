@@ -53,7 +53,6 @@ local function snapshot()
         pay = Config.Pay, dispatch = Config.Dispatch, alarms = Config.Alarms, explosions = Config.Explosions,
         jobExists = qbx ~= nil, job = job,
         stations = (function() local s = {} for id, st in pairs(Config.Stations) do s[#s + 1] = { value = id, label = st.label } end return s end)(),
-        qualifications = (function() local q = {} for id, d in pairs(Config.Qualifications.list) do q[#q + 1] = { value = id, label = d.label } end return q end)(),
         items = Config.ItemLabels,
     }
 end
@@ -111,7 +110,6 @@ local function validAppliance(p)
         label = Security.Str(p.label, 60), model = Security.Str(p.model, 40),
         category = CATEGORIES[p.category] and p.category or 'engine',
         minGrade = int(p.minGrade, 0, 20, 0),
-        qualification = Config.Qualifications.list[p.qualification] and p.qualification or nil,
         livery = int(p.livery, 0, 60, 0), extras = {},
         water = int(p.water, 0, 60000, 0), foam = int(p.foam, 0, 10000, 0), hoses = int(p.hoses, 0, 40, 0),
         reels = p.reels == true, pumpPressure = Security.Num(p.pumpPressure, 0, Config.Water.maxPumpPressure) or 0,
