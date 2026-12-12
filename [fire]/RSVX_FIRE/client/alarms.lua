@@ -18,7 +18,6 @@ RegisterNetEvent('rsvx_fire:client:turnout', function(d)
     local started = GetGameTimer()
     local lights = (st.alarm and #st.alarm.lights > 0) and st.alarm.lights or { st.duty }
     local col = A.lightColour
-    local mine = FR.onDuty and FR.station == d.station or (FR.onDuty and #(GetEntityCoords(cache.ped) - st.duty) < 80.0)
 
     CreateThread(function()
         while GetGameTimer() - started < A.seconds * 1000 do
@@ -39,18 +38,5 @@ RegisterNetEvent('rsvx_fire:client:turnout', function(d)
         end
         FR.Nui({ type = 'turnout', stop = true })
         active[d.station] = nil
-    end)
-
-    if not mine then return end
-    PlaySoundFrontend(-1, 'Event_Message_Purple', 'GTAO_FM_Events_Soundset', false)
-    CreateThread(function()
-        local t0 = GetGameTimer()
-        while GetGameTimer() - t0 < 180000 and FR.onDuty do
-            local secs = (GetGameTimer() - t0) // 1000
-            if #(GetEntityCoords(cache.ped) - st.duty) > 120.0 then break end
-            lib.showTextUI(('**TURNOUT  %s**  \n%s%s  \n%d:%02d'):format(d.ref, d.label, d.street and ('  \n' .. d.street) or '', secs // 60, secs % 60), { position = 'top-center', icon = 'bell' })
-            Wait(1000)
-        end
-        lib.hideTextUI()
     end)
 end)

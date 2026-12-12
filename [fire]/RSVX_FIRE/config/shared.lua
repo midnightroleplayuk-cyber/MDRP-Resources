@@ -40,6 +40,9 @@ Config.Fire = {
     spreadMin = 3.5,
     spreadMax = 8.0,
     maxRadius = 45.0,
+    knockdownRate = 0.15,   -- how fast agents knock fire down (1.0 = old, very fast). A full fire under one jet takes ~40s
+    dampingRate = 0.35,     -- how fast smouldering spots are damped down
+    extinguisherRate = 0.6, -- extinguishers relative to hoses: good for small fires, poor on big ones
     reigniteSeconds = 90,
     reigniteChance = 0.35,
     heatRadius = 3.5,
@@ -108,6 +111,14 @@ Config.Water = {
     -- Pump panel limits (bar)
     maxPumpPressure = 15.0,
     foamRatios = { 1, 3, 6 },
+}
+
+-- Foam / powder left on the ground where it lands.
+Config.Decals = {
+    agents = { foam = 1040, powder = 1040 }, -- GTA decal type (1040 = fire extinguisher foam)
+    everyMs = 600,
+    seconds = 180,
+    size = { jet = 1.2, spray = 2.2, fog = 3.0, default = 1.4 },
 }
 
 Config.Hoses = {

@@ -29,6 +29,7 @@ local function stopLocalFx()
 end
 
 local function cleanupLocal()
+    SetPlayerForcedAim(cache.playerId, false)
     local s = FR.spray
     FR.spray = nil
     stopLocalFx()
@@ -65,6 +66,8 @@ local function statusText(st)
     lib.showTextUI(lines, { position = 'right-center' })
 end
 
+local forcedAim = false
+
 local function sprayLoop()
     CreateThread(function()
         local lastSend, lastFx, lastStatus, lastWarn = 0, 0, 0, 0
@@ -79,7 +82,12 @@ local function sprayLoop()
             local free = not IsPedInAnyVehicle(ped, false) and not IsPedRagdoll(ped)
             local aiming = s.kind ~= 'monitor' and free and IsDisabledControlPressed(0, 25)
             local pressing = free and IsDisabledControlPressed(0, 24) and (s.kind == 'monitor' or aiming)
-            if aiming then ShowHudComponentThisFrame(14) end
+            -- Forced aim makes the ped strafe facing the camera, so you can move side to side while flowing.
+            if aiming ~= forcedAim then forcedAim = aiming SetPlayerForcedAim(cache.playerId, aiming) end
+            if aiming then
+                ShowHudComponentThisFrame(14)
+                DisablePlayerFiring(cache.playerId, true)
+            end
             local cam = GetGameplayCamRot(2)
             local pitch = Utils.clamp(cam.x, -60.0, 60.0)
             local origin, entity, off, rel
@@ -92,7 +100,7 @@ local function sprayLoop()
                 origin = GetOffsetFromEntityInWorldCoords(s.veh, s.off.x, s.off.y, s.off.z)
                 entity, off = s.veh, s.off
             else
-                if aiming then SetEntityHeading(ped, cam.z) end
+                if aiming and math.abs(GetDisabledControlNormal(0, 30)) < 0.1 and math.abs(GetDisabledControlNormal(0, 31)) < 0.1 then SetEntityHeading(ped, cam.z) end
                 origin = GetOffsetFromEntityInWorldCoords(ped, pedOffset.x, pedOffset.y, pedOffset.z)
                 entity, off = ped, pedOffset
                 if s.kind == 'hose' then
@@ -140,6 +148,7 @@ local function sprayLoop()
             end
             Wait(0)
         end
+        if forcedAim then forcedAim = false SetPlayerForcedAim(cache.playerId, false) end
         stopLocalFx()
     end)
 end
@@ -251,6 +260,15 @@ RegisterNetEvent('rsvx_fire:client:sprayFx', function(src, data)
     end
     if r then StopParticleFxLooped(r.h, false) end
     remoteFx[src] = { h = startFx(entity, data, off, rot), key = key }
+end)
+
+RegisterNetEvent('rsvx_fire:client:decal', function(hit, agent, mode)
+    local D = Config.Decals
+    local p = vec3(hit.x, hit.y, hit.z)
+    if #(GetEntityCoords(cache.ped) - p) > 150.0 then return end
+    local size = (D.size[mode] or D.size.default) * (0.8 + math.random() * 0.4)
+    local a = math.random() * math.pi * 2
+    AddDecal(D.agents[agent], p.x, p.y, p.z + 0.05, 0.0, 0.0, -1.0, math.cos(a), math.sin(a), 0.0, size, size, 1.0, 1.0, 1.0, 1.0, D.seconds + 0.0, false, false, false)
 end)
 
 -- Hose and hydrant feed ropes for every client in range.
