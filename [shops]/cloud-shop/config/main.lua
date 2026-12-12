@@ -282,25 +282,26 @@ return {
 			PointRadius = 25.0, -- The radius within which markers, peds, and other game elements related to the shop are displayed
 
 			Locations = {
-				vec4(444.31, -990.74, 29.75, 355.89), -- Sinner Street
+				vec4(444.31, -990.74, 30.75, 355.89), -- Sinner Street
 				
 			},
 
 			--? For icons, use Iconify: https://icon-sets.iconify.design
 			Categories = { --! Required for all shops
-				{ name = "Meat", type = "meat", icon = "mdi:food-drumstick" },
-				{ name = "Fish", type = "fish", icon = "ion:water-sharp" },
-				{ name = "Fruit & Veg", type = "Vegetables", icon = "ion:hammer" },
-				{ name = "Alcohol", type = "alcohol", icon = "ic:round-clear-all" }, --! Required for all shops
-				{ name = "Soft Drinks", type = "soft", icon = "material-symbols:healing" },
-				{ name = "Other", type = "other", icon = "material-symbols:healing" },
+				{ name = "Meat", type = "meat", icon = "iconito:lamb" },
+				{ name = "Fish", type = "fish", icon = "iconito:fish" },
+				{ name = "Fruit & Veg", type = "veg", icon = "iconito:apple" },
+				{ name = "Alcohol", type = "alcohol", icon = "iconito:cocktail" }, --! Required for all shops
+				{ name = "Soft Drinks", type = "soft", icon = "iconito:soda" },
+				{ name = "Other", type = "other", icon = "iconito:flour" },
 			},
 
 			Items = {
 				-- Meat
-				--{ name = "fries", label = "Fries", category = "food", price = 30 },
-				--{ name = "burger", label = "Burger", category = "food", price = 40 },
-				--{ name = "burger_chicken", label = "Chicken Burger", category = "food", price = 50 },
+				{ name = "bs_raw_patty", label = "Raw Beef Patty", category = "meat", price = 5 },
+				{ name = "bs_bacon", label = "Bacon Rashers", category = "meat", price = 5 },
+				{ name = "bs_chicken_fillet", label = "Chicken Fillet", category = "meat", price = 5 },
+				{ name = "bs_nuggets_frozen", label = "Frozen Nuggets", category = "meat", price = 5 },
 
 				-- Fish
 				{ name = "water", label = "Water Bottle", category = "drinks", price = 25 },
@@ -310,9 +311,14 @@ return {
 				-- Fruit & Veg
 				{ name = "lime", label = "Lime", category = "veg", price = 2 },
 				{ name = "mint", label = "Mint", category = "veg", price = 2 },
-				{ name = "orange", label = "Orange", category = "Veg", price = 2 },
-				{ name = "pineapple", label = "Pineapple", category = "Veg", price = 5 },
-				{ name = "coconut", label = "Coconut", category = "Veg", price = 5 },
+				{ name = "orange", label = "Orange", category = "veg", price = 2 },
+				{ name = "pineapple", label = "Pineapple", category = "veg", price = 5 },
+				{ name = "coconut", label = "Coconut", category = "veg", price = 5 },
+				{ name = "bs_lettuce", label = "Lettuce", category = "veg", price = 3 },
+				{ name = "bs_tomato", label = "Tomato", category = "veg", price = 3 },
+				{ name = "bs_onion", label = "Onion", category = "veg", price = 3 },
+				{ name = "bs_pickles", label = "Pickles", category = "veg", price = 3 },
+				{ name = "bs_potato", label = "Potato", category = "veg", price = 5 },
 
 				-- Alcohol
 				{ name = "whiskey", label = "Whiskey", category = "alcohol", price = 20 },
@@ -334,13 +340,17 @@ return {
 
 				-- Soft Drinks
 				{ name = "cola", label = "cola", category = "soft", price = 10 },
-				{ name = "ice", label = "Ice", category = "soft", price = 2 },
+				--{ name = "ice", label = "Ice", category = "soft", price = 2 },
 				--{ name = "medikit", label = "Medikit", category = "healing", price = 200 },
 
 				-- Other
-				{ name = "ice", label = "Ice", category = "Other", price = 2 },
-				{ name = "sugar", label = "Sugar", category = "Other", price = 5 },
-				{ name = "salt", label = "Salt", category = "Other", price = 5 },
+				{ name = "ice", label = "Ice", category = "other", price = 2 },
+				{ name = "sugar", label = "Sugar", category = "other", price = 5 },
+				{ name = "salt", label = "Salt", category = "other", price = 5 },
+				{ name = "bs_burger_bun", label = "Burger Bun", category = "other", price = 2 },
+				{ name = "bs_cheese", label = "Cheese Slice", category = "other", price = 3 },
+				{ name = "bs_sauce", label = "Burger Sauce", category = "other", price = 5 },
+				{ name = "bs_tortilla", label = "Tortilla Wrap", category = "other", price = 3 },
 				
 			},
 
