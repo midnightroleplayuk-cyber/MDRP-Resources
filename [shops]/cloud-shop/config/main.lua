@@ -311,6 +311,14 @@ return {
 				{ name = "bs_cheese", label = "Cheese Slice", category = "bs", price = 3 },
 				{ name = "bs_sauce", label = "Burger Sauce", category = "bs", price = 5 },
 				{ name = "bs_tortilla", label = "Tortilla Wrap", category = "bs", price = 3 },
+				{ name = "bs_milk", label = "Milk", category = "bs", price = 3 },
+				{ name = "bs_ice", label = "Ice", category = "bs", price = 3 },
+				{ name = "bs_syrup_blue", label = "Blue Syrup", category = "bs", price = 3 },
+				{ name = "bs_syrup_red", label = "Red Syrup", category = "bs", price = 3 },
+				{ name = "bs_syrup_green", label = "Green Syrup", category = "bs", price = 3 },
+				{ name = "bs_chocolate_mix", label = "Chocolate Mix", category = "bs", price = 3 },
+				{ name = "bs_strawberry_mix", label = "Strawberry Mix", category = "bs", price = 3 },
+				{ name = "bs_vanilla_mix", label = "Vanilla Mix", category = "bs", price = 3 },
 
 				-- Fish
 				--{ name = "water", label = "Water Bottle", category = "drinks", price = 25 },
