@@ -282,18 +282,18 @@ return {
 			PointRadius = 25.0, -- The radius within which markers, peds, and other game elements related to the shop are displayed
 
 			Locations = {
-				vec4(444.31, -990.74, 29.75, 355.89), -- Sinner Street
+				vec4(444.31, -990.74, 30.75, 355.89), -- Sinner Street
 				
 			},
 
 			--? For icons, use Iconify: https://icon-sets.iconify.design
 			Categories = { --! Required for all shops
-				{ name = "Meat", type = "meat", icon = "mdi:food-drumstick" },
-				{ name = "Fish", type = "fish", icon = "ion:water-sharp" },
+				{ name = "Meat", type = "meat", icon = "iconito:lamb" },
+				{ name = "Fish", type = "fish", icon = "iconito:fish" },
 				{ name = "Fruit & Veg", type = "veg", icon = "iconito:apple" },
-				{ name = "Alcohol", type = "alcohol", icon = "ic:round-clear-all" }, --! Required for all shops
-				{ name = "Soft Drinks", type = "soft", icon = "material-symbols:healing" },
-				{ name = "Other", type = "other", icon = "material-symbols:healing" },
+				{ name = "Alcohol", type = "alcohol", icon = "iconito:cocktail" }, --! Required for all shops
+				{ name = "Soft Drinks", type = "soft", icon = "iconito:soda" },
+				{ name = "Other", type = "other", icon = "iconito:flour" },
 			},
 
 			Items = {
