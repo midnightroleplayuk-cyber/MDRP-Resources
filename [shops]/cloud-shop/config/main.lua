@@ -298,9 +298,10 @@ return {
 
 			Items = {
 				-- Meat
-				--{ name = "fries", label = "Fries", category = "food", price = 30 },
-				--{ name = "burger", label = "Burger", category = "food", price = 40 },
-				--{ name = "burger_chicken", label = "Chicken Burger", category = "food", price = 50 },
+				{ name = "bs_raw_patty", label = "Raw Beef Patty", category = "meat", price = 5 },
+				{ name = "bs_bacon", label = "Bacon Rashers", category = "meat", price = 5 },
+				{ name = "bs_chicken_fillet", label = "Chicken Fillet", category = "meat", price = 5 },
+				{ name = "bs_nuggets_frozen", label = "Frozen Nuggets", category = "meat", price = 5 },
 
 				-- Fish
 				{ name = "water", label = "Water Bottle", category = "drinks", price = 25 },
@@ -310,9 +311,14 @@ return {
 				-- Fruit & Veg
 				{ name = "lime", label = "Lime", category = "veg", price = 2 },
 				{ name = "mint", label = "Mint", category = "veg", price = 2 },
-				{ name = "orange", label = "Orange", category = "Veg", price = 2 },
-				{ name = "pineapple", label = "Pineapple", category = "Veg", price = 5 },
-				{ name = "coconut", label = "Coconut", category = "Veg", price = 5 },
+				{ name = "orange", label = "Orange", category = "veg", price = 2 },
+				{ name = "pineapple", label = "Pineapple", category = "veg", price = 5 },
+				{ name = "coconut", label = "Coconut", category = "veg", price = 5 },
+				{ name = "bs_lettuce", label = "Lettuce", category = "veg", price = 3 },
+				{ name = "bs_tomato", label = "Tomato", category = "veg", price = 3 },
+				{ name = "bs_onion", label = "Onion", category = "veg", price = 3 },
+				{ name = "bs_pickles", label = "Pickles", category = "veg", price = 3 },
+				{ name = "bs_potato", label = "Potato", category = "veg", price = 5 },
 
 				-- Alcohol
 				{ name = "whiskey", label = "Whiskey", category = "alcohol", price = 20 },
@@ -338,9 +344,13 @@ return {
 				--{ name = "medikit", label = "Medikit", category = "healing", price = 200 },
 
 				-- Other
-				{ name = "ice", label = "Ice", category = "Other", price = 2 },
-				{ name = "sugar", label = "Sugar", category = "Other", price = 5 },
-				{ name = "salt", label = "Salt", category = "Other", price = 5 },
+				{ name = "ice", label = "Ice", category = "other", price = 2 },
+				{ name = "sugar", label = "Sugar", category = "other", price = 5 },
+				{ name = "salt", label = "Salt", category = "other", price = 5 },
+				{ name = "bs_burger_bun", label = "Burger Bun", category = "other", price = 2 },
+				{ name = "bs_cheese", label = "Cheese Slice", category = "other", price = 3 },
+				{ name = "bs_sauce", label = "Burger Sauce", category = "other", price = 5 },
+				{ name = "bs_tortilla", label = "Tortilla Wrap", category = "other", price = 3 },
 				
 			},
 
