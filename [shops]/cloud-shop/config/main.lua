@@ -345,7 +345,8 @@ return {
 				{ name = "mint", label = "Mint", category = "bars", price = 2 },
 				{ name = "orange", label = "Orange", category = "bars", price = 2 },
 				{ name = "pineapple", label = "Pineapple", category = "bars", price = 5 },
-				{ name = "coconut", label = "Coconut", category = "bars", price = 5 },
+				{ name = "coconut", label = "Coconut", category = "bars", price = 4 },
+			
 				
 
 
