@@ -25,8 +25,13 @@ end
 function Appliances.SetFeed(ap, hydrant)
     if ap.standpipe and DoesEntityExist(ap.standpipe) then DeleteEntity(ap.standpipe) end
     ap.standpipe = nil
-    ap.feed = hydrant
-    if hydrant then ap.standpipe = SpawnWorldProp('standpipe', hydrant, GetEntityHeading(ap.entity)) end
+    ap.feed, ap.feedPoint = hydrant, false
+    if not hydrant then return end
+    -- Pillar hydrants take the hose directly; only placed (underground) hydrant points need a standpipe.
+    for _, p in ipairs(Config.HydrantPoints) do
+        if #(p - vec3(hydrant.x, hydrant.y, hydrant.z)) < 1.5 then ap.feedPoint = true break end
+    end
+    if ap.feedPoint then ap.standpipe = SpawnWorldProp('standpipe', hydrant, GetEntityHeading(ap.entity)) end
 end
 
 function Appliances.Pressure(ap)
@@ -71,7 +76,7 @@ function Appliances.SyncHoses()
     end
     local transfers = {}
     for plate, ap in pairs(Spawned) do
-        if ap.feed then feeds[plate] = { veh = ap.net, x = ap.feed.x, y = ap.feed.y, z = ap.feed.z, off = Editor.Offset(ap.key, 'inlet') } end
+        if ap.feed then feeds[plate] = { veh = ap.net, x = ap.feed.x, y = ap.feed.y, z = ap.feed.z, off = Editor.Offset(ap.key, 'inlet'), standpipe = ap.feedPoint } end
         local to = ap.transferTo and Spawned[ap.transferTo]
         if to then transfers[plate] = { from = ap.net, to = to.net, offA = Editor.Offset(ap.key, 'transfer'), offB = Editor.Offset(to.key, 'inlet') } end
     end
