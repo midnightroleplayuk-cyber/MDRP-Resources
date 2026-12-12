@@ -290,7 +290,7 @@ return {
 			Categories = { --! Required for all shops
 				{ name = "Meat", type = "meat", icon = "mdi:food-drumstick" },
 				{ name = "Fish", type = "fish", icon = "ion:water-sharp" },
-				{ name = "Fruit & Veg", type = "Vegetables", icon = "ion:hammer" },
+				{ name = "Fruit & Veg", type = "veg", icon = "iconito:apple" },
 				{ name = "Alcohol", type = "alcohol", icon = "ic:round-clear-all" }, --! Required for all shops
 				{ name = "Soft Drinks", type = "soft", icon = "material-symbols:healing" },
 				{ name = "Other", type = "other", icon = "material-symbols:healing" },
