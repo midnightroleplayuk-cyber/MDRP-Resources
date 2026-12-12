@@ -1,6 +1,6 @@
 Config = {}
 
-Config.Debug = false
+Config.Debug = true
 Config.Locale = 'en'
 
 -- Each key is a framework job name. Add more for multiple brigades.
