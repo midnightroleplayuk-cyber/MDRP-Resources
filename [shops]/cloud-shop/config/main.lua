@@ -290,15 +290,16 @@ return {
 			Categories = { --! Required for all shops
 				{ name = "Meat", type = "meat", icon = "mdi:food-drumstick" },
 				{ name = "Fish", type = "fish", icon = "ion:water-sharp" },
-				{ name = "Vegetables", type = "Vegetables", icon = "ion:hammer" },
-				{ name = "Alcohol", type = "Alcohol", icon = "ic:round-clear-all" }, --! Required for all shops
+				{ name = "Fruit & Veg", type = "Vegetables", icon = "ion:hammer" },
+				{ name = "Alcohol", type = "alcohol", icon = "ic:round-clear-all" }, --! Required for all shops
 				{ name = "Soft Drinks", type = "soft", icon = "material-symbols:healing" },
+				{ name = "Other", type = "other", icon = "material-symbols:healing" },
 			},
 
 			Items = {
 				-- Meat
 				--{ name = "fries", label = "Fries", category = "food", price = 30 },
-				{ name = "burger", label = "Burger", category = "food", price = 40 },
+				--{ name = "burger", label = "Burger", category = "food", price = 40 },
 				--{ name = "burger_chicken", label = "Chicken Burger", category = "food", price = 50 },
 
 				-- Fish
@@ -306,29 +307,40 @@ return {
 				{ name = "sprunk", label = "Sprunk Can", category = "drinks", price = 35 },
 				--{ name = "WEAPON_PETROLCAN", label = "Petrol Can", category = "drinks", price = 35 },
 
-				-- Veg
-				--{ name = "radio", label = "Radio", category = "electronics", price = 300 },
-				--{ name = "phone", label = "Phone", category = "electronics", price = 800 },
-				--{ name = "usb_black", label = "USB", category = "electronics", price = 10000 },
+				-- Fruit & Veg
+				{ name = "lime", label = "Lime", category = "veg", price = 2 },
+				{ name = "mint", label = "Mint", category = "veg", price = 2 },
+				{ name = "orange", label = "Orange", category = "Veg", price = 2 },
+				{ name = "pineapple", label = "Pineapple", category = "Veg", price = 5 },
+				{ name = "coconut", label = "Coconut", category = "Veg", price = 5 },
 
 				-- Alcohol
-				{ name = "kq_weed_bag_empty", label = "Empty Baggie", category = "other", price = 2 },
-				{ name = "lighter", label = "Lighter", category = "other", price = 1 },
-				--{ name = "paperbag", label = "Paper bag", category = "tools", price = 200 },
+				{ name = "whiskey", label = "Whiskey", category = "alcohol", price = 20 },
+				{ name = "vodka", label = "Vodka", category = "alcohol", price = 18 },
+				{ name = "rum", label = "Rum", category = "alcohol", price = 25 },
+				{ name = "gin", label = "Gin", category = "alcohol", price = 22 },
+				{ name = "tequila", label = "Tequila", category = "alcohol", price = 25 },
+				{ name = "sambuca", label = "Sambuca", category = "alcohol", price = 25 },
+				{ name = "tequila", label = "Tequila", category = "alcohol", price = 25 },
+				{ name = "lager_keg", label = "Lager Keg", category = "alcohol", price = 50 },
+				{ name = "ale_keg", label = "Ale Keg", category = "alcohol", price = 50 },
+				{ name = "cider_keg", label = "Cider Keg", category = "alcohol", price = 50 },
+				{ name = "stout_keg", label = "Stout Keg", category = "alcohol", price = 50 },
+				{ name = "red_wine_bottle", label = "Red Wine Bottle", category = "alcohol", price = 20 },
+				{ name = "white_wine_bottle", label = "White Wine Bottle", category = "alcohol", price = 20 },
+				{ name = "champagne_bottle", label = "Champagne Bottle", category = "alcohol", price = 20 },
+
+
 
 				-- Soft Drinks
-				--{ name = "weed", label = "Weed", category = "healing", price = 15 },
-				--{ name = "bandage", label = "Bandage", category = "healing", price = 50 },
+				{ name = "cola", label = "cola", category = "soft", price = 10 },
+				{ name = "ice", label = "Ice", category = "soft", price = 2 },
 				--{ name = "medikit", label = "Medikit", category = "healing", price = 200 },
 
-				{ name = "sausage_roll", label = "Sausage Roll", category = "food", price = 25 },
-				{ name = "cornish_pasty", label = "Cornish Pasty", category = "food", price = 25 },
-				{ name = "pork_pie", label = "Pork Pie", category = "food", price = 25 },
-				{ name = "scotch_egg", label = "scotch Egg", category = "food", price = 25 },
-				{ name = "cheese_onion_crisps", label = "Cheese Onion Crisps", category = "food", price = 25 },
-				{ name = "flapjack", label = "Flapjack", category = "food", price = 25 },
-				{ name = "jam_doughnut", label = "Jam Doughnut", category = "food", price = 25 },
-				{ name = "choc_bar", label = "Chocolate Bar", category = "food", price = 25 },
+				-- Other
+				{ name = "ice", label = "Ice", category = "Other", price = 2 },
+				{ name = "sugar", label = "Sugar", category = "Other", price = 5 },
+				{ name = "salt", label = "Salt", category = "Other", price = 5 },
 				
 			},
 
