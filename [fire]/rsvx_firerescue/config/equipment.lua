@@ -4,7 +4,12 @@ Config.CustomProps = true
 Config.Props = {
     branch = { model = 'rsvx_branch', fallback = 'prop_hose_nozzle', bone = 57005, pos = vec3(0.12, 0.02, -0.03), rot = vec3(-90.0, 0.0, 0.0) },
     -- Branch while a hose is out: held at chest height in front of the body, pitched to where you aim.
-    branchHeld = { pos = vec3(0.12, 0.45, 0.2), idlePitch = 0.0, minPitch = -45.0, maxPitch = 45.0 },
+    branchHeld = { pos = vec3(0.0, 0.36, 0.16), idlePitch = 0.0, minPitch = -45.0, maxPitch = 45.0 },
+    -- Extinguisher offsets from the ped's root (hips). carry = hanging in the right hand, aim = held up in front.
+    extHeld = {
+        carry = { pos = vec3(0.30, 0.02, -0.78), rot = vec3(0.0, 0.0, 90.0) },
+        aim = { pos = vec3(0.10, 0.40, -0.30), rot = vec3(0.0, 0.0, 90.0) },
+    },
     cutter = { model = 'rsvx_hyd_cutter', bone = 28422, pos = vec3(0.0, 0.0, -0.02), rot = vec3(0.0, 0.0, 90.0) },
     spreader = { model = 'rsvx_hyd_spreader', bone = 28422, pos = vec3(0.0, 0.0, -0.02), rot = vec3(0.0, 0.0, 90.0) },
     ram = { model = 'rsvx_hyd_ram', bone = 28422, pos = vec3(0.0, 0.0, -0.02), rot = vec3(0.0, 0.0, 90.0) },

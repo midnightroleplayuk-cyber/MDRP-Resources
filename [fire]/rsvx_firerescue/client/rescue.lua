@@ -206,11 +206,11 @@ local function buildTargets(scene)
     targets[scene.id] = t
     local c = scene.coords
     t.zones[#t.zones + 1] = exports.ox_target:addSphereZone({
-        coords = vec3(c.x, c.y, c.z), radius = 3.0, debug = Config.Debug,
+        coords = vec3(c.x, c.y, c.z), radius = 3.0, debug = Config.DebugZones,
         options = { { name = 'rsvx_fire_ops', icon = 'fa-solid fa-helmet-safety', label = 'Incident operations', canInteract = function() return FR.onDuty end, onSelect = function() operationsMenu(scene) end } },
     })
     if scene.eco then
-        t.zones[#t.zones + 1] = exports.ox_target:addSphereZone({ coords = vec3(scene.eco.x, scene.eco.y, scene.eco.z), radius = Config.BA.ecoRadius, debug = Config.Debug, options = FR.EcoOptions(scene) })
+        t.zones[#t.zones + 1] = exports.ox_target:addSphereZone({ coords = vec3(scene.eco.x, scene.eco.y, scene.eco.z), radius = Config.BA.ecoRadius, debug = Config.DebugZones, options = FR.EcoOptions(scene) })
     end
     for key, v in pairs(scene.vehicles or {}) do
         if v.net then

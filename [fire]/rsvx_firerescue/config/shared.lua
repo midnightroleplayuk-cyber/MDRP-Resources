@@ -1,6 +1,7 @@
 Config = {}
 
 Config.Debug = true
+Config.DebugZones = false -- draw ox_target zone outlines
 Config.Locale = 'en'
 
 -- Each key is a framework job name. Add more for multiple brigades.
@@ -122,7 +123,6 @@ Config.Decals = {
 }
 
 Config.Hoses = {
-    ropeType = 4,
     reel = { label = 'Hose reel', length = 60.0, flow = 0.6, foam = false, usesLength = false },
     main = { label = '45mm main line', length = 75.0, flow = 1.0, foam = true, usesLength = true },
     hp = { label = '70mm high-pressure line', length = 100.0, flow = 1.5, foam = true, usesLength = true },

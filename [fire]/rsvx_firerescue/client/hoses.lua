@@ -1,10 +1,10 @@
 local hoseData, feedData, transferData = {}, {}, {}
-local hoseRopes, feedRopes, transferRopes = {}, {}, {}
 local remoteFx = {}
 local localFx, localFxKey
 local pedOffset = vec3(0.2, 0.75, 0.35)
 local branchTip = vec3(0.0, 0.19, 0.045) -- nozzle end of rsvx_branch in model space
 local aimAnim = { 'weapons@misc@fire_ext', 'aim_low_loop' }
+local holdAnim = { 'anim@heists@box_carry@', 'idle' } -- both hands forward at chest height
 
 -- Spray offset from the ped, taken from the branch tip when the branch prop exists.
 local function nozzleOffset(ped, prop)
@@ -79,6 +79,14 @@ local forcedAim = false
 local heldPitch = nil
 
 -- Re-attach the branch to the body at chest height, pointing along the given pitch.
+local extPose
+local function holdExt(ped, prop, pose, force)
+    if not prop or not DoesEntityExist(prop) or (pose == extPose and not force) then return end
+    extPose = pose
+    local o = Config.Props.extHeld[pose]
+    AttachEntityToEntity(prop, ped, 0, o.pos.x, o.pos.y, o.pos.z, o.rot.x, o.rot.y, o.rot.z, true, true, false, true, 1, true)
+end
+
 local function holdBranch(ped, prop, pitch)
     if not prop or not DoesEntityExist(prop) then return end
     local h = Config.Props.branchHeld
@@ -131,16 +139,19 @@ local function sprayLoop()
                     if math.abs(diff) > 1.0 then SetEntityHeading(ped, hdg + Utils.clamp(diff, -step, step)) end
                 end
                 if s.kind == 'hose' then
-                    if not IsEntityPlayingAnim(ped, aimAnim[1], aimAnim[2], 3) then
-                        lib.requestAnimDict(aimAnim[1])
-                        TaskPlayAnim(ped, aimAnim[1], aimAnim[2], 8.0, -8.0, -1, 49, 0, false, false, false)
+                    if not IsEntityPlayingAnim(ped, holdAnim[1], holdAnim[2], 3) then
+                        lib.requestAnimDict(holdAnim[1])
+                        TaskPlayAnim(ped, holdAnim[1], holdAnim[2], 8.0, -8.0, -1, 49, 0, false, false, false)
                     end
                     holdBranch(ped, s.prop, aiming and pitch or Config.Props.branchHeld.idlePitch)
-                elseif aiming and not IsEntityPlayingAnim(ped, aimAnim[1], aimAnim[2], 3) then
-                    lib.requestAnimDict(aimAnim[1])
-                    TaskPlayAnim(ped, aimAnim[1], aimAnim[2], 8.0, -8.0, -1, 49, 0, false, false, false)
-                elseif not aiming and IsEntityPlayingAnim(ped, aimAnim[1], aimAnim[2], 3) then
-                    StopAnimTask(ped, aimAnim[1], aimAnim[2], 2.0)
+                else
+                    holdExt(ped, s.prop, aiming and 'aim' or 'carry')
+                    if aiming and not IsEntityPlayingAnim(ped, aimAnim[1], aimAnim[2], 3) then
+                        lib.requestAnimDict(aimAnim[1])
+                        TaskPlayAnim(ped, aimAnim[1], aimAnim[2], 8.0, -8.0, -1, 49, 0, false, false, false)
+                    elseif not aiming and IsEntityPlayingAnim(ped, aimAnim[1], aimAnim[2], 3) then
+                        StopAnimTask(ped, aimAnim[1], aimAnim[2], 2.0)
+                    end
                 end
                 off = nozzleOffset(ped, s.kind == 'hose' and s.prop or nil)
                 origin = GetOffsetFromEntityInWorldCoords(ped, off.x, off.y, off.z)
@@ -191,7 +202,7 @@ local function sprayLoop()
             Wait(0)
         end
         if forcedAim then forcedAim = false SetPlayerForcedAim(cache.playerId, false) end
-        heldPitch = nil
+        heldPitch, extPose = nil, nil
         stopLocalFx()
     end)
 end
@@ -239,9 +250,23 @@ function FR.ToggleExtinguisher(slot)
     local ok, info = lib.callback.await('rsvx_fire:ext:equip', false, slot)
     if not ok then return info and FR.Notify(info, 'error') end
     if not info then return cleanupLocal() end
-    local prop = attachProp(info.prop, 57005, vec3(0.11, 0.0, -0.32), vec3(-75.0, 0.0, 70.0), false)
+    local prop = attachProp(info.prop, 0, vec3(0.0, 0.0, 0.0), vec3(0.0, 0.0, 0.0), true)
+    holdExt(cache.ped, prop, 'carry', true)
     FR.spray = { kind = 'ext', prop = prop, agent = info.agent, mode = 'jet', range = info.range }
     sprayLoop()
+end
+
+-- Debug: /fireextpos carry|aim x y z [rx ry rz] to line the extinguisher up in game, then copy the values into Config.Props.extHeld.
+if Config.Debug then
+    RegisterCommand('fireextpos', function(_, a)
+        local o = Config.Props.extHeld[a[1]]
+        local s = FR.spray
+        if not o or not s or s.kind ~= 'ext' or #a < 4 then return print('usage: /fireextpos carry|aim x y z [rx ry rz] while holding an extinguisher') end
+        o.pos = vec3(tonumber(a[2]) or 0.0, tonumber(a[3]) or 0.0, tonumber(a[4]) or 0.0)
+        if a[5] then o.rot = vec3(tonumber(a[5]) or 0.0, tonumber(a[6]) or 0.0, tonumber(a[7]) or 0.0) end
+        holdExt(cache.ped, s.prop, a[1], true)
+        print(('%s = { pos = vec3(%.2f, %.2f, %.2f), rot = vec3(%.1f, %.1f, %.1f) },'):format(a[1], o.pos.x, o.pos.y, o.pos.z, o.rot.x, o.rot.y, o.rot.z))
+    end, false)
 end
 
 lib.addKeybind({
@@ -326,86 +351,144 @@ RegisterNetEvent('rsvx_fire:client:hoses', function(hoses, feeds, transfers)
     end
 end)
 
--- Other scripts (tow trucks, winches) unload rope textures; without them GTA draws nothing.
-local function ropeTextures()
-    if RopeAreTexturesLoaded() then return true end
-    RopeLoadTextures()
-    local timeout = GetGameTimer() + 3000
-    while not RopeAreTexturesLoaded() and GetGameTimer() < timeout do Wait(0) end
-    return RopeAreTexturesLoaded()
+-- Hoses are drawn as a chain of 0.5 m rsvx_hose_seg props lying on the ground. A firefighter's line follows
+-- the route they actually walked from the outlet; hydrant and transfer lines lie straight between their ends.
+local SEG = 0.5
+local MAX_SEGS = 260
+local segModel = joaat('rsvx_hose_seg')
+local branchTail = vec3(0.0, -0.115, 0.045) -- hose coupling end of rsvx_branch
+local hoseLines, feedLines, transferLines = {}, {}, {}
+
+local function ground(p)
+    local ok, z = GetGroundZFor_3dCoord(p.x, p.y, p.z + 1.0, false)
+    return vec3(p.x, p.y, (ok and z or p.z - 0.95) + 0.036)
 end
 
-local function makeRope(a, b, length, offA, offB)
-    ropeTextures()
-    local pa = offA and GetOffsetFromEntityInWorldCoords(a, offA.x, offA.y, offA.z) or GetEntityCoords(a)
-    local pb = offB and GetOffsetFromEntityInWorldCoords(b, offB.x, offB.y, offB.z) or GetEntityCoords(b)
-    local rope = AddRope(pa.x, pa.y, pa.z, 0.0, 0.0, 0.0, length, Config.Hoses.ropeType, length, 0.5, 0.5, false, false, false, 1.0, false, 0)
-    AttachEntitiesToRope(rope, a, b, pa.x, pa.y, pa.z, pb.x, pb.y, pb.z, length, false, false, nil, nil)
-    ActivatePhysics(rope)
-    if Config.Debug then print(('[rsvx_fire] rope %s exists=%s textures=%s'):format(rope, DoesRopeExist(rope), RopeAreTexturesLoaded())) end
-    return rope
-end
-
-local function dropRope(t, k)
-    local r = t[k]
-    if not r then return end
-    if DoesRopeExist(r.rope) then DeleteRope(r.rope) end
-    if r.anchor and DoesEntityExist(r.anchor) then DeleteEntity(r.anchor) end
+local function clearLine(t, k)
+    local l = t[k]
+    if not l then return end
+    for _, o in ipairs(l.segs) do if DoesEntityExist(o) then DeleteEntity(o) end end
     t[k] = nil
 end
 
+local function layout(l, pts)
+    local n = 0
+    for i = 1, #pts - 1 do
+        local a, b = pts[i], pts[i + 1]
+        local d = b - a
+        local len = #d
+        if len > 0.02 then
+            local count = math.ceil(len / SEG)
+            local heading = GetHeadingFromVector_2d(d.x, d.y)
+            local pitch = math.deg(math.atan(d.z, math.sqrt(d.x * d.x + d.y * d.y)))
+            for k = 1, count do
+                n = n + 1
+                if n > MAX_SEGS then break end
+                local c = a + d * ((k - 0.5) / count)
+                local o = l.segs[n]
+                if not o or not DoesEntityExist(o) then
+                    o = CreateObjectNoOffset(segModel, c.x, c.y, c.z, false, false, false)
+                    SetEntityCollision(o, false, false)
+                    FreezeEntityPosition(o, true)
+                    l.segs[n] = o
+                end
+                SetEntityCoordsNoOffset(o, c.x, c.y, c.z, false, false, false)
+                SetEntityRotation(o, pitch, 0.0, heading, 2, false)
+            end
+        end
+    end
+    for i = #l.segs, n + 1, -1 do
+        if DoesEntityExist(l.segs[i]) then DeleteEntity(l.segs[i]) end
+        l.segs[i] = nil
+    end
+end
+
+-- Straight line lying on the ground between two raised end points.
+local function groundRun(a, b)
+    local pts = { a }
+    local d = b - a
+    local steps = math.max(1, math.floor(#d / 2.0))
+    for k = 0, steps do pts[#pts + 1] = ground(a + d * (k / steps)) end
+    pts[#pts + 1] = b
+    return pts
+end
+
+local function hydrantOutlet(f, veh)
+    local h = vec3(f.x, f.y, f.z)
+    if f.standpipe then return vec3(f.x, f.y, f.z + 0.8) end
+    local dir = GetEntityCoords(veh) - h
+    dir = vec3(dir.x, dir.y, 0.0)
+    dir = #dir > 0.01 and dir / #dir or vec3(0.0, 0.0, 0.0)
+    return h + dir * 0.22 + vec3(0.0, 0.0, 0.45)
+end
+
 CreateThread(function()
-    local hydrantAnchor = joaat('prop_golf_ball')
+    if not IsModelInCdimage(segModel) then
+        print('^1[rsvx_fire] rsvx_hose_seg is not streamed - hoses will not be drawn. Check stream/ and the data_file line in fxmanifest.lua.^0')
+        return
+    end
+    lib.requestModel(segModel)
+    local lastStatic = 0
     while true do
-        Wait(1000)
         local pos = GetEntityCoords(cache.ped)
-        if (next(hoseRopes) or next(feedRopes) or next(transferRopes)) and not RopeAreTexturesLoaded() then RopeLoadTextures() end
+        local busy = false
+
         for src, h in pairs(hoseData) do
             local veh, prop = FR.NetEntity(h.veh), FR.NetEntity(h.prop)
-            local ok = veh ~= 0 and prop ~= 0 and #(GetEntityCoords(veh) - pos) < 120.0
-            if Config.Debug and not ok and not hoseRopes[src] then
-                print(('[rsvx_fire] hose for %s not drawn: veh=%s (net %s exists %s) prop=%s (net %s exists %s)'):format(src, veh, h.veh, NetworkDoesNetworkIdExist(h.veh or 0), prop, h.prop, NetworkDoesNetworkIdExist(h.prop or 0)))
-            end
-            if ok and not hoseRopes[src] then
-                hoseRopes[src] = { rope = makeRope(veh, prop, (Config.Hoses[h.type] or Config.Hoses.main).length, h.off) }
-            elseif not ok then
-                dropRope(hoseRopes, src)
+            local player = GetPlayerFromServerId(src)
+            local ped = player ~= -1 and GetPlayerPed(player) or 0
+            if veh ~= 0 and prop ~= 0 and ped ~= 0 and #(GetEntityCoords(veh) - pos) < 150.0 then
+                busy = true
+                local l = hoseLines[src]
+                local outlet = GetOffsetFromEntityInWorldCoords(veh, h.off.x, h.off.y, h.off.z)
+                if not l then
+                    l = { segs = {}, path = { ground(outlet) } }
+                    hoseLines[src] = l
+                end
+                local feet = ground(GetEntityCoords(ped))
+                -- walking back over the line gathers it up again
+                for k = math.max(1, #l.path - 60), #l.path - 1 do
+                    if #(feet - l.path[k]) < 0.7 then
+                        for r = #l.path, k + 1, -1 do l.path[r] = nil end
+                        break
+                    end
+                end
+                if #(feet - l.path[#l.path]) > 0.8 then l.path[#l.path + 1] = feet end
+                local pts = { outlet }
+                for _, p in ipairs(l.path) do pts[#pts + 1] = p end
+                pts[#pts + 1] = GetOffsetFromEntityInWorldCoords(prop, branchTail.x, branchTail.y, branchTail.z)
+                layout(l, pts)
+            elseif hoseLines[src] then
+                clearLine(hoseLines, src)
             end
         end
-        for src in pairs(hoseRopes) do if not hoseData[src] then dropRope(hoseRopes, src) end end
+        for src in pairs(hoseLines) do if not hoseData[src] then clearLine(hoseLines, src) end end
 
-        for plate, f in pairs(feedData) do
-            local veh = FR.NetEntity(f.veh)
-            local ok = veh ~= 0 and #(vec3(f.x, f.y, f.z) - pos) < 120.0
-            if ok and not feedRopes[plate] then
-                lib.requestModel(hydrantAnchor)
-                -- Pillar hydrant: side outlet facing the appliance. Standpipe: its outlet head.
-                local h = vec3(f.x, f.y, f.z)
-                local dir = GetEntityCoords(veh) - h
-                dir = vec3(dir.x, dir.y, 0.0)
-                dir = #dir > 0.01 and dir / #dir or vec3(0.0, 0.0, 0.0)
-                local a = f.standpipe and vec3(f.x, f.y, f.z + 0.8) or (h + dir * 0.22 + vec3(0.0, 0.0, 0.45))
-                local anchor = CreateObject(hydrantAnchor, a.x, a.y, a.z, false, false, false)
-                FreezeEntityPosition(anchor, true)
-                SetEntityVisible(anchor, false, false)
-                SetEntityCollision(anchor, false, false)
-                feedRopes[plate] = { rope = makeRope(anchor, veh, Config.Water.hydrantFeedLength, nil, f.off), anchor = anchor }
-            elseif not ok then
-                dropRope(feedRopes, plate)
+        if GetGameTimer() - lastStatic > 1000 then
+            lastStatic = GetGameTimer()
+            for plate, f in pairs(feedData) do
+                local veh = FR.NetEntity(f.veh)
+                if veh ~= 0 and #(vec3(f.x, f.y, f.z) - pos) < 150.0 then
+                    feedLines[plate] = feedLines[plate] or { segs = {} }
+                    layout(feedLines[plate], groundRun(hydrantOutlet(f, veh), GetOffsetFromEntityInWorldCoords(veh, f.off.x, f.off.y, f.off.z)))
+                else
+                    clearLine(feedLines, plate)
+                end
             end
-        end
-        for plate in pairs(feedRopes) do if not feedData[plate] then dropRope(feedRopes, plate) end end
+            for plate in pairs(feedLines) do if not feedData[plate] then clearLine(feedLines, plate) end end
 
-        for plate, t in pairs(transferData) do
-            local a, b = FR.NetEntity(t.from), FR.NetEntity(t.to)
-            local ok = a ~= 0 and b ~= 0 and #(GetEntityCoords(a) - pos) < 120.0
-            if ok and not transferRopes[plate] then
-                transferRopes[plate] = { rope = makeRope(a, b, Config.Water.transferLength, t.offA, t.offB) }
-            elseif not ok then
-                dropRope(transferRopes, plate)
+            for plate, t in pairs(transferData) do
+                local a, b = FR.NetEntity(t.from), FR.NetEntity(t.to)
+                if a ~= 0 and b ~= 0 and #(GetEntityCoords(a) - pos) < 150.0 then
+                    transferLines[plate] = transferLines[plate] or { segs = {} }
+                    layout(transferLines[plate], groundRun(GetOffsetFromEntityInWorldCoords(a, t.offA.x, t.offA.y, t.offA.z), GetOffsetFromEntityInWorldCoords(b, t.offB.x, t.offB.y, t.offB.z)))
+                else
+                    clearLine(transferLines, plate)
+                end
             end
+            for plate in pairs(transferLines) do if not transferData[plate] then clearLine(transferLines, plate) end end
         end
-        for plate in pairs(transferRopes) do if not transferData[plate] then dropRope(transferRopes, plate) end end
+        Wait(busy and 100 or 500)
     end
 end)
 
@@ -658,9 +741,9 @@ end)
 AddEventHandler('onResourceStop', function(res)
     if res ~= GetCurrentResourceName() then return end
     cleanupLocal()
-    for k in pairs(hoseRopes) do dropRope(hoseRopes, k) end
-    for k in pairs(feedRopes) do dropRope(feedRopes, k) end
-    for k in pairs(transferRopes) do dropRope(transferRopes, k) end
+    for k in pairs(hoseLines) do clearLine(hoseLines, k) end
+    for k in pairs(feedLines) do clearLine(feedLines, k) end
+    for k in pairs(transferLines) do clearLine(transferLines, k) end
     if panel then FR.ClosePanel() end
     for _, r in pairs(remoteFx) do StopParticleFxLooped(r.h, false) end
 end)

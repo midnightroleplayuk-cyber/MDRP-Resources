@@ -174,6 +174,8 @@ exports('useItem', function(data, slot)
         FR.ToggleExtinguisher(slot.slot)
     elseif name == Config.BA.item then
         FR.ToggleBA(slot.slot)
+    elseif FR.ToolItems[name] then
+        FR.ToolMenu()
     elseif name == 'thermal_camera' then
         FR.ToggleThermal()
     elseif name == 'fire_evidence' then

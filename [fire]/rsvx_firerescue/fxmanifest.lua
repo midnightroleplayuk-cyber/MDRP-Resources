@@ -47,6 +47,7 @@ server_scripts {
     'server/alarms.lua',
     'server/explosions.lua',
     'server/assist.lua',
+    'server/tools.lua',
 }
 
 client_scripts {
@@ -66,6 +67,7 @@ client_scripts {
     'client/admin.lua',
     'client/assist.lua',
     'client/training.lua',
+    'client/tools.lua',
 }
 
 ui_page 'html/index.html'

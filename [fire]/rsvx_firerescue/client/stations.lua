@@ -138,7 +138,7 @@ local function buildStations()
         built.blips[#built.blips + 1] = b
 
         local function zone(coords, options)
-            built.zones[#built.zones + 1] = exports.ox_target:addSphereZone({ coords = coords, radius = 1.2, debug = Config.Debug, options = options })
+            built.zones[#built.zones + 1] = exports.ox_target:addSphereZone({ coords = coords, radius = 1.2, debug = Config.DebugZones, options = options })
         end
         local function isFire() return FR.data.fire == true end
 
