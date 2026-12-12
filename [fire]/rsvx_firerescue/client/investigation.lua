@@ -58,7 +58,30 @@ local function menu(inv)
                 FR.Notify(ok and 'Statement recorded.' or 'Unable', ok and 'success' or 'error')
             end,
         },
-        { title = 'Open investigation on MDT', icon = 'tablet-screen-button', onSelect = function() FR.OpenMDT({ view = 'investigation', id = inv.id }) end },
+        {
+            title = 'Record findings', icon = 'pen-to-square',
+            onSelect = function()
+                local causes = {}
+                for k, label in pairs(Config.Investigation.categories) do causes[#causes + 1] = { value = k, label = label } end
+                local input = lib.inputDialog('Findings - ' .. inv.ref, {
+                    { type = 'input', label = 'Ignition source', placeholder = 'e.g. Chip pan on hob', max = 120, default = inv.ignition },
+                    { type = 'select', label = 'Cause', options = causes, default = inv.cause },
+                    { type = 'textarea', label = 'Notes', max = 4000, default = inv.notes },
+                })
+                if not input then return end
+                local ok, err = lib.callback.await('rsvx_fire:invest:update', false, inv.id, { ignition = input[1], cause = input[2], notes = input[3] })
+                if ok then inv.ignition, inv.cause, inv.notes = input[1], input[2], input[3] end
+                FR.Notify(ok and 'Findings saved.' or err or 'Unable', ok and 'success' or 'error')
+            end,
+        },
+        {
+            title = 'Close investigation', icon = 'folder-closed',
+            onSelect = function()
+                if lib.alertDialog({ header = 'Close investigation', content = 'Close ' .. inv.ref .. ' with the findings recorded?', cancel = true }) ~= 'confirm' then return end
+                local ok, err = lib.callback.await('rsvx_fire:invest:update', false, inv.id, { close = true })
+                FR.Notify(ok and 'Investigation closed.' or err or 'Unable', ok and 'success' or 'error')
+            end,
+        },
     }
     lib.registerContext({ id = 'rsvx_fire_invest', title = ('Investigation - %s'):format(inv.ref), options = opts })
     lib.showContext('rsvx_fire_invest')

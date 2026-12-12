@@ -19,7 +19,7 @@ Config.Resources = {
 }
 
 Config.Keys = {
-    mdt = 'F6',
+    mdt = 'F6', -- incident command menu
     nozzle = 'G',
     foam = 'H',
     distress = 'K',

@@ -1,39 +1,10 @@
+-- Incident command actions, used by the incident command and entry control menus.
 local A = {}
-
-local function perms(src)
-    local out = {}
-    for p in pairs(Config.Permissions) do out[p] = Perm.Has(src, p) == true end
-    return out
-end
 
 local function canCommand(src, inc)
     local ok, d = Perm.Has(src, 'incident.command')
     if not ok then return false, d end
     return inc.commander == nil or inc.commander == d.citizenid or d.grade >= 4, d
-end
-
-function A.bootstrap(src)
-    local d = Perm.Info(src)
-    local types = {}
-    for k, t in pairs(Config.IncidentTypes) do types[#types + 1] = { key = k, label = t.label, kind = t.kind, priority = t.priority } end
-    table.sort(types, function(a, b) return a.label < b.label end)
-    local stations = {}
-    for k, s in pairs(Config.Stations) do stations[#stations + 1] = { key = k, label = s.label } end
-    local rtc = {}
-    for k in pairs(Config.RTC.scenarios) do rtc[#rtc + 1] = k end
-    return {
-        me = { citizenid = d.citizenid, name = d.name, grade = d.grade, rank = Config.Grades[d.grade], callsign = Personnel.Callsign(d.citizenid), onduty = d.onduty, department = Config.Departments[d.job].label },
-        perms = perms(src), grades = Config.Grades, statuses = Config.Dispatch.statuses, types = types,
-        classifications = Config.ReportClassifications, causes = Config.Investigation.categories, stations = stations, rtcScenarios = rtc,
-        requests = { 'Additional pump', 'Aerial appliance', 'Heavy rescue unit', 'Hazmat unit', 'Incident command unit', 'Water tender', 'police', 'ambulance', 'Utility company' },
-    }
-end
-
-function A.incidents()
-    local out = {}
-    for _, inc in pairs(Incidents.active) do out[#out + 1] = Incidents.Summary(inc) end
-    table.sort(out, function(a, b) return a.priority < b.priority or (a.priority == b.priority and a.created < b.created) end)
-    return out
 end
 
 function A.incident(_, data)
@@ -50,21 +21,6 @@ end
 function A.detach(src, data)
     local inc = Incidents.Get(data and data.id)
     return inc and Incidents.Detach(src, inc) or false
-end
-
-function A.createIncident(src, data)
-    local ok, d = Perm.Require(src, 'incident.create')
-    if not ok or type(data) ~= 'table' or not Config.IncidentTypes[data.type] then return false, 'Invalid incident' end
-    local coords
-    if data.where == 'here' then coords = Security.Coords(src)
-    elseif data.where == 'waypoint' then coords = Security.Vec(data.coords) end
-    local inc, err = Incidents.Create({
-        type = data.type, coords = coords, priority = Security.Num(data.priority, 1, 4), description = Security.Str(data.description, 300),
-        origin = 'manual', by = d.name, scenario = data.scenario, street = Security.Str(data.street, 120), department = d.job,
-    })
-    if not inc then return false, err end
-    DB.Audit(d.name, 'incident_create', { ref = inc.ref, type = inc.type })
-    return true, inc.id
 end
 
 local commandOps = {}
@@ -206,138 +162,6 @@ function A.command(src, data)
     local res, err = fn(src, inc, d, data)
     if res then Incidents.PushList() end
     return res, err
-end
-
-function A.roster(src)
-    if not Perm.Has(src, 'personnel.view') then return {} end
-    return Personnel.Roster()
-end
-
-function A.onduty()
-    return Personnel.Online()
-end
-
-function A.person(src, data)
-    if not Perm.Has(src, 'personnel.view') then return nil end
-    local cid = data and data.citizenid
-    local r = cid and Personnel.Get(cid)
-    if not r then return nil end
-    return {
-        person = r, rank = Config.Grades[r.grade],
-        ba = MySQL.query.await('SELECT incident_ref, serial, entry_pressure, exit_pressure, entered_at, exited_at FROM rsvx_fire_ba_log WHERE citizenid = ? ORDER BY id DESC LIMIT 15', { cid }) or {},
-    }
-end
-
-function A.personnel(src, data)
-    if type(data) ~= 'table' then return false end
-    if data.op == 'hire' then return Personnel.Hire(src, data.target, data.grade) end
-    if data.op == 'grade' then return Personnel.SetGrade(src, data.citizenid, data.grade) end
-    if data.op == 'dismiss' then return Personnel.Dismiss(src, data.citizenid) end
-    if data.op == 'callsign' then return Personnel.SetCallsign(src, data.citizenid, data.callsign) end
-    return false
-end
-
-function A.appliances(src)
-    local live = {}
-    for plate, ap in pairs(Appliances.spawned) do
-        local a = Config.Appliances[ap.key]
-        local driver = ap.driver and Framework.GetData(ap.driver)
-        live[#live + 1] = {
-            plate = plate, label = ap.label, callsign = ap.callsign, station = ap.station, water = math.floor(ap.water), waterMax = a.water,
-            foam = math.floor(ap.foam), foamMax = a.foam, hoses = ap.hoses, hosesOut = ap.hosesOut, pumpOn = ap.pumpOn, feed = ap.feed ~= nil,
-            driver = driver and driver.name or nil, status = ap.driver and Personnel.status[ap.driver] or 'available',
-        }
-    end
-    local fleet = MySQL.query.await('SELECT plate, vehicle, station, callsign, water, foam, hoses, fuel, body, engine, stored, last_service FROM rsvx_fire_appliances ORDER BY station, vehicle') or {}
-    for _, f in ipairs(fleet) do f.label = Config.Appliances[f.vehicle] and Config.Appliances[f.vehicle].label or f.vehicle end
-    return { live = live, fleet = fleet }
-end
-
-function A.reports(src, data)
-    local q = data and Security.Str(data.search, 60)
-    local like = q and ('%' .. q .. '%') or '%'
-    return MySQL.query.await([[SELECT id, ref, type, label, street, priority, severity, status, commander, classification, reviewed_by, created_at, closed_at
-        FROM rsvx_fire_incidents WHERE status IN ('closed','cancelled') AND (ref LIKE ? OR label LIKE ? OR street LIKE ? OR commander LIKE ?) ORDER BY id DESC LIMIT 100]], { like, like, like, like }) or {}
-end
-
-function A.report(src, data)
-    local row = MySQL.single.await('SELECT * FROM rsvx_fire_incidents WHERE id = ?', { tonumber(data and data.id) })
-    if not row then return nil end
-    local st = DB.Decode(row.state, {})
-    row.state = nil
-    local attending, casualties = {}, {}
-    for _, a in pairs(st.attending or {}) do attending[#attending + 1] = { name = a.name, callsign = a.callsign, role = a.role } end
-    for _, c in ipairs(st.casualties or {}) do casualties[#casualties + 1] = { id = c.id, kind = c.kind, state = c.state, condition = math.floor(c.condition or 0), entrap = c.entrap } end
-    row.attending, row.casualties = attending, casualties
-    row.appliances, row.log, row.equipment = st.appliances or {}, st.log or {}, st.equipment or {}
-    row.hazards, row.decisions, row.sectors, row.requests = st.hazards or {}, st.decisions or {}, st.sectors or {}, st.requests or {}
-    row.investigation = MySQL.single.await('SELECT id, cause, ignition_source, status, investigator FROM rsvx_fire_investigations WHERE incident_id = ?', { row.id })
-    return row
-end
-
-function A.reportSave(src, data)
-    local ok, d = Perm.Require(src, 'reports.edit', false)
-    if not ok or type(data) ~= 'table' then return false end
-    local cls = data.classification
-    local valid = false
-    for _, c in ipairs(Config.ReportClassifications) do if c == cls then valid = true end end
-    if cls and not valid then return false, 'Invalid classification' end
-    MySQL.update.await('UPDATE rsvx_fire_incidents SET classification = ?, outcome = ?, summary = ?, reviewed_by = NULL WHERE id = ? AND status IN (\'closed\',\'cancelled\')',
-        { cls, Security.Str(data.outcome, 1000), Security.Str(data.summary, 6000), tonumber(data.id) })
-    DB.Audit(d.name, 'report_edit', data.id)
-    return true
-end
-
-function A.reportReview(src, data)
-    local ok, d = Perm.Require(src, 'reports.review', false)
-    if not ok then return false end
-    MySQL.update.await('UPDATE rsvx_fire_incidents SET reviewed_by = ? WHERE id = ?', { d.name, tonumber(data and data.id) })
-    DB.Audit(d.name, 'report_review', data.id)
-    return true
-end
-
-function A.investigations(src)
-    if not Perm.Has(src, 'investigate', false) then return { open = {}, history = {} } end
-    local open = {}
-    for _, inv in pairs(Investigation.open) do open[#open + 1] = Investigation.Public(inv) end
-    local history = Investigation.History(50)
-    for _, h in ipairs(history) do
-        h.evidence, h.photos, h.statements = DB.Decode(h.evidence, {}), DB.Decode(h.photos, {}), DB.Decode(h.statements, {})
-    end
-    return { open = open, history = history }
-end
-
-function A.investUpdate(src, data)
-    return Investigation.Update(src, data and data.id, data)
-end
-
-function A.investStatement(src, data)
-    return Investigation.Statement(src, data and data.id, data and data.witness, data and data.text)
-end
-
-function A.station(src, data)
-    local st = data and data.station
-    if st and not Config.Stations[st] then return nil end
-    return {
-        notices = Stations.Log(st, 'notice', 25), inspections = Stations.Log(st, 'inspection', 25), maintenance = Stations.Log(st, 'maintenance', 25),
-    }
-end
-
-function A.postNotice(src, data)
-    local ok, d = Perm.Require(src, 'station.notice', false)
-    local text = Security.Str(data and data.text, 600)
-    if not ok or not text or not Config.Stations[data.station] then return false end
-    MySQL.insert.await('INSERT INTO rsvx_fire_station_log (station, kind, author, message) VALUES (?, ?, ?, ?)', { data.station, 'notice', d.name, text })
-    return true
-end
-
-function A.dispatchLog()
-    return MySQL.query.await('SELECT incident_ref, message, created_at FROM rsvx_fire_dispatch_log ORDER BY id DESC LIMIT 100') or {}
-end
-
-function A.audit(src)
-    if not Perm.Has(src, 'station.manage', false) then return {} end
-    return MySQL.query.await('SELECT actor, action, details, created_at FROM rsvx_fire_audit ORDER BY id DESC LIMIT 150') or {}
 end
 
 function A.status(src, data)

@@ -269,6 +269,13 @@ function Incidents.Close(inc, by, cancelled)
     for _, a in pairs(inc.attending) do
         if a.src and Personnel.status[a.src] then Personnel.SetStatus(a.src, 'returning') end
     end
+    if not cancelled then
+        local crews, hz = 0, {}
+        for _ in pairs(inc.attending) do crews = crews + 1 end
+        for _, h in ipairs(inc.hazards) do hz[#hz + 1] = h.label end
+        VW.Note(inc, ('Stop message. IC: %s. Duration %d min. Crews: %d. Casualties: %d.%s'):format(inc.commanderName or 'none', math.floor((inc.closed - inc.created) / 60),
+            crews, #inc.casualties, #hz > 0 and (' Hazards: ' .. table.concat(hz, ', ') .. '.') or ''), by)
+    end
     VW.Close(inc)
     Integrations.Broadcast(cancelled and 'cancelled' or 'closed', inc)
     Incidents.PushList()

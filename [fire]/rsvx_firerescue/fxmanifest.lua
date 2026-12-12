@@ -61,7 +61,7 @@ client_scripts {
     'client/stations.lua',
     'client/dispatch.lua',
     'client/investigation.lua',
-    'client/mdt.lua',
+    'client/command.lua',
     'client/editor.lua',
     'client/alarms.lua',
     'client/admin.lua',

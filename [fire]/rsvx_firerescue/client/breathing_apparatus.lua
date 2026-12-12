@@ -142,7 +142,7 @@ function FR.EcoOptions(scene)
         {
             name = 'rsvx_fire_board', icon = 'fa-solid fa-clipboard-list', label = 'View entry control board', distance = 3.0,
             canInteract = function() return FR.onDuty end,
-            onSelect = function() FR.OpenMDT({ view = 'incident', id = scene.id, tab = 'ba' }) end,
+            onSelect = function() FR.BoardMenu(scene.id) end,
         },
     }
 end

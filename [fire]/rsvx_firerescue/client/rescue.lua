@@ -199,7 +199,7 @@ local function operationsMenu(scene)
             }
         end
     end
-    opts[#opts + 1] = { title = 'Open incident on MDT', icon = 'tablet-screen-button', onSelect = function() FR.OpenMDT({ view = 'incident', id = scene.id }) end }
+    opts[#opts + 1] = { title = 'Incident command', icon = 'user-shield', onSelect = function() FR.CommandMenu(scene.id) end }
     lib.registerContext({ id = 'rsvx_fire_ops', title = ('%s - %s'):format(scene.ref, scene.label), options = opts })
     lib.showContext('rsvx_fire_ops')
 end

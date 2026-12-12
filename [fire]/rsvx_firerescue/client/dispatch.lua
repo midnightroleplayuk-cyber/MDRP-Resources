@@ -32,7 +32,6 @@ RegisterNetEvent('rsvx_fire:client:incidents', function(list)
         if not seen[id] then RemoveBlip(b) incidentBlips[id] = nil end
     end
     if FR.attached and not seen[FR.attached] then FR.attached = nil end
-    FR.PushMDT('incidents', list)
 end)
 
 RegisterNetEvent('rsvx_fire:client:dispatch', function(d)

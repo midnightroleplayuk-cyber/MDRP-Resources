@@ -44,15 +44,6 @@ function FR.NearestIncident(maxDist)
 end
 
 lib.addKeybind({
-    name = 'rsvx_fire_mdt',
-    description = 'Fire & Rescue: open MDT',
-    defaultKey = Config.Keys.mdt,
-    onPressed = function()
-        if FR.data.fire then FR.OpenMDT() end
-    end,
-})
-
-lib.addKeybind({
     name = 'rsvx_fire_status',
     description = 'Fire & Rescue: set unit status',
     defaultKey = Config.Keys.status,
