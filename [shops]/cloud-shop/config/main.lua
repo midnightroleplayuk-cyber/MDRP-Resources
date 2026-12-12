@@ -289,7 +289,7 @@ return {
 			--? For icons, use Iconify: https://icon-sets.iconify.design
 			Categories = { --! Required for all shops
 				{ name = "Burgershot", type = "bs", icon = "iconito:lamb" },
-				{ name = "Fish", type = "fish", icon = "iconito:fish" },
+				{ name = "Chippy", type = "fish", icon = "iconito:fish" },
 				{ name = "Fruit & Veg", type = "veg", icon = "iconito:apple" },
 				{ name = "Bars", type = "bars", icon = "iconito:cocktail" }, --! Required for all shops
 				{ name = "Soft Drinks", type = "soft", icon = "iconito:soda" },
@@ -320,10 +320,41 @@ return {
 				{ name = "bs_strawberry_mix", label = "Strawberry Mix", category = "bs", price = 3 },
 				{ name = "bs_vanilla_mix", label = "Vanilla Mix", category = "bs", price = 3 },
 
-				-- Fish
-				--{ name = "water", label = "Water Bottle", category = "drinks", price = 25 },
-				--{ name = "sprunk", label = "Sprunk Can", category = "drinks", price = 35 },
-				--{ name = "WEAPON_PETROLCAN", label = "Petrol Can", category = "drinks", price = 35 },
+				-- CHIPPY
+				{ name = "fs_raw_cod", label = "Raw Cod", category = "fish", price = 5 },
+				{ name = "fs_raw_haddock", label = "Raw Haddock", category = "fish", price = 5 },
+				{ name = "fs_raw_plaice", label = "Raw Plaice", category = "fish", price = 5 },
+				{ name = "fs_raw_scampi", label = "Raw Scampi", category = "fish", price = 5 },
+				{ name = "fs_raw_fishcake", label = "Fishcake", category = "fish", price = 4 },
+				{ name = "fs_raw_chips", label = "Raw Cod", category = "fish", price = 3 },
+				{ name = "fs_raw_jumbosausage", label = "Jumbo Sausage", category = "fish", price = 4 },
+				{ name = "fs_raw_sausage", label = "Raw Sausage", category = "fish", price = 4 },
+				{ name = "fs_raw_saveloy", label = "Raw Saveloy", category = "fish", price = 5 },
+				{ name = "fs_raw_nuggets", label = "Raw Nuggets", category = "fish", price = 5 },
+				{ name = "fs_raw_strips", label = "Raw Strips", category = "fish", price = 5 },
+				{ name = "fs_raw_steakpie", label = "Steak Pie", category = "fish", price = 5 },
+				{ name = "fs_raw_chickenmushroompie", label = "Chicken Pie", category = "fish", price = 5 },
+				{ name = "fs_raw_cheeseonionpie", label = "Cheese Pie", category = "fish", price = 5 },
+				{ name = "fs_potato", label = "Potato", category = "fish", price = 2 },
+				{ name = "fs_bread_roll", label = "Bread Roll", category = "fish", price = 3 },
+				{ name = "fs_butter", label = "Butter", category = "fish", price = 2 },
+				{ name = "fs_gravygranules", label = "Gravy Granules", category = "fish", price = 2 },
+				{ name = "fs_currygranules", label = "Curry Granules", category = "fish", price = 2 },
+				{ name = "fs_mushypeastin", label = "Mushy Peas Tin", category = "fish", price = 2 },
+				{ name = "fs_bakedbeanstin", label = "Baked Beans Tin", category = "fish", price = 2 },
+				{ name = "fs_cola", label = "Cola", category = "fish", price = 2 },
+				{ name = "fs_orangepop", label = "Orange Pop", category = "fish", price = 2 },
+				{ name = "fs_lemonade", label = "Lemonade", category = "fish", price = 2 },
+				{ name = "fs_water", label = "Water", category = "fish", price = 2 },
+				{ name = "fs_orangejuice", label = "Orange Juice", category = "fish", price = 2 },
+				{ name = "fs_applejuice", label = "Apple Juice", category = "fish", price = 2 },
+				{ name = "fs_tea", label = "Tea", category = "fish", price = 2 },
+				{ name = "fs_coffee", label = "Coffee", category = "fish", price = 2 },
+				{ name = "fs_whitecoffee", label = "White Coffee", category = "fish", price = 2 },
+				{ name = "fs_hotchocolate", label = "Hot Chocolate", category = "fish", price = 2 },
+
+
+
 
 				-- Fruit & Veg
 				-- { name = "lime", label = "Lime", category = "veg", price = 2 },
