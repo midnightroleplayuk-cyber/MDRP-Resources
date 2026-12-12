@@ -288,10 +288,10 @@ return {
 
 			--? For icons, use Iconify: https://icon-sets.iconify.design
 			Categories = { --! Required for all shops
-				{ name = "Burgershot", type = "BS", icon = "iconito:lamb" },
+				{ name = "Burgershot", type = "bs", icon = "iconito:lamb" },
 				{ name = "Fish", type = "fish", icon = "iconito:fish" },
 				{ name = "Fruit & Veg", type = "veg", icon = "iconito:apple" },
-				{ name = "Bars", type = "alcohol", icon = "iconito:cocktail" }, --! Required for all shops
+				{ name = "Bars", type = "bars", icon = "iconito:cocktail" }, --! Required for all shops
 				{ name = "Soft Drinks", type = "soft", icon = "iconito:soda" },
 				{ name = "Other", type = "other", icon = "iconito:flour" },
 			},
@@ -318,37 +318,34 @@ return {
 				--{ name = "WEAPON_PETROLCAN", label = "Petrol Can", category = "drinks", price = 35 },
 
 				-- Fruit & Veg
-				{ name = "lime", label = "Lime", category = "veg", price = 2 },
-				{ name = "mint", label = "Mint", category = "veg", price = 2 },
-				{ name = "orange", label = "Orange", category = "veg", price = 2 },
-				{ name = "pineapple", label = "Pineapple", category = "veg", price = 5 },
-				{ name = "coconut", label = "Coconut", category = "veg", price = 5 },
+				-- { name = "lime", label = "Lime", category = "veg", price = 2 },
+			
 				
 
 				-- Misc Bars
-				{ name = "whiskey", label = "Whiskey", category = "alcohol", price = 20 },
-				{ name = "vodka", label = "Vodka", category = "alcohol", price = 18 },
-				{ name = "rum", label = "Rum", category = "alcohol", price = 25 },
-				{ name = "gin", label = "Gin", category = "alcohol", price = 22 },
-				{ name = "tequila", label = "Tequila", category = "alcohol", price = 25 },
-				{ name = "sambuca", label = "Sambuca", category = "alcohol", price = 25 },
-				{ name = "tequila", label = "Tequila", category = "alcohol", price = 25 },
-				{ name = "lager_keg", label = "Lager Keg", category = "alcohol", price = 50 },
-				{ name = "ale_keg", label = "Ale Keg", category = "alcohol", price = 50 },
-				{ name = "cider_keg", label = "Cider Keg", category = "alcohol", price = 50 },
-				{ name = "stout_keg", label = "Stout Keg", category = "alcohol", price = 50 },
-				{ name = "red_wine_bottle", label = "Red Wine Bottle", category = "alcohol", price = 20 },
-				{ name = "white_wine_bottle", label = "White Wine Bottle", category = "alcohol", price = 20 },
-				{ name = "champagne_bottle", label = "Champagne Bottle", category = "alcohol", price = 20 },
-				{ name = "ice", label = "Ice", category = "other", price = 2 },
-				{ name = "sugar", label = "Sugar", category = "other", price = 5 },
-				{ name = "salt", label = "Salt", category = "other", price = 5 },
-				{ name = "cola", label = "cola", category = "soft", price = 10 },
-				{ name = "lime", label = "Lime", category = "veg", price = 2 },
-				{ name = "mint", label = "Mint", category = "veg", price = 2 },
-				{ name = "orange", label = "Orange", category = "veg", price = 2 },
-				{ name = "pineapple", label = "Pineapple", category = "veg", price = 5 },
-				{ name = "coconut", label = "Coconut", category = "veg", price = 5 },
+				{ name = "whiskey", label = "Whiskey", category = "bars", price = 20 },
+				{ name = "vodka", label = "Vodka", category = "bars", price = 18 },
+				{ name = "rum", label = "Rum", category = "bars", price = 25 },
+				{ name = "gin", label = "Gin", category = "bars", price = 22 },
+				{ name = "tequila", label = "Tequila", category = "bars", price = 25 },
+				{ name = "sambuca", label = "Sambuca", category = "bars", price = 25 },
+				{ name = "tequila", label = "Tequila", category = "bars", price = 25 },
+				{ name = "lager_keg", label = "Lager Keg", category = "bars", price = 50 },
+				{ name = "ale_keg", label = "Ale Keg", category = "bars", price = 50 },
+				{ name = "cider_keg", label = "Cider Keg", category = "bars", price = 50 },
+				{ name = "stout_keg", label = "Stout Keg", category = "bars", price = 50 },
+				{ name = "red_wine_bottle", label = "Red Wine Bottle", category = "bars", price = 20 },
+				{ name = "white_wine_bottle", label = "White Wine Bottle", category = "bars", price = 20 },
+				{ name = "champagne_bottle", label = "Champagne Bottle", category = "bars", price = 20 },
+				{ name = "ice", label = "Ice", category = "bars", price = 2 },
+				{ name = "sugar", label = "Sugar", category = "bars", price = 5 },
+				{ name = "salt", label = "Salt", category = "bars", price = 5 },
+				{ name = "cola", label = "cola", category = "bars", price = 10 },
+				{ name = "lime", label = "Lime", category = "bars", price = 2 },
+				{ name = "mint", label = "Mint", category = "bars", price = 2 },
+				{ name = "orange", label = "Orange", category = "bars", price = 2 },
+				{ name = "pineapple", label = "Pineapple", category = "bars", price = 5 },
+				{ name = "coconut", label = "Coconut", category = "bars", price = 5 },
 				
 
 
